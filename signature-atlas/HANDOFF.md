@@ -1,7 +1,7 @@
 # Handoff for independent review (signature analysis and atlas, first version)
 
 Reviewer: please re-derive, do not trust. Everything below is reproducible with
-`cd signatures && python -m eco_signatures all && python -m pytest tests -q` (Python 3.11.9, NumPy 1.26.4,
+`cd signatures && python -m eco_signatures all && python -m pytest tests -q` (targeted additions: §7) (Python 3.11.9, NumPy 1.26.4,
 SciPy 1.15.3, h5py 3.13.0, Windows). Inputs: `response-library/results` at catalogue SHA-256
 `c62d01fd…3995` (unchanged; `python -m eco_library audit` → PASS before and after). Rules:
 `signature-rules/1` (`signatures/eco_signatures/rules.py`).
@@ -10,7 +10,7 @@ SciPy 1.15.3, h5py 3.13.0, Windows). Inputs: `response-library/results` at catal
 
 * `signatures/eco_signatures/` — read-only adapter, evidence, measures, matrix-pencil ringing, cavity, spectra,
   pulses, delays, QH loop, warnings, classes, pipeline, atlas, figures (module table in `signatures/README.md`).
-* `signatures/tests/` — 37 tests: adapter on the real library and 9 tampering cases (experiment, areal radius,
+* `signatures/tests/` — 42 tests (37 below, plus 5 for the targeted additions in §7): adapter on the real library and 9 tampering cases (experiment, areal radius,
   interface, level checksum, usable flag, declared order, QH correction, residual source, mode counterpart /
   sigma_num / exhaustiveness / evidence, BS modes, identical reflectivity variants, relabelled delay state,
   array bytes in a file copy, index/catalogue mismatch), write guard; synthetic controls (ladder orders,
@@ -69,18 +69,21 @@ Not ported: baseline adapter/targets, mismatch, detector proxy, pairwise, source
 | BS-1 stellar response, missing BH ringing | established | f_0 = 0.992, c_0 = −1.005; prompt 0.38–0.47 A_ref |
 | QH-1 hierarchy = pure delay 8 ln(E_Pl M) | internal consistency | 36.84135 vs 36.84136 M; mismatch 6e-7, 9e-8 |
 | QH-2 weak delayed packet, one recurrence at 1e8 | established | 2nd packet: suppression 2% after L∗c; ratio 0.0099 vs 0.0099 |
-| NEG-1 no clean echo train | negative | pulse counts stable on 3 levels |
-| UNT-1, UNT-2 | untested | see §5 |
+| NEG-1 no clean echo train in E0 | negative | pulse counts stable on 3 levels |
+| CTL-1 poles/classes independent of width and observer (targeted) | established | 12 control rows; largest relative pole change 1.1e-6 (within 3σ); amplitudes ×0.53–1.63 |
+| UNL-1 unlisted components are poles (targeted) | internal consistency | library solver seeded from the TD values; Δ ≤ 1.1e-6; one parity each |
+| QH-3 clean echo train to 1000 M at 1e8 (targeted) | established | 5 packets on 3 levels; scatter 0.08; L∗c leaves 0.009–3.4% of packets 2–5 |
+| UNT-2 | untested | modal shifts vs BH overtones undefined |
 
-## 5. Open limitations and the runs that would close them
+## 5. Open limitations
 
-* UNT-1: no width/observer variant waveforms in the exports. Run `python -m eco_library offfiducial plan
-  --experiment` for σ = 3, 5 M and r*_o = 120 M at one point per family (e.g. B0) into `signatures/runs/`, then
-  test that extracted poles, packet delays and spacings are unchanged within σ while amplitudes change.
-* QH echo train: record to ≥ 850 M at E_Pl M = 10^8 (domain moved to keep the 8σ causal margin), 3 levels.
-* Unlisted stable components (GS 0.49: 0.500 − 0.087i; WH 2.0005: 0.475 − 0.044i, 0.523 − 0.072i): seed the
-  library's complex-plane root finder (`eco_library.modes`) with these values and run its variation test.
+* Controls cover the four B0 points only; the edge points (GS 0.49, WH 2.0005) and the QH hierarchy identity
+  under other sources were not re-run. Only the production sequences were re-run for the controls (no library
+  systematic controls), so the control floors have no control term.
+* The long QH record exists only for E_Pl M = 10^8; its classification uses the E0 rules unchanged, and it uses
+  `scattering_x_right` = 600 instead of the production 200 (reason in §7).
 * BS: no independent waveform method (library gap); fixed-background axial test field only.
+* No exhaustive pole search: the lists (library + UNL-1) remain non-exhaustive.
 * The control-term propagation to scalar observables is not done (controls enter the waveform floors only);
   for the claims above the controls are ≤ 2e-6 of the observable.
 
@@ -91,3 +94,34 @@ controls), `ringing.py` (`extract` stability rule, `compare_with_modes`), `cavit
 vs `response-library/eco_library/reflection.py`), `pulses.py` (`detect`), `qh.py` + `delays.py` (the
 rfft-conjugate convention in `qh_loop_consistency`), `classify.py`, `atlas.py` (claim conditions), and the
 figures against the numbers in `atlas.json`.
+
+## 7. Targeted additions (run after the first commit; not version 1)
+
+Runs (outputs in `signatures/runs/`, untracked; commands in `signatures/README.md`), all with the library's own
+production code, unchanged:
+
+* **Controls** `S3-B0`, `S5-B0`, `O120-B0`: `python -m eco_library offfiducial plan --experiment sigma=3 | sigma=5 |
+  observer=120`, then `run --only` the 18 production labels (three levels of GS, WH, BS, QH and the BH/BHGS
+  references). Every record check passed. The runner's default wall-time budget (150 s) left `QH_fine` pending
+  in each block; it was resumed with `--budget 3600` (same job, reused archives verified by the runner).
+  `controls.py` turns the archives into analysis records (O120 at retarded time t − 25 M, the library's
+  convention) and compares every observable with the E0 entry; → `results/controls.json`, claim CTL-1.
+* **Unlisted poles**: `rootcheck.py` seeds `eco_library.modes.solve` (exact pole condition, library tolerance)
+  with each unlisted time-domain component and runs `variation` with `CONTOUR_VARIANTS`; WH tries both
+  parities; → `results/unlisted_poles.json`, claim UNL-1.
+* **Long QH record**: `signatures/scripts/qh_long_record.py` calls `run_quantum_horizon` for E_Pl M = 1e8 at the
+  three levels with t_end 1000, x_left −480, x_right 640, source_t_end 1150, source_x_left −600 (every run check
+  passed, including both boundary-causality checks). A first run with the production `scattering_x_right` = 200
+  showed a resolution-independent packet at 732 M (2.3e-7 A_ref). Coarse reruns with 300 and 600 moved it to
+  932 M and beyond 1000 M, as a weak reflection at the plane-wave start plane predicts (delays ≈ 2(x_R − 95) and
+  ≈ 2x_R + τ_b after each packet). The analysed record therefore uses x_R = 600. Inside E0 the same effect is the
+  library's `QH_RADIUS300` control (1.6e-6 relative in [190, 500] M; pointwise ≤ 4e-9 A_ref up to 500 M), already
+  in the QH floors, so no E0 claim changes. → `results/qh_long.json` (with the start-plane test), claim QH-3.
+
+Development corrections in this step: the CTL-1 condition first required poles for QH, which has none by
+construction; it now judges QH on class and delay (no threshold changed). A tick-label string bug in the new
+figure was fixed. Tests: `tests/test_targeted.py` (5 tests) reads the stored results back; suite 42 passed.
+
+Additional files to audit: `signatures/eco_signatures/controls.py` (retarded-time shift, comparison rule),
+`rootcheck.py` (consistency rule), `signatures/scripts/qh_long_record.py` (settings), `results/qh_long.json`
+(`scattering_plane_test`), and `figures/fig8_controls.png`, `fig9_qh_long.png`.

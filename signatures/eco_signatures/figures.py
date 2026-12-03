@@ -272,6 +272,73 @@ def fig_trends(lib, sig):
     return _save(fig, "fig7_trends.png")
 
 
+def fig_controls(lib, sig):
+    path = RESULTS / "controls.json"
+    if not path.exists():
+        return None
+    ctl = json.loads(path.read_text(encoding="utf8"))
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
+    exps = list(ctl["experiments"])
+    for i, (key, row) in enumerate(sorted(ctl["rows"].items())):
+        model, tag = key.split("@")
+        x = list(ctl["points"]).index(model) * (len(exps) + 1) + exps.index(tag)
+        for p in row["poles"]:
+            if p["state"] == "NOT_SEEN":
+                continue
+            w = complex(*p["e0"])
+            rel = math.hypot(*p["difference"]) / abs(w)
+            sig_rel = math.hypot(*p["combined_sigma"]) / abs(w)
+            axes[0].semilogy(x, rel, MRK[model], color=COL[model], mfc="none" if p.get("bh_qnm_like") else COL[model], ms=6)
+            axes[0].semilogy(x + 0.25, 3 * sig_rel, "_", color=MUTED, ms=8)
+        axes[1].bar(x, row["A_res_L_ratio"], color=COL[model], width=0.8)
+    ticks = [list(ctl["points"]).index(m) * (len(exps) + 1) + exps.index(t) for m in ctl["points"] for t in exps]
+    for ax in axes:
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([m + chr(10) + t for m in ctl["points"] for t in exps], fontsize=7)
+    axes[0].set_ylabel("|omega_control - omega_E0| / |omega|")
+    axes[0].set_title("late poles: control vs E0 (dash: 3x combined uncertainty; hollow: BH mode)")
+    axes[1].axhline(1.0, color=INK, lw=0.6)
+    axes[1].set_ylabel("late residual peak, control / E0")
+    axes[1].set_title("amplitudes depend on the source (S3: sigma 3, S5: sigma 5; O120: observer 120)")
+    fig.tight_layout()
+    return _save(fig, "fig8_controls.png")
+
+
+def fig_qh_long(lib, sig):
+    path = RESULTS / "qh_long.json"
+    if not path.exists():
+        return None
+    from . import controls
+    lng = json.loads(path.read_text(encoding="utf8"))
+    rec = controls.load_qh_long(lib.entries["qh-EplM-1e+08-E0"])
+    t, c = rec.t, rec.res[2]
+    w = 2 * np.pi * np.fft.rfftfreq(1 << 16, t[1] - t[0])
+    sel = (w > 1e-3) & (w <= 1.5)
+    L = np.zeros(w.shape, complex)
+    L[sel] = qh.loop(w[sel], 1e8)["L"]
+    Lc = np.fft.irfft(np.fft.rfft(c, 1 << 16) * np.conj(L), 1 << 16)[: t.size]
+    width = int(round(2 * np.pi / 0.31 / (t[1] - t[0])))
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    ax.semilogy(t, crest_envelope(c, width) / rec.A_ref, color=COL["QH"], lw=1.0, label="record to 1000 M (crest envelope)")
+    ax.semilogy(t, crest_envelope(Lc, width) / rec.A_ref, color=INK, lw=0.7, ls="--", label="L * record (each packet from the previous)")
+    ax.semilogy(t, np.abs(rec.res[1] - rec.res[2]) / rec.A_ref + 1e-30, color=MUTED, lw=0.4, label="|medium - fine|")
+    for tk in lng["packet_times"]:
+        ax.axvline(tk, color=COL["QH"], lw=0.5, ls=":")
+    ax.axvline(520, color=MUTED, lw=0.8)
+    ax.text(525, 2e-3, "E0 record ends", fontsize=7, color=MUTED)
+    ax.set_xlim(250, 1000)
+    ax.set_ylim(1e-12, 5e-3)
+    ax.set_xlabel("t [M]")
+    ax.set_ylabel("envelope / A_ref")
+    ax.set_title(f"QH E_Pl M = 1e8 to 1000 M (targeted addition): {lng['n_separated']} packets, class "
+                 f"{lng['class']['label'].replace('_', ' ').lower()}")
+    ax.legend(fontsize=7, loc="upper right")
+    fig.tight_layout()
+    return _save(fig, "fig9_qh_long.png")
+
+
 def make_all(lib, sig=None):
     sig = sig or json.loads((RESULTS / "signatures.json").read_text(encoding="utf8"))
-    return [f(lib, sig) for f in (fig_residuals, fig_modes, fig_cavity, fig_spectra, fig_qh, fig_bs, fig_trends)]
+    out = [f(lib, sig) for f in (fig_residuals, fig_modes, fig_cavity, fig_spectra, fig_qh, fig_bs, fig_trends,
+                                 fig_controls, fig_qh_long)]
+    return [p for p in out if p is not None]

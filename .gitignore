@@ -7,3 +7,6 @@ __pycache__/
 .venv/
 venv/
 *.log
+
+# targeted additional simulations of the signature analysis (not version 1; regenerate, not tracked)
+signatures/runs/

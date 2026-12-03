@@ -296,13 +296,89 @@ def claims(sig: dict) -> list:
         "BS sigma_c = 0.270963 (maximum-mass/model gate) and QH E_Pl M = 10^6 (causal-solver disagreement) are "
         "analysed for display and support no claim.", "LIMITATION", inc, "adapter (usable_for_claims)",
         {s["entry_id"]: s["reasons"] for s in inc}, "library states", "")
-    add("UNT-1", "Source-width and observer dependence of the signature observables",
-        "Mode frequencies, damping and packet delays are expected to be source-independent and amplitudes "
-        "source-dependent (the library measured residual changes of 28-48% per unit width); the exports contain "
-        "no width or observer variant waveforms, so this was not tested on any signature observable here.",
-        "UNTESTED", [], "-", {}, "-", "a targeted run is listed in signature-atlas/HANDOFF.md")
+    out.extend(targeted_claims(sig))
     add("UNT-2", "Modal shifts relative to BH overtones", "No ECO pole is paired with a BH overtone: no branch "
         "proof exists in the library, so every modal shift is undefined (not zero).", "UNTESTED", [], "-", {}, "-", "")
+    return out
+
+
+def _load(name):
+    p = RESULTS / name
+    return json.loads(p.read_text(encoding="utf8")) if p.exists() else None
+
+
+def targeted_claims(sig: dict) -> list:
+    """Claims from the targeted additions (not version 1): width/observer controls, unlisted poles, long QH
+    record.  Each carries "targeted_addition": true and names the runs it used."""
+    out = []
+    TA = "targeted addition, not version 1: recomputed with the library's own production code"
+
+    def add(cid, title, statement, status, entries, calc, numbers, evidence, caveats):
+        rows = [sig["entries"][e] for e in entries]
+        out.append({"id": cid, "title": title, "statement": statement, "status": status, "targeted_addition": True,
+                    "inputs": _inputs(rows), "calculation": calc, "numbers": numbers, "numerical_evidence": evidence,
+                    "scope": SCOPE.replace("E0 only", "E0 points re-run for the stated experiments"), "caveats": caveats})
+
+    ctl = _load("controls.json")
+    if ctl is None:
+        out.append({"id": "UNT-1", "title": "Source-width and observer dependence of the signature observables",
+                    "statement": "Not tested: no width or observer variant waveforms.", "status": "UNTESTED",
+                    "inputs": [], "calculation": "-", "numbers": {}, "numerical_evidence": "-", "scope": SCOPE,
+                    "caveats": ""})
+    else:
+        nums, ok, cls_ok = {}, True, True
+        for key, row in ctl["rows"].items():
+            seen = [p for p in row["poles"] if p["state"] != "NOT_SEEN"]
+            if not key.startswith("QH"):          # QH has no poles in this prescription: judged on class and delay
+                ok &= bool(seen) and all(p["state"] == "CONSISTENT" for p in seen)
+            cls_ok &= row["class_e0"] == row["class_control"]
+            nums[key] = {"class": [row["class_e0"], row["class_control"]],
+                         "max_abs_pole_difference": max((math.hypot(*p["difference"]) for p in seen), default=None),
+                         "pole_states": [p["state"] for p in row["poles"]],
+                         "A_res_L_ratio": row["A_res_L_ratio"], "onset_shift": row["onset_1e-3_shift"],
+                         **({k: row.get(k) for k in ("qh_first_packet_shift", "qh_first_packet_amplitude_ratio",
+                                                     "qh_tau_corr_e0", "qh_tau_corr_control", "qh_omega_c_e0",
+                                                     "qh_omega_c_control")} if "qh_first_packet_shift" in row else {})}
+        add("CTL-1", "Poles and classes do not depend on the source width or the observer (B0 points)",
+            "For sigma = 3 and 5 M and for the observer at r* = 120 M (retarded time), every stable late component "
+            "of the B0 points (GS 0.44, WH 2.005, BS 0.22) agrees with its E0 value within 3x the combined "
+            "uncertainty and every class (QH 1e10 included) is unchanged, while residual amplitudes change: the "
+            "late poles are properties of the object, the amplitudes of the experiment.  The QH packet arrival "
+            "shifts slightly with the source width (numbers: qh_first_packet_shift), because the packet's carrier "
+            "moves along the frequency-dependent reflection delay.",
+            "ESTABLISHED" if (ok and cls_ok) else "NOT_ESTABLISHED", list(ctl["points"].values()),
+            "controls.load_control, controls.compare", nums,
+            "three levels per control experiment; floors without library control terms (controls not rerun)",
+            TA + "; four points only, the edge points (GS 0.49, WH 2.0005) were not re-run")
+    unl = _load("unlisted_poles.json")
+    if unl is not None and unl["rows"]:
+        ok = all(r["state"] == "CONFIRMED_POLE" for r in unl["rows"] if r["supports_claims"])
+        add("UNL-1", "The unlisted stable late components are poles",
+            "Every stable late component of an accepted GS/WH entry that is missing from the library's verified "
+            "list is a root of the library's exact pole condition (its solver seeded from the time-domain value; "
+            "VERIFIED_BY_VARIATION), equal to the time-domain component within 3x the combined uncertainty.",
+            "INTERNAL_CONSISTENCY" if ok else "NOT_ESTABLISHED", sorted({r["entry_id"] for r in unl["rows"]}),
+            "rootcheck.check_component (eco_library.modes read-only)",
+            {r["entry_id"] + " " + f"{r['component'][0]:.4f}": {k: r.get(k) for k in ("state", "family", "root",
+             "root_sigma_num", "difference", "quality")} for r in unl["rows"]},
+            "root residual below the library tolerance; variation spread ~1e-12",
+            TA + "; these roots extend the non-exhaustive lists")
+    lng = _load("qh_long.json")
+    if lng is not None:
+        cls = lng["class"]
+        add("QH-3", "QH E_Pl M = 1e8 recorded to 1000 M: " + cls["label"].lower().replace("_", " "),
+            f"Recorded to 1000 M, the correction shows {lng['n_separated']} separated packets "
+            f"(times {', '.join(f'{x:.1f}' for x in lng['packet_times'])} M; spacings "
+            f"{', '.join(f'{x:.1f}' for x in lng['spacings'])} M; ratios "
+            f"{', '.join(f'{x:.3g}' for x in lng['ratios'])}); after removing L*c every later packet is suppressed "
+            f"to <= {max(p['suppression_after_removing_Lc'] for p in lng['packet_loop_tests']):.1e} of itself, so each "
+            "is the previous one carried once around the barrier/OWA loop.",
+            "ESTABLISHED" if cls["label"] in ("CLEAN_ECHO_TRAIN", "WEAK_DELAYED_CORRECTION") else "NOT_ESTABLISHED",
+            ["qh-EplM-1e+08-E0"], "scripts/qh_long_record.py, controls.load_qh_long, pulses.analyse, classify",
+            {"class": cls["label"], "reason": cls.get("reason"), "tables": cls["tables"]["CLEAN_ECHO_TRAIN"],
+             "packet_loop_tests": lng["packet_loop_tests"]},
+            "three levels to 1000 M; boundary checks of run_quantum_horizon passed",
+            TA + "; only E_Pl M = 1e8; the classification uses the same rules as E0")
     return out
 
 

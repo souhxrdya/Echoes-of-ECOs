@@ -1,0 +1,984 @@
+{
+ "note": "Targeted controls (not version 1): source width and observer position at the B0 points.",
+ "points": {
+  "GS": "gs-compactness-0.44-E0",
+  "WH": "wh-r0_over_M-2.005-E0",
+  "BS": "bs-sigma_c-0.22-E0",
+  "QH": "qh-EplM-1e+10-E0"
+ },
+ "experiments": {
+  "S3": "S3-B0",
+  "S5": "S5-B0",
+  "O120": "O120-B0"
+ },
+ "rows": {
+  "GS@S3": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 95.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 3.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 0.0,
+   "class_e0": "TRAPPED_RESONANCE",
+   "class_control": "TRAPPED_RESONANCE",
+   "poles": [
+    {
+     "e0": [
+      0.4404217511212437,
+      -0.06358812632968014
+     ],
+     "control": [
+      0.44042175132986594,
+      -0.06358812657792265
+     ],
+     "difference": [
+      2.086222306019181e-10,
+      -2.482425098815355e-10
+     ],
+     "combined_sigma": [
+      2.03912927380989e-06,
+      4.027707269676245e-06
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 1.6308135379285096,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.3736716880204549,
+      -0.08896231280224975
+     ],
+     "control": [
+      0.37367168270553736,
+      -0.08896231610469742
+     ],
+     "difference": [
+      -5.314917561616284e-09,
+      -3.302447662556496e-09
+     ],
+     "combined_sigma": [
+      5.86910441635613e-07,
+      2.0549629851929208e-07
+     ],
+     "bh_qnm_like": true,
+     "amplitude_ratio": 1.3303014366598975,
+     "state": "CONSISTENT"
+    }
+   ],
+   "A_res_L_ratio": 1.6330086576934657,
+   "E_res_L_ratio": 2.906399141726302,
+   "A_ref_ratio": 0.8869347750792005,
+   "onset_1e-3_shift": 1.8709455575871345,
+   "packets": {
+    "e0": [
+     172.6571775609502
+    ],
+    "control": [
+     168.57310445785137
+    ]
+   }
+  },
+  "GS@S5": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 95.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 5.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 0.0,
+   "class_e0": "TRAPPED_RESONANCE",
+   "class_control": "TRAPPED_RESONANCE",
+   "poles": [
+    {
+     "e0": [
+      0.4404217511212437,
+      -0.06358812632968014
+     ],
+     "control": [
+      0.440421752650035,
+      -0.06358812803447571
+     ],
+     "difference": [
+      1.5287913157635558e-09,
+      -1.7047955686022576e-09
+     ],
+     "combined_sigma": [
+      2.0370105310664014e-06,
+      4.028429858938955e-06
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 0.5182585866662099,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.3736716880204549,
+      -0.08896231280224975
+     ],
+     "control": [
+      0.3736716599381516,
+      -0.08896232679000339
+     ],
+     "difference": [
+      -2.8082303316079305e-08,
+      -1.3987753635924527e-08
+     ],
+     "combined_sigma": [
+      2.1191870583877252e-07,
+      1.704470428023569e-07
+     ],
+     "bh_qnm_like": true,
+     "amplitude_ratio": 0.6734573590678654,
+     "state": "CONSISTENT"
+    }
+   ],
+   "A_res_L_ratio": 0.5245272109350924,
+   "E_res_L_ratio": 0.2406573317006771,
+   "A_ref_ratio": 1.0360698007365141,
+   "onset_1e-3_shift": 2.5933003573680367,
+   "packets": {
+    "e0": [
+     172.6571775609502
+    ],
+    "control": [
+     175.3057302371672
+    ]
+   }
+  },
+  "GS@O120": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 120.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 4.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 25.0,
+   "class_e0": "TRAPPED_RESONANCE",
+   "class_control": "TRAPPED_RESONANCE",
+   "poles": [
+    {
+     "e0": [
+      0.4404217511212437,
+      -0.06358812632968014
+     ],
+     "control": [
+      0.4404217511515073,
+      -0.06358812632062649
+     ],
+     "difference": [
+      3.026356942825714e-11,
+      9.053646721213227e-12
+     ],
+     "combined_sigma": [
+      2.035298898597867e-06,
+      4.028710361350625e-06
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 0.9871179530879608,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.3736716880204549,
+      -0.08896231280224975
+     ],
+     "control": [
+      0.37367168811201457,
+      -0.0889623132237557
+     ],
+     "difference": [
+      9.155964875162681e-11,
+      -4.215059412615574e-10
+     ],
+     "combined_sigma": [
+      2.084574569072295e-07,
+      2.0569113749757673e-07
+     ],
+     "bh_qnm_like": true,
+     "amplitude_ratio": 0.9890987112159568,
+     "state": "CONSISTENT"
+    }
+   ],
+   "A_res_L_ratio": 0.988698898315857,
+   "E_res_L_ratio": 1.0031582269303536,
+   "A_ref_ratio": 1.0151096613161215,
+   "onset_1e-3_shift": 0.05794029186910166,
+   "packets": {
+    "e0": [
+     172.6571775609502
+    ],
+    "control": [
+     172.69277271956844
+    ]
+   }
+  },
+  "WH@S3": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 95.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 3.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 0.0,
+   "class_e0": "TRAPPED_RESONANCE",
+   "class_control": "TRAPPED_RESONANCE",
+   "poles": [
+    {
+     "e0": [
+      0.4253690258358381,
+      -0.026915926857858194
+     ],
+     "control": [
+      0.42536902585304637,
+      -0.02691592716752587
+     ],
+     "difference": [
+      1.7208290348236233e-11,
+      -3.096676769176465e-10
+     ],
+     "combined_sigma": [
+      5.20738624588174e-09,
+      3.16707405534615e-09
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 1.5760111060694482,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.47365156776651957,
+      -0.06035873525546929
+     ],
+     "control": [
+      0.47365158823290165,
+      -0.06035873417283157
+     ],
+     "difference": [
+      2.046638208907936e-08,
+      1.0826377155881417e-09
+     ],
+     "combined_sigma": [
+      1.910223400659883e-07,
+      3.448725093979911e-07
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 1.816316261408621,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.3736715453299938,
+      -0.08896223726347663
+     ],
+     "control": [
+      0.373671567398946,
+      -0.08896203754590562
+     ],
+     "difference": [
+      2.2068952221232507e-08,
+      1.9971757100889498e-07
+     ],
+     "combined_sigma": [
+      2.8201009102031833e-06,
+      2.2099814534252313e-06
+     ],
+     "bh_qnm_like": true,
+     "amplitude_ratio": 1.3302876832126205,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.30904667145011244,
+      -0.0013458901524548723
+     ],
+     "control": [
+      0.30904667144669384,
+      -0.0013458901484622455
+     ],
+     "difference": [
+      -3.418598737425782e-12,
+      3.992626758722584e-12
+     ],
+     "combined_sigma": [
+      1.8482198521553048e-10,
+      4.213313490122539e-11
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 1.1713745819169412,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.25022965252689744,
+      -0.00013831764435562246
+     ],
+     "control": [
+      0.25022965250449625,
+      -0.00013831765549987698
+     ],
+     "difference": [
+      -2.240119201246671e-11,
+      -1.1144254518768298e-11
+     ],
+     "combined_sigma": [
+      6.495548750351657e-10,
+      1.5567464752732598e-10
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 1.0439331846895594,
+     "state": "CONSISTENT"
+    }
+   ],
+   "A_res_L_ratio": 1.5348892610971574,
+   "E_res_L_ratio": 2.099143386156929,
+   "A_ref_ratio": 0.8869347750516577,
+   "onset_1e-3_shift": 1.0457836304178159,
+   "packets": {
+    "e0": [
+     187.7690314828565,
+     261.9687420678275
+    ],
+    "control": [
+     183.84322394577734
+    ]
+   }
+  },
+  "WH@S5": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 95.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 5.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 0.0,
+   "class_e0": "TRAPPED_RESONANCE",
+   "class_control": "TRAPPED_RESONANCE",
+   "poles": [
+    {
+     "e0": [
+      0.4253690258358381,
+      -0.026915926857858194
+     ],
+     "control": [
+      0.425369025462987,
+      -0.026915927897729012
+     ],
+     "difference": [
+      -3.7285108334117467e-10,
+      -1.039870817926003e-09
+     ],
+     "combined_sigma": [
+      5.047047059393823e-09,
+      3.3091230633100536e-09
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 0.5416088074800799,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.47365156776651957,
+      -0.06035873525546929
+     ],
+     "control": [
+      0.47365163669950744,
+      -0.060358799463589824
+     ],
+     "difference": [
+      6.893298787336022e-08,
+      -6.420812053570257e-08
+     ],
+     "combined_sigma": [
+      2.4012382798124227e-07,
+      4.502988333048891e-07
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 0.45119182910731936,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.3736715453299938,
+      -0.08896223726347663
+     ],
+     "control": [
+      0.37367184926648334,
+      -0.088961924953468
+     ],
+     "difference": [
+      3.0393648953186414e-07,
+      3.123100086321884e-07
+     ],
+     "combined_sigma": [
+      2.288516725397314e-06,
+      3.2438519430800186e-06
+     ],
+     "bh_qnm_like": true,
+     "amplitude_ratio": 0.6734522312128306,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.30904667145011244,
+      -0.0013458901524548723
+     ],
+     "control": [
+      0.3090466714441028,
+      -0.0013458901454206547
+     ],
+     "difference": [
+      -6.009637232295972e-12,
+      7.0342176094334574e-12
+     ],
+     "combined_sigma": [
+      1.7806419291064835e-10,
+      3.253104539436926e-11
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 0.7934343050574776,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.25022965252689744,
+      -0.00013831764435562246
+     ],
+     "control": [
+      0.25022965249865936,
+      -0.00013831765880767356
+     ],
+     "difference": [
+      -2.8238078542131007e-11,
+      -1.4452051100982688e-11
+     ],
+     "combined_sigma": [
+      5.531692269153437e-10,
+      1.3520083065080387e-10
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 0.9201843427489519,
+     "state": "CONSISTENT"
+    }
+   ],
+   "A_res_L_ratio": 0.5794049261371274,
+   "E_res_L_ratio": 0.3933191153469105,
+   "A_ref_ratio": 1.036069800748274,
+   "onset_1e-3_shift": 1.4205300662075047,
+   "packets": {
+    "e0": [
+     187.7690314828565,
+     261.9687420678275
+    ],
+    "control": [
+     191.29653218879088,
+     263.0100616260101
+    ]
+   }
+  },
+  "WH@O120": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 120.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 4.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 25.0,
+   "class_e0": "TRAPPED_RESONANCE",
+   "class_control": "TRAPPED_RESONANCE",
+   "poles": [
+    {
+     "e0": [
+      0.4253690258358381,
+      -0.026915926857858194
+     ],
+     "control": [
+      0.425369025856688,
+      -0.02691592687266646
+     ],
+     "difference": [
+      2.084993289130921e-11,
+      -1.48082657247528e-11
+     ],
+     "combined_sigma": [
+      4.565772401485328e-09,
+      2.776404422535194e-09
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 0.9858065489959796,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.47365156776651957,
+      -0.06035873525546929
+     ],
+     "control": [
+      0.4736515688904057,
+      -0.06035873409758593
+     ],
+     "difference": [
+      1.1238861508111597e-09,
+      1.1578833586378678e-09
+     ],
+     "combined_sigma": [
+      1.8537407384987726e-07,
+      2.772238143914517e-07
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 0.9867477351088062,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.3736715453299938,
+      -0.08896223726347663
+     ],
+     "control": [
+      0.37367153430641004,
+      -0.08896222838093024
+     ],
+     "difference": [
+      -1.1023583768032807e-08,
+      8.882546392863233e-09
+     ],
+     "combined_sigma": [
+      2.5991956532806837e-06,
+      8.563433662928457e-07
+     ],
+     "bh_qnm_like": true,
+     "amplitude_ratio": 0.9890979820399883,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.30904667145011244,
+      -0.0013458901524548723
+     ],
+     "control": [
+      0.3090466714496627,
+      -0.0013458901526127518
+     ],
+     "difference": [
+      -4.497513472756509e-13,
+      -1.5787956879342868e-13
+     ],
+     "combined_sigma": [
+      1.7360222399898695e-10,
+      3.127096098657483e-11
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 0.9844644179251489,
+     "state": "CONSISTENT"
+    },
+    {
+     "e0": [
+      0.25022965252689744,
+      -0.00013831764435562246
+     ],
+     "control": [
+      0.2502296525272311,
+      -0.00013831764655611472
+     ],
+     "difference": [
+      3.336775300510908e-13,
+      -2.2004922569426183e-12
+     ],
+     "combined_sigma": [
+      5.221565719229179e-10,
+      1.6480017218581285e-10
+     ],
+     "bh_qnm_like": false,
+     "amplitude_ratio": 0.9839796788123559,
+     "state": "CONSISTENT"
+    }
+   ],
+   "A_res_L_ratio": 0.9864285421971749,
+   "E_res_L_ratio": 0.9976313583265557,
+   "A_ref_ratio": 1.0151096616526252,
+   "onset_1e-3_shift": 0.13271187942689266,
+   "packets": {
+    "e0": [
+     187.7690314828565,
+     261.9687420678275
+    ],
+    "control": [
+     187.8107012193921,
+     262.0300576698527
+    ]
+   }
+  },
+  "BS@S3": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 95.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 3.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 0.0,
+   "class_e0": "STELLAR_RESPONSE",
+   "class_control": "STELLAR_RESPONSE",
+   "poles": [
+    {
+     "e0": [
+      0.37367168518601257,
+      -0.08896231670881656
+     ],
+     "control": [
+      0.37367168483107244,
+      -0.08896231619214014
+     ],
+     "difference": [
+      -3.549401328406532e-10,
+      5.166764238673238e-10
+     ],
+     "combined_sigma": [
+      3.821105092050764e-09,
+      6.940696247981834e-09
+     ],
+     "bh_qnm_like": true,
+     "amplitude_ratio": 1.3303013647615312,
+     "state": "CONSISTENT"
+    }
+   ],
+   "A_res_L_ratio": 1.2540205368272044,
+   "E_res_L_ratio": 1.7480574877335495,
+   "A_ref_ratio": 0.8869347750516577,
+   "onset_1e-3_shift": 1.4531612446353819,
+   "packets": {
+    "e0": [
+     155.4175578410663
+    ],
+    "control": [
+     154.0632926048249
+    ]
+   },
+   "bs_f0": [
+    0.9919153971433137,
+    0.9965051574137229
+   ]
+  },
+  "BS@S5": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 95.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 5.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 0.0,
+   "class_e0": "STELLAR_RESPONSE",
+   "class_control": "STELLAR_RESPONSE",
+   "poles": [
+    {
+     "e0": [
+      0.37367168518601257,
+      -0.08896231670881656
+     ],
+     "control": [
+      0.3736716861209458,
+      -0.08896231536960206
+     ],
+     "difference": [
+      9.349332419361644e-10,
+      1.3392145031820846e-09
+     ],
+     "combined_sigma": [
+      4.668527088405982e-09,
+      5.274893501718139e-09
+     ],
+     "bh_qnm_like": true,
+     "amplitude_ratio": 0.6734573027851201,
+     "state": "CONSISTENT"
+    }
+   ],
+   "A_res_L_ratio": 0.6684069658355968,
+   "E_res_L_ratio": 0.4453730534596224,
+   "A_ref_ratio": 1.036069800748274,
+   "onset_1e-3_shift": -1.72471597149719,
+   "packets": {
+    "e0": [
+     155.4175578410663
+    ],
+    "control": [
+     156.12635658087817
+    ]
+   },
+   "bs_f0": [
+    0.9919153971433137,
+    0.9759690130554486
+   ]
+  },
+  "BS@O120": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 120.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 4.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 25.0,
+   "class_e0": "STELLAR_RESPONSE",
+   "class_control": "STELLAR_RESPONSE",
+   "poles": [
+    {
+     "e0": [
+      0.37367168518601257,
+      -0.08896231670881656
+     ],
+     "control": [
+      0.3736716851247591,
+      -0.0889623166644419
+     ],
+     "difference": [
+      -6.125344675922406e-11,
+      4.437465672690877e-11
+     ],
+     "combined_sigma": [
+      4.877239461094084e-09,
+      8.541818919126828e-09
+     ],
+     "bh_qnm_like": true,
+     "amplitude_ratio": 0.9890986924232952,
+     "state": "CONSISTENT"
+    }
+   ],
+   "A_res_L_ratio": 0.9878966697739393,
+   "E_res_L_ratio": 0.9982941132870733,
+   "A_ref_ratio": 1.0151096616526252,
+   "onset_1e-3_shift": 0.22894029969938856,
+   "packets": {
+    "e0": [
+     155.4175578410663
+    ],
+    "control": [
+     155.46753760559204
+    ]
+   },
+   "bs_f0": [
+    0.9919153971433137,
+    0.9889325037727746
+   ]
+  },
+  "QH@S3": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 95.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 3.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 0.0,
+   "class_e0": "WEAK_DELAYED_CORRECTION",
+   "class_control": "WEAK_DELAYED_CORRECTION",
+   "poles": [],
+   "A_res_L_ratio": 1.4335811705774955,
+   "E_res_L_ratio": 2.187481210061546,
+   "A_ref_ratio": 0.8869347750516577,
+   "onset_1e-3_shift": -8.044130498688219,
+   "packets": {
+    "e0": [
+     361.53952452514045
+    ],
+    "control": [
+     360.8184818551266
+    ]
+   },
+   "qh_first_packet_shift": -0.7210426700138441,
+   "qh_first_packet_amplitude_ratio": 1.4234907411314461,
+   "qh_tau_corr_e0": 204.78678189288806,
+   "qh_tau_corr_control": 203.48465625163055,
+   "qh_omega_c_e0": 0.3763814932422902,
+   "qh_omega_c_control": 0.3880760906859209
+  },
+  "QH@S5": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 95.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 5.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 0.0,
+   "class_e0": "WEAK_DELAYED_CORRECTION",
+   "class_control": "WEAK_DELAYED_CORRECTION",
+   "poles": [],
+   "A_res_L_ratio": 0.6428011634143014,
+   "E_res_L_ratio": 0.3708314746928635,
+   "A_ref_ratio": 1.036069800748274,
+   "onset_1e-3_shift": null,
+   "packets": {
+    "e0": [
+     361.53952452514045
+    ],
+    "control": [
+     361.8407811716936
+    ]
+   },
+   "qh_first_packet_shift": 0.3012566465531563,
+   "qh_first_packet_amplitude_ratio": 0.6454909987768064,
+   "qh_tau_corr_e0": 204.78678189288806,
+   "qh_tau_corr_control": 205.3125593776251,
+   "qh_omega_c_e0": 0.3763814932422902,
+   "qh_omega_c_control": 0.3631403574401866
+  },
+  "QH@O120": {
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 120.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 4.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "retarded_shift_M": 25.0,
+   "class_e0": "WEAK_DELAYED_CORRECTION",
+   "class_control": "WEAK_DELAYED_CORRECTION",
+   "poles": [],
+   "A_res_L_ratio": 0.9832676021917901,
+   "E_res_L_ratio": 0.9945123997994347,
+   "A_ref_ratio": 1.0151096616526252,
+   "onset_1e-3_shift": 0.05218788508210537,
+   "packets": {
+    "e0": [
+     361.53952452514045
+    ],
+    "control": [
+     361.59717361950464
+    ]
+   },
+   "qh_first_packet_shift": 0.0576490943641943,
+   "qh_first_packet_amplitude_ratio": 0.9845809713661604,
+   "qh_tau_corr_e0": 204.78678189288806,
+   "qh_tau_corr_control": 204.80215736110682,
+   "qh_omega_c_e0": 0.3763814932422902,
+   "qh_omega_c_control": 0.37639424074893196
+  }
+ }
+}

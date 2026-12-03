@@ -12,7 +12,19 @@ From this folder, with the library's Python environment (Python 3.10/3.11, `requ
 ```
 python -m eco_signatures check      # verify every library export (read-only adapter), seconds
 python -m eco_signatures all        # signatures -> results/signatures.json, atlas, figures (~1.5 min)
-python -m pytest tests -q           # 37 tests, ~20 s
+python -m pytest tests -q           # 42 tests, ~30 s
+```
+
+Targeted additions (optional; about 15 CPU-minutes on 8 cores; outputs in `runs/`, not tracked):
+
+```
+cd ../response-library
+python -m eco_library offfiducial plan --output ../signatures/runs/S3-B0 --experiment sigma=3     # also S5-B0 sigma=5,
+python -m eco_library offfiducial run  --output ../signatures/runs/S3-B0 --workers 8 --budget 3600 \
+       --only BH_coarse BH_medium BH_fine BHGS_coarse BHGS_medium BHGS_fine GS_coarse GS_medium GS_fine \
+              WH_coarse WH_medium WH_fine BS_coarse BS_medium BS_fine QH_coarse QH_medium QH_fine  # O120-B0 observer=120
+cd .. && python signatures/scripts/qh_long_record.py coarse      # and medium, fine
+cd signatures && python -m eco_signatures controls              # -> results/{unlisted_poles,controls,qh_long}.json, atlas
 ```
 
 ## What is computed, per entry (`eco_signatures/`)
@@ -30,6 +42,7 @@ python -m pytest tests -q           # 37 tests, ~20 s
 | `warnings_.py` | BH-deficit and pre-onset warnings with follow-up tests |
 | `classify.py` | evidence-table classes: clean echo train, trapped resonance, stellar response, weak delayed correction, no resolved deviation, inconclusive |
 | `signatures.py`, `atlas.py`, `figures.py` | pipeline, claims (status computed from stated conditions), figures |
+| `rootcheck.py`, `controls.py`, `../scripts/qh_long_record.py` | targeted additions (not version 1): unlisted components checked with the library's pole solver; source-width/observer controls and a 1000 M QH record recomputed with the library's own production code into `runs/` (untracked) |
 | `rules.py` | every threshold, with its basis (`RULES_VERSION = signature-rules/1`) |
 
 ## Relation to the earlier signature-analysis branch

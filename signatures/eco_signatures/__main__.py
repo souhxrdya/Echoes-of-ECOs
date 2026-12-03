@@ -4,6 +4,8 @@
   analyse    compute every entry's signatures -> results/signatures.json (about a minute)
   atlas      build ../signature-atlas/atlas.json, atlas_entries.csv and CLAIMS.md from the signatures
   figures    draw ../signature-atlas/figures/*.png
+  controls   targeted additions (not version 1): unlisted-pole root checks, width/observer controls and the
+             long QH record, from the runs in signatures/runs (see controls.py); then the atlas
   all        analyse, atlas and figures
 """
 from __future__ import annotations
@@ -13,7 +15,7 @@ import sys
 
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    if not argv or argv[0] not in ("check", "analyse", "atlas", "figures", "all"):
+    if not argv or argv[0] not in ("check", "analyse", "controls", "atlas", "figures", "all"):
         print(__doc__)
         return 2
     from . import adapter
@@ -29,7 +31,14 @@ def main(argv=None) -> int:
         lib = adapter.load_library()
         signatures.analyse_library(lib)
         print("results/signatures.json written")
-    if cmd in ("atlas", "all"):
+    if cmd == "controls":
+        from . import controls, rootcheck
+        rootcheck.run()
+        lib = adapter.load_library(run_library_audit=False)
+        controls.run(lib)
+        controls.run_qh_long(lib)
+        print("results/unlisted_poles.json, controls.json, qh_long.json written")
+    if cmd in ("atlas", "all", "controls"):
         from . import atlas
         atlas.build()
         print("signature-atlas/atlas.json, atlas_entries.csv, CLAIMS.md written")

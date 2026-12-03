@@ -1,0 +1,146 @@
+{
+ "note": "Targeted addition (not version 1): are the stable late components that are missing from the library's",
+ "solver": "eco_library.modes (read-only)",
+ "rows": [
+  {
+   "entry_id": "gs-compactness-0.49-E0",
+   "model": "GS",
+   "value": 0.49,
+   "supports_claims": true,
+   "component": [
+    0.5004347262096932,
+    -0.08685047552412582
+   ],
+   "component_sigma": [
+    2.025840293830311e-06,
+    1.4373606851788756e-06
+   ],
+   "trials": [
+    {
+     "family": "single",
+     "root": [
+      0.5004355397495418,
+      -0.08685113940989775
+     ],
+     "residual": 3.590711074390341e-14,
+     "converged": true,
+     "distance_to_component": 1.0500435245377776e-06,
+     "evidence": "VERIFIED_BY_VARIATION",
+     "sigma_num": 7.913550254392399e-13
+    }
+   ],
+   "state": "CONFIRMED_POLE",
+   "family": "single",
+   "root": [
+    0.5004355397495418,
+    -0.08685113940989775
+   ],
+   "root_sigma_num": 7.913550254392399e-13,
+   "difference": [
+    8.135398485986656e-07,
+    -6.638857719259983e-07
+   ],
+   "quality": 2.8809958231389134
+  },
+  {
+   "entry_id": "wh-r0_over_M-2.0005-E0",
+   "model": "WH",
+   "value": 2.0005,
+   "supports_claims": true,
+   "component": [
+    0.4754162434227307,
+    -0.043813779992023086
+   ],
+   "component_sigma": [
+    1.006700509359154e-07,
+    1.0931550854935076e-07
+   ],
+   "trials": [
+    {
+     "family": "even",
+     "root": [
+      0.47541626097877954,
+      -0.04381377263541912
+     ],
+     "residual": 1.7398908796594204e-12,
+     "converged": true,
+     "distance_to_component": 1.9035085307405014e-08,
+     "evidence": "VERIFIED_BY_VARIATION",
+     "sigma_num": 8.910122227245884e-13
+    },
+    {
+     "family": "odd",
+     "root": [
+      0.6062719193748248,
+      -0.002156118243731601
+     ],
+     "residual": 0.6230679621585397,
+     "converged": false,
+     "distance_to_component": 0.1373265040376931
+    }
+   ],
+   "state": "CONFIRMED_POLE",
+   "family": "even",
+   "root": [
+    0.47541626097877954,
+    -0.04381377263541912
+   ],
+   "root_sigma_num": 8.910122227245884e-13,
+   "difference": [
+    1.7556048836908644e-08,
+    7.356603964892017e-09
+   ],
+   "quality": 5.425420277486586
+  },
+  {
+   "entry_id": "wh-r0_over_M-2.0005-E0",
+   "model": "WH",
+   "value": 2.0005,
+   "supports_claims": true,
+   "component": [
+    0.5232677546105813,
+    -0.07151578832397419
+   ],
+   "component_sigma": [
+    5.7928172574064675e-06,
+    2.5021484074941104e-06
+   ],
+   "trials": [
+    {
+     "family": "even",
+     "root": [
+      0.49280786569479684,
+      -0.18869202485657152
+     ],
+     "residual": 0.4364865383157789,
+     "converged": false,
+     "distance_to_component": 0.121070538285353
+    },
+    {
+     "family": "odd",
+     "root": [
+      0.5232681601391135,
+      -0.07151537988107415
+     ],
+     "residual": 4.475953492909711e-12,
+     "converged": true,
+     "distance_to_component": 5.755684086391555e-07,
+     "evidence": "VERIFIED_BY_VARIATION",
+     "sigma_num": 1.0148407020799042e-12
+    }
+   ],
+   "state": "CONFIRMED_POLE",
+   "family": "odd",
+   "root": [
+    0.5232681601391135,
+    -0.07151537988107415
+   ],
+   "root_sigma_num": 1.0148407020799042e-12,
+   "difference": [
+    4.0552853219910645e-07,
+    4.08442900043382e-07
+   ],
+   "quality": 3.6584309627472966
+  }
+ ]
+}

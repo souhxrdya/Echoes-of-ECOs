@@ -1,7 +1,7 @@
 {
  "atlas_version": "0.1.0",
  "rules_version": "signature-rules/1",
- "generated_utc": "2026-12-03T08:33:33Z",
+ "generated_utc": "2026-12-03T09:22:21Z",
  "inputs": {
   "signatures_json": "signatures/results/signatures.json",
   "signatures_sha256": "2efcab09574c711cf0b0e776b4a8848df58e89563a72179225197fdffd7784fe",
@@ -1871,16 +1871,385 @@
    "caveats": ""
   },
   {
-   "id": "UNT-1",
-   "title": "Source-width and observer dependence of the signature observables",
-   "statement": "Mode frequencies, damping and packet delays are expected to be source-independent and amplitudes source-dependent (the library measured residual changes of 28-48% per unit width); the exports contain no width or observer variant waveforms, so this was not tested on any signature observable here.",
-   "status": "UNTESTED",
-   "inputs": [],
-   "calculation": "-",
-   "numbers": {},
-   "numerical_evidence": "-",
-   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
-   "caveats": "a targeted run is listed in signature-atlas/HANDOFF.md"
+   "id": "CTL-1",
+   "title": "Poles and classes do not depend on the source width or the observer (B0 points)",
+   "statement": "For sigma = 3 and 5 M and for the observer at r* = 120 M (retarded time), every stable late component of the B0 points (GS 0.44, WH 2.005, BS 0.22) agrees with its E0 value within 3x the combined uncertainty and every class (QH 1e10 included) is unchanged, while residual amplitudes change: the late poles are properties of the object, the amplitudes of the experiment.  The QH packet arrival shifts slightly with the source width (numbers: qh_first_packet_shift), because the packet's carrier moves along the frequency-dependent reflection delay.",
+   "status": "ESTABLISHED",
+   "targeted_addition": true,
+   "inputs": [
+    {
+     "entry_id": "gs-compactness-0.44-E0",
+     "file": "response-library/results/entries/gs-compactness-0.44-E0.h5",
+     "file_sha256": "2a1552240c833c2669703b789f746246f37e8e7049d2d16f4e9a6cc90d8af911"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.005-E0.h5",
+     "file_sha256": "a23f0dfb980030e75f4bd4154270be3d889af53b751ce0b65f065f3ebb5ecd30"
+    },
+    {
+     "entry_id": "bs-sigma_c-0.22-E0",
+     "file": "response-library/results/entries/bs-sigma_c-0.22-E0.h5",
+     "file_sha256": "275da2386ca9277a77e4cbe612ddd18d3c4cd8879ad4d064ec0362fe0875a8c9"
+    },
+    {
+     "entry_id": "qh-EplM-1e+10-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+10-E0.h5",
+     "file_sha256": "1a7051a566039bc1c287295df99cf0954657d38700f64439559e56d2093221ab"
+    }
+   ],
+   "calculation": "controls.load_control, controls.compare",
+   "numbers": {
+    "GS@S3": {
+     "class": [
+      "TRAPPED_RESONANCE",
+      "TRAPPED_RESONANCE"
+     ],
+     "max_abs_pole_difference": 6.257356410713876e-09,
+     "pole_states": [
+      "CONSISTENT",
+      "CONSISTENT"
+     ],
+     "A_res_L_ratio": 1.6330086576934657,
+     "onset_shift": 1.8709455575871345
+    },
+    "GS@S5": {
+     "class": [
+      "TRAPPED_RESONANCE",
+      "TRAPPED_RESONANCE"
+     ],
+     "max_abs_pole_difference": 3.137312562234752e-08,
+     "pole_states": [
+      "CONSISTENT",
+      "CONSISTENT"
+     ],
+     "A_res_L_ratio": 0.5245272109350924,
+     "onset_shift": 2.5933003573680367
+    },
+    "GS@O120": {
+     "class": [
+      "TRAPPED_RESONANCE",
+      "TRAPPED_RESONANCE"
+     ],
+     "max_abs_pole_difference": 4.3133563242365305e-10,
+     "pole_states": [
+      "CONSISTENT",
+      "CONSISTENT"
+     ],
+     "A_res_L_ratio": 0.988698898315857,
+     "onset_shift": 0.05794029186910166
+    },
+    "WH@S3": {
+     "class": [
+      "TRAPPED_RESONANCE",
+      "TRAPPED_RESONANCE"
+     ],
+     "max_abs_pole_difference": 2.009331899459023e-07,
+     "pole_states": [
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT"
+     ],
+     "A_res_L_ratio": 1.5348892610971574,
+     "onset_shift": 1.0457836304178159
+    },
+    "WH@S5": {
+     "class": [
+      "TRAPPED_RESONANCE",
+      "TRAPPED_RESONANCE"
+     ],
+     "max_abs_pole_difference": 4.3579230277827367e-07,
+     "pole_states": [
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT"
+     ],
+     "A_res_L_ratio": 0.5794049261371274,
+     "onset_shift": 1.4205300662075047
+    },
+    "WH@O120": {
+     "class": [
+      "TRAPPED_RESONANCE",
+      "TRAPPED_RESONANCE"
+     ],
+     "max_abs_pole_difference": 1.4156942802462827e-08,
+     "pole_states": [
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT",
+      "CONSISTENT"
+     ],
+     "A_res_L_ratio": 0.9864285421971749,
+     "onset_shift": 0.13271187942689266
+    },
+    "BS@S3": {
+     "class": [
+      "STELLAR_RESPONSE",
+      "STELLAR_RESPONSE"
+     ],
+     "max_abs_pole_difference": 6.268468910996265e-10,
+     "pole_states": [
+      "CONSISTENT"
+     ],
+     "A_res_L_ratio": 1.2540205368272044,
+     "onset_shift": 1.4531612446353819
+    },
+    "BS@S5": {
+     "class": [
+      "STELLAR_RESPONSE",
+      "STELLAR_RESPONSE"
+     ],
+     "max_abs_pole_difference": 1.6332775797183112e-09,
+     "pole_states": [
+      "CONSISTENT"
+     ],
+     "A_res_L_ratio": 0.6684069658355968,
+     "onset_shift": -1.72471597149719
+    },
+    "BS@O120": {
+     "class": [
+      "STELLAR_RESPONSE",
+      "STELLAR_RESPONSE"
+     ],
+     "max_abs_pole_difference": 7.563791971964913e-11,
+     "pole_states": [
+      "CONSISTENT"
+     ],
+     "A_res_L_ratio": 0.9878966697739393,
+     "onset_shift": 0.22894029969938856
+    },
+    "QH@S3": {
+     "class": [
+      "WEAK_DELAYED_CORRECTION",
+      "WEAK_DELAYED_CORRECTION"
+     ],
+     "max_abs_pole_difference": null,
+     "pole_states": [],
+     "A_res_L_ratio": 1.4335811705774955,
+     "onset_shift": -8.044130498688219,
+     "qh_first_packet_shift": -0.7210426700138441,
+     "qh_first_packet_amplitude_ratio": 1.4234907411314461,
+     "qh_tau_corr_e0": 204.78678189288806,
+     "qh_tau_corr_control": 203.48465625163055,
+     "qh_omega_c_e0": 0.3763814932422902,
+     "qh_omega_c_control": 0.3880760906859209
+    },
+    "QH@S5": {
+     "class": [
+      "WEAK_DELAYED_CORRECTION",
+      "WEAK_DELAYED_CORRECTION"
+     ],
+     "max_abs_pole_difference": null,
+     "pole_states": [],
+     "A_res_L_ratio": 0.6428011634143014,
+     "onset_shift": null,
+     "qh_first_packet_shift": 0.3012566465531563,
+     "qh_first_packet_amplitude_ratio": 0.6454909987768064,
+     "qh_tau_corr_e0": 204.78678189288806,
+     "qh_tau_corr_control": 205.3125593776251,
+     "qh_omega_c_e0": 0.3763814932422902,
+     "qh_omega_c_control": 0.3631403574401866
+    },
+    "QH@O120": {
+     "class": [
+      "WEAK_DELAYED_CORRECTION",
+      "WEAK_DELAYED_CORRECTION"
+     ],
+     "max_abs_pole_difference": null,
+     "pole_states": [],
+     "A_res_L_ratio": 0.9832676021917901,
+     "onset_shift": 0.05218788508210537,
+     "qh_first_packet_shift": 0.0576490943641943,
+     "qh_first_packet_amplitude_ratio": 0.9845809713661604,
+     "qh_tau_corr_e0": 204.78678189288806,
+     "qh_tau_corr_control": 204.80215736110682,
+     "qh_omega_c_e0": 0.3763814932422902,
+     "qh_omega_c_control": 0.37639424074893196
+    }
+   },
+   "numerical_evidence": "three levels per control experiment; floors without library control terms (controls not rerun)",
+   "scope": "E0 points re-run for the stated experiments (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "targeted addition, not version 1: recomputed with the library's own production code; four points only, the edge points (GS 0.49, WH 2.0005) were not re-run"
+  },
+  {
+   "id": "UNL-1",
+   "title": "The unlisted stable late components are poles",
+   "statement": "Every stable late component of an accepted GS/WH entry that is missing from the library's verified list is a root of the library's exact pole condition (its solver seeded from the time-domain value; VERIFIED_BY_VARIATION), equal to the time-domain component within 3x the combined uncertainty.",
+   "status": "INTERNAL_CONSISTENCY",
+   "targeted_addition": true,
+   "inputs": [
+    {
+     "entry_id": "gs-compactness-0.49-E0",
+     "file": "response-library/results/entries/gs-compactness-0.49-E0.h5",
+     "file_sha256": "61535aa66b8a712ba52bb754a43a65cdad13df9c905dbe36fc99c26cafaf4792"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.0005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.0005-E0.h5",
+     "file_sha256": "be6aba83e0d36a5f8da4ca88d726aa9d3a229fee257e7ac6c9afdfec40ac8eb7"
+    }
+   ],
+   "calculation": "rootcheck.check_component (eco_library.modes read-only)",
+   "numbers": {
+    "gs-compactness-0.49-E0 0.5004": {
+     "state": "CONFIRMED_POLE",
+     "family": "single",
+     "root": [
+      0.5004355397495418,
+      -0.08685113940989775
+     ],
+     "root_sigma_num": 7.913550254392399e-13,
+     "difference": [
+      8.135398485986656e-07,
+      -6.638857719259983e-07
+     ],
+     "quality": 2.8809958231389134
+    },
+    "wh-r0_over_M-2.0005-E0 0.4754": {
+     "state": "CONFIRMED_POLE",
+     "family": "even",
+     "root": [
+      0.47541626097877954,
+      -0.04381377263541912
+     ],
+     "root_sigma_num": 8.910122227245884e-13,
+     "difference": [
+      1.7556048836908644e-08,
+      7.356603964892017e-09
+     ],
+     "quality": 5.425420277486586
+    },
+    "wh-r0_over_M-2.0005-E0 0.5233": {
+     "state": "CONFIRMED_POLE",
+     "family": "odd",
+     "root": [
+      0.5232681601391135,
+      -0.07151537988107415
+     ],
+     "root_sigma_num": 1.0148407020799042e-12,
+     "difference": [
+      4.0552853219910645e-07,
+      4.08442900043382e-07
+     ],
+     "quality": 3.6584309627472966
+    }
+   },
+   "numerical_evidence": "root residual below the library tolerance; variation spread ~1e-12",
+   "scope": "E0 points re-run for the stated experiments (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "targeted addition, not version 1: recomputed with the library's own production code; these roots extend the non-exhaustive lists"
+  },
+  {
+   "id": "QH-3",
+   "title": "QH E_Pl M = 1e8 recorded to 1000 M: clean echo train",
+   "statement": "Recorded to 1000 M, the correction shows 5 separated packets (times 324.7, 484.9, 635.2, 783.4, 932.1 M; spacings 160.2, 150.3, 148.2, 148.7 M; ratios 0.00994, 0.0289, 0.0742, 0.144); after removing L*c every later packet is suppressed to <= 3.4e-02 of itself, so each is the previous one carried once around the barrier/OWA loop.",
+   "status": "ESTABLISHED",
+   "targeted_addition": true,
+   "inputs": [
+    {
+     "entry_id": "qh-EplM-1e+08-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+08-E0.h5",
+     "file_sha256": "4e3795ef0c09c3aa4ddb3bbded5ccb8f385670efc4018f469cb4ff97b664f762"
+    }
+   ],
+   "calculation": "scripts/qh_long_record.py, controls.load_qh_long, pulses.analyse, classify",
+   "numbers": {
+    "class": "CLEAN_ECHO_TRAIN",
+    "reason": "",
+    "tables": [
+     {
+      "criterion": "cavity structure",
+      "status": "PASS",
+      "value": null,
+      "note": ""
+     },
+     {
+      "criterion": ">= 3 separated packets",
+      "status": "PASS",
+      "value": 5,
+      "note": ""
+     },
+     {
+      "criterion": "pulse-like (FWHM <= 0.5 spacing)",
+      "status": "PASS",
+      "value": true,
+      "note": ""
+     },
+     {
+      "criterion": "spacing scatter <= 0.25",
+      "status": "PASS",
+      "value": 0.07921699803470722,
+      "note": ""
+     },
+     {
+      "criterion": "count stable across levels",
+      "status": "PASS",
+      "value": [
+       5,
+       5,
+       5
+      ],
+      "note": ""
+     },
+     {
+      "criterion": "first packet after t_c(8)",
+      "status": "PASS",
+      "value": null,
+      "note": ""
+     },
+     {
+      "criterion": "spacing consistent with loop delay",
+      "status": "PASS",
+      "value": {
+       "spacing": 160.21694534424722,
+       "loop_weighted_tau": 164.49523655886313,
+       "timing_method_spread": 13.325345346730671
+      },
+      "note": ""
+     }
+    ],
+    "packet_loop_tests": [
+     {
+      "packet": 2,
+      "t_measured_crest": 471.59000000000003,
+      "t_predicted_crest": 471.59000000000003,
+      "amplitude_measured": 6.7771890272955884e-06,
+      "amplitude_predicted": 6.764959683231035e-06,
+      "suppression_after_removing_Lc": 0.02059330543991159
+     },
+     {
+      "packet": 3,
+      "t_measured_crest": 630.9100000000001,
+      "t_predicted_crest": 630.9100000000001,
+      "amplitude_measured": 1.8908818946754276e-07,
+      "amplitude_predicted": 1.8907586075082217e-07,
+      "suppression_after_removing_Lc": 8.94700283206803e-05
+     },
+     {
+      "packet": 4,
+      "t_measured_crest": 776.3700000000001,
+      "t_predicted_crest": 776.3700000000001,
+      "amplitude_measured": 1.458070739831335e-08,
+      "amplitude_predicted": 1.4570277279339733e-08,
+      "suppression_after_removing_Lc": 0.0011935554633008228
+     },
+     {
+      "packet": 5,
+      "t_measured_crest": 915.7400000000001,
+      "t_predicted_crest": 915.6000000000001,
+      "amplitude_measured": 2.0458610164476383e-09,
+      "amplitude_predicted": 2.043813099066597e-09,
+      "suppression_after_removing_Lc": 0.033586894267547095
+     }
+    ]
+   },
+   "numerical_evidence": "three levels to 1000 M; boundary checks of run_quantum_horizon passed",
+   "scope": "E0 points re-run for the stated experiments (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "targeted addition, not version 1: recomputed with the library's own production code; only E_Pl M = 1e8; the classification uses the same rules as E0"
   },
   {
    "id": "UNT-2",
