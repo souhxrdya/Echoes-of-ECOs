@@ -1,0 +1,6 @@
+# Same versions as ../response-library/requirements.txt (the adapter imports its audit and integrators read-only).
+numpy==1.26.4
+scipy==1.15.3
+h5py==3.13.0
+matplotlib==3.9.2
+pytest==9.2.0

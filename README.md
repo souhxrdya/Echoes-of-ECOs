@@ -23,8 +23,8 @@ Throughout: linear, nonrotating, axial (odd-parity) l = 2 perturbations, G = c =
 |---|---|---|---|
 | 1 | [`baseline`](baseline) | the equations of all models implemented and validated in one notebook | done |
 | 2 | [`response-library`](response-library) | converged, independently checked responses of each model at four parameter points | done |
-| 3 | [`signatures`](signatures) | ECO–BH differences in ringdown, echoes, spectra, phase and group delay | planned |
-| 4 | [`signature-atlas`](signature-atlas) | model-by-model atlas of which features are generic and which are model specific | planned |
+| 3 | [`signatures`](signatures) | ECO–BH differences in ringdown, echoes, spectra, phase and group delay | first version (E0 only) |
+| 4 | [`signature-atlas`](signature-atlas) | model-by-model atlas of which features are generic and which are model specific | first version (E0 only; open items in its HANDOFF) |
 | 5 | [`distinguishability`](distinguishability) | degeneracies: noise-weighted mismatches between the BH and the ECOs and among ECOs | planned |
 | 6 | [`observability`](observability) | whether the differences are measurable with real detector noise | planned |
 | 7 | [`injection-recovery`](injection-recovery) | synthetic signals in detector noise, analysed under BH and ECO hypotheses | planned |

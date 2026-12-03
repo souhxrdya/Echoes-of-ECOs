@@ -1,0 +1,1898 @@
+{
+ "atlas_version": "0.1.0",
+ "rules_version": "signature-rules/1",
+ "generated_utc": "2026-12-03T08:33:33Z",
+ "inputs": {
+  "signatures_json": "signatures/results/signatures.json",
+  "signatures_sha256": "2efcab09574c711cf0b0e776b4a8848df58e89563a72179225197fdffd7784fe",
+  "catalogue_sha256": "c62d01fd0b2cbadb68d443173ecf3e7b8eb640cb22794202538a71eaa92c3995",
+  "entries_index_sha256": "280f7038a547e6dd54e02f62c7085ae2216ddea64dc10698b2578c6ed06c3310",
+  "cross_checks": {
+   "shared_bh_max_abs_difference": 0.0,
+   "shared_bh": "the BH reference levels of every WH, BS and QH entry are bitwise identical"
+  }
+ },
+ "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+ "status_definitions": "ESTABLISHED           the condition holds on every accepted entry it names, with quantified numerical\n                      evidence (Richardson-type estimates, not rigorous bounds) and the stated margins;\nINTERNAL_CONSISTENCY  two computations of the same frozen equations agree (e.g. time-domain extraction vs\n                      complex-plane root, production record vs real-axis prescription); this is not an\n                      independent physics benchmark;\nNEGATIVE              a feature was searched for with a stated criterion and is absent in the record;\nNOT_ESTABLISHED       the condition fails on at least one accepted entry it names;\nUNTESTED              the control or record needed for the statement does not exist;\nLIMITATION            display-only or scope statements (inconclusive entries, missing methods).",
+ "entries": [
+  {
+   "entry_id": "bs-sigma_c-0.18-E0",
+   "model": "BS",
+   "parameter": "BS sigma_c=0.18",
+   "value": 0.18,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "STELLAR_RESPONSE",
+   "class_reason": "",
+   "trapping": null,
+   "late_residual_peak_over_A_ref": 0.02997961282240302,
+   "late_residual_peak_sigma_num": 1.422887462999204e-09,
+   "late_residual_energy_over_BH_prompt": 0.0001781761147197319,
+   "kappa_L": 0.08839855725562328,
+   "prompt_residual_peak_over_A_ref": 0.46890437512210215,
+   "residual_onset_1e-3": 115.41684640206279,
+   "causal_onset_t_c8": null,
+   "snr_num_L": 19974212.027833764,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 1,
+   "packet_times": [
+    154.16033037204264
+   ],
+   "dominant_late_omega": 0.3732747635346191,
+   "dominant_cavity_pole": null,
+   "dominant_cavity_pole_sigma_num": null,
+   "dominant_cavity_pole_sigma_method": null,
+   "slowest_cavity_pole": null,
+   "slowest_decay_time": null,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": 0.030429072939312234,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "CONFIRMED",
+   "bh_deficit_f0": 0.9923342289554982,
+   "pre_onset": "NOT_APPLICABLE",
+   "tau_corr": -4.392799680341997,
+   "tau_corr_state": "OK"
+  },
+  {
+   "entry_id": "bs-sigma_c-0.22-E0",
+   "model": "BS",
+   "parameter": "BS sigma_c=0.22",
+   "value": 0.22,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "STELLAR_RESPONSE",
+   "class_reason": "",
+   "trapping": null,
+   "late_residual_peak_over_A_ref": 0.03008623159280675,
+   "late_residual_peak_sigma_num": 1.4223641225082403e-09,
+   "late_residual_energy_over_BH_prompt": 0.0001787159171448913,
+   "kappa_L": 0.09098998822621279,
+   "prompt_residual_peak_over_A_ref": 0.4117164587688188,
+   "residual_onset_1e-3": 118.87349672154575,
+   "causal_onset_t_c8": null,
+   "snr_num_L": 20135986.51318482,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 1,
+   "packet_times": [
+    155.4175578410663
+   ],
+   "dominant_late_omega": 0.37328342355903193,
+   "dominant_cavity_pole": null,
+   "dominant_cavity_pole_sigma_num": null,
+   "dominant_cavity_pole_sigma_method": null,
+   "slowest_cavity_pole": null,
+   "slowest_decay_time": null,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": 0.030429074141047563,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "CONFIRMED",
+   "bh_deficit_f0": 0.9919153971433137,
+   "pre_onset": "NOT_APPLICABLE",
+   "tau_corr": -4.12106592106192,
+   "tau_corr_state": "OK"
+  },
+  {
+   "entry_id": "bs-sigma_c-0.25-E0",
+   "model": "BS",
+   "parameter": "BS sigma_c=0.25",
+   "value": 0.25,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "STELLAR_RESPONSE",
+   "class_reason": "",
+   "trapping": null,
+   "late_residual_peak_over_A_ref": 0.030132552414163523,
+   "late_residual_peak_sigma_num": 1.421903099419353e-09,
+   "late_residual_energy_over_BH_prompt": 0.00017898129377939815,
+   "kappa_L": 0.09158942068055484,
+   "prompt_residual_peak_over_A_ref": 0.3780436956092825,
+   "residual_onset_1e-3": 120.82213153208978,
+   "causal_onset_t_c8": null,
+   "snr_num_L": 19575649.790739555,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 1,
+   "packet_times": [
+    156.25416725226964
+   ],
+   "dominant_late_omega": 0.3732884563818109,
+   "dominant_cavity_pole": null,
+   "dominant_cavity_pole_sigma_num": null,
+   "dominant_cavity_pole_sigma_method": null,
+   "slowest_cavity_pole": null,
+   "slowest_decay_time": null,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": 0.030429074350224076,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "CONFIRMED",
+   "bh_deficit_f0": 0.9918289919615974,
+   "pre_onset": "NOT_APPLICABLE",
+   "tau_corr": -3.514016455242543,
+   "tau_corr_state": "OK"
+  },
+  {
+   "entry_id": "bs-sigma_c-0.270963-E0",
+   "model": "BS",
+   "parameter": "BS sigma_c=0.270963",
+   "value": 0.270963318550685,
+   "library_state": "INCONCLUSIVE",
+   "supports_claims": false,
+   "class": "INCONCLUSIVE",
+   "class_reason": "LIBRARY_GATE: model gate failed: turning-point side and order-2 dense-profile sequence",
+   "trapping": null,
+   "late_residual_peak_over_A_ref": 0.030144182615174073,
+   "late_residual_peak_sigma_num": 1.4218595863818184e-09,
+   "late_residual_energy_over_BH_prompt": 0.0001790500537784634,
+   "kappa_L": 0.09154698474000232,
+   "prompt_residual_peak_over_A_ref": 0.35813368765382814,
+   "residual_onset_1e-3": 121.9591299785016,
+   "causal_onset_t_c8": null,
+   "snr_num_L": 19705216.16247415,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 1,
+   "packet_times": [
+    156.79789246748715
+   ],
+   "dominant_late_omega": 0.3732890715293597,
+   "dominant_cavity_pole": null,
+   "dominant_cavity_pole_sigma_num": null,
+   "dominant_cavity_pole_sigma_method": null,
+   "slowest_cavity_pole": null,
+   "slowest_decay_time": null,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": 0.030429074130332856,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "CONFIRMED",
+   "bh_deficit_f0": 0.9918423986523026,
+   "pre_onset": "NOT_APPLICABLE",
+   "tau_corr": -2.855878237021292,
+   "tau_corr_state": "OK"
+  },
+  {
+   "entry_id": "gs-compactness-0.4-E0",
+   "model": "GS",
+   "parameter": "GS M/a=0.4",
+   "value": 0.4,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "TRAPPED_RESONANCE",
+   "class_reason": "",
+   "trapping": "short-lived (cavity poles decay about as fast as the BH ringdown)",
+   "late_residual_peak_over_A_ref": 0.05208517404167682,
+   "late_residual_peak_sigma_num": 1.6022872640090258e-06,
+   "late_residual_energy_over_BH_prompt": 0.0006929574131689795,
+   "kappa_L": 1.0891716356752852,
+   "prompt_residual_peak_over_A_ref": 0.17310658088775221,
+   "residual_onset_1e-3": 141.48721463742888,
+   "causal_onset_t_c8": 118.54517744447955,
+   "snr_num_L": 20751.302267725754,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 1,
+   "packet_times": [
+    167.50181896188786
+   ],
+   "dominant_late_omega": 0.3847520668479597,
+   "dominant_cavity_pole": [
+    0.4502024884869246,
+    -0.11138267948714194
+   ],
+   "dominant_cavity_pole_sigma_num": [
+    2.2285270712370618e-07,
+    2.7739274995164793e-06
+   ],
+   "dominant_cavity_pole_sigma_method": [
+    4.092014577183889e-08,
+    3.388671838966406e-08
+   ],
+   "slowest_cavity_pole": [
+    0.4502024884869246,
+    -0.11138267948714194
+   ],
+   "slowest_decay_time": 8.978056593758282,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": 0.0304290745246583,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 14.248434321256259,
+   "tau_corr_state": "OK",
+   "absL_at_dominant_mode": 0.40528113236353114
+  },
+  {
+   "entry_id": "gs-compactness-0.44-E0",
+   "model": "GS",
+   "parameter": "GS M/a=0.44",
+   "value": 0.44,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "TRAPPED_RESONANCE",
+   "class_reason": "",
+   "trapping": "short-lived (cavity poles decay about as fast as the BH ringdown)",
+   "late_residual_peak_over_A_ref": 0.09823710288394946,
+   "late_residual_peak_sigma_num": 2.6587578892781375e-06,
+   "late_residual_energy_over_BH_prompt": 0.004304109942363548,
+   "kappa_L": 4.483392560761157,
+   "prompt_residual_peak_over_A_ref": 0.1896832616439423,
+   "residual_onset_1e-3": 144.88727223295552,
+   "causal_onset_t_c8": 121.42426611330629,
+   "snr_num_L": 12854.303820559126,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 1,
+   "packet_times": [
+    172.6571775609502
+   ],
+   "dominant_late_omega": 0.4372402037545398,
+   "dominant_cavity_pole": [
+    0.4404217511212437,
+    -0.06358812632968014
+   ],
+   "dominant_cavity_pole_sigma_num": [
+    1.0143335993903316e-06,
+    2.0113796322780446e-06
+   ],
+   "dominant_cavity_pole_sigma_method": [
+    2.8051225786640543e-09,
+    2.4165965201161654e-09
+   ],
+   "slowest_cavity_pole": [
+    0.4404217511212437,
+    -0.06358812632968014
+   ],
+   "slowest_decay_time": 15.726206411797417,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": 0.03042907101018622,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 22.648085372968563,
+   "tau_corr_state": "OK",
+   "absL_at_dominant_mode": 0.4128006909994268
+  },
+  {
+   "entry_id": "gs-compactness-0.47-E0",
+   "model": "GS",
+   "parameter": "GS M/a=0.47",
+   "value": 0.47,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "TRAPPED_RESONANCE",
+   "class_reason": "",
+   "trapping": "long-lived (slowest cavity pole decays >= 2x slower than the BH ringdown)",
+   "late_residual_peak_over_A_ref": 0.18072166154194005,
+   "late_residual_peak_sigma_num": 2.3288264077790886e-07,
+   "late_residual_energy_over_BH_prompt": 0.02730837764804625,
+   "kappa_L": 13.216839206449174,
+   "prompt_residual_peak_over_A_ref": 0.20542982635748416,
+   "residual_onset_1e-3": 149.06540095310348,
+   "causal_onset_t_c8": 124.75082210323163,
+   "snr_num_L": 10070.36421019639,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 1,
+   "packet_times": [
+    178.6230405631559
+   ],
+   "dominant_late_omega": 0.4049632254205036,
+   "dominant_cavity_pole": [
+    0.4050945510228076,
+    -0.024980436435929107
+   ],
+   "dominant_cavity_pole_sigma_num": [
+    1.4505156561409784e-06,
+    9.032299046884169e-07
+   ],
+   "dominant_cavity_pole_sigma_method": [
+    1.3331419301820802e-10,
+    8.771728135514856e-11
+   ],
+   "slowest_cavity_pole": [
+    0.4050945510228076,
+    -0.024980436435929107
+   ],
+   "slowest_decay_time": 40.03132621661126,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": 0.030429079953885295,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 30.58940450945315,
+   "tau_corr_state": "OK",
+   "absL_at_dominant_mode": 0.560367187204397
+  },
+  {
+   "entry_id": "gs-compactness-0.49-E0",
+   "model": "GS",
+   "parameter": "GS M/a=0.49",
+   "value": 0.49,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "TRAPPED_RESONANCE",
+   "class_reason": "",
+   "trapping": "long-lived (slowest cavity pole decays >= 2x slower than the BH ringdown)",
+   "late_residual_peak_over_A_ref": 0.16921919904501515,
+   "late_residual_peak_sigma_num": 1.383084909951217e-06,
+   "late_residual_energy_over_BH_prompt": 0.03533977463741329,
+   "kappa_L": 13.642113437865879,
+   "prompt_residual_peak_over_A_ref": 0.20286012017899538,
+   "residual_onset_1e-3": 155.53121198202328,
+   "causal_onset_t_c8": 129.4856485393813,
+   "snr_num_L": 6458.883239324196,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 1,
+   "packet_times": [
+    183.38592691795333
+   ],
+   "dominant_late_omega": 0.33684287388909046,
+   "dominant_cavity_pole": [
+    0.3369163555475867,
+    -0.0035085919534261455
+   ],
+   "dominant_cavity_pole_sigma_num": [
+    1.0475822962603498e-06,
+    1.1715412872544366e-07
+   ],
+   "dominant_cavity_pole_sigma_method": [
+    1.9380941296276433e-11,
+    2.8149777214075966e-11
+   ],
+   "slowest_cavity_pole": [
+    0.3369163555475867,
+    -0.0035085919534261455
+   ],
+   "slowest_decay_time": 285.0146193328348,
+   "unlisted_stable_components": [
+    [
+     0.5004347262096932,
+     -0.08685047552412582
+    ]
+   ],
+   "bh_qnm_in_residual_amplitude": 0.030429100430092202,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 30.215751741620945,
+   "tau_corr_state": "RECORD_TRUNCATES_RESPONSE",
+   "absL_at_dominant_mode": 0.9047394195111108
+  },
+  {
+   "entry_id": "qh-EplM-1e+06-E0",
+   "model": "QH",
+   "parameter": "QH E_Pl M=1e6",
+   "value": 1000000.0,
+   "library_state": "INCONCLUSIVE",
+   "supports_claims": false,
+   "class": "INCONCLUSIVE",
+   "class_reason": "LIBRARY_GATE: model gate failed: independent PDE late gate, kernel screen, PDE order and hierarchy identity; outside the validated QH prescription domain (E_Pl M in [1e8, 1e12]; docs/VALIDATION.md)",
+   "trapping": null,
+   "late_residual_peak_over_A_ref": 0.0010986007891599183,
+   "late_residual_peak_sigma_num": 1.0898231798545518e-13,
+   "late_residual_energy_over_BH_prompt": 1.2251595955286472e-06,
+   "kappa_L": 1.0034719807463472,
+   "prompt_residual_peak_over_A_ref": 1.2783511851912645e-09,
+   "residual_onset_1e-3": 284.23133794932954,
+   "causal_onset_t_c8": 198.0,
+   "snr_num_L": 4614.960119392849,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 2,
+   "packet_times": [
+    287.85711664669617,
+    411.3857152566656
+   ],
+   "dominant_late_omega": 0.37552285092748816,
+   "dominant_cavity_pole": null,
+   "dominant_cavity_pole_sigma_num": null,
+   "dominant_cavity_pole_sigma_method": null,
+   "slowest_cavity_pole": null,
+   "slowest_decay_time": null,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": null,
+   "bh_qnm_in_eco_total": null,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 131.96493370752333,
+   "tau_corr_state": "OK",
+   "qh_absL_0.375": 0.006475684214376388,
+   "qh_tau_loop_0.375": 130.99708159426794
+  },
+  {
+   "entry_id": "qh-EplM-1e+08-E0",
+   "model": "QH",
+   "parameter": "QH E_Pl M=1e8",
+   "value": 100000000.0,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "WEAK_DELAYED_CORRECTION",
+   "class_reason": "",
+   "trapping": null,
+   "late_residual_peak_over_A_ref": 0.001098600796940312,
+   "late_residual_peak_sigma_num": 1.1244889905517593e-12,
+   "late_residual_energy_over_BH_prompt": 1.2251332988428586e-06,
+   "kappa_L": 1.0034454960958343,
+   "prompt_residual_peak_over_A_ref": 8.430529699860752e-10,
+   "residual_onset_1e-3": 321.0725758263196,
+   "causal_onset_t_c8": 198.0,
+   "snr_num_L": 233723.3387090448,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 2,
+   "packet_times": [
+    324.6976952157375,
+    484.8901961270851
+   ],
+   "dominant_late_omega": 0.37516406937279906,
+   "dominant_cavity_pole": null,
+   "dominant_cavity_pole_sigma_num": null,
+   "dominant_cavity_pole_sigma_method": null,
+   "slowest_cavity_pole": null,
+   "slowest_decay_time": null,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": null,
+   "bh_qnm_in_eco_total": null,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 168.66052321058018,
+   "tau_corr_state": "RECORD_TRUNCATES_RESPONSE",
+   "qh_absL_0.375": 0.006475684214376387,
+   "qh_tau_loop_0.375": 167.83843465959578
+  },
+  {
+   "entry_id": "qh-EplM-1e+10-E0",
+   "model": "QH",
+   "parameter": "QH E_Pl M=1e10",
+   "value": 10000000000.0,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "WEAK_DELAYED_CORRECTION",
+   "class_reason": "",
+   "trapping": null,
+   "late_residual_peak_over_A_ref": 0.0010986482688279382,
+   "late_residual_peak_sigma_num": 7.787375671438466e-13,
+   "late_residual_energy_over_BH_prompt": 1.2250194016284513e-06,
+   "kappa_L": 1.003446828070804,
+   "prompt_residual_peak_over_A_ref": 2.3402639058969795e-10,
+   "residual_onset_1e-3": 357.9136603195197,
+   "causal_onset_t_c8": 198.0,
+   "snr_num_L": 287789.81445787236,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 1,
+   "packet_times": [
+    361.53952452514045
+   ],
+   "dominant_late_omega": 0.3746436272948699,
+   "dominant_cavity_pole": null,
+   "dominant_cavity_pole_sigma_num": null,
+   "dominant_cavity_pole_sigma_method": null,
+   "slowest_cavity_pole": null,
+   "slowest_decay_time": null,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": null,
+   "bh_qnm_in_eco_total": null,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 204.78678189288806,
+   "tau_corr_state": "OK",
+   "qh_absL_0.375": 0.006475684214376389,
+   "qh_tau_loop_0.375": 204.679782507464
+  },
+  {
+   "entry_id": "qh-EplM-1e+12-E0",
+   "model": "QH",
+   "parameter": "QH E_Pl M=1e12",
+   "value": 1000000000000.0,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "WEAK_DELAYED_CORRECTION",
+   "class_reason": "",
+   "trapping": null,
+   "late_residual_peak_over_A_ref": 0.0010986213981468253,
+   "late_residual_peak_sigma_num": 1.516265563626662e-11,
+   "late_residual_energy_over_BH_prompt": 1.225018813600441e-06,
+   "kappa_L": 1.0034469020009253,
+   "prompt_residual_peak_over_A_ref": 2.2607022615887267e-10,
+   "residual_onset_1e-3": 394.7553900087366,
+   "causal_onset_t_c8": 198.0,
+   "snr_num_L": 286812.41818462865,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 1,
+   "packet_times": [
+    398.38109221050064
+   ],
+   "dominant_late_omega": 0.37469725974305856,
+   "dominant_cavity_pole": null,
+   "dominant_cavity_pole_sigma_num": null,
+   "dominant_cavity_pole_sigma_method": null,
+   "slowest_cavity_pole": null,
+   "slowest_decay_time": null,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": null,
+   "bh_qnm_in_eco_total": null,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 241.62654390307517,
+   "tau_corr_state": "OK",
+   "qh_absL_0.375": 0.00647568421437639,
+   "qh_tau_loop_0.375": 241.52112388206322
+  },
+  {
+   "entry_id": "wh-r0_over_M-2.0005-E0",
+   "model": "WH",
+   "parameter": "WH r0/M=2.0005",
+   "value": 2.0005,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "TRAPPED_RESONANCE",
+   "class_reason": "",
+   "trapping": "long-lived (slowest cavity pole decays >= 2x slower than the BH ringdown)",
+   "late_residual_peak_over_A_ref": 0.09652929384882307,
+   "late_residual_peak_sigma_num": 8.590728696088516e-09,
+   "late_residual_energy_over_BH_prompt": 0.01520780246073173,
+   "kappa_L": 8.991024901773697,
+   "prompt_residual_peak_over_A_ref": 0.07914716930262353,
+   "residual_onset_1e-3": 169.88600852334977,
+   "causal_onset_t_c8": 147.17519856040678,
+   "snr_num_L": 10429702.765320715,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 2,
+   "packet_times": [
+    196.83665683080824,
+    431.62359156021154
+   ],
+   "dominant_late_omega": 0.39023058898353935,
+   "dominant_cavity_pole": [
+    0.3889678926330949,
+    -0.01053530582427318
+   ],
+   "dominant_cavity_pole_sigma_num": [
+    1.9265383578351388e-10,
+    7.08305528830375e-11
+   ],
+   "dominant_cavity_pole_sigma_method": [
+    4.937045217090485e-10,
+    1.9682751088712092e-10
+   ],
+   "slowest_cavity_pole": [
+    0.18691792856866404,
+    -6.623526266782558e-06
+   ],
+   "slowest_decay_time": 150976.98110069692,
+   "unlisted_stable_components": [
+    [
+     0.4754162434227307,
+     -0.043813779992023086
+    ],
+    [
+     0.5232677546105813,
+     -0.07151578832397419
+    ]
+   ],
+   "bh_qnm_in_residual_amplitude": 0.03042825357896471,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 65.34459033225308,
+   "tau_corr_state": "RECORD_TRUNCATES_RESPONSE",
+   "absL_at_dominant_mode": 0.9995306322866466
+  },
+  {
+   "entry_id": "wh-r0_over_M-2.005-E0",
+   "model": "WH",
+   "parameter": "WH r0/M=2.005",
+   "value": 2.005,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "TRAPPED_RESONANCE",
+   "class_reason": "",
+   "trapping": "long-lived (slowest cavity pole decays >= 2x slower than the BH ringdown)",
+   "late_residual_peak_over_A_ref": 0.08940345619563357,
+   "late_residual_peak_sigma_num": 6.650383479340074e-09,
+   "late_residual_energy_over_BH_prompt": 0.008351208228081927,
+   "kappa_L": 6.927533934161913,
+   "prompt_residual_peak_over_A_ref": 0.09747659364376872,
+   "residual_onset_1e-3": 160.6323865524674,
+   "causal_onset_t_c8": 137.95585818843202,
+   "snr_num_L": 18007374.064672127,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 2,
+   "packet_times": [
+    187.7690314828565,
+    261.9687420678275
+   ],
+   "dominant_late_omega": 0.3078453192407289,
+   "dominant_cavity_pole": [
+    0.4253690258358381,
+    -0.026915926857858194
+   ],
+   "dominant_cavity_pole_sigma_num": [
+    6.911959378779056e-10,
+    5.295699943238829e-10
+   ],
+   "dominant_cavity_pole_sigma_method": [
+    1.6045516582074981e-09,
+    8.472773038725734e-10
+   ],
+   "slowest_cavity_pole": [
+    0.25022965252689744,
+    -0.00013831764435562246
+   ],
+   "slowest_decay_time": 7229.735618031085,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": 0.03042884522334712,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 43.98107680577331,
+   "tau_corr_state": "RECORD_TRUNCATES_RESPONSE",
+   "absL_at_dominant_mode": 0.9922089931756918
+  },
+  {
+   "entry_id": "wh-r0_over_M-2.02-E0",
+   "model": "WH",
+   "parameter": "WH r0/M=2.02",
+   "value": 2.02,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "TRAPPED_RESONANCE",
+   "class_reason": "",
+   "trapping": "long-lived (slowest cavity pole decays >= 2x slower than the BH ringdown)",
+   "late_residual_peak_over_A_ref": 0.07987456226464369,
+   "late_residual_peak_sigma_num": 2.478650041563855e-09,
+   "late_residual_energy_over_BH_prompt": 0.0141395792534087,
+   "kappa_L": 8.748387583252178,
+   "prompt_residual_peak_over_A_ref": 0.09818303106696952,
+   "residual_onset_1e-3": 154.9557823607979,
+   "causal_onset_t_c8": 132.38068074395235,
+   "snr_num_L": 15140074.645098763,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 3,
+   "packet_times": [
+    183.08648209625923,
+    344.8830108979838,
+    443.3109730469503
+   ],
+   "dominant_late_omega": 0.36955536157737706,
+   "dominant_cavity_pole": [
+    0.3706142955465104,
+    -0.010004391885475264
+   ],
+   "dominant_cavity_pole_sigma_num": [
+    8.23871959675953e-11,
+    2.5636776509720043e-11
+   ],
+   "dominant_cavity_pole_sigma_method": [
+    6.751410541738778e-11,
+    1.2129427844065344e-10
+   ],
+   "slowest_cavity_pole": [
+    0.3060421506257678,
+    -0.001326398508062317
+   ],
+   "slowest_decay_time": 753.9212340195259,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": 0.030428870156472904,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 27.210745346424954,
+   "tau_corr_state": "RECORD_TRUNCATES_RESPONSE",
+   "absL_at_dominant_mode": 0.9333489060970017
+  },
+  {
+   "entry_id": "wh-r0_over_M-2.05-E0",
+   "model": "WH",
+   "parameter": "WH r0/M=2.05",
+   "value": 2.05,
+   "library_state": "ACCEPTED_V1",
+   "supports_claims": true,
+   "class": "TRAPPED_RESONANCE",
+   "class_reason": "",
+   "trapping": "long-lived (slowest cavity pole decays >= 2x slower than the BH ringdown)",
+   "late_residual_peak_over_A_ref": 0.06257598937667325,
+   "late_residual_peak_sigma_num": 8.874560503135953e-09,
+   "late_residual_energy_over_BH_prompt": 0.01063036280215895,
+   "kappa_L": 7.923902552188769,
+   "prompt_residual_peak_over_A_ref": 0.09174791620606375,
+   "residual_onset_1e-3": 151.06826520450667,
+   "causal_onset_t_c8": 128.65551781645576,
+   "snr_num_L": 11488944.912376476,
+   "floor_state_L": "CONVERGED",
+   "n_separated_packets": 2,
+   "packet_times": [
+    177.32312111578145,
+    239.87688682177262
+   ],
+   "dominant_late_omega": 0.35137078753100587,
+   "dominant_cavity_pole": [
+    0.4112973229260572,
+    -0.02957759692701255
+   ],
+   "dominant_cavity_pole_sigma_num": [
+    3.009745350441437e-11,
+    4.877659971375209e-11
+   ],
+   "dominant_cavity_pole_sigma_method": [
+    2.4466971781933466e-09,
+    4.566854252402441e-09
+   ],
+   "slowest_cavity_pole": [
+    0.349459510630964,
+    -0.005890036797203216
+   ],
+   "slowest_decay_time": 169.77822625400796,
+   "unlisted_stable_components": [],
+   "bh_qnm_in_residual_amplitude": 0.030428772764940517,
+   "bh_qnm_in_eco_total": false,
+   "bh_deficit_L": "NOT_RAISED",
+   "bh_deficit_f0": null,
+   "pre_onset": "NOT_RAISED",
+   "tau_corr": 94.10966178426649,
+   "tau_corr_state": "RECORD_TRUNCATES_RESPONSE",
+   "absL_at_dominant_mode": 0.7471660828569899
+  }
+ ],
+ "claims": [
+  {
+   "id": "GS-1",
+   "title": "GS late ringing is the gravastar cavity pole",
+   "statement": "In every accepted GS entry the late BH-subtracted residual contains a stable damped exponential (matrix pencil, all start variants and levels) equal to the library's verified GS pole within 3x the combined numerical + method uncertainty.",
+   "status": "INTERNAL_CONSISTENCY",
+   "inputs": [
+    {
+     "entry_id": "gs-compactness-0.4-E0",
+     "file": "response-library/results/entries/gs-compactness-0.4-E0.h5",
+     "file_sha256": "0005e93e0f50dbf91947ec04699f6ea54692678231fc7080ceaf827844dd143d"
+    },
+    {
+     "entry_id": "gs-compactness-0.44-E0",
+     "file": "response-library/results/entries/gs-compactness-0.44-E0.h5",
+     "file_sha256": "2a1552240c833c2669703b789f746246f37e8e7049d2d16f4e9a6cc90d8af911"
+    },
+    {
+     "entry_id": "gs-compactness-0.47-E0",
+     "file": "response-library/results/entries/gs-compactness-0.47-E0.h5",
+     "file_sha256": "bc2631946419e941d652876578977e76931cf7dcf675b0c88e12a1c92451c9e8"
+    },
+    {
+     "entry_id": "gs-compactness-0.49-E0",
+     "file": "response-library/results/entries/gs-compactness-0.49-E0.h5",
+     "file_sha256": "61535aa66b8a712ba52bb754a43a65cdad13df9c905dbe36fc99c26cafaf4792"
+    }
+   ],
+   "calculation": "ringing.extract, ringing.compare_with_modes",
+   "numbers": {
+    "GS M/a=0.4": [
+     {
+      "mode": [
+       0.45020231739325917,
+       -0.11138488515301835
+      ],
+      "component": [
+       0.4502024884869246,
+       -0.11138267948714194
+      ],
+      "difference": [
+       1.7109366545753346e-07,
+       2.2056658764146864e-06
+      ],
+      "combined_sigma": [
+       2.637735815701068e-07,
+       2.8078149465807053e-06
+      ],
+      "state": "CONSISTENT"
+     }
+    ],
+    "GS M/a=0.44": [
+     {
+      "mode": [
+       0.44042256575725786,
+       -0.06358974501815666
+      ],
+      "component": [
+       0.4404217511212437,
+       -0.06358812632968014
+      ],
+      "difference": [
+       -8.146360141458864e-07,
+       1.618688476520691e-06
+      ],
+      "combined_sigma": [
+       1.017139369797388e-06,
+       2.013796876626553e-06
+      ],
+      "state": "CONSISTENT"
+     }
+    ],
+    "GS M/a=0.47": [
+     {
+      "mode": [
+       0.4050957171576265,
+       -0.024981162961334763
+      ],
+      "component": [
+       0.4050945510228076,
+       -0.024980436435929107
+      ],
+      "difference": [
+       -1.1661348188751752e-06,
+       7.265254056559867e-07
+      ],
+      "combined_sigma": [
+       1.4506493165109547e-06,
+       9.033179681467302e-07
+      ],
+      "state": "CONSISTENT"
+     }
+    ],
+    "GS M/a=0.49": [
+     {
+      "mode": [
+       0.3369171982642214,
+       -0.0035086862097510408
+      ],
+      "component": [
+       0.3369163555475867,
+       -0.0035085919534261455
+      ],
+      "difference": [
+       -8.427166346969273e-07,
+       9.425632489529906e-08
+      ],
+      "combined_sigma": [
+       1.0476019354205718e-06,
+       1.1718253672158337e-07
+      ],
+      "state": "CONSISTENT"
+     }
+    ]
+   },
+   "numerical_evidence": "component uncertainties from the three levels (scalar ladder) and the start-variant spread; mode sigma_num from the library's variations",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "time-domain evolution and complex-plane root solve the same frozen equations by different methods; agreement is internal consistency, not an independent benchmark"
+  },
+  {
+   "id": "GS-2",
+   "title": "GS: more compact -> lower, longer-lived cavity pole",
+   "statement": "Over the four sampled compactness values (0.40, 0.44, 0.47, 0.49) the dominant late pole moves down in frequency and its decay time grows monotonically; at the pole the loop modulus |R_b R_i| grows and the round-trip delay lengthens (the shell sinks deeper below the photon-sphere barrier, so the trapped wave sits further below the barrier top and leaks less per round trip).",
+   "status": "ESTABLISHED",
+   "inputs": [
+    {
+     "entry_id": "gs-compactness-0.4-E0",
+     "file": "response-library/results/entries/gs-compactness-0.4-E0.h5",
+     "file_sha256": "0005e93e0f50dbf91947ec04699f6ea54692678231fc7080ceaf827844dd143d"
+    },
+    {
+     "entry_id": "gs-compactness-0.44-E0",
+     "file": "response-library/results/entries/gs-compactness-0.44-E0.h5",
+     "file_sha256": "2a1552240c833c2669703b789f746246f37e8e7049d2d16f4e9a6cc90d8af911"
+    },
+    {
+     "entry_id": "gs-compactness-0.47-E0",
+     "file": "response-library/results/entries/gs-compactness-0.47-E0.h5",
+     "file_sha256": "bc2631946419e941d652876578977e76931cf7dcf675b0c88e12a1c92451c9e8"
+    },
+    {
+     "entry_id": "gs-compactness-0.49-E0",
+     "file": "response-library/results/entries/gs-compactness-0.49-E0.h5",
+     "file_sha256": "61535aa66b8a712ba52bb754a43a65cdad13df9c905dbe36fc99c26cafaf4792"
+    }
+   ],
+   "calculation": "classify trapping; cavity.compare",
+   "numbers": [
+    {
+     "compactness": 0.4,
+     "pole": [
+      0.4502024884869246,
+      -0.11138267948714194
+     ],
+     "decay_time": 8.978056593758282,
+     "absL": 0.40528113236353114,
+     "tau_loop": 8.962739327654075
+    },
+    {
+     "compactness": 0.44,
+     "pole": [
+      0.4404217511212437,
+      -0.06358812632968014
+     ],
+     "decay_time": 15.726206411797417,
+     "absL": 0.4128006909994268,
+     "tau_loop": 12.349306731685504
+    },
+    {
+     "compactness": 0.47,
+     "pole": [
+      0.4050945510228076,
+      -0.024980436435929107
+     ],
+     "decay_time": 40.03132621661126,
+     "absL": 0.560367187204397,
+     "tau_loop": 21.139477030906978
+    },
+    {
+     "compactness": 0.49,
+     "pole": [
+      0.3369163555475867,
+      -0.0035085919534261455
+     ],
+     "decay_time": 285.0146193328348,
+     "absL": 0.9047394195111108,
+     "tau_loop": 28.33275183951642
+    }
+   ],
+   "numerical_evidence": "pole uncertainties <= 2e-6 (levels) vs differences >= 0.01 between points",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "monotonic over the four sampled points only; nothing is claimed between them"
+  },
+  {
+   "id": "WH-1",
+   "title": "WH late ringing is a set of long-lived even/odd throat-cavity poles",
+   "statement": "Every verified WH pole that is still excited in the late window is recovered as a stable time-domain component consistent with the complex-plane root; poles not seen decay with |Im omega| >= 0.13 (gone before 190 M).  Some stable components are not in the (non-exhaustive) verified list.",
+   "status": "INTERNAL_CONSISTENCY",
+   "inputs": [
+    {
+     "entry_id": "wh-r0_over_M-2.0005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.0005-E0.h5",
+     "file_sha256": "be6aba83e0d36a5f8da4ca88d726aa9d3a229fee257e7ac6c9afdfec40ac8eb7"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.005-E0.h5",
+     "file_sha256": "a23f0dfb980030e75f4bd4154270be3d889af53b751ce0b65f065f3ebb5ecd30"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.02-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.02-E0.h5",
+     "file_sha256": "1ccabb314dd189edca295d7f1ad9c2f218219701809c9754d8fb570ea51fe433"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.05-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.05-E0.h5",
+     "file_sha256": "c66fcaa73baaccb5b053f2ec552d8679dd7d97a37ac6a34dd8537271a8e8d857"
+    }
+   ],
+   "calculation": "ringing.extract, ringing.compare_with_modes",
+   "numbers": {
+    "WH r0/M=2.0005": {
+     "consistent": [
+      [
+       0.1869179277556438,
+       -6.623812629229945e-06
+      ],
+      [
+       0.22812611905108612,
+       -4.7619032106979774e-05
+      ],
+      [
+       0.347123176105406,
+       -0.003248599661190979
+      ],
+      [
+       0.38896789269556037,
+       -0.010535305938920034
+      ]
+     ],
+     "not_seen": [],
+     "max_abs_difference": 8.619775826143384e-10,
+     "unlisted_stable_components": [
+      [
+       0.4754162434227307,
+       -0.043813779992023086
+      ],
+      [
+       0.5232677546105813,
+       -0.07151578832397419
+      ]
+     ]
+    },
+    "WH r0/M=2.005": {
+     "consistent": [
+      [
+       0.2502296523356629,
+       -0.00013831762145978193
+      ],
+      [
+       0.3090466715115049,
+       -0.0013458901534383868
+      ],
+      [
+       0.4253690250639806,
+       -0.02691592636199688
+      ],
+      [
+       0.47365156112864204,
+       -0.060358750881035865
+      ]
+     ],
+     "not_seen": [],
+     "max_abs_difference": 1.697703592759516e-08,
+     "unlisted_stable_components": []
+    },
+    "WH r0/M=2.02": {
+     "consistent": [
+      [
+       0.3060421501932346,
+       -0.0013263984809052563
+      ],
+      [
+       0.3706142956138247,
+       -0.010004391893756735
+      ],
+      [
+       0.4790644526868935,
+       -0.07604131038976335
+      ]
+     ],
+     "not_seen": [
+      [
+       0.5319215986519847,
+       -0.14111069067964355
+      ]
+     ],
+     "max_abs_difference": 5.882235817132428e-08,
+     "unlisted_stable_components": []
+    },
+    "WH r0/M=2.05": {
+     "consistent": [
+      [
+       0.3494595101473094,
+       -0.005890036704785779
+      ],
+      [
+       0.4112973233082081,
+       -0.029577597154679867
+      ]
+     ],
+     "not_seen": [
+      [
+       0.511723078530435,
+       -0.13726882553528458
+      ],
+      [
+       0.5609571373444766,
+       -0.2298286499909252
+      ]
+     ],
+     "max_abs_difference": 4.924050334487045e-10,
+     "unlisted_stable_components": []
+    }
+   },
+   "numerical_evidence": "level spread and start-variant spread of each component",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "unlisted components are not verified as poles (no complex-plane root was computed for them)"
+  },
+  {
+   "id": "WH-2",
+   "title": "WH: throat closer to 2M -> longer-lived, lower-frequency trapped modes",
+   "statement": "Over r0/M = 2.0005, 2.005, 2.02, 2.05 the slowest stable late pole has decay time decreasing monotonically with r0 (the deeper throat lengthens the cavity between the two photon-sphere barriers and moves the lowest resonances further below the barrier top, where |R_b| -> 1).",
+   "status": "ESTABLISHED",
+   "inputs": [
+    {
+     "entry_id": "wh-r0_over_M-2.0005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.0005-E0.h5",
+     "file_sha256": "be6aba83e0d36a5f8da4ca88d726aa9d3a229fee257e7ac6c9afdfec40ac8eb7"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.005-E0.h5",
+     "file_sha256": "a23f0dfb980030e75f4bd4154270be3d889af53b751ce0b65f065f3ebb5ecd30"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.02-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.02-E0.h5",
+     "file_sha256": "1ccabb314dd189edca295d7f1ad9c2f218219701809c9754d8fb570ea51fe433"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.05-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.05-E0.h5",
+     "file_sha256": "c66fcaa73baaccb5b053f2ec552d8679dd7d97a37ac6a34dd8537271a8e8d857"
+    }
+   ],
+   "calculation": "ringing.extract",
+   "numbers": [
+    {
+     "r0_over_M": 2.0005,
+     "slowest_pole": [
+      0.18691792856866404,
+      -6.623526266782558e-06
+     ],
+     "slowest_decay_time": 150976.98110069692,
+     "decay_times_in_record": 0.0034442336587269303
+    },
+    {
+     "r0_over_M": 2.005,
+     "slowest_pole": [
+      0.25022965252689744,
+      -0.00013831764435562246
+     ],
+     "slowest_decay_time": 7229.735618031085,
+     "decay_times_in_record": 0.07192517506492369
+    },
+    {
+     "r0_over_M": 2.02,
+     "slowest_pole": [
+      0.3060421506257678,
+      -0.001326398508062317
+     ],
+     "slowest_decay_time": 753.9212340195259,
+     "decay_times_in_record": 0.6897272241924048
+    },
+    {
+     "r0_over_M": 2.05,
+     "slowest_pole": [
+      0.349459510630964,
+      -0.005890036797203216
+     ],
+     "slowest_decay_time": 169.77822625400796,
+     "decay_times_in_record": 3.062819134545672
+    }
+   ],
+   "numerical_evidence": "decay times from stable components; their Im uncertainty <= 1e-9",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "the slowest modes decay over 7e3 - 1.5e5 M, far beyond the 520 M record: the record shows their frequency and damping, not their full decay"
+  },
+  {
+   "id": "CAV-1",
+   "title": "Damping of long-lived GS/WH poles = barrier leakage per round trip",
+   "statement": "For the verified GS/WH poles with Q >= 10 (10 of 10 pass), Im(omega) agrees with ln|R_b R_i| / tau_loop at Re(omega) within 10%: the amplitude lost per round trip through the photon-sphere barrier sets the damping.",
+   "status": "INTERNAL_CONSISTENCY",
+   "inputs": [
+    {
+     "entry_id": "gs-compactness-0.4-E0",
+     "file": "response-library/results/entries/gs-compactness-0.4-E0.h5",
+     "file_sha256": "0005e93e0f50dbf91947ec04699f6ea54692678231fc7080ceaf827844dd143d"
+    },
+    {
+     "entry_id": "gs-compactness-0.44-E0",
+     "file": "response-library/results/entries/gs-compactness-0.44-E0.h5",
+     "file_sha256": "2a1552240c833c2669703b789f746246f37e8e7049d2d16f4e9a6cc90d8af911"
+    },
+    {
+     "entry_id": "gs-compactness-0.47-E0",
+     "file": "response-library/results/entries/gs-compactness-0.47-E0.h5",
+     "file_sha256": "bc2631946419e941d652876578977e76931cf7dcf675b0c88e12a1c92451c9e8"
+    },
+    {
+     "entry_id": "gs-compactness-0.49-E0",
+     "file": "response-library/results/entries/gs-compactness-0.49-E0.h5",
+     "file_sha256": "61535aa66b8a712ba52bb754a43a65cdad13df9c905dbe36fc99c26cafaf4792"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.0005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.0005-E0.h5",
+     "file_sha256": "be6aba83e0d36a5f8da4ca88d726aa9d3a229fee257e7ac6c9afdfec40ac8eb7"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.005-E0.h5",
+     "file_sha256": "a23f0dfb980030e75f4bd4154270be3d889af53b751ce0b65f065f3ebb5ecd30"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.02-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.02-E0.h5",
+     "file_sha256": "1ccabb314dd189edca295d7f1ad9c2f218219701809c9754d8fb570ea51fe433"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.05-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.05-E0.h5",
+     "file_sha256": "c66fcaa73baaccb5b053f2ec552d8679dd7d97a37ac6a34dd8537271a8e8d857"
+    }
+   ],
+   "calculation": "cavity.loop, cavity.compare",
+   "numbers": {
+    "GS M/a=0.49 0.33692": {
+     "Q": 48.011873693334266,
+     "im_pred/im": 1.0070171024973695,
+     "phase_residual_rad": 0.0007949549212841502,
+     "absL": 0.9047394195111108,
+     "tau_loop": 28.33275183951642
+    },
+    "WH r0/M=2.0005 0.18692": {
+     "Q": 14109.542209180368,
+     "im_pred/im": 1.0035487176304343,
+     "phase_residual_rad": 0.0018637304021015438,
+     "absL": 0.9995306322866466,
+     "tau_loop": 70.62665778091481
+    },
+    "WH r0/M=2.0005 0.22813": {
+     "Q": 2395.3250303217364,
+     "im_pred/im": 0.9993227287413634,
+     "phase_residual_rad": -0.0012808571029811078,
+     "absL": 0.9969228541236683,
+     "tau_loop": 64.76357410439276
+    },
+    "WH r0/M=2.0005 0.34712": {
+     "Q": 53.42658565354681,
+     "im_pred/im": 1.0265875975693872,
+     "phase_residual_rad": 0.016845148077480977,
+     "absL": 0.7499767681246652,
+     "tau_loop": 86.2715004115993
+    },
+    "WH r0/M=2.0005 0.38897": {
+     "Q": 18.4602086997121,
+     "im_pred/im": 1.0476731863520923,
+     "phase_residual_rad": -0.16663528113710802,
+     "absL": 0.38709375262406315,
+     "tau_loop": 85.98717214548508
+    },
+    "WH r0/M=2.005 0.25023": {
+     "Q": 904.5472648198379,
+     "im_pred/im": 1.001176294810426,
+     "phase_residual_rad": 0.00043276071577059603,
+     "absL": 0.9922089931756918,
+     "tau_loop": 56.481058608058916
+    },
+    "WH r0/M=2.005 0.30905": {
+     "Q": 114.81125362347511,
+     "im_pred/im": 1.0002919873059988,
+     "phase_residual_rad": -0.0020559412226115945,
+     "absL": 0.9236310793689502,
+     "tau_loop": 59.00879961972071
+    },
+    "WH r0/M=2.02 0.30604": {
+     "Q": 115.36584012986931,
+     "im_pred/im": 1.00529197808486,
+     "phase_residual_rad": 0.0018563095179023321,
+     "absL": 0.9333489060970017,
+     "tau_loop": 51.728864707121474
+    },
+    "WH r0/M=2.02 0.37061": {
+     "Q": 18.52257986040648,
+     "im_pred/im": 1.015833522845288,
+     "phase_residual_rad": -0.06400247195703856,
+     "absL": 0.5410041591823057,
+     "tau_loop": 60.44874582096646
+    },
+    "WH r0/M=2.05 0.34946": {
+     "Q": 29.665308355664934,
+     "im_pred/im": 1.0478795397673721,
+     "phase_residual_rad": 0.02031470452498589,
+     "absL": 0.7471660828569899,
+     "tau_loop": 47.223829187638366
+    }
+   },
+   "numerical_evidence": "reflection arrays VERIFIED_BY_VARIATION (variants within 1e-6) and delays RESOLVED at the pole",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "first order in Im(omega); low-Q poles are outside its validity and are not tested by it"
+  },
+  {
+   "id": "CAV-2",
+   "title": "Resonance phase of long-lived GS/WH poles",
+   "statement": "For the same poles arg(R_b R_i) at Re(omega), corrected to first order, is a multiple of 2 pi within 0.1 rad (9 of 10 pass).",
+   "status": "NOT_ESTABLISHED",
+   "inputs": [
+    {
+     "entry_id": "gs-compactness-0.4-E0",
+     "file": "response-library/results/entries/gs-compactness-0.4-E0.h5",
+     "file_sha256": "0005e93e0f50dbf91947ec04699f6ea54692678231fc7080ceaf827844dd143d"
+    },
+    {
+     "entry_id": "gs-compactness-0.44-E0",
+     "file": "response-library/results/entries/gs-compactness-0.44-E0.h5",
+     "file_sha256": "2a1552240c833c2669703b789f746246f37e8e7049d2d16f4e9a6cc90d8af911"
+    },
+    {
+     "entry_id": "gs-compactness-0.47-E0",
+     "file": "response-library/results/entries/gs-compactness-0.47-E0.h5",
+     "file_sha256": "bc2631946419e941d652876578977e76931cf7dcf675b0c88e12a1c92451c9e8"
+    },
+    {
+     "entry_id": "gs-compactness-0.49-E0",
+     "file": "response-library/results/entries/gs-compactness-0.49-E0.h5",
+     "file_sha256": "61535aa66b8a712ba52bb754a43a65cdad13df9c905dbe36fc99c26cafaf4792"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.0005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.0005-E0.h5",
+     "file_sha256": "be6aba83e0d36a5f8da4ca88d726aa9d3a229fee257e7ac6c9afdfec40ac8eb7"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.005-E0.h5",
+     "file_sha256": "a23f0dfb980030e75f4bd4154270be3d889af53b751ce0b65f065f3ebb5ecd30"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.02-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.02-E0.h5",
+     "file_sha256": "1ccabb314dd189edca295d7f1ad9c2f218219701809c9754d8fb570ea51fe433"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.05-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.05-E0.h5",
+     "file_sha256": "c66fcaa73baaccb5b053f2ec552d8679dd7d97a37ac6a34dd8537271a8e8d857"
+    }
+   ],
+   "calculation": "cavity.compare",
+   "numbers": {
+    "GS M/a=0.49 0.33692": {
+     "Q": 48.011873693334266,
+     "im_pred/im": 1.0070171024973695,
+     "phase_residual_rad": 0.0007949549212841502,
+     "absL": 0.9047394195111108,
+     "tau_loop": 28.33275183951642
+    },
+    "WH r0/M=2.0005 0.18692": {
+     "Q": 14109.542209180368,
+     "im_pred/im": 1.0035487176304343,
+     "phase_residual_rad": 0.0018637304021015438,
+     "absL": 0.9995306322866466,
+     "tau_loop": 70.62665778091481
+    },
+    "WH r0/M=2.0005 0.22813": {
+     "Q": 2395.3250303217364,
+     "im_pred/im": 0.9993227287413634,
+     "phase_residual_rad": -0.0012808571029811078,
+     "absL": 0.9969228541236683,
+     "tau_loop": 64.76357410439276
+    },
+    "WH r0/M=2.0005 0.34712": {
+     "Q": 53.42658565354681,
+     "im_pred/im": 1.0265875975693872,
+     "phase_residual_rad": 0.016845148077480977,
+     "absL": 0.7499767681246652,
+     "tau_loop": 86.2715004115993
+    },
+    "WH r0/M=2.0005 0.38897": {
+     "Q": 18.4602086997121,
+     "im_pred/im": 1.0476731863520923,
+     "phase_residual_rad": -0.16663528113710802,
+     "absL": 0.38709375262406315,
+     "tau_loop": 85.98717214548508
+    },
+    "WH r0/M=2.005 0.25023": {
+     "Q": 904.5472648198379,
+     "im_pred/im": 1.001176294810426,
+     "phase_residual_rad": 0.00043276071577059603,
+     "absL": 0.9922089931756918,
+     "tau_loop": 56.481058608058916
+    },
+    "WH r0/M=2.005 0.30905": {
+     "Q": 114.81125362347511,
+     "im_pred/im": 1.0002919873059988,
+     "phase_residual_rad": -0.0020559412226115945,
+     "absL": 0.9236310793689502,
+     "tau_loop": 59.00879961972071
+    },
+    "WH r0/M=2.02 0.30604": {
+     "Q": 115.36584012986931,
+     "im_pred/im": 1.00529197808486,
+     "phase_residual_rad": 0.0018563095179023321,
+     "absL": 0.9333489060970017,
+     "tau_loop": 51.728864707121474
+    },
+    "WH r0/M=2.02 0.37061": {
+     "Q": 18.52257986040648,
+     "im_pred/im": 1.015833522845288,
+     "phase_residual_rad": -0.06400247195703856,
+     "absL": 0.5410041591823057,
+     "tau_loop": 60.44874582096646
+    },
+    "WH r0/M=2.05 0.34946": {
+     "Q": 29.665308355664934,
+     "im_pred/im": 1.0478795397673721,
+     "phase_residual_rad": 0.02031470452498589,
+     "absL": 0.7471660828569899,
+     "tau_loop": 47.223829187638366
+    }
+   },
+   "numerical_evidence": "as CAV-1",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "a failure at moderate Q is expected from the neglected second-order term where tau_loop varies rapidly (between WH doublets); it is reported, not tuned away"
+  },
+  {
+   "id": "BHQ-1",
+   "title": "GS, WH and BS do not ring at the Schwarzschild fundamental mode after 190 M",
+   "statement": "The late residual of every accepted GS, WH and BS entry contains the Schwarzschild l = 2, n = 0 mode with the amplitude of the BH reference's own ringing (to 1e-3), and the total ECO signal has no stable component at that frequency: after the prompt response the ECO signal is carried by its own poles (or, for BS, by nothing above the tail), and the BH ringdown appears in the residual only as subtracted BH signal.",
+   "status": "ESTABLISHED",
+   "inputs": [
+    {
+     "entry_id": "gs-compactness-0.4-E0",
+     "file": "response-library/results/entries/gs-compactness-0.4-E0.h5",
+     "file_sha256": "0005e93e0f50dbf91947ec04699f6ea54692678231fc7080ceaf827844dd143d"
+    },
+    {
+     "entry_id": "gs-compactness-0.44-E0",
+     "file": "response-library/results/entries/gs-compactness-0.44-E0.h5",
+     "file_sha256": "2a1552240c833c2669703b789f746246f37e8e7049d2d16f4e9a6cc90d8af911"
+    },
+    {
+     "entry_id": "gs-compactness-0.47-E0",
+     "file": "response-library/results/entries/gs-compactness-0.47-E0.h5",
+     "file_sha256": "bc2631946419e941d652876578977e76931cf7dcf675b0c88e12a1c92451c9e8"
+    },
+    {
+     "entry_id": "gs-compactness-0.49-E0",
+     "file": "response-library/results/entries/gs-compactness-0.49-E0.h5",
+     "file_sha256": "61535aa66b8a712ba52bb754a43a65cdad13df9c905dbe36fc99c26cafaf4792"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.0005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.0005-E0.h5",
+     "file_sha256": "be6aba83e0d36a5f8da4ca88d726aa9d3a229fee257e7ac6c9afdfec40ac8eb7"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.005-E0.h5",
+     "file_sha256": "a23f0dfb980030e75f4bd4154270be3d889af53b751ce0b65f065f3ebb5ecd30"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.02-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.02-E0.h5",
+     "file_sha256": "1ccabb314dd189edca295d7f1ad9c2f218219701809c9754d8fb570ea51fe433"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.05-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.05-E0.h5",
+     "file_sha256": "c66fcaa73baaccb5b053f2ec552d8679dd7d97a37ac6a34dd8537271a8e8d857"
+    },
+    {
+     "entry_id": "bs-sigma_c-0.18-E0",
+     "file": "response-library/results/entries/bs-sigma_c-0.18-E0.h5",
+     "file_sha256": "9d3bad9082a879feeaba5f63768275183352897153da908468c3f805dfc010e3"
+    },
+    {
+     "entry_id": "bs-sigma_c-0.22-E0",
+     "file": "response-library/results/entries/bs-sigma_c-0.22-E0.h5",
+     "file_sha256": "275da2386ca9277a77e4cbe612ddd18d3c4cd8879ad4d064ec0362fe0875a8c9"
+    },
+    {
+     "entry_id": "bs-sigma_c-0.25-E0",
+     "file": "response-library/results/entries/bs-sigma_c-0.25-E0.h5",
+     "file_sha256": "ac06f16bf2d539b43d8e89aba4af2b2d2e6a1cc03b1a30f12a42407067995410"
+    }
+   ],
+   "calculation": "ringing.extract(signal='res','eco','bh')",
+   "numbers": {
+    "BS sigma_c=0.18": {
+     "residual_bh_qnm_amplitude": 0.030429072939312234,
+     "bh_reference_qnm_amplitude": 0.0304290697345914,
+     "bh_qnm_in_eco_total": false
+    },
+    "BS sigma_c=0.22": {
+     "residual_bh_qnm_amplitude": 0.030429074141047563,
+     "bh_reference_qnm_amplitude": 0.0304290697345914,
+     "bh_qnm_in_eco_total": false
+    },
+    "BS sigma_c=0.25": {
+     "residual_bh_qnm_amplitude": 0.030429074350224076,
+     "bh_reference_qnm_amplitude": 0.0304290697345914,
+     "bh_qnm_in_eco_total": false
+    },
+    "GS M/a=0.4": {
+     "residual_bh_qnm_amplitude": 0.0304290745246583,
+     "bh_reference_qnm_amplitude": 0.03042906976839181,
+     "bh_qnm_in_eco_total": false
+    },
+    "GS M/a=0.44": {
+     "residual_bh_qnm_amplitude": 0.03042907101018622,
+     "bh_reference_qnm_amplitude": 0.03042906970181006,
+     "bh_qnm_in_eco_total": false
+    },
+    "GS M/a=0.47": {
+     "residual_bh_qnm_amplitude": 0.030429079953885295,
+     "bh_reference_qnm_amplitude": 0.030429069679850245,
+     "bh_qnm_in_eco_total": false
+    },
+    "GS M/a=0.49": {
+     "residual_bh_qnm_amplitude": 0.030429100430092202,
+     "bh_reference_qnm_amplitude": 0.0304290697330219,
+     "bh_qnm_in_eco_total": false
+    },
+    "WH r0/M=2.0005": {
+     "residual_bh_qnm_amplitude": 0.03042825357896471,
+     "bh_reference_qnm_amplitude": 0.0304290697345914,
+     "bh_qnm_in_eco_total": false
+    },
+    "WH r0/M=2.005": {
+     "residual_bh_qnm_amplitude": 0.03042884522334712,
+     "bh_reference_qnm_amplitude": 0.0304290697345914,
+     "bh_qnm_in_eco_total": false
+    },
+    "WH r0/M=2.02": {
+     "residual_bh_qnm_amplitude": 0.030428870156472904,
+     "bh_reference_qnm_amplitude": 0.0304290697345914,
+     "bh_qnm_in_eco_total": false
+    },
+    "WH r0/M=2.05": {
+     "residual_bh_qnm_amplitude": 0.030428772764940517,
+     "bh_reference_qnm_amplitude": 0.0304290697345914,
+     "bh_qnm_in_eco_total": false
+    }
+   },
+   "numerical_evidence": "stable components across starts and levels; amplitudes at 190 M over A_ref",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "QH differs by construction: its record is the BH signal plus the stored correction, so it keeps the BH ringing; the BH QNM is not identified with any ECO pole"
+  },
+  {
+   "id": "BS-1",
+   "title": "BS: prompt stellar response, then the BH ringing is missing",
+   "statement": "Each accepted mini boson star modifies the prompt response strongly (residual peak 0.36-0.47 A_ref in [100, 190)) and has no late structure of its own: the late residual is the BH ringdown removed (zero-lag BH fraction f_0 ~ 0.99, the only stable late component is the Schwarzschild mode), and the star carries ~9% of the BH's late-window norm.  No photon-sphere cavity, no echo.",
+   "status": "ESTABLISHED",
+   "inputs": [
+    {
+     "entry_id": "bs-sigma_c-0.18-E0",
+     "file": "response-library/results/entries/bs-sigma_c-0.18-E0.h5",
+     "file_sha256": "9d3bad9082a879feeaba5f63768275183352897153da908468c3f805dfc010e3"
+    },
+    {
+     "entry_id": "bs-sigma_c-0.22-E0",
+     "file": "response-library/results/entries/bs-sigma_c-0.22-E0.h5",
+     "file_sha256": "275da2386ca9277a77e4cbe612ddd18d3c4cd8879ad4d064ec0362fe0875a8c9"
+    },
+    {
+     "entry_id": "bs-sigma_c-0.25-E0",
+     "file": "response-library/results/entries/bs-sigma_c-0.25-E0.h5",
+     "file_sha256": "ac06f16bf2d539b43d8e89aba4af2b2d2e6a1cc03b1a30f12a42407067995410"
+    }
+   ],
+   "calculation": "warnings_.bh_deficit, ringing.extract, classify",
+   "numbers": {
+    "BS sigma_c=0.18": {
+     "class": "STELLAR_RESPONSE",
+     "prompt_peak": 0.46890437512210215,
+     "late_peak": 0.02997961282240302,
+     "kappa_L": 0.08839855725562328,
+     "f_0": 0.9923342289554982,
+     "c_0": -1.0044748736522893,
+     "late_stable_components": [
+      [
+       0.3736716858414922,
+       -0.08896231606857041
+      ]
+     ]
+    },
+    "BS sigma_c=0.22": {
+     "class": "STELLAR_RESPONSE",
+     "prompt_peak": 0.4117164587688188,
+     "late_peak": 0.03008623159280675,
+     "kappa_L": 0.09098998822621279,
+     "f_0": 0.9919153971433137,
+     "c_0": -1.005807914492742,
+     "late_stable_components": [
+      [
+       0.37367168518601257,
+       -0.08896231670881656
+      ]
+     ]
+    },
+    "BS sigma_c=0.25": {
+     "class": "STELLAR_RESPONSE",
+     "prompt_peak": 0.3780436956092825,
+     "late_peak": 0.030132552414163523,
+     "kappa_L": 0.09158942068055484,
+     "f_0": 0.9918289919615974,
+     "c_0": -1.0065203437348327,
+     "late_stable_components": [
+      [
+       0.3736716846364146,
+       -0.08896231672016658
+      ]
+     ]
+    }
+   },
+   "numerical_evidence": "residual floors CONVERGED in P, R, L (BS controls included)",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "the BS waveform has no independent-method check (library gap); the perturbation is a fixed-background axial test field, not the coupled polar system"
+  },
+  {
+   "id": "QH-1",
+   "title": "QH: the hierarchy E_Pl M is a pure time delay of 8 ln(E_Pl M) M",
+   "statement": "Between accepted hierarchy values the first correction packet is an exact delayed copy: measured delay 8 ln(E2/E1) M to 1e-3 M and shape mismatch below 1e-5 after the shift; the packet amplitude (1.0986e-3 A_ref) does not depend on E_Pl M.  This follows from |R_QH| being independent of E_Pl M, with the phase 8 omega ln(E_Pl M).",
+   "status": "INTERNAL_CONSISTENCY",
+   "inputs": [
+    {
+     "entry_id": "qh-EplM-1e+08-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+08-E0.h5",
+     "file_sha256": "4e3795ef0c09c3aa4ddb3bbded5ccb8f385670efc4018f469cb4ff97b664f762"
+    },
+    {
+     "entry_id": "qh-EplM-1e+10-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+10-E0.h5",
+     "file_sha256": "1a7051a566039bc1c287295df99cf0954657d38700f64439559e56d2093221ab"
+    },
+    {
+     "entry_id": "qh-EplM-1e+12-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+12-E0.h5",
+     "file_sha256": "34ca680b6530125ee13f01384c5bd6b83573537877667c4f8309223481952311"
+    }
+   ],
+   "calculation": "delays.qh_hierarchy_shift",
+   "numbers": [
+    {
+     "pair": [
+      "qh-EplM-1e+08-E0",
+      "qh-EplM-1e+10-E0"
+     ],
+     "delay_predicted": 36.841361487904734,
+     "delay_measured_xcorr": 36.84134750673156,
+     "relative_mismatch_fine": 6.110942324018304e-07
+    },
+    {
+     "pair": [
+      "qh-EplM-1e+10-E0",
+      "qh-EplM-1e+12-E0"
+     ],
+     "delay_predicted": 36.841361487904734,
+     "delay_measured_xcorr": 36.84135003562909,
+     "relative_mismatch_fine": 8.989918876688527e-08
+    }
+   ],
+   "numerical_evidence": "mismatch evaluated on all three levels",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "a consequence of the implemented prescription (hierarchy identity), not an independent benchmark"
+  },
+  {
+   "id": "QH-2",
+   "title": "QH: one weak delayed packet (one recurrence at 10^8), not a resolved train",
+   "statement": "Each accepted QH entry shows one delayed packet of 1.1e-3 A_ref after t_c(8); at E_Pl M = 10^8 a second packet (ratio 0.0099) is resolved before the record ends.  The second packet is the loop recurrence: removing L*c leaves 2% of it, and the predicted and measured peaks and ratios agree; its spacing (160 M, timing method spread 13 M) matches the packet-weighted loop delay (164.5 M).  The QH loop modulus is |R_b R_QH| <= 0.3 at Mw >= 0.1 and 6.5e-3 at Mw = 0.375 (Boltzmann factor exp(-4 pi Mw)), so every round trip removes ~99% of the packet and reddens it.",
+   "status": "ESTABLISHED",
+   "inputs": [
+    {
+     "entry_id": "qh-EplM-1e+08-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+08-E0.h5",
+     "file_sha256": "4e3795ef0c09c3aa4ddb3bbded5ccb8f385670efc4018f469cb4ff97b664f762"
+    },
+    {
+     "entry_id": "qh-EplM-1e+10-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+10-E0.h5",
+     "file_sha256": "1a7051a566039bc1c287295df99cf0954657d38700f64439559e56d2093221ab"
+    },
+    {
+     "entry_id": "qh-EplM-1e+12-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+12-E0.h5",
+     "file_sha256": "34ca680b6530125ee13f01384c5bd6b83573537877667c4f8309223481952311"
+    }
+   ],
+   "calculation": "pulses.analyse, delays.qh_loop_consistency, qh.loop",
+   "numbers": {
+    "QH E_Pl M=1e8": {
+     "class": "WEAK_DELAYED_CORRECTION",
+     "n_packets": 2,
+     "packet_times": [
+      324.6976952157375,
+      484.8901961270851
+     ],
+     "packet_amplitudes": [
+      0.0011144715931324836,
+      1.1071140912417117e-05
+     ],
+     "absL_0.375": 0.006475684214376387,
+     "tau_loop_0.375": 167.83843465959578,
+     "second_packet": {
+      "window": [
+       459.8901961270851,
+       504.8900000000001
+      ],
+      "second_packet_suppression": 0.02102855009597657,
+      "second_peak_time_measured": 471.59000000000003,
+      "second_peak_time_predicted": 471.59000000000003,
+      "ratio_measured": 0.009917284477927397,
+      "ratio_predicted": 0.009900013308016683,
+      "loop_weighted_omega": 0.3103689925127376,
+      "loop_weighted_tau": 164.49512273424165,
+      "absL_at_0.375": 0.006476337110930102,
+      "note": "internal consistency of the production correction with C = C_1/(1 - L); not an independent benchmark"
+     },
+     "loop_test": {
+      "status": "PASS",
+      "value": {
+       "spacing": 160.19250091134762,
+       "loop_weighted_tau": 164.49512273424165,
+       "timing_method_spread": 13.300196127085087
+      }
+     }
+    },
+    "QH E_Pl M=1e10": {
+     "class": "WEAK_DELAYED_CORRECTION",
+     "n_packets": 1,
+     "packet_times": [
+      361.53952452514045
+     ],
+     "packet_amplitudes": [
+      0.0011144650141288231
+     ],
+     "absL_0.375": 0.006475684214376389,
+     "tau_loop_0.375": 204.679782507464,
+     "second_packet": null,
+     "loop_test": null
+    },
+    "QH E_Pl M=1e12": {
+     "class": "WEAK_DELAYED_CORRECTION",
+     "n_packets": 1,
+     "packet_times": [
+      398.38109221050064
+     ],
+     "packet_amplitudes": [
+      0.0011144689202511175
+     ],
+     "absL_0.375": 0.00647568421437639,
+     "tau_loop_0.375": 241.52112388206322,
+     "second_packet": null,
+     "loop_test": null
+    }
+   },
+   "numerical_evidence": "packet times/amplitudes graded on three levels; QH Fourier controls included in the floor",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "two packets give one spacing and no regularity test: no echo-train statement is possible from E0"
+  },
+  {
+   "id": "NEG-1",
+   "title": "No accepted entry shows a clean echo train in E0",
+   "statement": "No accepted entry has >= 3 separated, pulse-like packets: in GS and WH the round trip (9-90 M at the relevant frequencies) is comparable to the packet duration, so successive reflections overlap into trapped ringing with beats; in QH at most two packets fit in 520 M.",
+   "status": "NEGATIVE",
+   "inputs": [
+    {
+     "entry_id": "gs-compactness-0.4-E0",
+     "file": "response-library/results/entries/gs-compactness-0.4-E0.h5",
+     "file_sha256": "0005e93e0f50dbf91947ec04699f6ea54692678231fc7080ceaf827844dd143d"
+    },
+    {
+     "entry_id": "gs-compactness-0.44-E0",
+     "file": "response-library/results/entries/gs-compactness-0.44-E0.h5",
+     "file_sha256": "2a1552240c833c2669703b789f746246f37e8e7049d2d16f4e9a6cc90d8af911"
+    },
+    {
+     "entry_id": "gs-compactness-0.47-E0",
+     "file": "response-library/results/entries/gs-compactness-0.47-E0.h5",
+     "file_sha256": "bc2631946419e941d652876578977e76931cf7dcf675b0c88e12a1c92451c9e8"
+    },
+    {
+     "entry_id": "gs-compactness-0.49-E0",
+     "file": "response-library/results/entries/gs-compactness-0.49-E0.h5",
+     "file_sha256": "61535aa66b8a712ba52bb754a43a65cdad13df9c905dbe36fc99c26cafaf4792"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.0005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.0005-E0.h5",
+     "file_sha256": "be6aba83e0d36a5f8da4ca88d726aa9d3a229fee257e7ac6c9afdfec40ac8eb7"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.005-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.005-E0.h5",
+     "file_sha256": "a23f0dfb980030e75f4bd4154270be3d889af53b751ce0b65f065f3ebb5ecd30"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.02-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.02-E0.h5",
+     "file_sha256": "1ccabb314dd189edca295d7f1ad9c2f218219701809c9754d8fb570ea51fe433"
+    },
+    {
+     "entry_id": "wh-r0_over_M-2.05-E0",
+     "file": "response-library/results/entries/wh-r0_over_M-2.05-E0.h5",
+     "file_sha256": "c66fcaa73baaccb5b053f2ec552d8679dd7d97a37ac6a34dd8537271a8e8d857"
+    },
+    {
+     "entry_id": "bs-sigma_c-0.18-E0",
+     "file": "response-library/results/entries/bs-sigma_c-0.18-E0.h5",
+     "file_sha256": "9d3bad9082a879feeaba5f63768275183352897153da908468c3f805dfc010e3"
+    },
+    {
+     "entry_id": "bs-sigma_c-0.22-E0",
+     "file": "response-library/results/entries/bs-sigma_c-0.22-E0.h5",
+     "file_sha256": "275da2386ca9277a77e4cbe612ddd18d3c4cd8879ad4d064ec0362fe0875a8c9"
+    },
+    {
+     "entry_id": "bs-sigma_c-0.25-E0",
+     "file": "response-library/results/entries/bs-sigma_c-0.25-E0.h5",
+     "file_sha256": "ac06f16bf2d539b43d8e89aba4af2b2d2e6a1cc03b1a30f12a42407067995410"
+    },
+    {
+     "entry_id": "qh-EplM-1e+08-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+08-E0.h5",
+     "file_sha256": "4e3795ef0c09c3aa4ddb3bbded5ccb8f385670efc4018f469cb4ff97b664f762"
+    },
+    {
+     "entry_id": "qh-EplM-1e+10-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+10-E0.h5",
+     "file_sha256": "1a7051a566039bc1c287295df99cf0954657d38700f64439559e56d2093221ab"
+    },
+    {
+     "entry_id": "qh-EplM-1e+12-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+12-E0.h5",
+     "file_sha256": "34ca680b6530125ee13f01384c5bd6b83573537877667c4f8309223481952311"
+    }
+   ],
+   "calculation": "pulses.analyse, classify",
+   "numbers": {
+    "GS M/a=0.4": "TRAPPED_RESONANCE",
+    "GS M/a=0.44": "TRAPPED_RESONANCE",
+    "GS M/a=0.47": "TRAPPED_RESONANCE",
+    "GS M/a=0.49": "TRAPPED_RESONANCE",
+    "WH r0/M=2.0005": "TRAPPED_RESONANCE",
+    "WH r0/M=2.005": "TRAPPED_RESONANCE",
+    "WH r0/M=2.02": "TRAPPED_RESONANCE",
+    "WH r0/M=2.05": "TRAPPED_RESONANCE",
+    "BS sigma_c=0.18": "STELLAR_RESPONSE",
+    "BS sigma_c=0.22": "STELLAR_RESPONSE",
+    "BS sigma_c=0.25": "STELLAR_RESPONSE",
+    "QH E_Pl M=1e8": "WEAK_DELAYED_CORRECTION",
+    "QH E_Pl M=1e10": "WEAK_DELAYED_CORRECTION",
+    "QH E_Pl M=1e12": "WEAK_DELAYED_CORRECTION"
+   },
+   "numerical_evidence": "pulse counts identical on all three levels",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "a statement about the E0 records; QH packets after 520 M (predicted by its loop) are not tested"
+  },
+  {
+   "id": "LIM-1",
+   "title": "Inconclusive library entries are display-only",
+   "statement": "BS sigma_c = 0.270963 (maximum-mass/model gate) and QH E_Pl M = 10^6 (causal-solver disagreement) are analysed for display and support no claim.",
+   "status": "LIMITATION",
+   "inputs": [
+    {
+     "entry_id": "bs-sigma_c-0.270963-E0",
+     "file": "response-library/results/entries/bs-sigma_c-0.270963-E0.h5",
+     "file_sha256": "e073fc178d08a147abd51dfa82afba4f1decfdd536ae113e32acd86cae719ebf"
+    },
+    {
+     "entry_id": "qh-EplM-1e+06-E0",
+     "file": "response-library/results/entries/qh-EplM-1e+06-E0.h5",
+     "file_sha256": "9e5ec5d23f6b0858dc4c3b11c81b95cb77a176eed680c4a94f23930e286d52d8"
+    }
+   ],
+   "calculation": "adapter (usable_for_claims)",
+   "numbers": {
+    "bs-sigma_c-0.270963-E0": [
+     "model gate failed: turning-point side and order-2 dense-profile sequence"
+    ],
+    "qh-EplM-1e+06-E0": [
+     "model gate failed: independent PDE late gate, kernel screen, PDE order and hierarchy identity",
+     "outside the validated QH prescription domain (E_Pl M in [1e8, 1e12]; docs/VALIDATION.md)"
+    ]
+   },
+   "numerical_evidence": "library states",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": ""
+  },
+  {
+   "id": "UNT-1",
+   "title": "Source-width and observer dependence of the signature observables",
+   "statement": "Mode frequencies, damping and packet delays are expected to be source-independent and amplitudes source-dependent (the library measured residual changes of 28-48% per unit width); the exports contain no width or observer variant waveforms, so this was not tested on any signature observable here.",
+   "status": "UNTESTED",
+   "inputs": [],
+   "calculation": "-",
+   "numbers": {},
+   "numerical_evidence": "-",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": "a targeted run is listed in signature-atlas/HANDOFF.md"
+  },
+  {
+   "id": "UNT-2",
+   "title": "Modal shifts relative to BH overtones",
+   "statement": "No ECO pole is paired with a BH overtone: no branch proof exists in the library, so every modal shift is undefined (not zero).",
+   "status": "UNTESTED",
+   "inputs": [],
+   "calculation": "-",
+   "numbers": {},
+   "numerical_evidence": "-",
+   "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
+   "caveats": ""
+  }
+ ]
+}
