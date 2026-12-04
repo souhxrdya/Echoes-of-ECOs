@@ -18,8 +18,9 @@ record exists and re-hashes to its recorded SHA-256 (atlas.staleness_report).
            difference; exit status 1 on any difference
   audit    read-only check of the committed outputs that also runs without the raw runs (a fresh clone): the
            stage-3 results' identity and hash links, and the atlas rebuilt from them and compared as verify compares
-           it, with absent raw-run files excused and reported (RAW_INPUTS_NOT_VERIFIED; eco_atlas.audit); exit status
-           1 on any failure, 0 otherwise (also when the raw inputs were not verified)
+           it, with absent raw-run files excused and reported (RAW_INPUTS_NOT_VERIFIED; eco_atlas.audit).  Without
+           the long-QH records, fig9's pixels and remaining status-entry details are not verified, only its presence,
+           DRAWN state and input hashes.  Exit status 1 on any failure, 0 otherwise (also when raw inputs were not verified)
   compare DIR
            build the atlas from DIR/results (``python -m eco_signatures all --output DIR``) into DIR/signature-atlas
            (``all``, strict) and compare it with the committed atlas as verify does, the committed stage-3 results'

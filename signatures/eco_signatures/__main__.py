@@ -8,7 +8,8 @@
                CPU-hours; resumable): --workers N (default 1), --budget S (the library runner's wall-time budget per
                root, default 36000 s; budget and workers change the scheduling, not what is computed), --only NAME ...
                (roots, or qh-long), --retry-failed (passed to the library runner).  A file that exists is never
-               recomputed or overwritten; an unreadable one stops make before anything runs
+               recomputed or overwritten; an unreadable one stops make before anything runs.  A successful dry run
+               exits with status 0; --yes is required to start simulations
   analyse      compute every entry's signatures -> results/signatures.json
   controls     targeted additions (not version 1), from results/signatures.json and the runs in signatures/runs:
                unlisted-pole root checks (rootcheck), source/observer controls (controls) and the packet-local
@@ -439,6 +440,9 @@ def _runs(args) -> int:
     if unknown:
         print(f"--only takes {', '.join(RUN_ROOTS)} or {QH_LONG}; not {', '.join(unknown)}")
         return 2
+    if args.workers < 1 or args.workers > (os.cpu_count() or 1):
+        print(f"--workers must be between 1 and {os.cpu_count()}")
+        return 2
     rows = raw_run_status(runs, only=args.only)
     n = _print_status(rows, runs)
     problems = prerequisite_problems(published=True, rows=rows, runs=runs)
@@ -458,10 +462,7 @@ def _runs(args) -> int:
         for _, cmd in todo:
             print("  " + " ".join(["python", *cmd[1:]]))
         print("Add --yes to run them.  Nothing was run.")
-        return 2
-    if args.workers < 1 or args.workers > (os.cpu_count() or 1):
-        print(f"--workers must be between 1 and {os.cpu_count()}")
-        return 2
+        return 0
     for root in RUN_ROOTS:
         for cmd in [c for g, c in todo if g == root]:
             code = _run(cmd)

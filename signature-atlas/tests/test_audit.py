@@ -95,6 +95,7 @@ def test_committed_outputs_pass_without_the_raw_runs(rebuilt, clone):
     code, out = _audit(rebuilt=rebuilt)
     assert code == 0 and "audit: PASS" in out and "the 12 atlas outputs compared" in out, out
     assert f"{audit.NOT_VERIFIED}: 323 of the 323" in out and "not redrawn signature-atlas/figures/fig9_qh_long.png" in out
+    assert "PNG bytes, pixels and remaining status-entry details NOT_VERIFIED" in out
 
 
 def test_tampered_atlas_outputs_fail(rebuilt, clone, copies):

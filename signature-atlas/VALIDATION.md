@@ -82,9 +82,11 @@ version and the earlier branch it was compared with) is kept in the Git history:
 | `python -m eco_atlas verify` | yes | the thirteen atlas outputs reproduce from the stage-3 results |
 | `python -m eco_signatures all --output DIR`, then `compare DIR` of both stages | a complete set, any bytes | results from regenerated raw runs agree with the published ones to the comparison tolerance (§2) |
 
-The audit detects a change to any committed output that the other outputs' recorded hashes or the rebuild from the
-current code do not reproduce (its tests change a claim status, a CLAIMS.md row, a table number, a figure manifest
-entry, one figure pixel, a truncated figure, each stage-3 result and the recorded code identities). It cannot detect
+For outputs it compares, the audit detects differences under the comparison rules in §2 (its tests change a claim
+status, a CLAIMS.md row, a table number, a figure manifest entry, a pixel of fig1, a truncated fig2, each stage-3
+result and the recorded code identities). Without the long-QH records, fig9's presence, DRAWN state and recorded
+input hashes are checked, but its PNG bytes, pixels and remaining status-entry details are not verified; an edit
+to that image alone is not detected in a clone. The audit also cannot detect
 a change made consistently through the stage-3 results and every hash recorded of them; only `verify`, from the raw
 runs, establishes the stage-3 values themselves.
 
@@ -158,7 +160,7 @@ No threshold, tolerance or criterion was changed to decide any of these.
   to 1e-9 on the producing machine and BLAS configuration only (§2); no other platform, CPU or thread count was
   tested, so agreement elsewhere is to be measured with `compare`, not assumed.
 
-## 7. Record of the checks of this version
+## 7. Recorded checks of the publication pass (52a3056)
 
 Run on 2026-12-05 on the machine that produced the published outputs (§1), with no thread variable set.
 
@@ -178,7 +180,8 @@ fresh environment: `python -m eco_library audit` PASS; `python -m eco_signatures
 `python -m eco_atlas audit` PASS with `RAW_INPUTS_NOT_VERIFIED` (323 of 323 recorded raw-run files absent; 12 of the
 13 outputs compared, fig9 not redrawn; 22 s); `python -m pytest` 2581 passed, 5 skipped (each naming the raw runs it
 lacks), 53 subtests passed; `python -m eco_signatures runs` reports all 337 files missing (exit status 1) and
-`runs make` lists the 36 production commands without running them (exit status 2); `analyse`, `controls`, `all`
+`runs make` lists the 36 production commands without running them (exit status 2 in that recorded run; subsequently
+corrected to status 0 for a successful dry run); `analyse`, `controls`, `all`
 (also with `--output DIR`) and `verify`, and `python -m eco_atlas check`, `atlas`, `figures`, `all` and `verify`,
 refuse with exit status 1 and write nothing; the walkthrough notebook runs without error; no committed file changes.
 

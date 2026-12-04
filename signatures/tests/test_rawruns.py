@@ -169,7 +169,7 @@ def test_make_needs_yes_and_never_reruns_present_files(tmp_path, monkeypatch):
     np.savez(kept, t=np.arange(3.0), correction=np.zeros(3), detail=np.array(json.dumps({"variant": "base"})))
     before = kept.read_bytes()
     code, out = _run_main(["runs", "make", "--only", "E0-B1", "qh-long"])
-    assert code == 2 and calls == [] and "Add --yes" in out
+    assert code == 0 and calls == [] and "Add --yes" in out
     code, out = _run_main(["runs", "make", "--yes", "--workers", "2", "--only", "E0-B1", "qh-long"])
     assert code == 1 and "still missing" in out                     # the stand-in commands made nothing
     root = str(runs / "E0-B1")
@@ -184,6 +184,20 @@ def test_make_needs_yes_and_never_reruns_present_files(tmp_path, monkeypatch):
     (runs / "qh-long" / "qh-EplM-1e+08-T1000-fine-xR600-fftgrid.npz").write_bytes(b"truncated")
     code, out = _run_main(["runs", "make", "--yes", "--only", "qh-long"])
     assert code == 1 and calls == [] and "never overwritten" in out
+
+
+@pytest.mark.parametrize("options", [["--workers", "0"], ["--only", "unknown-root"]])
+def test_make_dry_run_rejects_invalid_arguments(tmp_path, monkeypatch, options):
+    """Success without --yes is not a usage error, but invalid arguments still are; nothing is run or written."""
+    runs = tmp_path / "runs"
+    monkeypatch.setattr(paths, "EXTRA_RUNS", runs)
+
+    def started(*args, **kwargs):
+        raise AssertionError("a simulation started during the dry run")
+
+    monkeypatch.setattr(cli, "_run", started)
+    code, _ = _run_main(["runs", "make", *options])
+    assert code == 2 and not runs.exists()
 
 
 @pytest.mark.skipif(not RUNS_PRESENT, reason="the raw runs (signatures/runs) are not in Git")

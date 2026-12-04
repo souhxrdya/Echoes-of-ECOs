@@ -220,8 +220,10 @@ python -m pytest signature-atlas/tests     # the stage-4 tests (from the reposit
 ```
 
 The raw runs (`../signatures/runs`, about 370 MB) are not in the repository. Without them `audit` checks that the
-committed stage-3 results, claims, tables and figures are consistent with one another and with the current code, and
-says `RAW_INPUTS_NOT_VERIFIED` ([VALIDATION.md](VALIDATION.md) §3: what it checks and what it cannot). `check` reports
+committed stage-3 results, claims, tables and figures 1–8 are consistent with one another and with the current code.
+Figure 9's presence, DRAWN state and input hashes are checked, but its image content and remaining status-entry
+details are not verified without the long-QH records. The audit says `RAW_INPUTS_NOT_VERIFIED`
+([VALIDATION.md](VALIDATION.md) §3: what it checks and what it cannot). `check` reports
 the stored stage-3 results as unverifiable (their recorded raw inputs are missing), and `atlas`, `figures`, `all` and
 `verify` refuse to rebuild (`StaleInputError`) rather than compute from unverified inputs; of the stage-4 tests only a
 smoke test of fig9 on the long-QH production records skips. To regenerate everything from the raw inputs, follow the

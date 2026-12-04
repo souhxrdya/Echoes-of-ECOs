@@ -127,7 +127,9 @@ For each root with a missing file, `runs make` runs from the repository root
 `python -m eco_library offfiducial plan --output signatures/runs/ROOT OPTIONS` (only when `plan.json` is absent) and
 then one `python -m eco_library offfiducial run --output signatures/runs/ROOT --workers N --budget S --only JOBS` with
 the 44 jobs, root by root; then the missing long-QH records, each with its script and arguments (`LONG_QH`), up to N at
-a time. Nothing runs without `--yes`. It is resumable: the runner keeps every archive that exists and runs only the
+a time. Nothing runs without `--yes`; a successful dry run exits with status 0 (invalid arguments or unreadable inputs
+still fail). The separate `runs` diagnostic exits with status 1 when the recorded run set is incomplete, as expected in
+a fresh clone. It is resumable: the runner keeps every archive that exists and runs only the
 missing jobs, and `make` never recomputes or overwrites a declared file that exists. An unreadable file (an archive the
 runner cannot read back, a plan that is not the declared one, a record without its arrays) stops `make` before
 anything runs; a failed command stops it with its exit status (`--retry-failed` is passed to the runner, which

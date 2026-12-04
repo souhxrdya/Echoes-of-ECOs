@@ -70,7 +70,6 @@ python -m venv .venv                  # or: py -3.11 -m venv .venv
 python -m pip install -e ".[test]"
 python -m eco_library audit           # the frozen library and its exported results are unchanged
 python -m eco_signatures check        # every library export read through the stage-3 adapter
-python -m eco_signatures runs         # the 337 raw-run files and their state: all missing in a clone (exit status 1)
 python -m eco_atlas audit             # the committed results, claims and figures: PASS, RAW_INPUTS_NOT_VERIFIED
 python -m pytest                      # the tests of stages 3 and 4
 ```
@@ -85,7 +84,6 @@ source .venv/bin/activate
 python -m pip install -e ".[test]"
 python -m eco_library audit
 python -m eco_signatures check
-python -m eco_signatures runs
 python -m eco_atlas audit
 python -m pytest
 ```
@@ -95,21 +93,32 @@ three packages in editable mode into the environment (they find the repository's
 files, so a non-editable install is not supported). The `python -m eco_…` commands then run from any folder;
 `python -m pytest` runs from the repository root.
 
+Optional diagnostic, separate from the successful quick-check sequence:
+
+```
+python -m eco_signatures runs
+```
+
+This lists the 337 declared raw-run files and their state. It exits with status 1 in a fresh clone because the raw
+runs are intentionally not in Git; this is not a failure of the committed-output audit.
+
 `python -m eco_atlas audit` is the read-only check of the committed outputs. It checks that the four stage-3 results
 come from the current analysis code, rules and package version and from the library catalogue, exports, pole solver
 and long-QH construction code they record; that the results, the atlas and the figure manifest name one another by
 SHA-256; and that `atlas.json`, `atlas_entries.csv`, `CLAIMS.md` (the 17 claims with their clauses, numbers and
 caveats), `figures/figures_status.json` and figures 1 to 8 are what the atlas code rebuilds from those results (JSON
 value by value, text line by line, figures by bytes or else by pixels). Figure 9 is drawn from the long-QH records
-and is not redrawn without them; its recorded input hashes are checked. Any changed value, claim, pixel or hash link
-fails the audit. It ends with `RAW_INPUTS_NOT_VERIFIED`: whether the stage-3 results follow from the raw runs is not
-checked without them.
+and is not redrawn without them: its presence, DRAWN state and recorded input hashes are checked, but its PNG bytes,
+pixels and remaining status-entry details are not verified. Differences in the compared outputs fail the audit
+under the comparison rules below; this does not cover figure 9's image content in a clone. The audit ends with
+`RAW_INPUTS_NOT_VERIFIED`: whether the stage-3 results follow from the raw runs is not checked without them.
 
 ## Full path: raw runs, rebuild, verification (needs `signatures/runs`)
 
 The raw runs of stage 3 (`signatures/runs`: 337 files, about 370 MB) are not in Git. They are made by the production
 commands that `python -m eco_signatures runs make` lists and, with `--yes`, runs (about 11 CPU-hours; resumable; a
 file that exists is never recomputed or overwritten; [`signatures/README.md`](signatures/README.md), "Raw runs").
+A successful `runs make` dry run exits with status 0; it prints commands but performs no simulations without `--yes`.
 In the environment of the quick path, from any folder:
 
 ```

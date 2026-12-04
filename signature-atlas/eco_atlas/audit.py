@@ -227,7 +227,8 @@ def audit(atlas_dir: Path = None, results: Path = None, rebuilt: Path = None) ->
         shutil.rmtree(work, ignore_errors=True)
     for fig, fname in skip.items():
         print(f"not redrawn signature-atlas/figures/{fig}: drawn from the long-QH records, absent here; its "
-              f"figures_status.json entry says DRAWN from the committed signatures.json and {fname} (links above)")
+              f"figures_status.json entry says DRAWN from the committed signatures.json and {fname} (links above); "
+              "PNG bytes, pixels and remaining status-entry details NOT_VERIFIED")
     n_cmp = len(COMPARED) - len(skip)
     if bad or fails:
         print(f"audit: FAIL ({bad} of {n_cmp} atlas output(s) differ from their rebuild"
