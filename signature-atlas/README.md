@@ -19,7 +19,8 @@ from a signal.
 
 ## Reading order
 
-1. This README: question, findings, open questions, figures, scope and reproduction.
+1. This README: question, findings, open questions, figures, scope and reproduction. The optional
+   [walkthrough.ipynb](walkthrough.ipynb) tours the committed results without running simulations or writing files.
 2. [NARRATIVE.md](NARRATIVE.md): the mechanisms family by family, with the numbers and the comparison with the
    literature.
 3. [CLAIMS.md](CLAIMS.md): the 17 claims (status, evidence basis, the clause that did not pass) and their caveats.
@@ -218,6 +219,12 @@ derived results (`../signatures/results`), and this atlas with its figures. It a
 E0 systematic-control blocks, the three control experiments, and the long-QH records with their construction and
 artefact controls. They are needed to regenerate or verify the results. The commands that produce them, with their
 run times, are in [`../signatures/README.md`](../signatures/README.md) ("Run").
+
+**Quick inspection from a fresh clone.** The README, walkthrough, committed tables, figures and claim records can
+be read immediately. `python -m eco_library audit` checks the frozen response-library inputs without the targeted
+raw runs. Tests that require those runs skip when they are absent; a passing reduced suite is not the full release
+verification. Keep the local `signatures/runs/` directory if you need to recheck exact provenance or regenerate
+the published atlas.
 
 **Requirements.** Python 3.10 or 3.11 with the pinned packages of `../signatures/requirements.txt` (NumPy 1.26.4,
 SciPy 1.15.3, h5py 3.13.0, Matplotlib 3.10.3, pytest).

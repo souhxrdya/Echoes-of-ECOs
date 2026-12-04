@@ -36,8 +36,9 @@ reproduce it, and it holds its own code, tests, documents and results.
 ## Where to start
 
 The current research result is the signature atlas: [`signature-atlas/README.md`](signature-atlas/README.md) states
-the question, the experiment, the findings, the open questions and the reading order, and
-[`signature-atlas/NARRATIVE.md`](signature-atlas/NARRATIVE.md) explains the mechanisms. For the inputs it is built on:
+the question, the experiment, the findings, the open questions and the reading order;
+[`signature-atlas/walkthrough.ipynb`](signature-atlas/walkthrough.ipynb) gives a short read-only tour of the committed
+results; and [`signature-atlas/NARRATIVE.md`](signature-atlas/NARRATIVE.md) explains the mechanisms. For the inputs it is built on:
 
 1. [`baseline/README.md`](baseline/README.md): what the validated notebook computes and how to view or run it.
 2. [`response-library/walkthrough.ipynb`](response-library/walkthrough.ipynb): a guided tour of the
