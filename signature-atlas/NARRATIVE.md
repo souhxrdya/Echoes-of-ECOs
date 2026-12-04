@@ -41,9 +41,10 @@ gravastars the late spectral peak blends the gravastar pole and this subtracted 
 between 0.450 and 0.374), which only the time-domain decomposition separates.
 
 QH is not part of this comparison, and the way its record is stored (the BH signal plus a correction) is no
-evidence about its total signal. What is measured concerns a finite window. From 100 M to the correction's causal
-onset t_c(8) = 198 M the correction is below its numerical floor (pre-onset test NOT_RAISED at every accepted QH
-point). It first reaches 1e-6 A_ref at 282.5, 319.3 and 356.1 M for E_Pl M = 10^8, 10^10 and 10^12, a crossing
+evidence about its total signal. What is measured concerns a finite window. Over 100–198 M, the correction's RMS is
+below its assessed RMS numerical floor (pre-onset test NOT_RAISED at every accepted QH point; 198 M is the correction's
+causal onset t_c(8)). That is a statement about the RMS over the window, not about each sample. The correction first
+reaches 1e-6 A_ref at 282.5, 319.3 and 356.1 M for E_Pl M = 10^8, 10^10 and 10^12, a crossing
 measured on every refinement level with its threshold above the floor. Until then the QH total equals the BH waveform
 to better than 1e-6 A_ref, so its late signal from 190 M to that time is the BH ringdown to that accuracy. The BH's
 n = 0 ringing is 3.0e-2 A_ref at 190 M; at its damping rate it is about 8e-6 A_ref at 282.5 M and reaches 1e-6 A_ref

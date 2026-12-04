@@ -1,12 +1,12 @@
 {
  "atlas_version": "0.5.0",
  "rules_version": "signature-rules/5",
- "generated_utc": "2026-12-04T11:32:37Z",
+ "generated_utc": "2026-12-04T14:30:55Z",
  "inputs": {
   "signatures_json": "signatures/results/signatures.json",
   "signatures_sha256": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17",
   "analysis_code_sha256": "3dec5af5bfa864b27bbc13584e26cbb09a5a41fb56ddf13e71db65a37d1e0a37",
-  "atlas_py_sha256_lf": "d033ce0883b46149bca42a43298fc8e7f564f2f134ef94944e363a4b2793ff41",
+  "atlas_py_sha256_lf": "339b9c242a4255db2c9a03232aad4c604e4a3138ce6a61dab46aa5e54fee48a9",
   "targeted": {
    "controls.json": "55a39a13cc4f4ec9715fb304bfc3d4f1c574a1cdde0897a19af9474ecc9a79e7",
    "unlisted_poles.json": "088be67006a2a9a75b0fc907e87f71146221350d8b673c3258f4675598a57857",
@@ -8192,7 +8192,7 @@
     }
    },
    "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
-   "caveats": "'not recovered above the injection threshold A_thr' is a statement about this extraction method in this window, not absence; the residual-vs-reference comparison decides only with its controls term and a COMPLETE floor; where an a(190) ladder is NON_ASYMPTOTIC (a descriptive level spread, never an uncertainty) it is made on each refinement level with the method and control terms alone, and one that changes with resolution (LEVEL_DEPENDENT) decides nothing; QH is not part of this claim: no mode extraction is made on the QH total, so nothing is said about a BH mode in its late total signal; from 100 M to the correction's causal onset t_c(8) = 198 M the QH total is the BH waveform within the correction's numerical floor (pre-onset test NOT_RAISED at the accepted QH points), and it stays within 1e-6 A_ref of the BH waveform until the correction first reaches 1e-6 A_ref (282.5-356.1 M, a crossing measured on every refinement level with its threshold above the floor): a statement about that finite window of the total; the way the QH record is stored (BH signal + correction) is no evidence about the content of its total after it"
+   "caveats": "'not recovered above the injection threshold A_thr' is a statement about this extraction method in this window, not absence; the residual-vs-reference comparison decides only with its controls term and a COMPLETE floor; where an a(190) ladder is NON_ASYMPTOTIC (a descriptive level spread, never an uncertainty) it is made on each refinement level with the method and control terms alone, and one that changes with resolution (LEVEL_DEPENDENT) decides nothing; QH is not part of this claim: no mode extraction is made on the QH total, so nothing is said about a BH mode in its late total signal; over 100-198 M (up to the correction's causal onset t_c(8)), the correction's RMS is below its assessed RMS numerical floor at every accepted QH point (pre-onset test NOT_RAISED, RMS / floor 0.41-0.53, COMPLETE floor; an RMS over the window, not a bound on each sample); after 20 M the QH total stays within 1e-6 A_ref of the BH waveform until the correction first reaches 1e-6 A_ref (282.5-356.1 M, a crossing measured on every refinement level with its threshold above the floor); these concern a finite window of the total, and the way the QH record is stored (BH signal + correction) is no evidence about the content of its total after it"
   },
   {
    "id": "BS-1",

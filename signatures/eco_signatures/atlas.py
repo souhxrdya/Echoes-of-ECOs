@@ -65,6 +65,7 @@ from pathlib import Path
 from . import RULES_VERSION, __version__, paths, rules
 from .classify import LOOP_ROW, SUPPORTING, _bh_likeness, _Packets
 from .evidence import ESTIMATE, LEVEL_DEPENDENT, LEVELS, combine, decide, decision_sigma, ladder_levels, refinement_mode
+from .measures import ONSET_T_MIN
 from .paths import ATLAS, RESULTS, assert_writable
 from .ringing import BH_QNM
 from .ringing import component_sigma as _component_sigma
@@ -600,6 +601,73 @@ def _bh_residual_clause(text, rv, fl) -> dict:
            f" ({rst} on a {bas} basis: not decisive)" if rst in ("MINUS_BH", "DIFFERENT") else
            f" (comparison {rst})")
     return C(text + why, UNT, val, bas)
+
+
+def _qh_total_window(qh) -> str:
+    """BHQ-1's note on the QH total (QH is not part of the claim): two separately measured statements, each made only
+    at the accepted QH points whose own graded measurement supports it.  Points where a measurement is missing,
+    untested or raised are named with the reason, and nothing is affirmed there.
+
+    * The pre-onset test (warnings_.pre_onset) compares the correction's RMS over [PRE_ONSET_T0, t_c(8)) with the RMS
+      of its assessed numerical floor.  Only NOT_RAISED with a recorded window, a quantified floor and RMS / floor below
+      PRE_ONSET_TRIGGER_SNR supports "the correction's RMS is below its assessed RMS numerical floor".  That is a
+      window RMS, not a bound on each sample.  NOT_RUN, NOT_APPLICABLE, CLEARED, RAISED, CONFIRMED and a missing
+      record support nothing.
+    * The correction's first 1e-6 A_ref crossing (measures.onset) supports "the QH total stays within 1e-6 A_ref of
+      the BH waveform until then".  It needs a crossing measured on every refinement level, with its threshold above
+      K_FLOOR x a COMPLETE floor (floor_test ABOVE_FLOOR).  A crossing that is missing, not found, below or without its
+      floor, or tested against an incomplete floor, supports nothing."""
+    if not qh:
+        return "there is no accepted QH entry, so nothing is said about the QH total"
+    d = lambda x: x if isinstance(x, dict) else {}      # a missing or malformed record reads as not recorded
+    pre_ok, pre_no, cr_ok, cr_no = [], [], [], []
+    for s in qh:
+        lab = str(s.get("label") or s.get("entry_id"))
+        w = d(d(s.get("warnings")).get("PRE_ONSET"))
+        st, win, r, fs = w.get("state"), w.get("window"), w.get("snr_num"), w.get("floor_state")
+        win_ok = isinstance(win, (list, tuple)) and len(win) == 2 and _finite(*win) and win[0] < win[1]
+        lacks = [x for x, ok in (("window", win_ok), ("quantified floor", fs in (COMPLETE, REFINEMENT_ONLY)),
+                                 ("RMS / floor below 1", _finite(r) and r < rules.PRE_ONSET_TRIGGER_SNR)) if not ok]
+        if st == "NOT_RAISED" and not lacks:
+            pre_ok.append((lab, (float(win[0]), float(win[1])), float(r), fs))
+        else:
+            why = (f"NOT_RAISED without a recorded {' or '.join(lacks)}" if st == "NOT_RAISED" else
+                   str(st) if st else "not recorded")
+            pre_no.append(f"{lab} (pre-onset test {why})")
+        row = d(d(d(s.get("onset")).get("measured")).get("1e-06"))
+        t6, lv, ft, cfs = row.get("value"), row.get("levels"), row.get("floor_test"), row.get("floor_state")
+        on_levels = isinstance(lv, (list, tuple)) and len(lv) > 0 and _finite(*lv)
+        if _finite(t6) and on_levels and ft == "ABOVE_FLOOR" and cfs == COMPLETE:
+            cr_ok.append((lab, float(t6)))
+        else:
+            why = ("not recorded" if not row else
+                   f"not measured: {ft}" if ft and ft != "ABOVE_FLOOR" else
+                   "not measured: floor test not recorded" if not ft else
+                   "not measured: no crossing time recorded" if not _finite(t6) else
+                   "not measured on every refinement level" if not on_levels else
+                   f"tested against a {cfs or 'not recorded'} floor only")
+            cr_no.append(f"{lab} (1e-6 A_ref crossing {why})")
+    if pre_ok:
+        wins = sorted({x[1] for x in pre_ok})
+        where = "at every accepted QH point" if not pre_no else "at " + ", ".join(x[0] for x in pre_ok)
+        span = (f"{wins[0][0]:g}-{wins[0][1]:g} M" if len(wins) == 1 else
+                ", ".join(f"{x[1][0]:g}-{x[1][1]:g} M at {x[0]}" for x in pre_ok))
+        pre = (f"over {span} (up to the correction's causal onset t_c(8)), the correction's RMS is below its assessed "
+               f"RMS numerical floor {where} (pre-onset test NOT_RAISED, RMS / floor {_rng([x[2] for x in pre_ok], 2)}, "
+               f"{'/'.join(sorted({x[3] for x in pre_ok}))} floor; an RMS over the window, not a bound on each sample)"
+               + (f"; no such statement is made at {', '.join(pre_no)}" if pre_no else ""))
+    else:
+        pre = f"nothing is said about the correction before its causal onset ({', '.join(pre_no)})"
+    if cr_ok:
+        where = "" if not cr_no else " at " + ", ".join(x[0] for x in cr_ok)
+        cross = (f"after {ONSET_T_MIN:g} M the QH total stays within 1e-6 A_ref of the BH waveform until the correction "
+                 f"first reaches 1e-6 A_ref{where} ({_rng([x[1] for x in cr_ok], 4)} M, a crossing measured on every "
+                 "refinement level with its threshold above the floor)"
+                 + (f"; no such agreement is stated at {', '.join(cr_no)}" if cr_no else ""))
+    else:
+        cross = f"no agreement within 1e-6 A_ref is stated ({', '.join(cr_no)})"
+    return (f"{pre}; {cross}; these concern a finite window of the total, and the way the QH record is stored (BH "
+            "signal + correction) is no evidence about the content of its total after it")
 
 
 def _quality(m) -> float:
@@ -1254,10 +1322,6 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
                                "threshold_bracketed": rec.get("threshold_bracketed"),
                                "bh_reference_amplitude": bh.get("bh_reference_amplitude"),
                                "bh_own_abs_a190_over_A_ref": a_bh}
-    qh_pre = sorted({str(((s.get("warnings") or {}).get("PRE_ONSET") or {}).get("state") or "not recorded")
-                     for s in qh})
-    qh_tc8 = sorted({((s.get("onset") or {}).get("t_c") or {}).get("8") for s in qh} - {None})
-    qh_c6 = [((((s.get("onset") or {}).get("measured") or {}).get("1e-06")) or {}).get("value") for s in qh]
     add("BHQ-1", "GS, WH and BS: no Schwarzschild n = 0 ringing of their own recovered after 190 M",
         "In every accepted GS, WH and BS entry the late residual contains the Schwarzschild l = 2, n = 0 mode with "
         "the complex amplitude (sign and phase) of minus the BH reference's own ringing, and the total ECO signal has "
@@ -1271,16 +1335,7 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
         "COMPLETE floor; where an a(190) ladder is NON_ASYMPTOTIC (a descriptive level spread, never an uncertainty) it "
         "is made on each refinement level with the method and control terms alone, and one that changes with "
         "resolution (LEVEL_DEPENDENT) decides nothing; QH is not part of this claim: no mode extraction is made on "
-        "the QH total, so nothing is said about a BH mode in its late total signal; from "
-        f"{rules.PRE_ONSET_T0:g} M to the correction's causal onset t_c(8) "
-        + (f"= {_rng(qh_tc8)} M" if qh_tc8 else "(not recorded)") + " the QH total is the BH "
-        "waveform within the correction's numerical floor (pre-onset test "
-        f"{'/'.join(qh_pre) or 'not run'} at the accepted QH points), and it stays within 1e-6 A_ref of the BH "
-        "waveform until the correction first reaches 1e-6 A_ref ("
-        + (f"{_rng(qh_c6, 4)} M, a crossing measured on every refinement level with its threshold above the floor"
-           if any(_finite(x) for x in qh_c6) else "crossing not measured")
-        + "): a statement about that finite window of the total; the way the QH record is stored (BH signal + "
-        "correction) is no evidence about the content of its total after it")
+        "the QH total, so nothing is said about a BH mode in its late total signal; " + _qh_total_window(qh))
 
     # ---------------- BS-1: stellar response
     cl, nums, tps, crit = [bs_pop], {}, {}, []

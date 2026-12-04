@@ -1,7 +1,8 @@
 # Handoff for independent review: signature atlas, closure pass
 
 Reviewer: please re-derive, do not trust. §0 is the latest pass (a bounded correction and presentation pass after
-an independent rerun of commit e4671ca); §1–§8 record the closure pass that answered the review of the first atlas
+an independent rerun of commit e4671ca, with a final wording correction after c7593b9 in its item 6); §1–§8 record the
+closure pass that answered the review of the first atlas
 (seven items). Everything is reproducible with the commands in §7 (Python 3.11.9, NumPy 1.26.4, SciPy 1.15.3,
 h5py 3.13.0, Matplotlib 3.10.3, Windows). Inputs: `response-library/results` at catalogue SHA-256 `c62d01fd…3995`,
 unchanged (`python -m eco_library audit` → PASS before and after); nothing under `baseline/` or `response-library/`
@@ -63,14 +64,14 @@ showing a complex pole requires examining the transfer function in the complex �
 carried over: it would need the QH reflectivity continued to complex frequency, and this implementation gives it on
 the real axis through |ω| with no validated continuation.
 
-The text is narrowed to what is measured, a finite window of the total. From 100 M to t_c(8) = 198 M the correction is
-below its numerical floor (PRE_ONSET NOT_RAISED). It first reaches 1e-6 A_ref at 282.5, 319.3 and 356.1 M
-(E_Pl M = 10^8, 10^10, 10^12), a crossing measured on every refinement level with its threshold above the floor
-(`measures.onset`). Until then the total equals the BH waveform to better than 1e-6 A_ref. No mode is extracted from
-the QH total, so nothing is said about a BH-frequency component after the correction arrives, nor about the poles of
-the QH Green's function. BHQ-1's caveat reads both measurements from `signatures.json` and names a missing one
-(`test_bhq1_qh_note_is_read_from_the_qh_measurements`). NARRATIVE §1 and §6 follow; §6 now has separate rows for the
-late residual, its modal content and the total signal.
+The text is narrowed to what is measured, a finite window of the total. Over 100–198 M, the correction's RMS is below
+its assessed RMS numerical floor (PRE_ONSET NOT_RAISED; 198 M is t_c(8)): a window RMS, not a bound on each sample
+(item 6). The correction first reaches 1e-6 A_ref at 282.5, 319.3 and 356.1 M (E_Pl M = 10^8, 10^10, 10^12), a
+crossing measured on every refinement level with its threshold above the floor (`measures.onset`). Until then the
+total equals the BH waveform to better than 1e-6 A_ref. No mode is extracted from the QH total, so nothing is said
+about a BH-frequency component after the correction arrives, nor about the poles of the QH Green's function. BHQ-1's
+caveat reads both measurements from `signatures.json` (item 6). NARRATIVE §1 and §6 follow; §6 now has separate rows
+for the late residual, its modal content and the total signal.
 
 **3. Scope wording** (no evidence rule changed).
 
@@ -102,6 +103,32 @@ late residual, its modal content and the total signal.
 
 **5. Validation** (§7). The full test suite passed (2535 tests, 53 subtests). `verify --workers 8` regenerated every
 output from the raw inputs and found all 17 compared outputs identical, the nine figures included. The library audit
+passed, and `git status -- baseline response-library` is clean.
+
+**6. Final wording correction (after c7593b9).** An independent check of c7593b9 noted that `warnings_.pre_onset()`
+compares the correction's RMS over the window with the RMS of its assessed floor (NOT_RAISED: RMS / floor below
+PRE_ONSET_TRIGGER_SNR = 1). It is not a pointwise test. NARRATIVE §1, item 2 above and the BHQ-1 caveat said the
+correction was "below its numerical floor" over 100–198 M, which reads as a bound on each sample. They now say: over
+100–198 M, the correction's RMS is below its assessed RMS numerical floor (RMS / floor 0.41–0.53 against a COMPLETE
+floor at the three accepted points). The separately measured statement is kept, and the caveat now names where its
+search starts: after 20 M the total stays within 1e-6 A_ref of the BH waveform until the measured crossings.
+
+The caveat generator also printed "not recorded" inside a sentence that still affirmed agreement. It is now
+`atlas._qh_total_window`, which makes each statement only at the accepted QH points whose own record supports it:
+* the RMS statement needs NOT_RAISED with a recorded window, a quantified floor and RMS / floor below 1;
+* the 1e-6 statement needs a crossing measured on every refinement level with its threshold above K_FLOOR × a COMPLETE
+  floor.
+
+Every other point is named with its reason (not recorded, NOT_RUN, NOT_APPLICABLE, RAISED, CONFIRMED, CLEARED,
+BELOW_FLOOR, FLOOR_UNKNOWN, NOT_FOUND, an incomplete floor, or a NOT_RAISED record whose own numbers do not show it),
+and nothing is affirmed there; a malformed record reads as not recorded. The regression tests `test_bhq1_qh_note_*` in
+`tests/test_closure_atlas.py` cover complete, missing, malformed, untested, raised, internally inconsistent and
+partially available records.
+
+This corrects wording and the generation of a caveat. No waveform, threshold, class, claim status or conclusion
+changed. Of the outputs, only the BHQ-1 caveat (`atlas.json`, `CLAIMS.md`) and the recorded hash of `atlas.py`
+(`atlas.json`, `figures_status.json`) changed, besides the generation time in `atlas.json`. After it the full test
+suite passed (2558 tests, 53 subtests), `verify --workers 8` found all 17 compared outputs identical, the library audit
 passed, and `git status -- baseline response-library` is clean.
 
 
@@ -546,7 +573,7 @@ git status -- baseline response-library                              # clean
 cd signatures
 python -m eco_signatures all --workers 8                             # results, atlas, CLAIMS.md, figures (≈ 17 min)
 python -m eco_signatures verify --workers 8                          # regenerate into a temp folder, compare
-python -m pytest tests -q -p no:cacheprovider                        # 2535 passed, 53 subtests
+python -m pytest tests -q -p no:cacheprovider                        # 2558 passed, 53 subtests
 ```
 
 `all` and `verify` read the targeted runs in `signatures/runs` (untracked): the E0 systematic-control blocks

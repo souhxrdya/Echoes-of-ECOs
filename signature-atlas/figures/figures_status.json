@@ -5,7 +5,7 @@
  "rules_version": "signature-rules/5",
  "code_sha256": "3dec5af5bfa864b27bbc13584e26cbb09a5a41fb56ddf13e71db65a37d1e0a37",
  "figures_py_sha256_lf": "360657e550c2263a5cdaa5c09bace6f8722c833eebdf16cf6dbb7443955f27fe",
- "atlas_py_sha256_lf": "d033ce0883b46149bca42a43298fc8e7f564f2f134ef94944e363a4b2793ff41",
+ "atlas_py_sha256_lf": "339b9c242a4255db2c9a03232aad4c604e4a3138ce6a61dab46aa5e54fee48a9",
  "figures": {
   "fig1_residuals.png": {
    "state": "DRAWN",

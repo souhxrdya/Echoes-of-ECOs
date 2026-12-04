@@ -551,22 +551,175 @@ def test_bhq1_total_signal_threshold(cat):
     assert one(c, "BS sigma_c=0.22: no stable n = 0")["status"] == UNT and c["status"] == "UNDETERMINED"
 
 
-def test_bhq1_qh_note_is_read_from_the_qh_measurements(cat):
-    """QH is not part of BHQ-1: its statement about the QH total is limited to a finite window and read from the QH
-    entries' own graded measurements (the pre-onset test and the correction's first 1e-6 A_ref crossing, which is
-    None where its threshold does not clear the floor); a measurement that is missing is named, never filled in, and
-    the stored decomposition (BH signal + correction) is no evidence about the total after that window."""
+QH_LABELS = [f"QH E_Pl M=1e{round(math.log10(v))}" for v in QH_IDS.values()]
+RMS_OK = "the correction's RMS is below its assessed RMS numerical floor"
+WITHIN = "the QH total stays within 1e-6 A_ref of the BH waveform"
+
+
+def qh_measured(sig, eid, pre=None, cross=None):
+    """The QH entry's two graded measurements as signatures.json stores them (warnings_.pre_onset, measures.onset);
+    None leaves a record out."""
+    s = sig["entries"][eid]
+    s.setdefault("warnings", {})
+    if pre is not None:
+        s["warnings"]["PRE_ONSET"] = pre
+    if cross is not None:
+        s["onset"] = {"t_c": {"8": 198.0}, "measured": {"1e-06": cross}}
+    return s
+
+
+def pre_rec(state="NOT_RAISED", snr=0.41, floor_state=COMPLETE, window=(100.0, 198.0)) -> dict:
+    r = {"name": "PRE_ONSET", "state": state, "snr_num": snr, "floor_state": floor_state,
+         "rms_levels": [None if snr is None else snr * 1e-10] * 3, "floor_rms": 1e-10, "t_c8": 198.0}
+    if window is not None:
+        r["window"] = list(window)
+    return r
+
+
+def cross_rec(value=282.465, floor_test="ABOVE_FLOOR", floor_state=COMPLETE, levels="same") -> dict:
+    if levels == "same":
+        levels = [None] * 3 if value is None else [value - 1e-5, value - 5e-6, value]
+    lv = levels
+    return {"value": value, "value_measured": value, "levels": lv, "floor_test": floor_test,
+            "floor_state": floor_state}
+
+
+def bhq1_caveat(sig) -> str:
+    c = run(sig)["BHQ-1"]
+    return c["caveats"]
+
+
+def test_bhq1_qh_note_affirms_the_two_measured_statements(cat):
+    """QH is not part of BHQ-1.  With both graded measurements present and supporting at every accepted QH point,
+    the note states the window RMS of the pre-onset test as an RMS (never as a bound on each sample) and, separately,
+    the agreement within 1e-6 A_ref until the measured threshold crossings; neither changes the claim."""
     sig = make_sig()
-    c = run(sig)["BHQ-1"]["caveats"]
+    before = run(sig)["BHQ-1"]["status"]
+    for eid, t6, snr in zip(QH_IDS, (282.465, 319.306), (0.41, 0.53)):
+        qh_measured(sig, eid, pre_rec(snr=snr), cross_rec(t6))
+    claim = run(sig)["BHQ-1"]
+    c = claim["caveats"]
+    assert claim["status"] == before
     assert "QH is not part of this claim" in c and "no mode extraction is made on the QH total" in c
-    assert "t_c(8) (not recorded)" in c and "pre-onset test not recorded" in c and "crossing not measured" in c
-    assert "is no evidence about the content of its total after it" in c and "None" not in c
-    for eid, t6 in zip(QH_IDS, (282.465, None)):
-        sig["entries"][eid]["onset"] = {"t_c": {"8": 198.0}, "measured": {"1e-06": {"value": t6}}}
-        sig["entries"][eid]["warnings"] = {"PRE_ONSET": {"state": "NOT_RAISED"}}
-    c = run(sig)["BHQ-1"]["caveats"]
-    assert "causal onset t_c(8) = 198 M" in c and "(pre-onset test NOT_RAISED at the accepted QH points)" in c
-    assert "until the correction first reaches 1e-6 A_ref (282.5 (1 not measured) M" in c
+    assert ("over 100-198 M (up to the correction's causal onset t_c(8)), " + RMS_OK + " at every accepted QH point "
+            "(pre-onset test NOT_RAISED, RMS / floor 0.41-0.53, COMPLETE floor; an RMS over the window, not a bound "
+            "on each sample)") in c
+    assert ("after 20 M " + WITHIN + " until the correction first reaches 1e-6 A_ref (282.5-319.3 M, a crossing "
+            "measured on every refinement level with its threshold above the floor)") in c
+    assert "is no evidence about the content of its total after it" in c
+    for gone in ("no such", "nothing is said about the correction", "no agreement", "not recorded", "None",
+                 "the QH total is the BH waveform within"):
+        assert gone not in c, gone
+
+
+def test_bhq1_qh_note_without_measurements_affirms_nothing(cat):
+    """No pre-onset record and no crossing: both are named as not recorded and nothing is affirmed (the old note
+    printed 'not recorded' inside a sentence that still affirmed agreement)."""
+    c = bhq1_caveat(make_sig())
+    assert RMS_OK not in c and WITHIN not in c
+    a, b = QH_LABELS
+    assert (f"nothing is said about the correction before its causal onset ({a} (pre-onset test not recorded), "
+            f"{b} (pre-onset test not recorded))") in c
+    assert (f"no agreement within 1e-6 A_ref is stated ({a} (1e-6 A_ref crossing not recorded), {b} (1e-6 A_ref "
+            "crossing not recorded))") in c
+    assert "None" not in c
+
+
+@pytest.mark.parametrize("rec,why", [
+    (pre_rec("NOT_RUN"), "pre-onset test NOT_RUN"),
+    (pre_rec("NOT_APPLICABLE"), "pre-onset test NOT_APPLICABLE"),
+    (pre_rec("RAISED", snr=4.0), "pre-onset test RAISED"),
+    (pre_rec("CONFIRMED", snr=40.0), "pre-onset test CONFIRMED"),
+    (pre_rec("CLEARED", snr=1.5), "pre-onset test CLEARED"),
+    ({"name": "PRE_ONSET"}, "pre-onset test not recorded"),
+    (pre_rec(snr=1.2), "pre-onset test NOT_RAISED without a recorded RMS / floor below 1"),
+    (pre_rec(snr=None), "pre-onset test NOT_RAISED without a recorded RMS / floor below 1"),
+    (pre_rec(window=None), "pre-onset test NOT_RAISED without a recorded window"),
+    (pre_rec(floor_state=UNQUANTIFIED), "pre-onset test NOT_RAISED without a recorded quantified floor")])
+def test_bhq1_qh_note_untested_or_raised_pre_onset_affirms_nothing(cat, rec, why):
+    """A pre-onset test that did not run, was raised, confirmed or cleared, or a NOT_RAISED record whose own numbers
+    do not show RMS / floor below 1 against a quantified floor, supports no RMS statement; the crossing statement,
+    measured separately, is kept."""
+    sig = make_sig()
+    for eid, t6 in zip(QH_IDS, (282.465, 319.306)):
+        qh_measured(sig, eid, copy.deepcopy(rec), cross_rec(t6))
+    c = bhq1_caveat(sig)
+    assert RMS_OK not in c and "nothing is said about the correction before its causal onset" in c
+    assert all(f"{lab} ({why})" in c for lab in QH_LABELS), c
+    assert "after 20 M " + WITHIN + " until the correction first reaches 1e-6 A_ref (282.5-319.3 M" in c
+
+
+@pytest.mark.parametrize("rec,why", [
+    (cross_rec(None, "BELOW_FLOOR"), "1e-6 A_ref crossing not measured: BELOW_FLOOR"),
+    (cross_rec(None, "FLOOR_UNKNOWN"), "1e-6 A_ref crossing not measured: FLOOR_UNKNOWN"),
+    (cross_rec(None, "NOT_FOUND", levels=[None, None, None]), "1e-6 A_ref crossing not measured: NOT_FOUND"),
+    (cross_rec(282.465, "BELOW_FLOOR"), "1e-6 A_ref crossing not measured: BELOW_FLOOR"),
+    (cross_rec(282.465, None), "1e-6 A_ref crossing not measured: floor test not recorded"),
+    (cross_rec(None, levels=[282.465] * 3), "1e-6 A_ref crossing not measured: no crossing time recorded"),
+    (cross_rec(282.465, levels=[282.465, None, 282.465]), "1e-6 A_ref crossing not measured on every refinement level"),
+    (cross_rec(282.465, floor_state=REFINEMENT_ONLY), "1e-6 A_ref crossing tested against a REFINEMENT_ONLY floor only"),
+    (cross_rec(282.465, floor_state=None), "1e-6 A_ref crossing tested against a not recorded floor only")])
+def test_bhq1_qh_note_unmeasured_crossing_affirms_no_agreement(cat, rec, why):
+    """A crossing that is missing, not found, below or without its floor, not on every level, or tested against an
+    incomplete floor supports no agreement within 1e-6 A_ref; the RMS statement, measured separately, is kept."""
+    sig = make_sig()
+    for eid in QH_IDS:
+        qh_measured(sig, eid, pre_rec(), copy.deepcopy(rec))
+    c = bhq1_caveat(sig)
+    assert WITHIN not in c and "no agreement within 1e-6 A_ref is stated" in c
+    assert all(f"{lab} ({why})" in c for lab in QH_LABELS), c
+    assert "over 100-198 M (up to the correction's causal onset t_c(8)), " + RMS_OK + " at every accepted QH point" in c
+
+
+def test_bhq1_qh_note_partially_available_entries(cat):
+    """Each statement is made only at the points that support it; the others are named with their reason, never
+    covered by 'every accepted QH point'."""
+    sig = make_sig()
+    (e8, e10), (l8, l10) = list(QH_IDS), QH_LABELS
+    qh_measured(sig, e8, pre_rec(), cross_rec(282.465))
+    qh_measured(sig, e10, pre_rec("RAISED", snr=3.0), cross_rec(None, "BELOW_FLOOR"))
+    c = bhq1_caveat(sig)
+    assert "every accepted QH point" not in c
+    assert (RMS_OK + f" at {l8} (pre-onset test NOT_RAISED, RMS / floor 0.41, COMPLETE floor; an RMS over the "
+            f"window, not a bound on each sample); no such statement is made at {l10} (pre-onset test RAISED)") in c
+    assert (WITHIN + f" until the correction first reaches 1e-6 A_ref at {l8} (282.5 M, a crossing measured on every "
+            "refinement level with its threshold above the floor); no such agreement is stated at "
+            f"{l10} (1e-6 A_ref crossing not measured: BELOW_FLOOR)") in c
+    # the two statements are independent: the RMS statement where only the crossing is missing, and the reverse
+    sig = make_sig()
+    qh_measured(sig, e8, pre_rec(), None)
+    qh_measured(sig, e10, None, cross_rec(319.306))
+    c = bhq1_caveat(sig)
+    assert (RMS_OK + f" at {l8} (pre-onset test NOT_RAISED, RMS / floor 0.41, COMPLETE floor; an RMS over the window, "
+            f"not a bound on each sample); no such statement is made at {l10} (pre-onset test not recorded)") in c
+    assert (WITHIN + f" until the correction first reaches 1e-6 A_ref at {l10} (319.3 M, a crossing measured on every "
+            f"refinement level with its threshold above the floor); no such agreement is stated at {l8} (1e-6 A_ref "
+            "crossing not recorded)") in c
+    # different pre-onset windows are given point by point
+    sig = make_sig()
+    qh_measured(sig, e8, pre_rec(window=(100.0, 198.0)), cross_rec(282.465))
+    qh_measured(sig, e10, pre_rec(window=(100.0, 206.0)), cross_rec(319.306))
+    c = bhq1_caveat(sig)
+    assert (f"over 100-198 M at {l8}, 100-206 M at {l10} (up to the correction's causal onset t_c(8)), " + RMS_OK
+            + " at every accepted QH point") in c
+
+
+def test_bhq1_qh_note_malformed_records_read_as_not_recorded(cat):
+    """A record of the wrong type (a bare state string, an onset list, a non-dict crossing) is not a measurement."""
+    sig = make_sig()
+    (e8, e10), (l8, l10) = list(QH_IDS), QH_LABELS
+    sig["entries"][e8]["warnings"] = {"PRE_ONSET": "NOT_RAISED"}
+    sig["entries"][e8]["onset"] = [282.465]
+    sig["entries"][e10]["warnings"] = ["NOT_RAISED"]
+    sig["entries"][e10]["onset"] = {"measured": {"1e-06": 282.465}}
+    c = bhq1_caveat(sig)
+    assert RMS_OK not in c and WITHIN not in c
+    assert f"{l8} (pre-onset test not recorded)" in c and f"{l10} (pre-onset test not recorded)" in c
+    assert f"{l8} (1e-6 A_ref crossing not recorded)" in c and f"{l10} (1e-6 A_ref crossing not recorded)" in c
+
+
+def test_bhq1_qh_note_without_accepted_qh_entries():
+    assert atlas._qh_total_window([]) == "there is no accepted QH entry, so nothing is said about the QH total"
 
 
 def test_bhq1_component_found_in_the_total_signal(cat):
