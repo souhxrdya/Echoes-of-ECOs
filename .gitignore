@@ -8,5 +8,9 @@ __pycache__/
 venv/
 *.log
 
+# editable install of the stage packages (python -m pip install -e .)
+*.egg-info/
+build/
+
 # targeted additional simulations of the signature analysis (not version 1; regenerate, not tracked)
 signatures/runs/

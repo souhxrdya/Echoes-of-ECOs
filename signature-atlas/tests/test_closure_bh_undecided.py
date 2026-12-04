@@ -10,8 +10,9 @@ from matplotlib.lines import Line2D
 
 import test_closure_atlas as ta
 import test_closure_figures as tf
-from eco_signatures import evidence, figures
-from eco_signatures.atlas import COMPLETE, FAIL, PASS, UNQUANTIFIED, UNT
+from eco_atlas import figures
+from eco_atlas.atlas import COMPLETE, FAIL, PASS, UNQUANTIFIED, UNT
+from eco_signatures import evidence
 from test_closure_atlas import cat  # noqa: F401 (fixture)
 from test_closure_figures import fresh, out  # noqa: F401 (fixtures)
 
@@ -148,7 +149,7 @@ def test_fig2_root_check_note_states_the_terms_the_decision_used(out, fresh):
 def test_levels_note_counts_the_comparisons_decided_on_the_levels():
     """GS-1, WH-1 and UNL-1 say 'within K sigma'; for a comparison on a NON_ASYMPTOTIC ladder that holds on every
     refinement level against the other terms alone, and the statement says for how many comparisons."""
-    from eco_signatures.atlas import _levels_note
+    from eco_atlas.atlas import _levels_note
     est, lv = {"refinement_mode": ["ESTIMATE", "ESTIMATE"]}, {"refinement_mode": ["LEVELS", "ESTIMATE"]}
     assert _levels_note([est, est]) == "" and _levels_note([]) == ""
     note = _levels_note([est, lv, est])

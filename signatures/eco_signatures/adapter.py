@@ -549,11 +549,7 @@ def _library_windows(header: dict) -> dict:
 
 def _library_audit(path: Path, entry: dict) -> List[str]:
     """Run the library's own audit_export on the same file (second, library-side audit)."""
-    import sys
-    lib = str(paths.LIBRARY_ROOT)
-    if lib not in sys.path:
-        sys.path.insert(0, lib)
-    from eco_library import interface_export as ie   # noqa: E402  (read-only use of library code)
+    from eco_library import interface_export as ie   # read-only use of library code
     header, arrays = ie.read_export(path)
     return ie.audit_export(header, arrays, entry)
 

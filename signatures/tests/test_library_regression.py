@@ -3,12 +3,13 @@
 Library: recomputed from the library's raw records on every run (window floors against the library's own refinement
 budget, the QH reflectivity and hierarchy, the QH loop recurrence).
 
-StoredResults: the stored outputs (results/signatures.json, signature-atlas/atlas.json) read back and checked against
-the rules that produced them: a class label against its own tables, a claim status against its own clauses, a
-mode-comparison row against its extraction, a BH-ringing comparison against its numbers, a pulse-search state against
-its maxima; and two entries recomputed from the raw records against the stored values (determinism and staleness).
-No test pins a class label or a claim status: those are outcomes, checked only against their own evidence.  None of
-these is an independent physics benchmark.
+StoredResults: the stored stage-3 result (results/signatures.json) read back and checked against the rules that
+produced it: a class label against its own tables, a mode-comparison row against its extraction, a BH-ringing
+comparison against its numbers, a pulse-search state against its maxima; and two entries recomputed from the raw
+records against the stored values (determinism and staleness; skipped when the raw control runs the stored result
+records for them are absent, as in a fresh clone, where signatures/runs is not tracked).  The stored atlas's claims
+are checked against their own clauses in signature-atlas/tests/test_atlas_stored.py.  No test pins a class label:
+those are outcomes, checked only against their own evidence.  None of these is an independent physics benchmark.
 """
 import json
 import math
@@ -16,11 +17,10 @@ import unittest
 
 import numpy as np
 
-from eco_signatures import adapter, atlas, classify, delays, evidence, paths, qh, signatures
+from eco_signatures import adapter, classify, delays, evidence, paths, qh, signatures
 from eco_signatures.evidence import COMPLETE, REFINEMENT_ONLY
 
 SIG = paths.RESULTS / "signatures.json"
-ATLAS = paths.ATLAS / "atlas.json"
 
 
 class Library(unittest.TestCase):
@@ -62,11 +62,22 @@ class Library(unittest.TestCase):
         self.assertLess(abs(lc["ratio_measured"] / lc["ratio_predicted"] - 1), 0.02)
 
 
+def _absent_control_inputs(sig, eids) -> list:
+    """The raw control-run files (the block's plan.json and every archive) that the stored result records for these
+    entries (controls_provenance) and that do not exist."""
+    out = []
+    for eid in eids:
+        cp = sig["entries"][eid].get("controls_provenance") or {}
+        if cp.get("root"):
+            out += [f"{cp['root']}/{rel}" for rel in ("plan.json", *(cp.get("archive_files") or {}).values())
+                    if not (paths.REPO_ROOT / cp["root"] / rel).is_file()]
+    return out
+
+
 class StoredResults(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.sig = json.loads(SIG.read_text(encoding="utf8"))
-        cls.atlas = json.loads(ATLAS.read_text(encoding="utf8"))
         cls.entries = list(cls.sig["entries"].values())
 
     def test_class_labels_follow_their_tables(self):
@@ -100,25 +111,6 @@ class StoredResults(unittest.TestCase):
                 self.assertTrue(reason.startswith("CONFLICTING"), (eid, reason))
             if label == "CLEAN_ECHO_TRAIN":
                 self.assertEqual(status["CLEAN_ECHO_TRAIN"], classify.PASS, eid)
-
-    def test_claim_status_follows_its_clauses(self):
-        """Every claim's status, evidence basis and not-passed list are those of its own clauses."""
-        for c in self.atlas["claims"]:
-            if c.get("kind") in ("LIMITATION", "UNTESTED"):
-                continue
-            self.assertEqual(c["status"], atlas.verdict(c["clauses"], c["kind"]), c["id"])
-            self.assertEqual(c["evidence_basis"], atlas.basis_of(c["clauses"]) if c["clauses"] else "-", c["id"])
-            self.assertEqual(c["failed_or_untested"], atlas.not_passed(c["clauses"]), c["id"])
-
-    def test_claim_inputs_are_accepted_entries(self):
-        acc = {k for k, s in self.sig["entries"].items() if s["usable_for_claims"]}
-        for c in self.atlas["claims"]:
-            if c["status"] in ("LIMITATION",):
-                continue
-            for i in c["inputs"]:
-                if "entry_id" in i:
-                    self.assertIn(i["entry_id"], acc, c["id"])
-        self.assertEqual(self.atlas["inputs"]["catalogue_sha256"], self.sig["library"]["catalogue_sha256"])
 
     def test_mode_rows_follow_their_extraction(self):
         """NOT_SEEN (a completed search that found nothing, with its injection calibration) only after an extraction
@@ -269,7 +261,12 @@ class StoredResults(unittest.TestCase):
             self.assertEqual([len(x) for x in pu.get("rejected_maxima") or []], rej, eid)
 
     def test_recomputation_is_deterministic(self):
-        lib = adapter.load_library(run_library_audit=False, only=["gs-compactness-0.47-E0", "qh-EplM-1e+10-E0"])
+        eids = ["gs-compactness-0.47-E0", "qh-EplM-1e+10-E0"]
+        absent = _absent_control_inputs(self.sig, eids)
+        if absent:     # an input that is present but changed is not skipped: the comparison below then fails (stale)
+            self.skipTest(f"raw control runs recorded by the stored result are absent (signatures/runs, not tracked): "
+                          f"{len(absent)} file(s), e.g. {absent[0]}")
+        lib = adapter.load_library(run_library_audit=False, only=eids)
         for eid, e in lib.entries.items():
             fresh = json.loads(json.dumps(signatures.analyse_entry(e), default=signatures._f))
             old = self.sig["entries"][eid]

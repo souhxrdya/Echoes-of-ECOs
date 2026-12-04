@@ -17,13 +17,10 @@ identity R(E) = R(1e8) exp(8 i w ln(E / 1e8)), i.e. an exact frequency-independe
 from __future__ import annotations
 
 import math
-import sys
 from typing import Optional
 
 import numpy as np
 from scipy.special import loggamma
-
-from . import paths
 
 KAPPA = 0.25          # surface gravity 1/(4M), M = 1
 PLANE_NEAR_HORIZON = -40.0
@@ -46,10 +43,7 @@ def owa_reflectivity(omega, EplM: float, gamma: float = 1.0) -> np.ndarray:
 
 
 def _library():
-    lib = str(paths.LIBRARY_ROOT)
-    if lib not in sys.path:
-        sys.path.insert(0, lib)
-    from eco_library import quantum_horizon, reflection   # noqa: E402 (read-only use)
+    from eco_library import quantum_horizon, reflection   # read-only use
     return quantum_horizon, reflection
 
 

@@ -2,10 +2,10 @@
  "note": "Targeted addition (not version 1): are the stable late components that are missing from the library's",
  "solver": "eco_library.modes (read-only)",
  "computed_from": {
-  "signatures_sha256": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17",
+  "signatures_sha256": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4",
   "rules_version": "signature-rules/5",
   "version": "0.5.0",
-  "code_sha256": "3dec5af5bfa864b27bbc13584e26cbb09a5a41fb56ddf13e71db65a37d1e0a37",
+  "code_sha256": "a21e1a3e349691477d03df0d33a9844352293556d18fc9e644b97b3de3b2b88d",
   "modes_sha256": "3d4e9ef07ab58881ae13614fe88586d0e02cdda369f390220c9024d9d61a2a34",
   "modes_sha256_hash": "sha256 of the LF-normalized source (CRLF replaced by LF before hashing; line-ending independent, paths.source_sha256): on a CRLF checkout the file's raw-bytes sha256 differs"
  },

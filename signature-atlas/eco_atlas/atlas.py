@@ -62,14 +62,18 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import RULES_VERSION, __version__, paths, rules
-from .classify import LOOP_ROW, SUPPORTING, _bh_likeness, _Packets
-from .evidence import ESTIMATE, LEVEL_DEPENDENT, LEVELS, combine, decide, decision_sigma, ladder_levels, refinement_mode
-from .measures import ONSET_T_MIN
-from .paths import ATLAS, RESULTS, assert_writable
-from .ringing import BH_QNM
-from .ringing import component_sigma as _component_sigma
-from .ringing import component_terms as _component_terms
+from eco_signatures import RULES_VERSION, __version__, paths, rules
+from eco_signatures.classify import LOOP_ROW, SUPPORTING, _bh_likeness, _Packets
+from eco_signatures.evidence import (ESTIMATE, LEVEL_DEPENDENT, LEVELS, combine, decide, decision_sigma, ladder_levels,
+                                     refinement_mode)
+from eco_signatures.measures import ONSET_T_MIN
+from eco_signatures.paths import RESULTS
+from eco_signatures.ringing import BH_QNM
+from eco_signatures.ringing import component_sigma as _component_sigma
+from eco_signatures.ringing import component_terms as _component_terms
+
+from . import paths as atlas_paths
+from .paths import ATLAS, assert_writable
 
 SCOPE = ("E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, "
          "G = c = M = 1; four discrete parameter points per family, no statement between them")
@@ -117,11 +121,12 @@ def _rng(vals, nd=3) -> str:
 
 
 def _rel(p) -> str:
-    """Repository-relative posix path of p.  A file under a redirected output folder (ECO_SIGNATURES_OUTPUT, as in
-    ``verify``) is named at its default location, so a regenerated atlas records the same paths as the stored one
-    (its hashes say which bytes were read); a path outside the repository stays absolute."""
+    """Repository-relative posix path of p.  A file under a redirected output folder (ECO_SIGNATURES_OUTPUT for the
+    stage-3 results, ECO_ATLAS_OUTPUT for the atlas, as in the two ``verify`` commands) is named at its default
+    location, so a regenerated atlas records the same paths as the stored one (its hashes say which bytes were read); a
+    path outside the repository stays absolute."""
     p = Path(p).resolve()
-    for out, default in ((paths.RESULTS, paths.STAGE_ROOT / "results"), (paths.ATLAS, paths.REPO_ROOT / "signature-atlas")):
+    for out, default in ((paths.RESULTS, paths.STAGE_ROOT / "results"), (atlas_paths.ATLAS, atlas_paths.ATLAS_ROOT)):
         try:
             p = Path(default).resolve() / p.relative_to(Path(out).resolve())
             break
@@ -1997,7 +2002,7 @@ def _pm(x: dict, key: str, nd: int) -> str:
 
 def _exp_text(tag: str, row: dict) -> str:
     """The experiment of a control row in words, from its validated experiment dict."""
-    from .controls import EXPERIMENT_CHANGES
+    from eco_signatures.controls import EXPERIMENT_CHANGES
     exp = row.get("experiment") or {}
     names = {"sigma": "source width sigma", "observer_global_rstar": "observer r*", "source_global_rstar": "source r*"}
     parts = [f"{names.get(k, k)} = {_g(exp.get(k))} M" for k in EXPERIMENT_CHANGES.get(tag, {})]
@@ -2043,7 +2048,7 @@ def targeted_claims(sig: dict, targeted: dict = None, stale: dict = None, hashes
     if ctl is None:
         untested("CTL-1", title, "controls", "no width or observer variant waveforms (results/controls.json not found)")
     else:
-        from .controls import B0, BENIGN_WARNING, EXPERIMENTS
+        from eco_signatures.controls import B0, BENIGN_WARNING, EXPERIMENTS
         rows = ctl.get("rows") or {}
         want = {f"{m}@{t}" for m in B0 for t in EXPERIMENTS}
         cl = [C("rows = B0 points x {" + ", ".join(EXPERIMENTS) + "}", PASS if set(rows) == want else UNT,
@@ -2286,7 +2291,7 @@ def targeted_claims(sig: dict, targeted: dict = None, stale: dict = None, hashes
     if unl is None:
         untested("UNL-1", title, "unlisted", "results/unlisted_poles.json not found")
     else:
-        from .rootcheck import MODES_PY
+        from eco_signatures.rootcheck import MODES_PY
         current = sorted((e, tuple(c["omega"])) for e, s in sig["entries"].items() if s["model"] in ("GS", "WH")
                          for c in (s.get("ringing") or {}).get("stable_components", []) if c.get("unlisted"))
         rows = unl.get("rows") or []
@@ -2509,7 +2514,7 @@ def _control_run_records(ctl: dict) -> list:
     term (controls_provenance: its plan and every archive it read; re-audit I5-1).  An archive recorded without its file
     name, a run without archives, or a run without its controls provenance gives an entry that cannot exist, hence a
     stale input."""
-    from .controls import EXPERIMENTS
+    from eco_signatures.controls import EXPERIMENTS
     out = []
     for key, r in sorted((ctl.get("runs") or {}).items()):
         tag = key.split("@")[-1]
@@ -2595,7 +2600,7 @@ def _construction_code_problems(t: dict) -> list:
     if not rec:
         return ["no construction code recorded"]
     try:
-        from . import qhlong
+        from eco_signatures import qhlong
         files = {**qhlong.SCRIPTS, **qhlong.LIBRARY_FILES}
         out = []
         for k in sorted(set(rec) | set(files)):
@@ -2644,7 +2649,7 @@ def staleness_report(sig: dict, sig_sha: str, targeted: dict) -> dict:
                 if v is not None and v != cur:
                     P.append(f"{fname} {where} {k} {v!r} is not the current {cur!r}: re-run it")
         if name in ("controls", "unlisted"):
-            from . import rootcheck
+            from eco_signatures import rootcheck
             if cf.get("signatures_sha256") != sig_sha:
                 P.append(f"{fname} was computed from a different signatures.json: re-run it")
             if cf.get("mismatch_with_signatures_json"):

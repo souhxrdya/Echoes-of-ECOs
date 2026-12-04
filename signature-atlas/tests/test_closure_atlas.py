@@ -16,8 +16,10 @@ import re
 
 import pytest
 
-from eco_signatures import RULES_VERSION, __version__, atlas, paths, qhlong, rootcheck, rules
-from eco_signatures.atlas import COMPLETE, FAIL, PASS, REFINEMENT_ONLY, UNQUANTIFIED, UNT, C
+from eco_atlas import atlas
+from eco_atlas import paths as atlas_paths
+from eco_atlas.atlas import COMPLETE, FAIL, PASS, REFINEMENT_ONLY, UNQUANTIFIED, UNT, C
+from eco_signatures import RULES_VERSION, __version__, paths, qhlong, rootcheck, rules
 from eco_signatures.classify import LOOP_ROW, SUPPORTING
 from eco_signatures.controls import B0, EXPERIMENTS
 
@@ -1472,9 +1474,9 @@ def world(tmp_path, monkeypatch, cat, repo):
         f.parent.mkdir(exist_ok=True)
         f.write_bytes(f"# {k}\nx = 1\n".encode())
         code[k] = f
-    for name, value in (("RESULTS", res), ("ATLAS", atl)):
-        monkeypatch.setattr(paths, name, value)
-        monkeypatch.setattr(atlas, name, value)
+    for mod, name, value in ((paths, "RESULTS", res), (atlas, "RESULTS", res), (atlas_paths, "ATLAS", atl),
+                             (atlas, "ATLAS", atl), (atlas_paths, "ATLAS_ROOT", atl)):
+        monkeypatch.setattr(mod, name, value)
     monkeypatch.setattr(paths, "EXTRA_RUNS", runs)
     monkeypatch.setattr(paths, "STAGE_ROOT", repo / "signatures")
     monkeypatch.setattr(paths, "code_sha256", lambda *a, **k: "CODE")
@@ -1715,9 +1717,9 @@ def test_build_in_a_redirected_output_folder_records_the_same_atlas(world, tmp_p
     (out / "results").mkdir(parents=True)
     for f in world.res.iterdir():
         (out / "results" / f.name).write_bytes(f.read_bytes())
-    for name, value in (("RESULTS", out / "results"), ("ATLAS", out / "signature-atlas")):
-        monkeypatch.setattr(paths, name, value)
-        monkeypatch.setattr(atlas, name, value)
+    for mod, name, value in ((paths, "RESULTS", out / "results"), (atlas, "RESULTS", out / "results"),
+                             (atlas_paths, "ATLAS", out / "signature-atlas"), (atlas, "ATLAS", out / "signature-atlas")):
+        monkeypatch.setattr(mod, name, value)
     regen = atlas.build()
     assert regen["inputs"]["signatures_json"] == "signatures/results/signatures.json"
     assert (out / "signature-atlas" / "atlas.json").is_file() and not (world.atl / "atlas.json").exists()

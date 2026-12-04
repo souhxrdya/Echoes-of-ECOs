@@ -51,7 +51,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sys
 from pathlib import Path
 
 from . import paths
@@ -64,10 +63,7 @@ PARTS = ("re", "im")
 
 
 def _modes():
-    lib = str(paths.LIBRARY_ROOT)
-    if lib not in sys.path:
-        sys.path.insert(0, lib)
-    from eco_library import modes   # noqa: E402 (read-only use of the library's mode solver)
+    from eco_library import modes   # read-only use of the library's mode solver
     return modes
 
 

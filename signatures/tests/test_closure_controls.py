@@ -24,6 +24,7 @@ import numpy as np
 import eco_signatures
 from eco_signatures import RULES_VERSION, __version__, adapter, controls, evidence, numerics, paths, rootcheck, signatures
 from eco_signatures import __main__ as cli
+from eco_signatures import compare
 
 W = complex(0.40, -0.05)
 LEVELS = ("coarse", "medium", "fine")
@@ -960,20 +961,24 @@ class Obsolete(unittest.TestCase):
 
 
 class Verify(unittest.TestCase):
-    def test_compared_files_are_the_current_outputs(self):
-        """re-audit F4: verify covers the figures too (figures_status.json and every PNG drawn by figures.FIGURES)."""
-        from eco_signatures import figures
-        figs = {("signature-atlas", f"figures/{n}") for n, _ in figures.FIGURES}
-        self.assertEqual(set(cli.COMPARED), {("results", "signatures.json"), ("results", "unlisted_poles.json"),
-                                             ("results", "controls.json"), ("results", "qh_long_packets.json"),
-                                             ("signature-atlas", "atlas.json"), ("signature-atlas", "atlas_entries.csv"),
-                                             ("signature-atlas", "CLAIMS.md"),
-                                             ("signature-atlas", "figures/figures_status.json")} | figs)
-        self.assertEqual(len(figs), 9)
-        ident = figures.drawn_by()
-        self.assertEqual(set(ident), {"version", "rules_version", "code_sha256", "figures_py_sha256_lf",
-                                      "atlas_py_sha256_lf"})
-        self.assertEqual(ident["figures_py_sha256_lf"], paths.source_sha256(Path(figures.__file__)))
+    """verify of stage 3: the four results regenerated and compared (eco_signatures.compare, shared with the atlas's
+    verify in signature-atlas/tests/test_atlas_cli.py, which covers the atlas outputs and the figures)."""
+
+    def test_compared_files_are_the_stage3_results(self):
+        self.assertEqual(cli.COMPARED, ("signatures.json", "unlisted_poles.json", "controls.json", "qh_long_packets.json"))
+        self.assertEqual(sorted(p.name for p in paths.RESULTS.glob("*.json")), sorted(cli.COMPARED))
+        files = cli.compared_files(Path("stored"), Path("regen"))
+        self.assertEqual([f[0] for f in files], [f"results/{n}" for n in cli.COMPARED])
+        self.assertEqual([(f[1].name, f[2].name) for f in files], [(n, n) for n in cli.COMPARED])
+
+    def test_atlas_commands_belong_to_stage_4(self):
+        for cmd in ("atlas", "figures"):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(cli.main([cmd]), 2)
+            self.assertIn(f"python -m eco_atlas {cmd}", buf.getvalue())
+        self.assertNotIn("atlas", cli.COMMANDS)
+        self.assertNotIn("figures", cli.COMMANDS)
 
     def test_png_compared_by_bytes_then_pixels(self):
         import matplotlib
@@ -988,73 +993,72 @@ class Verify(unittest.TestCase):
         img[1, 2] = 1.0
         plt.imsave(tmp / "d.png", img)
         out = []
-        self.assertEqual(cli._diff_png(tmp / "a.png", tmp / "b.png", "f.png", out), "identical")
+        self.assertEqual(compare._diff_png(tmp / "a.png", tmp / "b.png", "f.png", out), "identical")
         self.assertNotEqual((tmp / "a.png").read_bytes(), (tmp / "c.png").read_bytes())
-        self.assertEqual(cli._diff_png(tmp / "a.png", tmp / "c.png", "f.png", out), "identical pixels (bytes differ)")
+        self.assertEqual(compare._diff_png(tmp / "a.png", tmp / "c.png", "f.png", out),
+                         "identical pixels (bytes differ)")
         self.assertEqual(out, [])
-        cli._diff_png(tmp / "a.png", tmp / "d.png", "f.png", out)
+        compare._diff_png(tmp / "a.png", tmp / "d.png", "f.png", out)
         self.assertEqual(out, [("f.png", "1 pixels differ", None)])
 
     def test_hash_pairs_and_values(self):
         a, b, c = "a" * 64, "b" * 64, "c" * 64
         out = []
-        cli._diff({"h": a, "x": 1.0, "s": "UNCHANGED"}, {"h": b, "x": 1.0 + 1e-12, "s": "UNCHANGED"}, "f", out, {(a, b)})
+        compare._diff({"h": a, "x": 1.0, "s": "UNCHANGED"}, {"h": b, "x": 1.0 + 1e-12, "s": "UNCHANGED"}, "f", out,
+                      {(a, b)})
         self.assertEqual(out, [])
-        cli._diff({"h": a}, {"h": b}, "f", out)                       # no pair: a real difference
-        cli._diff({"h": a[:16]}, {"h": c[:16]}, "f", out, {(a, b)})   # abbreviated, wrong partner
-        cli._diff({"s": "UNCHANGED"}, {"s": "CHANGED"}, "f", out, {(a, b)})
-        cli._diff({"v": True}, {"v": 1}, "f", out)
-        cli._diff({"x": 1.0}, {"x": 1.001}, "f", out)
+        compare._diff({"h": a}, {"h": b}, "f", out)                       # no pair: a real difference
+        compare._diff({"h": a[:16]}, {"h": c[:16]}, "f", out, {(a, b)})   # abbreviated, wrong partner
+        compare._diff({"s": "UNCHANGED"}, {"s": "CHANGED"}, "f", out, {(a, b)})
+        compare._diff({"v": True}, {"v": 1}, "f", out)
+        compare._diff({"x": 1.0}, {"x": 1.001}, "f", out)
         self.assertEqual(len(out), 5)
         out = []
-        cli._diff({"h": a[:16]}, {"h": b[:16]}, "f", out, {(a, b)})
+        compare._diff({"h": a[:16]}, {"h": b[:16]}, "f", out, {(a, b)})
         self.assertEqual(out, [])
 
     def test_csv_numeric_tolerance(self):
         out = []
-        cli._diff_csv("k,v\nx,1.0\n", "k,v\nx,1.0000000000001\n", "t.csv", out)
+        compare._diff_csv("k,v\nx,1.0\n", "k,v\nx,1.0000000000001\n", "t.csv", out)
         self.assertEqual(out, [])
-        cli._diff_csv("k,v\nx,1.0\n", "k,v\nx,1.001\n", "t.csv", out)
-        cli._diff_csv("k,v\nx,1.0\n", "k,v\ny,1.0\n", "t.csv", out)
-        cli._diff_csv("k,v\nx,1.0\n", "k,v\nx,1.0\nz,2\n", "t.csv", out)
+        compare._diff_csv("k,v\nx,1.0\n", "k,v\nx,1.001\n", "t.csv", out)
+        compare._diff_csv("k,v\nx,1.0\n", "k,v\ny,1.0\n", "t.csv", out)
+        compare._diff_csv("k,v\nx,1.0\n", "k,v\nx,1.0\nz,2\n", "t.csv", out)
         self.assertEqual(len(out), 3)
 
-    def test_regenerated_chain_compares_equal(self):
+    def test_regenerated_results_compare_equal(self):
+        """Regenerated results differ from the stored ones in their timestamps and so in the sha256 of
+        signatures.json that the targeted results record: both are matched; any other value is a difference."""
         tmp = Path(tempfile.mkdtemp(prefix="closure-controls-verify-"))
         self.addCleanup(shutil.rmtree, tmp, True)
         sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 
         def tree(root, stamp, value=1.0):
             (root / "results").mkdir(parents=True)
-            (root / "signature-atlas").mkdir(parents=True)
             s = root / "results" / "signatures.json"
             s.write_text(json.dumps({"generated_utc": stamp, "v": 1.0}), encoding="utf8")
             for name in ("controls.json", "unlisted_poles.json"):
                 (root / "results" / name).write_text(json.dumps({"computed_from": {"signatures_sha256": sha(s)},
                                                                  "v": value}), encoding="utf8")
             (root / "results" / "qh_long_packets.json").write_text(json.dumps({"a": 1}), encoding="utf8")
-            targeted = {n: sha(root / "results" / n) for n in ("controls.json", "unlisted_poles.json")}
-            (root / "signature-atlas" / "atlas.json").write_text(json.dumps(
-                {"generated_utc": stamp, "inputs": {"signatures_sha256": sha(s), "targeted": targeted}}), encoding="utf8")
-            (root / "signature-atlas" / "atlas_entries.csv").write_text("k,v\nx,1.0\n", encoding="utf8")
-            (root / "signature-atlas" / "CLAIMS.md").write_text(
-                f"# Claim table (generated {stamp})\ninputs {sha(s)[:16]}\n", encoding="utf8")
-            (root / "signature-atlas" / "figures").mkdir()
-            (root / "signature-atlas" / "figures" / "figures_status.json").write_text(json.dumps(
-                {"signatures_sha256": sha(s), "figures": {"fig1_residuals.png": {"status": "DRAWN"}}}), encoding="utf8")
-            for n in cli.FIGURE_FILES:
-                (root / "signature-atlas" / "figures" / n).write_bytes(b"\x89PNG same bytes " + n.encode())
 
         tree(tmp / "stored", "2026-01-01T00:00:00Z")
         tree(tmp / "regen", "2026-12-03T00:00:00Z")
-        stored = {"results": tmp / "stored" / "results", "signature-atlas": tmp / "stored" / "signature-atlas"}
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(cli.compare_outputs(stored, tmp / "regen"), 0)
+            self.assertEqual(compare.compare_outputs(cli.compared_files(tmp / "stored" / "results",
+                                                                        tmp / "regen" / "results")), 0)
         tree(tmp / "regen2", "2026-12-03T00:00:00Z", value=2.0)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            self.assertEqual(cli.compare_outputs(stored, tmp / "regen2"), 2)   # controls and unlisted values differ
+            self.assertEqual(compare.compare_outputs(cli.compared_files(tmp / "stored" / "results",
+                                                                        tmp / "regen2" / "results")), 2)
         self.assertIn("DIFFERENT results/controls.json", buf.getvalue())
+        (tmp / "regen2" / "results" / "qh_long_packets.json").unlink()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(compare.compare_outputs(cli.compared_files(tmp / "stored" / "results",
+                                                                        tmp / "regen2" / "results")), 3)
+        self.assertIn("DIFFERENT results/qh_long_packets.json: regenerated file missing", buf.getvalue())
 
 
 if __name__ == "__main__":

@@ -67,10 +67,12 @@ from matplotlib.gridspec import GridSpec  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.transforms import blended_transform_factory  # noqa: E402
 
-from . import cavity, delays, measures, qh, rules, spectral  # noqa: E402
-from .paths import ATLAS, RESULTS, assert_writable  # noqa: E402
-from .pulses import crest_envelope  # noqa: E402
-from .ringing import BH_QNM  # noqa: E402
+from eco_signatures import cavity, delays, measures, qh, rules, spectral  # noqa: E402
+from eco_signatures.paths import RESULTS  # noqa: E402
+from eco_signatures.pulses import crest_envelope  # noqa: E402
+from eco_signatures.ringing import BH_QNM  # noqa: E402
+
+from .paths import ATLAS, assert_writable  # noqa: E402
 
 COL = {"GS": "#2a78d6", "WH": "#eb6834", "BS": "#1baf7a", "QH": "#eda100", "BH": "#52514e"}
 MRK = {"GS": "o", "WH": "s", "BS": "^", "QH": "D"}
@@ -901,8 +903,8 @@ def fig_qh(lib, sig):
     q = lib.by_model("QH")
     if not q:
         return _placeholder(name, "fig5 QH", NOT_DRAWN_MISSING, ["no QH entry in the library"])
-    from . import qhlong
-    from .signatures import QH_ENV_OMEGA
+    from eco_signatures import qhlong
+    from eco_signatures.signatures import QH_ENV_OMEGA
     ents = sig.get("entries") or {}
     ref = (next((e for e in q if e.params.get("EplM") == QH_REFERENCE_EPLM), None)
            or next((e for e in q if e.usable_for_claims), q[0]))
@@ -1944,7 +1946,7 @@ def fig_qh_long(lib, sig):
     lng, inputs, ph = _guarded(sig, "qh_long", "qh_long_packets.json", name, title)
     if ph is not None:
         return ph
-    from . import qhlong
+    from eco_signatures import qhlong
     rec = lng.get("record") or {}
     st, prm, ends = rec.get("settings") or {}, rec.get("params") or {}, rec.get("endpoints") or {}
     aref, EplM = _num(lng.get("A_ref")), _num(prm.get("EplM"))
@@ -2160,7 +2162,7 @@ def drawn_by() -> dict:
     (paths.code_sha256) and the sha256 of the LF-normalized sources of figures.py and atlas.py (whose clause logic
     the figures read; line-ending independent, paths.source_sha256), which the analysis code hash leaves out."""
     from pathlib import Path as _P
-    from . import RULES_VERSION, __version__, paths
+    from eco_signatures import RULES_VERSION, __version__, paths
     here = _P(__file__).resolve().parent
     return {"version": __version__, "rules_version": RULES_VERSION, "code_sha256": paths.code_sha256(),
             "figures_py_sha256_lf": paths.source_sha256(here / "figures.py"),

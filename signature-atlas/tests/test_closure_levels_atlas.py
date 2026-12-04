@@ -21,8 +21,9 @@ from matplotlib.lines import Line2D
 
 import test_closure_atlas as ta
 import test_closure_figures as tf
-from eco_signatures import atlas, controls, evidence, figures, qhlong, ringing, rules, signatures
-from eco_signatures.atlas import COMPLETE, FAIL, PASS, REFINEMENT_ONLY, UNQUANTIFIED, UNT
+from eco_atlas import atlas, figures
+from eco_atlas.atlas import COMPLETE, FAIL, PASS, REFINEMENT_ONLY, UNQUANTIFIED, UNT
+from eco_signatures import controls, evidence, qhlong, ringing, rules, signatures
 from test_closure_atlas import cat, repo  # noqa: F401 (fixtures)
 from test_closure_figures import cheap_qh, fresh, out  # noqa: F401 (fixtures)
 

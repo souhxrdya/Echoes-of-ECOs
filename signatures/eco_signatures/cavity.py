@@ -97,12 +97,7 @@ def compare(lp: dict, omega: complex) -> Optional[dict]:
 
 # ------------------------------------------------------------------ direct evaluation with the library's functions
 def _library():
-    import sys
-    from . import paths
-    lib = str(paths.LIBRARY_ROOT)
-    if lib not in sys.path:
-        sys.path.insert(0, lib)
-    from eco_library import reflection   # noqa: E402 (read-only use of the library's reflection functions)
+    from eco_library import reflection   # read-only use of the library's reflection functions
     return reflection
 
 

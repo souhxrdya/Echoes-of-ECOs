@@ -26,7 +26,6 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -62,10 +61,7 @@ def interp_error(t_native: np.ndarray, y_native: np.ndarray, t: np.ndarray) -> n
 
 
 def _lib():
-    lib = str(paths.LIBRARY_ROOT)
-    if lib not in sys.path:
-        sys.path.insert(0, lib)
-    from eco_library import offfiducial as off   # noqa: E402 (read-only use of the library's job loader)
+    from eco_library import offfiducial as off   # read-only use of the library's job loader
     return off
 
 

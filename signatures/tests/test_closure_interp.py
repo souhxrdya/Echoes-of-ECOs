@@ -15,7 +15,7 @@ import numpy as np
 
 import test_closure_controls as tc
 import test_closure_levels_signals as tls
-from eco_signatures import atlas, classify, controls, evidence, numerics, ringing, rootcheck, rules, signatures
+from eco_signatures import classify, controls, evidence, numerics, ringing, rootcheck, rules, signatures
 
 K = rules.K_SIG
 NS = types.SimpleNamespace
@@ -125,19 +125,6 @@ class ComponentTerms(unittest.TestCase):
         self.assertIn("LOST_IN_INTERPOLATION", ringing._missing(_c(its="LOST_IN_INTERPOLATION")))
         self.assertIn("sigma_interp_re", ringing._missing(_c(itp=None)))
         self.assertEqual(ringing._missing(_c()), [])
-
-    def test_the_atlas_reads_the_same_terms(self):
-        u, basis = atlas._comp_terms(_c(), "re")
-        self.assertEqual(basis, "COMPLETE")
-        self.assertAlmostEqual(u, 7e-9, delta=1e-24)
-        u, basis = atlas._comp_terms(_c(its="NOT_ASSESSED"), "re")
-        self.assertEqual(basis, "REFINEMENT_ONLY")
-        self.assertAlmostEqual(u, 3e-9, delta=1e-24)
-        for c in (_c(its="LOST_IN_INTERPOLATION"), _c(itp=None), _c(cs="LOST_IN_CONTROL")):
-            self.assertEqual(atlas._comp_terms(c, "re"), (None, "UNQUANTIFIED"))
-        self.assertEqual(atlas.comp_basis(_c()), "COMPLETE")
-        self.assertEqual(atlas.comp_basis(_c(its="NOT_ASSESSED")), "REFINEMENT_ONLY")
-        self.assertEqual(atlas.comp_basis(_c(its="LOST_IN_INTERPOLATION")), "UNQUANTIFIED")
 
     def test_the_lifetime_qualifier_needs_the_term(self):
         import test_closure_levels_classes as tlc
@@ -325,15 +312,6 @@ class PacketAmplitudeInterp(unittest.TestCase):
         if itp is not None:
             out["interpolation"] = itp
         return out
-
-    def test_atlas_amplitude_sigma(self):
-        u, basis = atlas._amp_sigma({"pulses": self.pu({"state": "ASSESSED", "rel_da": [0.01]})}, 0)
-        self.assertEqual(basis, "COMPLETE")
-        self.assertAlmostEqual(u, 1e-9 + 1e-9 + 1e-6 * 1e-3 + 0.01 * 1e-3, delta=1e-18)
-        for itp in (None, {"state": "NOT_ASSESSED"}):
-            self.assertEqual(atlas._amp_sigma({"pulses": self.pu(itp)}, 0)[1], "REFINEMENT_ONLY")
-        self.assertEqual(atlas._amp_sigma({"pulses": self.pu({"state": "ASSESSED", "rel_da": [None]})}, 0),
-                         (None, "UNQUANTIFIED"))
 
     def test_weak_amplitude_decision_needs_the_term(self):
         def packet_state(itp):

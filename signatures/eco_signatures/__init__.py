@@ -1,8 +1,10 @@
-"""Signature analysis of the ECO response library (stage 3) and the signature atlas (stage 4).
+"""Signature analysis of the ECO response library (stage 3).
 
 The package reads the version-1 response library read-only through :mod:`eco_signatures.adapter`,
-measures signatures with explicit numerical evidence, and assembles the atlas.  It never writes into
-``baseline/`` or ``response-library/`` (see :mod:`eco_signatures.paths`).
+measures signatures with explicit numerical evidence, classifies each late response and writes the
+per-entry and targeted results in ``signatures/results``.  The signature atlas (stage 4, package
+``eco_atlas`` in ``signature-atlas/``) is built from those results.  This package never writes into
+``baseline/``, ``response-library/`` or ``signature-atlas/`` (see :mod:`eco_signatures.paths`).
 """
 
 __version__ = "0.5.0"

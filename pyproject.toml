@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echoes-of-ecos"
+version = "0.5.0"
+description = "Late-time gravitational-wave signatures of exotic compact objects: response library, signature analysis and signature atlas"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+# The published results and figures were produced with exactly these versions (verify compares figures by bytes,
+# else by pixels).  The response library pins the same NumPy, SciPy and h5py (response-library/requirements.txt) but
+# Matplotlib 3.9.2 for its own notebook; the stage-4 figures were drawn with 3.10.3.
+dependencies = [
+    "numpy==1.26.4",
+    "scipy==1.15.3",
+    "h5py==3.13.0",
+    "matplotlib==3.10.3",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+# Three import packages from their stage folders.  Install in editable mode only (python -m pip install -e .): the
+# packages locate the repository's data (library exports, results, raw runs) relative to their own source files.
+[tool.setuptools]
+packages = ["eco_library", "eco_signatures", "eco_atlas"]
+
+[tool.setuptools.package-dir]
+eco_library = "response-library/eco_library"         # stage 2, frozen: imported read-only, never modified
+eco_signatures = "signatures/eco_signatures"         # stage 3: signature analysis
+eco_atlas = "signature-atlas/eco_atlas"              # stage 4: signature atlas
+
+[tool.pytest.ini_options]
+testpaths = ["signatures/tests", "signature-atlas/tests"]
+addopts = "-p no:cacheprovider"

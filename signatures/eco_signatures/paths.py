@@ -1,8 +1,11 @@
-"""Repository layout and the write guard.
+"""Repository layout and the write guard of the signature analysis (stage 3).
 
-The analysis reads ``response-library/`` and never writes into it or into ``baseline/``.  Every output
-goes through :func:`assert_writable`, which accepts only paths under ``signatures/results``,
-``signature-atlas`` or an explicitly allowed extra root (tests use a temporary directory).
+The analysis reads ``response-library/`` and never writes into it, into ``baseline/`` or into ``signature-atlas/``
+(stage 4, built from these results by ``eco_atlas``).  Every output goes through :func:`assert_writable`, which
+accepts only paths under ``signatures/results``, the targeted runs in ``signatures/runs`` or an explicitly allowed
+extra root (tests use a temporary directory).  The paths are those of the repository checkout this package is
+imported from (an editable install, ``python -m pip install -e .`` at the repository root); :func:`checkout_problems`
+says when the frozen library would be imported from elsewhere.
 """
 from __future__ import annotations
 
@@ -18,14 +21,14 @@ CATALOGUE = LIBRARY_RESULTS / "catalogue.json"
 ENTRIES_INDEX = LIBRARY_RESULTS / "entries-index.json"
 ENTRIES_DIR = LIBRARY_RESULTS / "entries"
 BASELINE = REPO_ROOT / "baseline"
-# ECO_SIGNATURES_OUTPUT=<folder> redirects every output to <folder>/results and <folder>/signature-atlas
-# (``python -m eco_signatures verify`` regenerates into a temporary folder this way); inputs never move.
+ATLAS_STAGE = REPO_ROOT / "signature-atlas"         # stage 4 (eco_atlas): read-only for this stage
+# ECO_SIGNATURES_OUTPUT=<folder> redirects every output to <folder>/results (``python -m eco_signatures verify``
+# regenerates into a temporary folder this way); inputs never move.
 _OUTPUT = os.environ.get("ECO_SIGNATURES_OUTPUT")
 RESULTS = Path(_OUTPUT).resolve() / "results" if _OUTPUT else STAGE_ROOT / "results"
-ATLAS = Path(_OUTPUT).resolve() / "signature-atlas" if _OUTPUT else REPO_ROOT / "signature-atlas"
 EXTRA_RUNS = STAGE_ROOT / "runs"                    # targeted additional simulations (not version 1)
 
-PROTECTED = (BASELINE, LIBRARY_ROOT)
+PROTECTED = (BASELINE, LIBRARY_ROOT, ATLAS_STAGE)
 
 
 class ForbiddenWrite(PermissionError):
@@ -38,7 +41,7 @@ def assert_writable(path, extra_roots=()) -> Path:
     for protected in PROTECTED:
         if p == protected.resolve() or protected.resolve() in p.parents:
             raise ForbiddenWrite(f"refusing to write under {protected}: {p}")
-    allowed = [RESULTS, ATLAS, EXTRA_RUNS, *[Path(r) for r in extra_roots]]
+    allowed = [RESULTS, EXTRA_RUNS, *[Path(r) for r in extra_roots]]
     if not any(p == a.resolve() or a.resolve() in p.parents for a in allowed):
         raise ForbiddenWrite(f"refusing to write outside the analysis output folders: {p}")
     return p
@@ -64,12 +67,14 @@ def source_sha256_variants(path) -> set:
     return {hashlib.sha256(x).hexdigest() for x in (raw, lf, lf.replace(b"\n", b"\r\n"))}
 
 
-ANALYSIS_EXCLUDE = ("atlas.py", "figures.py", "__main__.py")
+ANALYSIS_EXCLUDE = ("__main__.py", "compare.py")
 
 
 def code_sha256(exclude=ANALYSIS_EXCLUDE) -> str:
-    """sha256 over the analysis modules' source (names and bytes, sorted); atlas, figures and the CLI excluded.
-    Stored in every computed result so that a result produced by different analysis code is detected."""
+    """sha256 over the analysis modules' source (names and bytes, sorted); the command line (__main__.py) and the
+    output comparison of ``verify`` (compare.py) excluded, as they compute nothing that is stored.  Stored in every
+    computed result so that a result produced by different analysis code is detected (the atlas code of stage 4 is
+    recorded separately by eco_atlas)."""
     import hashlib
     h = hashlib.sha256()
     for p in sorted(PACKAGE_ROOT.glob("*.py")):
@@ -78,3 +83,28 @@ def code_sha256(exclude=ANALYSIS_EXCLUDE) -> str:
         h.update(p.name.encode())
         h.update(p.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
+
+
+def checkout_problems() -> list:
+    """Why this checkout cannot run the analysis as published (empty list: it can): the frozen library's package must
+    be importable and imported from this checkout's ``response-library/eco_library`` (another checkout's library
+    would be read silently otherwise), and the library catalogue must be present."""
+    import importlib.util
+    try:
+        spec = importlib.util.find_spec("eco_library")
+    except (ImportError, ValueError) as e:
+        spec, err = None, e
+    else:
+        err = None
+    want = (LIBRARY_ROOT / "eco_library").resolve()
+    if spec is None or not spec.origin:
+        return [f"the response library's package eco_library is not importable ({err or 'not installed'}): from the "
+                f"repository root run `python -m pip install -e .`"]
+    got = Path(spec.origin).resolve().parent
+    out = []
+    if got != want:
+        out.append(f"eco_library would be imported from {got}, not from this checkout's {want}: reinstall this "
+                   f"checkout with `python -m pip install -e .` from {REPO_ROOT}")
+    if not CATALOGUE.is_file():
+        out.append(f"the library catalogue {CATALOGUE} is missing")
+    return out

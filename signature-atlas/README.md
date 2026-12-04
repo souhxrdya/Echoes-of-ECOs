@@ -19,7 +19,7 @@ from a signal.
 
 ## Reading order
 
-1. This README: question, findings, open questions, figures, scope and reproduction. The optional
+1. This README: question, findings, status of the claims, limitations and open questions, figures. The optional
    [walkthrough.ipynb](walkthrough.ipynb) tours the committed results without running simulations or writing files.
 2. [NARRATIVE.md](NARRATIVE.md): the mechanisms family by family, with the numbers and the comparison with the
    literature.
@@ -28,33 +28,21 @@ from a signal.
    [atlas.json](atlas.json).
 4. The figures (captions below). Each figure's audit notes (for example the full packet table of fig9 and the
    per-row notes of fig8) are recorded in `figures/figures_status.json`.
-5. [HANDOFF.md](HANDOFF.md): §0 the latest correction pass, §3 how the conclusions changed in review, §6 what blocks
-   each undetermined claim and what was tried, §7 reproduction.
+5. How each number is measured, with its uncertainty terms: [`../signatures/README.md`](../signatures/README.md)
+   (stage 3).
+6. Technical record: [docs/HANDOFF.md](docs/HANDOFF.md), the review passes of stages 3 and 4: §0 the latest correction
+   pass, §3 how the conclusions changed in review, §6 what blocks each undetermined claim and what was tried.
 
-## What was computed
+## How the numbers were obtained
 
-* The residual r = ECO − BH at the observer, with a pointwise numerical *floor*: refinement over three resolution
-  levels (no ECO/BH error cancellation credited), the library's 26 systematic control runs re-run and applied as
-  waveforms, and interpolation.
-* Late ringing after 190 M: stable damped components (matrix pencil over start, end, decimation and rank variants, on
-  every level), matched one to one to the library's verified complex-frequency poles. For a component that is not
-  found, the injection threshold A_thr above which the method would have recovered it.
-* Cavity tests of the GS and WH poles with the library's reflection functions: the first-order damping and resonance
-  phase of the loop L = R_b R_i, and the exact loop condition L(ω) = 1 by analytic continuation.
-* Packet searches against the floor, the QH hierarchy delay, and the QH loop's forward prediction of a later packet
-  from the earlier record alone.
-* A class for each late response from evidence tables, and 17 claims decided clause by clause, each clause with its
-  evidence basis (COMPLETE, REFINEMENT_ONLY or UNQUANTIFIED).
-* Targeted additions, not version 1 (recomputed with the library's production code and kept apart from it):
-  source-width (σ = 3, 5 M) and observer (r* = 120 M) controls at four points (CTL-1); root checks of six unlisted late
-  components (UNL-1); QH E_Pl M = 10^8 recorded to 1000 M (QH-3).
-
-Three kinds of number are kept apart throughout. *Assessed uncertainties* are estimates from refinement, systematic
-controls, interpolation and, for fitted quantities, method variants; they are Richardson-type estimates, not rigorous
-bounds. *Descriptive finite-resolution comparisons*: where a refinement ladder is NON_ASYMPTOTIC its level spread is
-reported but never used as an uncertainty, and the quantity is decided on each refinement level. *Thresholds* are
-fixed in `../signatures/eco_signatures/rules.py`; none was changed after seeing a result. No rigorous error bound is
-claimed anywhere.
+The atlas measures nothing itself. Every number is read from the stage-3 measurements in
+[`../signatures/results`](../signatures/results) (methods in [`../signatures/README.md`](../signatures/README.md)), and
+each of the 17 claims is a list of clauses evaluated on those numbers as PASS, FAIL or UNTESTED, each with the evidence
+basis of its own inputs (COMPLETE, REFINEMENT_ONLY or UNQUANTIFIED). Assessed uncertainties (refinement, systematic
+controls, interpolation, method variants) are Richardson-type estimates, not rigorous bounds; where a refinement ladder
+is NON_ASYMPTOTIC its level spread is reported as descriptive and the quantity is decided on each refinement level.
+Thresholds are fixed in `../signatures/eco_signatures/rules.py`; none was changed after seeing a result. No rigorous error
+bound is claimed anywhere.
 
 ## Findings
 
@@ -88,6 +76,52 @@ Strongest first; the status of each claim is in the next table.
    delay, and a first packet after the causal onset. In GS and WH the round trip is comparable with the packet
    duration; in QH at most two packets fit in 520 M.
 
+## Status of the claims
+
+| Status | Claims |
+|---|---|
+| established (accepted entries, complete numerical evidence) | GS-2, WH-2 |
+| internal consistency (two computations of the same frozen equations or prescription agree) | GS-1, WH-1, CAV-1, QH-1; targeted addition UNL-1 (the six unlisted GS/WH components are roots of the library's pole conditions) |
+| not established (a clause fails on a complete basis) | CAV-2 (resonance phase: 9 of 10 poles with Q ≥ 10 pass; WH 2.0005 at Mω = 0.389 has −0.159 rad) |
+| undetermined (a required clause could not be decided) | CAV-3, BHQ-1, BS-1, QH-2; targeted additions CTL-1, QH-3 (five long-record packets supported by the complete assessed uncertainty; packet 2's forward prediction not decided) |
+| negative | NEG-1 (no clean separated echo train in the sampled E0 records) |
+| untested | UNT-2 (modal shifts vs BH overtones: undefined, not zero) |
+| limitation | LIM-1 (inconclusive library entries, display only) |
+
+## Model by model
+
+| Family (accepted points) | Computed class of the late response | What carries the late residual | Feature that differs from the BH |
+|---|---|---|---|
+| GS, M/a = 0.40, 0.44, 0.47, 0.49 | TRAPPED_RESONANCE | one dominant gravastar cavity pole, Mω = 0.450−0.111i → 0.337−0.0035i | late ringing at the gravastar pole, not at the BH mode; frequency falls and decay time grows (9.0 → 285 M) toward M/a = 1/2 |
+| WH, r0/M = 2.0005, 2.005, 2.02, 2.05 | TRAPPED_RESONANCE | several long-lived even/odd throat-cavity poles (beating) | slowest decay times 1.5e5, 7.2e3, 754, 170 M: lines narrower than a 520 M record resolves |
+| BS, σ_c = 0.18, 0.22, 0.25 | INCONCLUSIVE (STELLAR_RESPONSE undetermined: an unmodelled resolved late remainder) | prompt distortion (0.38–0.47 A_ref); afterwards the residual is the removed BH ringdown (f_0 = 0.992) | no damped component recovered above A_thr ≤ 3.2e-8 A_ref at three test poles (not "absent") |
+| QH, E_Pl M = 10^8, 10^10, 10^12 | INCONCLUSIVE (loop Q < 10 on the packet band: the trapped-resonance test cannot be evaluated) | one delayed packet of 1.1e-3 A_ref (two at 10^8); recorded to 1000 M (10^8, targeted) five supported packets; the loop predicts packets 3–5 from the earlier record (packet 2's prediction not decided) | delay 8 ln(E_Pl M/γ) M (γ = 1 fixed) after the BH signal; shape and amplitude independent of E_Pl M within the prescription |
+
+Inconclusive library entries (BS σ_c = 0.270963, QH E_Pl M = 10^6) are drawn for display only and support no claim
+(LIM-1).
+
+## Limitations and open questions
+
+These are the undetermined claims and what blocks each one; [docs/HANDOFF.md](docs/HANDOFF.md) §6 gives the calculations attempted.
+
+* **CAV-3 at GS M/a = 0.40** (Q = 2). One continuation variant of the loop function does not converge, so that pole's
+  exact loop condition is untested.
+* **BHQ-1 at GS 0.49 and the four WH points.** The residual's n = 0 amplitude is −1 times the BH's within 3.5e-5, but
+  its method term (1.4–2.3e-3) exceeds the 1e-3 tolerance. These are the entries with long-lived cavity poles in the
+  same window.
+* **BS-1 and the BS class.** A resolved late remainder (0.13–0.24% rms) is not modelled by any stable pole. Whether it
+  is tail, prompt leakage or stellar structure is not decided.
+* **QH-2 and the QH classes.** Whether the QH loop has a long-lived pole on the packet band cannot be decided. The
+  first-order Q there is 5.9–9.3, outside the expansion's domain, and this implementation has no validated
+  complex-frequency continuation of its reflectivity (it is given on the real axis through |ω|).
+* **QH-3.** Its one open criterion is packet 2's forward prediction. The mismatch is 0.0289, and with the
+  comparison-window edge term 0.0228 the total exceeds the 0.05 tolerance; the cause is the first packet's tail inside
+  the comparison window. The E0 waveform classes are not applied to this targeted record, and one record at one
+  parameter point says nothing about other E_Pl M, γ or sources.
+* **CTL-1.** The BS and QH class comparisons are INCONCLUSIVE against INCONCLUSIVE. A new WH component at σ = 3 has an
+  excitation ratio that no measurement brackets.
+* **UNT-2.** Modal shifts relative to BH overtones are undefined (no branch proof), not zero.
+
 ## Literature: agreement and what this study adds
 
 The following agree with published pictures. They are consistency checks, not independent derivations for these
@@ -116,52 +150,6 @@ What this study adds:
 * For QH, a long record separates five packets and tests the loop's forward prediction. This needed a start-plane
   artefact of the construction to be identified first: the plane-wave start reflects weakly, and at the library's
   production x_R = 200 its copies dominate packets 4 and 5. It was moved beyond the record (x_R = 600).
-
-## Open questions
-
-These are the undetermined claims and what blocks each one; HANDOFF §6 gives the calculations attempted.
-
-* **CAV-3 at GS M/a = 0.40** (Q = 2). One continuation variant of the loop function does not converge, so that pole's
-  exact loop condition is untested.
-* **BHQ-1 at GS 0.49 and the four WH points.** The residual's n = 0 amplitude is −1 times the BH's within 3.5e-5, but
-  its method term (1.4–2.3e-3) exceeds the 1e-3 tolerance. These are the entries with long-lived cavity poles in the
-  same window.
-* **BS-1 and the BS class.** A resolved late remainder (0.13–0.24% rms) is not modelled by any stable pole. Whether it
-  is tail, prompt leakage or stellar structure is not decided.
-* **QH-2 and the QH classes.** Whether the QH loop has a long-lived pole on the packet band cannot be decided. The
-  first-order Q there is 5.9–9.3, outside the expansion's domain, and this implementation has no validated
-  complex-frequency continuation of its reflectivity (it is given on the real axis through |ω|).
-* **QH-3.** Its one open criterion is packet 2's forward prediction. The mismatch is 0.0289, and with the
-  comparison-window edge term 0.0228 the total exceeds the 0.05 tolerance; the cause is the first packet's tail inside
-  the comparison window. The E0 waveform classes are not applied to this targeted record, and one record at one
-  parameter point says nothing about other E_Pl M, γ or sources.
-* **CTL-1.** The BS and QH class comparisons are INCONCLUSIVE against INCONCLUSIVE. A new WH component at σ = 3 has an
-  excitation ratio that no measurement brackets.
-* **UNT-2.** Modal shifts relative to BH overtones are undefined (no branch proof), not zero.
-
-## Status of the claims
-
-| Status | Claims |
-|---|---|
-| established (accepted entries, complete numerical evidence) | GS-2, WH-2 |
-| internal consistency (two computations of the same frozen equations or prescription agree) | GS-1, WH-1, CAV-1, QH-1; targeted addition UNL-1 (the six unlisted GS/WH components are roots of the library's pole conditions) |
-| not established (a clause fails on a complete basis) | CAV-2 (resonance phase: 9 of 10 poles with Q ≥ 10 pass; WH 2.0005 at Mω = 0.389 has −0.159 rad) |
-| undetermined (a required clause could not be decided) | CAV-3, BHQ-1, BS-1, QH-2; targeted additions CTL-1, QH-3 (five long-record packets supported by the complete assessed uncertainty; packet 2's forward prediction not decided) |
-| negative | NEG-1 (no clean separated echo train in the sampled E0 records) |
-| untested | UNT-2 (modal shifts vs BH overtones: undefined, not zero) |
-| limitation | LIM-1 (inconclusive library entries, display only) |
-
-## Model by model
-
-| Family (accepted points) | Computed class of the late response | What carries the late residual | Feature that differs from the BH |
-|---|---|---|---|
-| GS, M/a = 0.40, 0.44, 0.47, 0.49 | TRAPPED_RESONANCE | one dominant gravastar cavity pole, Mω = 0.450−0.111i → 0.337−0.0035i | late ringing at the gravastar pole, not at the BH mode; frequency falls and decay time grows (9.0 → 285 M) toward M/a = 1/2 |
-| WH, r0/M = 2.0005, 2.005, 2.02, 2.05 | TRAPPED_RESONANCE | several long-lived even/odd throat-cavity poles (beating) | slowest decay times 1.5e5, 7.2e3, 754, 170 M: lines narrower than a 520 M record resolves |
-| BS, σ_c = 0.18, 0.22, 0.25 | INCONCLUSIVE (STELLAR_RESPONSE undetermined: an unmodelled resolved late remainder) | prompt distortion (0.38–0.47 A_ref); afterwards the residual is the removed BH ringdown (f_0 = 0.992) | no damped component recovered above A_thr ≤ 3.2e-8 A_ref at three test poles (not "absent") |
-| QH, E_Pl M = 10^8, 10^10, 10^12 | INCONCLUSIVE (loop Q < 10 on the packet band: the trapped-resonance test cannot be evaluated) | one delayed packet of 1.1e-3 A_ref (two at 10^8); recorded to 1000 M (10^8, targeted) five supported packets; the loop predicts packets 3–5 from the earlier record (packet 2's prediction not decided) | delay 8 ln(E_Pl M/γ) M (γ = 1 fixed) after the BH signal; shape and amplitude independent of E_Pl M within the prescription |
-
-Inconclusive library entries (BS σ_c = 0.270963, QH E_Pl M = 10^6) are drawn for display only and support no claim
-(LIM-1).
 
 ## Figures
 
@@ -202,42 +190,36 @@ frequencies).
 | `CLAIMS.md` | the claim table and caveats (generated from atlas.json) |
 | `figures/` | the nine figures and `figures_status.json` |
 | [NARRATIVE.md](NARRATIVE.md) | mechanisms, undetermined and negative findings, literature |
-| [HANDOFF.md](HANDOFF.md) | the review passes: corrections, what survived, blockers, reproduction, files to review |
+| [walkthrough.ipynb](walkthrough.ipynb) | a read-only tour of the committed results |
+| `eco_atlas/` | the stage-4 code: `atlas.py` (claims, clauses, staleness guard, tables), `figures.py`, `paths.py` (write guard), `__main__.py` (commands) |
+| `tests/` | the stage-4 tests (synthetic claim and figure cases, the stored atlas against its own clauses, the command line) |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | technical record of the review passes: corrections, what survived, blockers, files to review |
 
 Per-entry measurements with every level value and uncertainty term are in `../signatures/results/signatures.json`.
 The targeted additions are in `../signatures/results/controls.json`, `unlisted_poles.json` and
 `qh_long_packets.json`. Every output records its inputs: data files by the SHA-256 of their raw bytes, source code by
-the SHA-256 of its LF-normalized text (so a CRLF checkout has the same identity).
+the SHA-256 of its LF-normalized text (so a CRLF checkout has the same identity); `atlas.json` and
+`figures/figures_status.json` also record the source hashes of `eco_atlas/atlas.py` and `eco_atlas/figures.py`.
 
 ## Reproduction
 
-**What this checkout contains.** It has the analysis code (`../signatures/eco_signatures`) with its tests, the
-derived results (`../signatures/results`), and this atlas with its figures. It also has the frozen baseline
-(`../baseline`) and the version-1 response library with its exported results (`../response-library`).
-
-**What it does not contain.** The raw targeted runs in `../signatures/runs` (about 370 MB) are untracked: the re-run
-E0 systematic-control blocks, the three control experiments, and the long-QH records with their construction and
-artefact controls. They are needed to regenerate or verify the results. The commands that produce them, with their
-run times, are in [`../signatures/README.md`](../signatures/README.md) ("Run").
-
-**Quick inspection from a fresh clone.** The README, walkthrough, committed tables, figures and claim records can
-be read immediately. `python -m eco_library audit` checks the frozen response-library inputs without the targeted
-raw runs. Tests that require those runs skip when they are absent; a passing reduced suite is not the full release
-verification. Keep the local `signatures/runs/` directory if you need to recheck exact provenance or regenerate
-the published atlas.
-
-**Requirements.** Python 3.10 or 3.11 with the pinned packages of `../signatures/requirements.txt` (NumPy 1.26.4,
-SciPy 1.15.3, h5py 3.13.0, Matplotlib 3.10.3, pytest).
+This stage depends on stage 3: it reads the four stage-3 results and accepts them only when they come from the current
+analysis code, rules and library and every raw input they record (library exports, the re-run control blocks, the
+control experiments and the long-QH records in `../signatures/runs`) still exists and re-hashes to its recorded SHA-256.
+Stage 3 in turn reads the frozen response library. Install the repository once from its root
+(`python -m pip install -e ".[test]"`, see the [root README](../README.md)); then, from any folder:
 
 ```
-cd response-library
-python -m eco_library audit                     # the frozen library and its results are unchanged (seconds)
-cd ../signatures
-python -m pytest tests -q -p no:cacheprovider   # synthetic tests and checks of the stored results
-python -m eco_signatures verify --workers 8     # needs signatures/runs: regenerates every output, figures
-                                                # included, into a temporary folder and compares (about 17 min)
+python -m eco_atlas check      # is each stage-3 result consistent with the current code and its raw inputs?
+python -m eco_atlas all        # atlas.json, atlas_entries.csv, CLAIMS.md and the figures (about 1 minute)
+python -m eco_atlas verify     # rebuild everything into a temporary folder and compare with the stored files
+python -m pytest signature-atlas/tests     # the stage-4 tests (from the repository root)
 ```
 
-Without `signatures/runs` the tests that read raw records are skipped and everything else runs. In that case
-`python -m eco_signatures atlas` refuses to build (`StaleInputError`, because the recorded raw inputs are missing)
-rather than computing from stale data.
+The raw runs (`../signatures/runs`, about 370 MB) are not in the repository. Without them `check` reports the stored
+stage-3 results as unverifiable (their recorded raw inputs are missing), and `atlas`, `figures`, `all` and `verify`
+refuse to rebuild (`StaleInputError`) rather than compute from unverified inputs; the committed files can still be
+read, and of the stage-4 tests only a smoke test of fig9 on the long-QH production records skips. To regenerate
+everything from the raw inputs, run stage 3 first (`python -m eco_signatures all --workers 8`) and then
+`python -m eco_atlas all`; the commands that recreate the raw runs are in
+[`../signatures/README.md`](../signatures/README.md) ("Raw runs").

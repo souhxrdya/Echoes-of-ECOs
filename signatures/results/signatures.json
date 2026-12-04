@@ -1,8 +1,8 @@
 {
  "version": "0.5.0",
  "rules_version": "signature-rules/5",
- "code_sha256": "3dec5af5bfa864b27bbc13584e26cbb09a5a41fb56ddf13e71db65a37d1e0a37",
- "generated_utc": "2026-12-04T10:56:45Z",
+ "code_sha256": "a21e1a3e349691477d03df0d33a9844352293556d18fc9e644b97b3de3b2b88d",
+ "generated_utc": "2026-12-04T16:04:03Z",
  "library": {
   "catalogue_sha256": "c62d01fd0b2cbadb68d443173ecf3e7b8eb640cb22794202538a71eaa92c3995",
   "entries_index_sha256": "280f7038a547e6dd54e02f62c7085ae2216ddea64dc10698b2578c6ed06c3310",

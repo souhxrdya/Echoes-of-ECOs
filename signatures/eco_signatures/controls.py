@@ -90,7 +90,6 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -113,11 +112,8 @@ PARTS, SIDES = ("re", "im"), ("e0", "control")
 
 
 def _off():
-    lib = str(paths.LIBRARY_ROOT)
-    if lib not in sys.path:
-        sys.path.insert(0, lib)
-    from eco_library import offfiducial as off            # noqa: E402 (read-only use)
-    from eco_library.convergence import common_series     # noqa: E402
+    from eco_library import offfiducial as off            # read-only use
+    from eco_library.convergence import common_series
     return off, common_series
 
 

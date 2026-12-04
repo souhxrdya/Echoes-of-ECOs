@@ -8,6 +8,16 @@ h5py 3.13.0, Matplotlib 3.10.3, Windows). Inputs: `response-library/results` at 
 unchanged (`python -m eco_library audit` → PASS before and after); nothing under `baseline/` or `response-library/`
 was modified, and no solver was changed. Rules `signature-rules/5`, package 0.5.0. Test counts are in §7.
 
+**Layout (after fa3eebf).** This record is technical documentation; the findings are in the atlas
+[README](../README.md). After the passes below, the code was reorganized into the two stages without any change to the
+physics, thresholds, algorithms, classes or claim statuses: the atlas and figure code (`atlas.py`, `figures.py`) moved
+from `signatures/eco_signatures/` to the stage-4 package `signature-atlas/eco_atlas/`; the atlas and figure tests
+(`test_closure_atlas.py`, `test_closure_figures.py`, `test_closure_levels_atlas.py`, `test_closure_bh_undecided.py`,
+and the atlas checks of `test_closure_interp.py`, `test_closure_controls.py` and `test_library_regression.py`) to
+`signature-atlas/tests/`; and this file from `signature-atlas/HANDOFF.md` to `signature-atlas/docs/`.
+`python -m eco_signatures` now produces the stage-3 results only and `python -m eco_atlas` the atlas and the figures
+(§7). The sections below name files where they were when each pass was made.
+
 ## 0. Bounded correction and presentation pass (after e4671ca)
 
 An independent rerun of e4671ca passed 2529 tests and 53 subtests, `verify` reproduced all 17 compared outputs
@@ -565,23 +575,26 @@ t − 25 M), each re-run with the library's 26 systematic controls (so every con
 
 ## 7. Reproduction
 
-From the repository root (Windows paths as in this repository; the library's Python environment):
+From the repository root, after `python -m pip install -e ".[test]"` (the three stage packages, editable):
 
 ```
-cd response-library && python -m eco_library audit && cd ..        # PASS: frozen inputs unchanged
+python -m eco_library audit                                          # PASS: frozen inputs unchanged
 git status -- baseline response-library                              # clean
-cd signatures
-python -m eco_signatures all --workers 8                             # results, atlas, CLAIMS.md, figures (≈ 17 min)
-python -m eco_signatures verify --workers 8                          # regenerate into a temp folder, compare
-python -m pytest tests -q -p no:cacheprovider                        # 2558 passed, 53 subtests
+python -m eco_signatures all --workers 8                             # stage 3: the four results (≈ 17 min)
+python -m eco_atlas all                                              # stage 4: atlas, CLAIMS.md, figures (≈ 1 min)
+python -m eco_signatures verify --workers 8                          # stage 3: regenerate into a temp folder, compare
+python -m eco_atlas verify                                           # stage 4: rebuild into a temp folder, compare
+python -m pytest -q                                                  # 2565 passed (387 stage 3, 2178 stage 4), 53 subtests
 ```
 
-`all` and `verify` read the targeted runs in `signatures/runs` (untracked): the E0 systematic-control blocks
+The stage-3 commands read the targeted runs in `signatures/runs` (untracked): the E0 systematic-control blocks
 `runs/E0-B0..B3`, the control experiments `runs/S3-B0`, `S5-B0`, `O120-B0` (production sequences plus 26 control
-jobs each), and the long-QH records `runs/qh-long`, `runs/qh-long-controls`. The exact commands that produce them,
-with their run times, are in [`../signatures/README.md`](../signatures/README.md) ("Run"). Without the runs `analyse`
-records every E0 controls term as NOT_ASSESSED (its signatures.json is then not the published one) and `atlas` refuses
-to build (`StaleInputError`: the recorded raw inputs are missing), rather than computing from stale data.
+jobs each), and the long-QH records `runs/qh-long`, `runs/qh-long-controls`; the atlas re-hashes the same files. The
+exact commands that produce them, with their run times, are in [`../../signatures/README.md`](../../signatures/README.md)
+("Raw runs"). Without the runs `analyse` records every E0 controls term as NOT_ASSESSED (its signatures.json is then
+not the published one), `python -m eco_atlas check` reports the stored results as stale, and `python -m eco_atlas atlas`
+and `figures` refuse to build (`StaleInputError`: the recorded raw inputs are missing) rather than compute from stale
+data.
 
 ## 8. Files to review first
 
@@ -592,10 +605,11 @@ to build (`StaleInputError`: the recorded raw inputs are missing), rather than c
 * `delays.py` (`qh_hierarchy_shift`, `_hierarchy_terms`), `qhlong.py` (packets, terms, `_artefact_controls`),
   `scripts/qh_long_record.py`, `scripts/qh_long_controls.py`: items 2 and 3.
 * `cavity.py` (direct evaluation, exact loop condition): item 6.
-* `classify.py`, `atlas.py` (every clause and its basis), `figures.py`, `paths.py` (code hash), `__main__.py`
-  (`verify`): items 1 and 7.
-* Tests: `signatures/tests/test_closure_*.py`; outputs: `signatures/results/*.json`, `signature-atlas/atlas.json`,
-  `CLAIMS.md`, `figures/` with `figures_status.json`.
+* `classify.py`, `paths.py` (code hash), `compare.py` and `__main__.py` (`verify`); in stage 4
+  `signature-atlas/eco_atlas/atlas.py` (every clause and its basis, the staleness guard) and `figures.py`:
+  items 1 and 7.
+* Tests: `signatures/tests/test_closure_*.py` (stage 3) and `signature-atlas/tests/` (stage 4); outputs:
+  `signatures/results/*.json`, `signature-atlas/atlas.json`, `CLAIMS.md`, `figures/` with `figures_status.json`.
 
 ## Appendix: first version (record kept for audit)
 

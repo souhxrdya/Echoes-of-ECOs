@@ -151,10 +151,19 @@ class Tampering(unittest.TestCase):
 
 class WriteGuard(unittest.TestCase):
     def test_protected(self):
-        for p in (paths.LIBRARY_ROOT / "results" / "x.json", paths.BASELINE / "x.txt", Path(tempfile.gettempdir()) / "x"):
+        """Stage 3 writes only its results and its targeted runs: never the library, the baseline or the atlas
+        (stage 4), whose own guard is tested in signature-atlas/tests/test_atlas_cli.py."""
+        atlas = paths.REPO_ROOT / "signature-atlas"
+        for p in (paths.LIBRARY_ROOT / "results" / "x.json", paths.BASELINE / "x.txt", Path(tempfile.gettempdir()) / "x",
+                  atlas / "atlas.json", atlas / "figures" / "fig1_residuals.png", atlas / "eco_atlas" / "x.py",
+                  paths.STAGE_ROOT / "eco_signatures" / "x.py"):
             with self.assertRaises(paths.ForbiddenWrite):
                 paths.assert_writable(p)
-        self.assertTrue(str(paths.assert_writable(paths.ATLAS / "x.json")).endswith("x.json"))
+        for p in (paths.RESULTS / "x.json", paths.EXTRA_RUNS / "S3-B0" / "plan.json"):
+            self.assertEqual(paths.assert_writable(p), p.resolve())
+        self.assertEqual(paths.ATLAS_STAGE, atlas)
+        with self.assertRaises(paths.ForbiddenWrite):          # an allowed extra root inside the atlas stays refused
+            paths.assert_writable(atlas / "tmp" / "x.json", extra_roots=[atlas / "tmp"])
 
 
 if __name__ == "__main__":

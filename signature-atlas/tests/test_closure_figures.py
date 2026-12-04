@@ -25,7 +25,9 @@ from matplotlib.colors import to_hex  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.text import Text  # noqa: E402
 
-from eco_signatures import atlas, figures, paths, qh, qhlong, rules  # noqa: E402
+from eco_atlas import atlas, figures  # noqa: E402
+from eco_atlas import paths as atlas_paths  # noqa: E402
+from eco_signatures import paths, qh, qhlong, rules  # noqa: E402
 
 # the numbers that make a long-QH packet's stored support flag (qhlong.analyse); atlas._qh_support reads them
 SUP = {"local_support_state": "SUPPORTED", "present_in_all_constructions": True, "peak_over_local_uncertainty": 276.0,
@@ -249,6 +251,7 @@ def out(tmp_path, monkeypatch):
     res.mkdir()
     for mod in (paths, figures):
         monkeypatch.setattr(mod, "RESULTS", res)
+    for mod in (atlas_paths, figures):
         monkeypatch.setattr(mod, "ATLAS", atl)
     figures.STATUS.clear()
     savefig = matplotlib.figure.Figure.savefig
