@@ -1,0 +1,2663 @@
+{
+ "note": "Packet-local validation of the long QH record (targeted addition, not version 1).",
+ "code_sha256": "cfcd734e107740f342d8f0dbcb5f30a154c19061102b1046faddccdba26f0a38",
+ "computed_from": {
+  "rules_version": "signature-rules/5",
+  "version": "0.5.0",
+  "code_sha256": "cfcd734e107740f342d8f0dbcb5f30a154c19061102b1046faddccdba26f0a38"
+ },
+ "record": {
+  "params": {
+   "EplM": 100000000.0,
+   "gamma": 1.0
+  },
+  "experiment": "E0",
+  "settings": {
+   "t_end": 1000.0,
+   "cfl": 0.35,
+   "source_global": 55.0,
+   "observer_global": 95.0,
+   "sigma": 4.0,
+   "surface": -40.0,
+   "x_left": -480.0,
+   "x_right": 640.0,
+   "sample_every": 2,
+   "source_t_end": 1150.0,
+   "source_x_left": -600.0,
+   "scattering_step": 0.02,
+   "scattering_x_right": 600.0,
+   "dx": 0.05
+  },
+  "levels_dx": [
+   0.2,
+   0.1,
+   0.05
+  ],
+  "coverage_M": [
+   0.0,
+   984.9700000000001
+  ],
+  "construction": {
+   "coarse": {
+    "jost_grid": "fft_nodes",
+    "omega_max": 1.5,
+    "omega_grid_n": 1095,
+    "d_omega": 0.0013696257034693225,
+    "nfft": 32768,
+    "alias_guard": {
+     "pi_over_d_omega_M": 2293.76,
+     "longest_start_delay_M": 1400.0,
+     "passed": true
+    },
+    "fft_node_max_relative_offset": 5.728750807065808e-14,
+    "nfft_used": 32768
+   },
+   "medium": {
+    "jost_grid": "fft_nodes",
+    "omega_max": 1.5,
+    "omega_grid_n": 1095,
+    "d_omega": 0.0013696257034693225,
+    "nfft": 65536,
+    "alias_guard": {
+     "pi_over_d_omega_M": 2293.76,
+     "longest_start_delay_M": 1400.0,
+     "passed": true
+    },
+    "fft_node_max_relative_offset": 2.275957200481571e-13,
+    "nfft_used": 65536
+   },
+   "fine": {
+    "jost_grid": "fft_nodes",
+    "omega_max": 1.5,
+    "omega_grid_n": 1095,
+    "d_omega": 0.0013696257034693225,
+    "nfft": 131072,
+    "alias_guard": {
+     "pi_over_d_omega_M": 2293.76,
+     "longest_start_delay_M": 1400.0,
+     "passed": true
+    },
+    "fft_node_max_relative_offset": 2.275957200481571e-13,
+    "nfft_used": 131072
+   }
+  }
+ },
+ "start_variants": {
+  "series1300": "fine",
+  "radius1200": "medium"
+ },
+ "start_variants_missing": [],
+ "construction_groups": {
+  "jost_integration": [
+   "jost_step"
+  ],
+  "computational_plane": [
+   "plane50"
+  ],
+  "frequency_grid": [
+   "fftgrid2",
+   "lowfreq",
+   "cutoff2"
+  ],
+  "time_step": [
+   "half_dt"
+  ],
+  "domains": [
+   "right_dom",
+   "left_dom",
+   "source_rec"
+  ]
+ },
+ "aliasing_demonstration": {
+  "state": "REPORTED",
+  "file": "signatures/runs/qh-long/qh-EplM-1e+08-T1000-medium-xR600.npz",
+  "sha256": "8a6483e87be15f8455f606469ade149dae3f56786400bc7b03c420d87795f3c9",
+  "x_R": 600.0,
+  "default_grid": {
+   "d_omega": 0.0035560859188544,
+   "pi_over_d_omega_M": 883.4411556067979
+  },
+  "production_grid": {
+   "d_omega": 0.0013696257034693225,
+   "pi_over_d_omega_M": 2293.76
+  },
+  "start_plane_lags_M": {
+   "start_plane_copy": 1010.0,
+   "far_copy_upper_bound": 1400.0
+  },
+  "lags_folded_on_default_grid_M": {
+   "start_plane_copy": -756.8823112135958,
+   "far_copy_upper_bound": -366.8823112135958
+  },
+  "per_packet": [
+   {
+    "packet": 1,
+    "window": [
+     198.03000000000003,
+     442.96000000000004
+    ],
+    "max_deviation_over_packet_crest": 8.055284958376034e-08
+   },
+   {
+    "packet": 2,
+    "window": [
+     442.96000000000004,
+     590.3100000000001
+    ],
+    "max_deviation_over_packet_crest": 4.082490973043261e-06
+   },
+   {
+    "packet": 3,
+    "window": [
+     590.3100000000001,
+     728.7700000000001
+    ],
+    "max_deviation_over_packet_crest": 0.0001077310759608038
+   },
+   {
+    "packet": 4,
+    "window": [
+     728.7700000000001,
+     867.72
+    ],
+    "max_deviation_over_packet_crest": 0.006102477159396563
+   },
+   {
+    "packet": 5,
+    "window": [
+     867.72,
+     969.9200000000001
+    ],
+    "max_deviation_over_packet_crest": 0.053522121427884
+   }
+  ],
+  "max_deviation_over_A_ref": 1.7577312992542537e-10,
+  "summary": "the default-grid record deviates from the alias-free production by up to 0.054 of packet 5's crest; start-plane lags above pi/d_omega = 883 M fold back by 2 pi/d_omega on that grid"
+ },
+ "artefact_controls": {
+  "x_R = 200": {
+   "state": "REPORTED",
+   "file": "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-fftgrid.npz",
+   "sha256": "3b384584f0601d6e496da2688ef210e8a1449070541422e26c951566e5313319",
+   "x_R": 200.0,
+   "level": "coarse",
+   "predicted_copies_of_packet_1": {
+    "start_plane_copy_M": 534.6984003650305,
+    "far_copy_M_before_tau_b": 724.6984003650305
+   },
+   "maxima_of_the_difference": [
+    {
+     "t_M": 531.72,
+     "difference_over_A_ref": 3.4460800098968294e-07,
+     "over_production_envelope": 0.1520307356799392
+    },
+    {
+     "t_M": 732.34,
+     "difference_over_A_ref": 2.4619865184504337e-07,
+     "over_production_envelope": 44.369508212531635
+    },
+    {
+     "t_M": 880.46,
+     "difference_over_A_ref": 4.8638310713613955e-09,
+     "over_production_envelope": 4.577863935496884
+    }
+   ],
+   "per_packet": [
+    {
+     "packet": 1,
+     "window": [
+      198.03000000000003,
+      442.96000000000004
+     ],
+     "max_difference_over_packet_crest": 1.5722671420954502e-09
+    },
+    {
+     "packet": 2,
+     "window": [
+      442.96000000000004,
+      590.3100000000001
+     ],
+     "max_difference_over_packet_crest": 0.03162894096323372
+    },
+    {
+     "packet": 3,
+     "window": [
+      590.3100000000001,
+      728.7700000000001
+     ],
+     "max_difference_over_packet_crest": 0.6560696613375682
+    },
+    {
+     "packet": 4,
+     "window": [
+      728.7700000000001,
+      867.72
+     ],
+     "max_difference_over_packet_crest": 10.511231622668634
+    },
+    {
+     "packet": 5,
+     "window": [
+      867.72,
+      969.9200000000001
+     ],
+     "max_difference_over_packet_crest": 1.4810148865028363
+    }
+   ],
+   "max_difference_over_A_ref": 3.4460800098968294e-07
+  },
+  "x_R = 300": {
+   "state": "REPORTED",
+   "file": "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-xR300-fftgrid.npz",
+   "sha256": "63706bd217890218db9fd24f0ea93379fd762dc63c7725f80fa98555548a96f9",
+   "x_R": 300.0,
+   "level": "coarse",
+   "predicted_copies_of_packet_1": {
+    "start_plane_copy_M": 734.6984003650305,
+    "far_copy_M_before_tau_b": 924.6984003650305
+   },
+   "maxima_of_the_difference": [
+    {
+     "t_M": 731.6400000000001,
+     "difference_over_A_ref": 1.4978886284289156e-07,
+     "over_production_envelope": 26.994697697355623
+    },
+    {
+     "t_M": 932.2600000000001,
+     "difference_over_A_ref": 1.0714397858281952e-07,
+     "over_production_envelope": 32.62486401195702
+    }
+   ],
+   "per_packet": [
+    {
+     "packet": 1,
+     "window": [
+      198.03000000000003,
+      442.96000000000004
+     ],
+     "max_difference_over_packet_crest": 3.1998196034076797e-12
+    },
+    {
+     "packet": 2,
+     "window": [
+      442.96000000000004,
+      590.3100000000001
+     ],
+     "max_difference_over_packet_crest": 2.533215864672997e-10
+    },
+    {
+     "packet": 3,
+     "window": [
+      590.3100000000001,
+      728.7700000000001
+     ],
+     "max_difference_over_packet_crest": 0.34068072835948043
+    },
+    {
+     "packet": 4,
+     "window": [
+      728.7700000000001,
+      867.72
+     ],
+     "max_difference_over_packet_crest": 6.395101760462684
+    },
+    {
+     "packet": 5,
+     "window": [
+      867.72,
+      969.9200000000001
+     ],
+     "max_difference_over_packet_crest": 32.62486401195702
+    }
+   ],
+   "max_difference_over_A_ref": 1.4978886284289156e-07
+  }
+ },
+ "construction_code": {
+  "record_script_sha256": "d0863c3ea26ee07ef7c4bfd8fc69d804fb39bf69a9633f3ed3bf07e46bfed79b",
+  "controls_script_sha256": "e0afda21afa5bb60fac2b5b4dc8395a17e59b90ee822a6a3cb23af32a7f18e9a",
+  "quantum_horizon_sha256": "cd8fdc24f9032cad22eb3ae629a1ea59d19ec6dcec0c8a4497559862093e6a99",
+  "reflection_sha256": "771a014449c1734461e1b81f021955f131840799ca3a22adf0e54dd6a4f15440"
+ },
+ "construction_code_hash": "sha256 of the LF-normalized source (CRLF replaced by LF before hashing; line-ending independent, paths.source_sha256): on a CRLF checkout the file's raw-bytes sha256 differs",
+ "production_identity": {
+  "bitwise": {
+   "medium": true,
+   "coarse": true
+  },
+  "statement": "the production coarse and medium records are reproduced bitwise by the code-identified control runner (base-coarse, base-medium); the fine record is identified by its sha256, code identity and validated settings and construction"
+ },
+ "A_ref": 0.6220253011389983,
+ "T_onset": 198.0,
+ "noncausal_floor_over_A_ref": 1.1754507992775462e-11,
+ "packets": [
+  {
+   "index": 1,
+   "window": [
+    198.03000000000003,
+    442.96000000000004
+   ],
+   "window_closed_by_valley": true,
+   "amplitude_over_A_ref": 0.0011144705325403699,
+   "amplitude_uncertainty_over_A_ref": 3.0361205635021784e-08,
+   "amplitude_refinement_mode": "LEVELS",
+   "amplitude_levels_over_A_ref": [
+    0.0011144704894405426,
+    0.0011144705307556864,
+    0.0011144705325403699
+   ],
+   "crest_over_A_ref": 0.0010986007483932234,
+   "observables": {
+    "amplitude": {
+     "value": 0.0006932288686139635,
+     "refinement": {
+      "state": "NON_ASYMPTOTIC",
+      "sigma_num": 2.569906483798623e-11,
+      "levels": [
+       0.0006932288418047803,
+       0.0006932288675038452,
+       0.0006932288686139635
+      ],
+      "p_obs": 4.532930543313651,
+      "reason": "observed order 4.53 outside 4+-0.5; descriptive level spread",
+      "sigma_kind": "DESCRIPTIVE_SPREAD"
+     },
+     "construction": 3.789846800099361e-12,
+     "construction_by_variant": {
+      "jost_step": 6.078026536932013e-14,
+      "plane50": 2.4292888664220746e-12,
+      "fftgrid2": 4.7950250540995665e-14,
+      "lowfreq": 2.2605615296322767e-16,
+      "cutoff2": 6.5052130349130266e-18,
+      "half_dt": 1.2518265504052328e-12,
+      "right_dom": 0.0,
+      "left_dom": 4.336808689942018e-19,
+      "source_rec": 8.673617379884035e-19
+     },
+     "construction_sum_all_variants": 3.790079795146228e-12,
+     "start": 4.7948082136650694e-14,
+     "start_terms": {
+      "series1300": 4.775303416582055e-14,
+      "radius1200": 4.7948082136650694e-14
+     },
+     "independent": 1.6490894021430752e-08,
+     "independent_refinement_indicator": 6.036346007266304e-08,
+     "interpolation": 3.28863206198321e-12,
+     "method": 2.3874176296925093e-09,
+     "refinement_mode": "LEVELS",
+     "total": 1.888543807806748e-08,
+     "total_non_refinement": 1.888543807806748e-08,
+     "total_with_descriptive_spread": 1.8911137142905467e-08
+    },
+    "t_peak": {
+     "value": 324.6984003650304,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 2.9809563722288116e-07,
+      "levels": [
+       324.6985147969979,
+       324.698405355914,
+       324.6984003650304
+      ],
+      "p_obs": 4.4547153537247075,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 8.054593649831077e-07,
+     "construction_by_variant": {
+      "jost_step": 1.6694968962838175e-08,
+      "plane50": 6.479205580944836e-07,
+      "fftgrid2": 1.8040964278043248e-09,
+      "lowfreq": 8.526512829121202e-12,
+      "cutoff2": 5.684341886080801e-13,
+      "half_dt": 1.3903775197832147e-07,
+      "right_dom": 0.0,
+      "left_dom": 1.9895196601282805e-12,
+      "source_rec": 5.684341886080801e-13
+     },
+     "construction_sum_all_variants": 8.05469028364314e-07,
+     "start": 1.968999185919529e-09,
+     "start_terms": {
+      "series1300": 1.968999185919529e-09,
+      "radius1200": 1.8042101146420464e-09
+     },
+     "independent": 0.00037582814638881246,
+     "independent_refinement_indicator": 0.0008411431040826756,
+     "interpolation": 6.334437046007224e-06,
+     "method": 0.00021551723688162383,
+     "refinement_mode": "ESTIMATE",
+     "total": 0.0005987853443178354,
+     "total_non_refinement": 0.0005984872486806125,
+     "total_with_descriptive_spread": null
+    },
+    "t_centroid": {
+     "value": 328.09221390773126,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 3.874088429190147e-07,
+      "levels": [
+       328.0922928947612,
+       328.0922185552505,
+       328.09221390773126
+      ],
+      "p_obs": 3.9995964520409526,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 7.800311436767515e-07,
+     "construction_by_variant": {
+      "jost_step": 1.604752242201357e-08,
+      "plane50": 6.277817874433822e-07,
+      "fftgrid2": 2.7853275241795927e-12,
+      "lowfreq": 5.684341886080802e-14,
+      "cutoff2": 5.684341886080802e-14,
+      "half_dt": 1.3619899164041271e-07,
+      "right_dom": 0.0,
+      "left_dom": 5.684341886080802e-14,
+      "source_rec": 5.684341886080802e-14
+     },
+     "construction_sum_all_variants": 7.800313142070081e-07,
+     "start": 2.7284841053187847e-12,
+     "start_terms": {
+      "series1300": 2.7284841053187847e-12,
+      "radius1200": 2.6147972675971687e-12
+     },
+     "independent": 0.0005387773190932421,
+     "independent_refinement_indicator": 0.0009935241442917686,
+     "interpolation": 4.4500666263047606e-08,
+     "method": 0.006805778247155558,
+     "refinement_mode": "ESTIMATE",
+     "total": 0.007345767509630143,
+     "total_non_refinement": 0.007345380100787224,
+     "total_with_descriptive_spread": null
+    },
+    "energy": {
+     "value": 6.808080940277106e-06,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 2.7170648385305815e-14,
+      "levels": [
+       6.808075030362988e-06,
+       6.808080602940603e-06,
+       6.808080940277106e-06
+      ],
+      "p_obs": 4.046084459629051,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 1.7529338373098273e-14,
+     "construction_by_variant": {
+      "jost_step": 1.303532883847533e-16,
+      "plane50": 1.2944781016413845e-16,
+      "fftgrid2": 1.6263032587282567e-19,
+      "lowfreq": 8.470329472543003e-22,
+      "cutoff2": 0.0,
+      "half_dt": 1.7269344151037407e-14,
+      "right_dom": 0.0,
+      "left_dom": 3.049318610115481e-20,
+      "source_rec": 1.6940658945086007e-21
+     },
+     "construction_sum_all_variants": 1.7529340914197115e-14,
+     "start": 1.5924219408380846e-19,
+     "start_terms": {
+      "series1300": 1.4653669987499396e-19,
+      "radius1200": 1.5924219408380846e-19
+     },
+     "independent": 3.191409403262109e-10,
+     "independent_refinement_indicator": 1.3231720039235425e-09,
+     "interpolation": 2.63709647380702e-15,
+     "method": 6.390474263653846e-10,
+     "refinement_mode": "ESTIMATE",
+     "total": 9.5823570393407e-10,
+     "total_non_refinement": 9.582085332856847e-10,
+     "total_with_descriptive_spread": null
+    },
+    "fwhm": {
+     "value": 37.54611858380326,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 1.5138578301573783e-07,
+      "levels": [
+       37.54608790979,
+       37.54611677370633,
+       37.54611858380326
+      ],
+      "p_obs": 3.995128199048456,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 3.2680941330909263e-07,
+     "construction_by_variant": {
+      "jost_step": 7.613834895892069e-09,
+      "plane50": 2.7548884418138186e-07,
+      "fftgrid2": 1.474177224736195e-09,
+      "lowfreq": 5.115907697472721e-13,
+      "cutoff2": 1.1368683772161603e-13,
+      "half_dt": 4.2232443320244784e-08,
+      "right_dom": 0.0,
+      "left_dom": 1.1368683772161603e-13,
+      "source_rec": 1.1368683772161603e-13
+     },
+     "construction_sum_all_variants": 3.268101522735378e-07,
+     "start": 1.568650986882858e-09,
+     "start_terms": {
+      "series1300": 1.568650986882858e-09,
+      "radius1200": 1.4742909115739167e-09
+     },
+     "independent": 2.587326355296682e-05,
+     "independent_refinement_indicator": 0.0007555816545163907,
+     "interpolation": 7.430932419083547e-05,
+     "method": 2.487679870455395e-05,
+     "refinement_mode": "ESTIMATE",
+     "total": 0.00012553915029566795,
+     "total_non_refinement": 0.0001253877645126522,
+     "total_with_descriptive_spread": null
+    }
+   },
+   "fwhm_by_construction": {
+    "production_fine": 37.54611858380326,
+    "jost_step": 37.546116766092496,
+    "plane50": 37.546116498217486,
+    "fftgrid2": 37.54611677518051,
+    "lowfreq": 37.54611677370684,
+    "cutoff2": 37.546116773706444,
+    "half_dt": 37.546116815938774,
+    "right_dom": 37.54611677370633,
+    "left_dom": 37.546116773706444,
+    "source_rec": 37.546116773706444,
+    "series1300": 37.546118585371914,
+    "radius1200": 37.54611677518062,
+    "independent": 37.546144457066816
+   },
+   "edge_variant": {
+    "t_peak": 324.698400355525,
+    "amplitude": 0.0006932288687203469
+   },
+   "isolation_windows": {
+    "start-": {
+     "window": [
+      192.99,
+      442.96000000000004
+     ],
+     "t_peak": 324.698531201067,
+     "amplitude": 0.0006932303098184584,
+     "fwhm": 37.54613422205637
+    },
+    "start+": {
+     "window": [
+      203.07000000000002,
+      442.96000000000004
+     ],
+     "t_peak": 324.69853086242114,
+     "amplitude": 0.000693230305786432,
+     "fwhm": 37.54613418666497
+    },
+    "end-": {
+     "window": [
+      198.03000000000003,
+      437.92
+     ],
+     "t_peak": 324.6983600743066,
+     "amplitude": 0.0006932284250806274,
+     "fwhm": 37.546113757896535
+    },
+    "end+": {
+     "window": [
+      198.03000000000003,
+      448.00000000000006
+     ],
+     "t_peak": 324.6981956009486,
+     "amplitude": 0.0006932266000599035,
+     "fwhm": 37.54609496387417
+    },
+    "valleys_crest_0.5": {
+     "window": [
+      198.03000000000003,
+      448.14000000000004
+     ],
+     "t_peak": 324.6981848477935,
+     "amplitude": 0.0006932264811963338,
+     "fwhm": 37.54609370700456
+    },
+    "valleys_crest_1.5": {
+     "window": [
+      198.03000000000003,
+      440.09000000000003
+     ],
+     "t_peak": 324.69851179127136,
+     "amplitude": 0.0006932300974551077,
+     "fwhm": 37.54613179843682
+    },
+    "valleys_analytic": {
+     "window": [
+      198.03000000000003,
+      446.04
+     ],
+     "t_peak": 324.69834957495243,
+     "amplitude": 0.000693228302011355,
+     "fwhm": 37.54611297564355
+    }
+   },
+   "local_refinement_state": "CONVERGED",
+   "local_refinement_mode": "ESTIMATE",
+   "local_uncertainty_at_peak_over_A_ref": {
+    "refinement": 4.002101098768173e-11,
+    "construction": 7.871434330671901e-11,
+    "start": 7.608314578646269e-14,
+    "independent": 8.136390041147191e-08,
+    "interpolation": 2.324025878047529e-20,
+    "noncausal_floor": 1.1754507992775462e-11
+   },
+   "local_construction_sum_all_variants_over_A_ref": 7.871451682430113e-11,
+   "local_total_over_A_ref": 8.149446635692813e-08,
+   "local_total_with_descriptive_spread_over_A_ref": null,
+   "local_crest_levels_over_A_ref": [
+    0.0010985999146298797,
+    0.0010986007011162566,
+    0.0010986007483932234
+   ],
+   "local_support_state": "SUPPORTED",
+   "local_level_states": null,
+   "peak_over_local_uncertainty": 13480.679087848614,
+   "peak_over_local_uncertainty_levels": null,
+   "present_in_all_constructions": true,
+   "supported": true,
+   "reason": "",
+   "edge_energy_fraction": 1.2002673484014831e-06
+  },
+  {
+   "index": 2,
+   "window": [
+    442.96000000000004,
+    590.3100000000001
+   ],
+   "window_closed_by_valley": true,
+   "amplitude_over_A_ref": 1.1073476181434638e-05,
+   "amplitude_uncertainty_over_A_ref": 3.1565180406637313e-08,
+   "amplitude_refinement_mode": "ESTIMATE",
+   "amplitude_levels_over_A_ref": [
+    1.1073470540058317e-05,
+    1.1073475852703738e-05,
+    1.1073476181434638e-05
+   ],
+   "crest_over_A_ref": 1.0895346361233238e-05,
+   "observables": {
+    "amplitude": {
+     "value": 6.887982356412406e-06,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 1.685887275840258e-14,
+      "levels": [
+       6.887978847333601e-06,
+       6.887982151933469e-06,
+       6.887982356412406e-06
+      ],
+      "p_obs": 4.014451453207224,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 7.858490046170436e-14,
+     "construction_by_variant": {
+      "jost_step": 9.829529361684089e-16,
+      "plane50": 3.7025853167954245e-14,
+      "fftgrid2": 3.9171780646636914e-14,
+      "lowfreq": 6.117271945070557e-17,
+      "cutoff2": 1.3781226051827467e-18,
+      "half_dt": 1.4039316990855852e-15,
+      "right_dom": 0.0,
+      "left_dom": 3.8201185921168945e-19,
+      "source_rec": 3.5575383784680614e-20
+     },
+     "construction_sum_all_variants": 7.864748687914404e-14,
+     "start": 3.9169321709991035e-14,
+     "start_terms": {
+      "series1300": 3.9017974710008584e-14,
+      "radius1200": 3.9169321709991035e-14
+     },
+     "independent": 2.557963557970103e-10,
+     "independent_refinement_indicator": 6.753844757253753e-10,
+     "interpolation": 1.2864788071908096e-14,
+     "method": 1.9378397014265372e-08,
+     "refinement_mode": "ESTIMATE",
+     "total": 1.9634340847945385e-08,
+     "total_non_refinement": 1.9634323989072626e-08,
+     "total_with_descriptive_spread": null
+    },
+    "t_peak": {
+     "value": 484.9153658244292,
+     "refinement": {
+      "state": "NON_ASYMPTOTIC",
+      "sigma_num": 2.1065656255814247e-05,
+      "levels": [
+       484.91538896280815,
+       484.9153678971519,
+       484.9153658244292
+      ],
+      "p_obs": 3.3452938518612396,
+      "reason": "observed order 3.35 below 4-0.5: max(d_cm, 1.25 d_mf/(2^p - 1)), descriptive level spread",
+      "sigma_kind": "DESCRIPTIVE_SPREAD"
+     },
+     "construction": 7.361400093941484e-07,
+     "construction_by_variant": {
+      "jost_step": 1.2440011687431252e-08,
+      "plane50": 4.0501845433027484e-07,
+      "fftgrid2": 2.4800192477414384e-07,
+      "lowfreq": 3.1740796657686587e-09,
+      "cutoff2": 5.587708074017428e-11,
+      "half_dt": 7.062254780976218e-08,
+      "right_dom": 0.0,
+      "left_dom": 3.802824721788056e-11,
+      "source_rec": 5.707079253625125e-11
+     },
+     "construction_sum_all_variants": 7.394079943878751e-07,
+     "start": 2.683884190446406e-07,
+     "start_terms": {
+      "series1300": 2.683884190446406e-07,
+      "radius1200": 2.4800220899123815e-07
+     },
+     "independent": 4.4262730057198496e-05,
+     "independent_refinement_indicator": 0.001413357376179647,
+     "interpolation": 1.069454231128475e-05,
+     "method": 0.14513754540763557,
+     "refinement_mode": "LEVELS",
+     "total": 0.1451935072084325,
+     "total_non_refinement": 0.1451935072084325,
+     "total_with_descriptive_spread": 0.1452145728646883
+    },
+    "t_centroid": {
+     "value": 488.21268183340516,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 1.7012791071016194e-07,
+      "levels": [
+       488.21271640379234,
+       488.2126838706951,
+       488.21268183340516
+      ],
+      "p_obs": 3.997184943407462,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 4.2889826090686256e-07,
+     "construction_by_variant": {
+      "jost_step": 1.2218436040711822e-08,
+      "plane50": 3.3231839324798784e-07,
+      "fftgrid2": 9.84960024652537e-09,
+      "lowfreq": 2.8819613362429664e-11,
+      "cutoff2": 0.0,
+      "half_dt": 7.450972816513968e-08,
+      "right_dom": 0.0,
+      "left_dom": 2.1032064978498966e-12,
+      "source_rec": 1.1937117960769683e-12
+     },
+     "construction_sum_all_variants": 4.2892827423202107e-07,
+     "start": 9.882853646558942e-09,
+     "start_terms": {
+      "series1300": 9.882853646558942e-09,
+      "radius1200": 9.84823600447271e-09
+     },
+     "independent": 3.3388416284196865e-05,
+     "independent_refinement_indicator": 0.0016799189605762876,
+     "interpolation": 0.00014786347082917928,
+     "method": 3.617510937600059,
+     "refinement_mode": "ESTIMATE",
+     "total": 3.617692798396198,
+     "total_non_refinement": 3.617692628268287,
+     "total_with_descriptive_spread": null
+    },
+    "energy": {
+     "value": 8.043895887075893e-10,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 5.562337733113254e-19,
+      "levels": [
+       8.043894557801524e-10,
+       8.043895814487463e-10,
+       8.043895887075893e-10
+      ],
+      "p_obs": 4.113740720407575,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 5.042598479651357e-18,
+     "construction_by_variant": {
+      "jost_step": 8.064700779662312e-21,
+      "plane50": 3.311735972581218e-18,
+      "fftgrid2": 1.4996970621224216e-19,
+      "lowfreq": 6.691891155553994e-22,
+      "cutoff2": 0.0,
+      "half_dt": 1.5726834468686146e-18,
+      "right_dom": 0.0,
+      "left_dom": 1.4465320962021071e-22,
+      "source_rec": 1.0618931113649493e-22
+     },
+     "construction_sum_all_variants": 5.043373858078049e-18,
+     "start": 1.503410069097019e-19,
+     "start_terms": {
+      "series1300": 1.503410069097019e-19,
+      "radius1200": 1.5001106524286981e-19
+     },
+     "independent": 8.445580573043084e-14,
+     "independent_refinement_indicator": 1.8064629387112917e-13,
+     "interpolation": 2.694740440350984e-15,
+     "method": 1.2230042896796111e-10,
+     "refinement_mode": "ESTIMATE",
+     "total": 1.2238758526330516e-10,
+     "total_non_refinement": 1.2238758470707138e-10,
+     "total_with_descriptive_spread": null
+    },
+    "fwhm": {
+     "value": 45.042444504755736,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 1.9656982501927492e-07,
+      "levels": [
+       45.042484344147624,
+       45.04244685542875,
+       45.042444504755736
+      ],
+      "p_obs": 3.9953107493990117,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 6.418982252398564e-07,
+     "construction_by_variant": {
+      "jost_step": 1.2900557067041518e-08,
+      "plane50": 2.410678803244082e-07,
+      "fftgrid2": 3.1542737133349874e-07,
+      "lowfreq": 2.332001258764649e-09,
+      "cutoff2": 8.412825991399586e-12,
+      "half_dt": 7.249809641507454e-08,
+      "right_dom": 0.0,
+      "left_dom": 1.0231815394945443e-12,
+      "source_rec": 4.320099833421409e-12
+     },
+     "construction_sum_all_variants": 6.442396625061519e-07,
+     "start": 3.2955858841887675e-07,
+     "start_terms": {
+      "series1300": 3.2955858841887675e-07,
+      "radius1200": 3.154260070914461e-07
+     },
+     "independent": 0.002006814304309046,
+     "independent_refinement_indicator": 0.001261809560560323,
+     "interpolation": 4.386827464486487e-05,
+     "method": 0.07851480650873555,
+     "refinement_mode": "ESTIMATE",
+     "total": 0.08056665711432813,
+     "total_non_refinement": 0.08056646054450312,
+     "total_with_descriptive_spread": null
+    }
+   },
+   "fwhm_by_construction": {
+    "production_fine": 45.042444504755736,
+    "jost_step": 45.04244686832931,
+    "plane50": 45.04244709649663,
+    "fftgrid2": 45.04244717085612,
+    "lowfreq": 45.04244685776075,
+    "cutoff2": 45.04244685542034,
+    "half_dt": 45.042446782930654,
+    "right_dom": 45.04244685542875,
+    "left_dom": 45.04244685542977,
+    "source_rec": 45.04244685543307,
+    "series1300": 45.042444834314324,
+    "radius1200": 45.04244717085476,
+    "independent": 45.044451319060045
+   },
+   "edge_variant": {
+    "t_peak": 484.9153602552236,
+    "amplitude": 6.887982167806246e-06
+   },
+   "isolation_windows": {
+    "start-": {
+     "window": [
+      437.92,
+      590.3100000000001
+     ],
+     "t_peak": 484.9780590390199,
+     "amplitude": 6.895782956818931e-06,
+     "fwhm": 45.071031272186985
+    },
+    "start+": {
+     "window": [
+      448.00000000000006,
+      590.3100000000001
+     ],
+     "t_peak": 485.05819703500117,
+     "amplitude": 6.906864692526039e-06,
+     "fwhm": 45.1130164511701
+    },
+    "end-": {
+     "window": [
+      442.96000000000004,
+      585.2700000000001
+     ],
+     "t_peak": 485.0495206726055,
+     "amplitude": 6.9055938607308376e-06,
+     "fwhm": 45.10957019540734
+    },
+    "end+": {
+     "window": [
+      442.96000000000004,
+      595.35
+     ],
+     "t_peak": 485.0471319499296,
+     "amplitude": 6.905363160650328e-06,
+     "fwhm": 45.11116662955783
+    },
+    "valleys_crest_0.5": {
+     "window": [
+      448.14000000000004,
+      599.4100000000001
+     ],
+     "t_peak": 485.0485848671141,
+     "amplitude": 6.9055452532079796e-06,
+     "fwhm": 45.10721680327828
+    },
+    "valleys_crest_1.5": {
+     "window": [
+      440.09000000000003,
+      588.7
+     ],
+     "t_peak": 485.0174859785974,
+     "amplitude": 6.9010371120789185e-06,
+     "fwhm": 45.090266037595825
+    },
+    "valleys_analytic": {
+     "window": [
+      446.04,
+      597.1
+     ],
+     "t_peak": 485.06050336983685,
+     "amplitude": 6.907360753426671e-06,
+     "fwhm": 45.12095931126447
+    }
+   },
+   "local_refinement_state": "CONVERGED",
+   "local_refinement_mode": "ESTIMATE",
+   "local_uncertainty_at_peak_over_A_ref": {
+    "refinement": 1.406317168635906e-13,
+    "construction": 3.1115673417819073e-13,
+    "start": 6.739468562085505e-14,
+    "independent": 6.650227895535165e-10,
+    "interpolation": 1.815645217224632e-22,
+    "noncausal_floor": 1.1754507992775462e-11
+   },
+   "local_construction_sum_all_variants_over_A_ref": 3.1152336605517097e-13,
+   "local_total_over_A_ref": 6.772964806831363e-10,
+   "local_total_with_descriptive_spread_over_A_ref": null,
+   "local_crest_levels_over_A_ref": [
+    1.0895337956154269e-05,
+    1.0895345867023355e-05,
+    1.0895346361233238e-05
+   ],
+   "local_support_state": "SUPPORTED",
+   "local_level_states": null,
+   "peak_over_local_uncertainty": 16086.5243980656,
+   "peak_over_local_uncertainty_levels": null,
+   "present_in_all_constructions": true,
+   "supported": true,
+   "reason": "",
+   "edge_energy_fraction": 5.1590361997432985e-05,
+   "amplitude_ratio_to_previous": {
+    "value": 0.009936087010029149,
+    "relative_uncertainty": 0.0028777616316896406,
+    "refinement_mode": "LEVELS",
+    "value_levels": [
+     0.00993608233235241,
+     0.009936086730974548,
+     0.009936087010029149
+    ],
+    "truncated_window": false
+   },
+   "energy_ratio_to_previous": {
+    "value": 0.0001181521776494697,
+    "relative_uncertainty": 0.1522903884114763,
+    "refinement_mode": "ESTIMATE",
+    "value_levels": [
+     0.00011815226068935738,
+     0.00011815218243763267,
+     0.0001181521776494697
+    ],
+    "truncated_window": false
+   },
+   "spacing_t_peak": {
+    "value": 160.2169654593988,
+    "uncertainty": 0.1457919944571131,
+    "refinement_mode": "LEVELS",
+    "value_levels": [
+     160.21687416581022,
+     160.21696254123788,
+     160.2169654593988
+    ],
+    "truncated_window": false
+   },
+   "spacing_t_centroid": {
+    "value": 160.1204679256739,
+    "uncertainty": 3.625038565905828,
+    "refinement_mode": "ESTIMATE",
+    "value_levels": [
+     160.12042350903113,
+     160.12046531544462,
+     160.1204679256739
+    ],
+    "truncated_window": false
+   },
+   "identity_check": {
+    "max_mismatch_levels": [
+     0.028911771561441528,
+     0.02891164834605761,
+     0.028911640606792015
+    ],
+    "l2_mismatch_levels": [
+     0.016451697636422898,
+     0.016451633259223514,
+     0.016451629229899786
+    ],
+    "status": "PASS",
+    "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
+   },
+   "forward_prediction": {
+    "uses_data_before_M": 442.96000000000004,
+    "max_mismatch_levels": [
+     0.028931056405464145,
+     0.0289309332718242,
+     0.028930925537653092
+    ],
+    "max_mismatch_controls": 3.7682244373848234e-05,
+    "max_mismatch_terms": {
+     "construction": 2.1614783431850304e-08,
+     "start": 1.90517799453227e-10,
+     "independent": 3.765903692942024e-05,
+     "interpolation": 1.402143196688188e-09
+    },
+    "max_mismatch_method": 0.022738464319964728,
+    "max_mismatch_method_levels": [
+     0.022738464319964728,
+     0.022738289437592075,
+     0.022738278535967278
+    ],
+    "max_mismatch_edge_variants": [
+     {
+      "start-": 0.05166952072542887,
+      "start+": 0.028931056405464145,
+      "end-": 0.028931056405464145,
+      "end+": 0.028931056405464145
+     },
+     {
+      "start-": 0.051669222709416276,
+      "start+": 0.0289309332718242,
+      "end-": 0.0289309332718242,
+      "end+": 0.0289309332718242
+     },
+     {
+      "start-": 0.05166920407362037,
+      "start+": 0.028930925537653092,
+      "end-": 0.028930925537653092,
+      "end+": 0.028930925537653092
+     }
+    ],
+    "comparison_window_M": [
+     442.96000000000004,
+     590.3100000000001
+    ],
+    "max_mismatch_construction_by_variant": {
+     "jost_step": 4.016984661570078e-11,
+     "plane50": 2.0992811756298524e-08,
+     "fftgrid2": 1.904879830261219e-10,
+     "lowfreq": 4.241974826957318e-12,
+     "cutoff2": 1.6614140618820272e-13,
+     "half_dt": 3.912760809798854e-10,
+     "right_dom": 0.0,
+     "left_dom": 1.851643838257644e-14,
+     "source_rec": 3.776493007201509e-14
+    },
+    "max_mismatch_start_by_variant": {
+     "series1300": 1.356473613989273e-10,
+     "radius1200": 1.90517799453227e-10
+    },
+    "l2_mismatch_levels": [
+     0.016479610945302706,
+     0.01647954648294106,
+     0.016479542448325234
+    ],
+    "identity_part": 0.028911640606792015,
+    "post_cut_part": 0.001514659660032772,
+    "dt": 0.03203327508867915,
+    "dt_levels": {
+     "state": "NON_ASYMPTOTIC",
+     "sigma_num": 1.2414707612151687e-05,
+     "levels": [
+      0.032045713359707406,
+      0.032033298652095255,
+      0.03203327508867915
+     ],
+     "p_obs": 9.041285859508935,
+     "reason": "observed order 9.04 outside 4+-0.5; descriptive level spread",
+     "sigma_kind": "DESCRIPTIVE_SPREAD"
+    },
+    "sigma_method_dt": 0.007426879109800666,
+    "uncertainty_dt": 0.007439293817412818,
+    "refinement_mode_dt": "LEVELS",
+    "amplitude_ratio": 0.9984808261908195,
+    "amplitude_ratio_levels": {
+     "state": "NON_ASYMPTOTIC",
+     "sigma_num": 3.340332677126412e-09,
+     "levels": [
+      0.9984808227101845,
+      0.9984808260505171,
+      0.9984808261908195
+     ],
+     "p_obs": 4.573380968734186,
+     "reason": "observed order 4.57 outside 4+-0.5; descriptive level spread",
+     "sigma_kind": "DESCRIPTIVE_SPREAD"
+    },
+    "refinement_mode_amplitude_ratio": "LEVELS",
+    "status": "NOT_DECISIVE",
+    "basis": "COMPLETE",
+    "rule": "PASS if max over the levels of max|c - prediction| / max|c| + max_mismatch_controls + max_mismatch_method <= 0.05; FAIL (COMPLETE basis only) if every level exceeds by more than their sum; otherwise NOT_DECISIVE.  max_mismatch_method: the comparison window's edges moved by +-0.125 carrier period (rules.QH_FP_EDGE_SHIFT_CARRIER); unknown, it decides nothing; with only a controls term unknown, levels + method decide a PASS (REFINEMENT_ONLY)",
+    "note": "earlier record only.  c - prediction = identity_part (direct term) + post_cut_part (loop kernel shorter than the distance to the cut) exactly, so the peak-time shift dt and the amplitude ratio are descriptive: they carry these two terms, and uncertainty_dt (refinement + envelope-variant spread) is their numerical uncertainty only (a descriptive level spread when refinement_mode_dt is LEVELS; no decision uses it)"
+   }
+  },
+  {
+   "index": 3,
+   "window": [
+    590.3100000000001,
+    728.7700000000001
+   ],
+   "window_closed_by_valley": true,
+   "amplitude_over_A_ref": 3.2022016008732813e-07,
+   "amplitude_uncertainty_over_A_ref": 3.40558254203949e-09,
+   "amplitude_refinement_mode": "ESTIMATE",
+   "amplitude_levels_over_A_ref": [
+    3.202200553442464e-07,
+    3.20220153925391e-07,
+    3.2022016008732813e-07
+   ],
+   "crest_over_A_ref": 3.039681926981786e-07,
+   "observables": {
+    "amplitude": {
+     "value": 1.9918504150909855e-07,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 3.1944078051998346e-16,
+      "levels": [
+       1.991849763562516e-07,
+       1.991850376762177e-07,
+       1.9918504150909855e-07
+      ],
+      "p_obs": 3.9998558487254057,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 3.6690584716057666e-16,
+     "construction_by_variant": {
+      "jost_step": 2.870568188465222e-17,
+      "plane50": 4.0893427204457536e-17,
+      "fftgrid2": 2.7398225650072125e-16,
+      "lowfreq": 2.270548312778201e-16,
+      "cutoff2": 2.474130299370608e-19,
+      "half_dt": 2.3254627822376773e-17,
+      "right_dom": 0.0,
+      "left_dom": 6.175399581075883e-20,
+      "source_rec": 6.985374836887808e-20
+     },
+     "construction_sum_all_variants": 5.942698454641446e-16,
+     "start": 8.629674369371666e-16,
+     "start_terms": {
+      "series1300": 8.629674369371666e-16,
+      "radius1200": 2.7258158164331786e-16
+     },
+     "independent": 8.47297820669364e-12,
+     "independent_refinement_indicator": 1.6487078270831902e-11,
+     "interpolation": 6.73597657348062e-18,
+     "method": 2.1098839720090946e-09,
+     "refinement_mode": "ESTIMATE",
+     "total": 2.1183585062658295e-09,
+     "total_non_refinement": 2.118358186825049e-09,
+     "total_with_descriptive_spread": null
+    },
+    "t_peak": {
+     "value": 635.2422576476978,
+     "refinement": {
+      "state": "NON_ASYMPTOTIC",
+      "sigma_num": 1.5066305536493019e-05,
+      "levels": [
+       635.2422733782969,
+       635.2422583119913,
+       635.2422576476978
+      ],
+      "p_obs": 4.503360940437386,
+      "reason": "observed order 4.50 outside 4+-0.5; descriptive level spread",
+      "sigma_kind": "DESCRIPTIVE_SPREAD"
+     },
+     "construction": 1.2760030017489044e-05,
+     "construction_by_variant": {
+      "jost_step": 6.299273991317023e-09,
+      "plane50": 1.0246674264635658e-07,
+      "fftgrid2": 1.2625809176824987e-05,
+      "lowfreq": 4.532000730250729e-08,
+      "cutoff2": 2.3693473849561997e-09,
+      "half_dt": 2.5245981305488385e-08,
+      "right_dom": 0.0,
+      "left_dom": 2.0884272089460865e-10,
+      "source_rec": 9.85664883046411e-11
+     },
+     "construction_sum_all_variants": 1.2807817938664812e-05,
+     "start": 1.3009744520786626e-05,
+     "start_terms": {
+      "series1300": 1.3009744520786626e-05,
+      "radius1200": 1.262542082258733e-05
+     },
+     "independent": 0.000852559114377982,
+     "independent_refinement_indicator": 0.0017330808269662157,
+     "interpolation": 2.664502517291112e-06,
+     "method": 0.19518324869181924,
+     "refinement_mode": "LEVELS",
+     "total": 0.1960642420832528,
+     "total_non_refinement": 0.1960642420832528,
+     "total_with_descriptive_spread": 0.1960793083887893
+    },
+    "t_centroid": {
+     "value": 636.3334191089496,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 7.268978304377337e-08,
+      "levels": [
+       636.3334338304292,
+       636.3334199778698,
+       636.3334191089496
+      ],
+      "p_obs": 3.9947850361345423,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 6.883739160912228e-07,
+     "construction_by_variant": {
+      "jost_step": 7.114635991456453e-09,
+      "plane50": 1.3263843356980942e-07,
+      "fftgrid2": 5.146750936546596e-07,
+      "lowfreq": 2.0581865101121366e-09,
+      "cutoff2": 3.296918293926865e-12,
+      "half_dt": 3.390653091628337e-08,
+      "right_dom": 0.0,
+      "left_dom": 3.922195901395753e-11,
+      "source_rec": 2.7966962079517543e-11
+     },
+     "construction_sum_all_variants": 6.904633664817084e-07,
+     "start": 5.221681931288913e-07,
+     "start_terms": {
+      "series1300": 5.221681931288913e-07,
+      "radius1200": 5.147272759131738e-07
+     },
+     "independent": 0.0009392931219736056,
+     "independent_refinement_indicator": 0.0016443265210455138,
+     "interpolation": 0.0013904240832971482,
+     "method": 3.3619373681875686,
+     "refinement_mode": "ESTIMATE",
+     "total": 3.3642683686247317,
+     "total_non_refinement": 3.3642682959349486,
+     "total_with_descriptive_spread": null
+    },
+    "energy": {
+     "value": 6.938179473963989e-13,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 1.4561415772651627e-22,
+      "levels": [
+       6.938179108919272e-13,
+       6.938179454474546e-13,
+       6.938179473963989e-13
+      ],
+      "p_obs": 4.1481516913081,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 9.928901025041074e-21,
+     "construction_by_variant": {
+      "jost_step": 1.3485608729189406e-23,
+      "plane50": 1.3760723023252147e-21,
+      "fftgrid2": 7.863863507977068e-21,
+      "lowfreq": 4.540284522378464e-23,
+      "cutoff2": 4.806371723330581e-26,
+      "half_dt": 6.723372890341809e-22,
+      "right_dom": 0.0,
+      "left_dom": 2.2549557421306414e-24,
+      "source_rec": 3.1423169754211696e-24
+     },
+     "construction_sum_all_variants": 9.976606889724223e-21,
+     "start": 7.862424221789161e-21,
+     "start_terms": {
+      "series1300": 7.837461280112407e-21,
+      "radius1200": 7.862424221789161e-21
+     },
+     "independent": 4.2924280716414615e-17,
+     "independent_refinement_indicator": 1.4255541392224692e-16,
+     "interpolation": 2.0973624715792508e-17,
+     "method": 8.672541333456168e-14,
+     "refinement_mode": "ESTIMATE",
+     "total": 8.678932917693329e-14,
+     "total_non_refinement": 8.678932903131913e-14,
+     "total_with_descriptive_spread": null
+    },
+    "fwhm": {
+     "value": 46.4416462596231,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 1.4323273437277858e-07,
+      "levels": [
+       46.44167515396589,
+       46.44164796822713,
+       46.4416462596231
+      ],
+      "p_obs": 3.991960036409526,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 3.5495412475938792e-06,
+     "construction_by_variant": {
+      "jost_step": 1.322564457950648e-08,
+      "plane50": 3.265962504883646e-07,
+      "fftgrid2": 3.1503099080509855e-06,
+      "lowfreq": 1.463411081203958e-08,
+      "cutoff2": 1.9872459233738482e-10,
+      "half_dt": 5.9168428379052784e-08,
+      "right_dom": 0.0,
+      "left_dom": 1.8974333215737715e-10,
+      "source_rec": 2.41016095969826e-10
+     },
+     "construction_sum_all_variants": 3.5645638263304136e-06,
+     "start": 3.1507178164247307e-06,
+     "start_terms": {
+      "series1300": 3.1507178164247307e-06,
+      "radius1200": 3.1500138675255585e-06
+     },
+     "independent": 0.000433496783443843,
+     "independent_refinement_indicator": 0.0016368039161989145,
+     "interpolation": 2.1955248257654603e-05,
+     "method": 0.09260609195564484,
+     "refinement_mode": "ESTIMATE",
+     "total": 0.09306838747914473,
+     "total_non_refinement": 0.09306824424641036,
+     "total_with_descriptive_spread": null
+    }
+   },
+   "fwhm_by_construction": {
+    "production_fine": 46.4416462596231,
+    "jost_step": 46.441647981452775,
+    "plane50": 46.44164764163088,
+    "fftgrid2": 46.44164481791722,
+    "lowfreq": 46.44164798286124,
+    "cutoff2": 46.441647968425855,
+    "half_dt": 46.4416479090587,
+    "right_dom": 46.44164796822713,
+    "left_dom": 46.44164796803739,
+    "source_rec": 46.441647967986114,
+    "series1300": 46.44164310890528,
+    "radius1200": 46.44164481821326,
+    "independent": 46.441212762839655
+   },
+   "edge_variant": {
+    "t_peak": 635.2423464284227,
+    "amplitude": 1.991846681168811e-07
+   },
+   "isolation_windows": {
+    "start-": {
+     "window": [
+      585.2700000000001,
+      728.7700000000001
+     ],
+     "t_peak": 635.2846443167376,
+     "amplitude": 1.98602977946082e-07,
+     "fwhm": 46.46279943346963
+    },
+    "start+": {
+     "window": [
+      595.35,
+      728.7700000000001
+     ],
+     "t_peak": 635.4084944195552,
+     "amplitude": 1.972963402504304e-07,
+     "fwhm": 46.52002488432197
+    },
+    "end-": {
+     "window": [
+      590.3100000000001,
+      723.73
+     ],
+     "t_peak": 635.3660982981414,
+     "amplitude": 1.9769291799799837e-07,
+     "fwhm": 46.50316411060726
+    },
+    "end+": {
+     "window": [
+      590.3100000000001,
+      733.8100000000001
+     ],
+     "t_peak": 635.3690233315027,
+     "amplitude": 1.9764262871414485e-07,
+     "fwhm": 46.50102570110266
+    },
+    "valleys_crest_0.5": {
+     "window": [
+      599.4100000000001,
+      724.9900000000001
+     ],
+     "t_peak": 635.4374408963896,
+     "amplitude": 1.9707515753708945e-07,
+     "fwhm": 46.53425235157874
+    },
+    "valleys_crest_1.5": {
+     "window": [
+      588.7,
+      732.9000000000001
+     ],
+     "t_peak": 635.3486132877774,
+     "amplitude": 1.9784985419757238e-07,
+     "fwhm": 46.492048697150494
+    },
+    "valleys_analytic": {
+     "window": [
+      597.1,
+      723.1700000000001
+     ],
+     "t_peak": 635.4225380571364,
+     "amplitude": 1.9718886983380947e-07,
+     "fwhm": 46.52729422023174
+    }
+   },
+   "local_refinement_state": "CONVERGED",
+   "local_refinement_mode": "ESTIMATE",
+   "local_uncertainty_at_peak_over_A_ref": {
+    "refinement": 1.589894089127964e-15,
+    "construction": 6.042024872419633e-14,
+    "start": 5.648760690284005e-14,
+    "independent": 2.4101673026785355e-11,
+    "interpolation": 2.8369456519134877e-24,
+    "noncausal_floor": 1.1754507992775462e-11
+   },
+   "local_construction_sum_all_variants_over_A_ref": 6.05902181596663e-14,
+   "local_total_over_A_ref": 3.597467876927981e-11,
+   "local_total_with_descriptive_spread_over_A_ref": null,
+   "local_crest_levels_over_A_ref": [
+    3.0396814751528195e-07,
+    3.0396819004254137e-07,
+    3.039681926981786e-07
+   ],
+   "local_support_state": "SUPPORTED",
+   "local_level_states": null,
+   "peak_over_local_uncertainty": 8449.50401496702,
+   "peak_over_local_uncertainty_levels": null,
+   "present_in_all_constructions": true,
+   "supported": true,
+   "reason": "",
+   "edge_energy_fraction": 0.0003151587219649424,
+   "amplitude_ratio_to_previous": {
+    "value": 0.028917763025868688,
+    "relative_uncertainty": 0.013485649834569268,
+    "refinement_mode": "ESTIMATE",
+    "value_levels": [
+     0.0289177682990937,
+     0.028917763327871878,
+     0.028917763025868688
+    ],
+    "truncated_window": false
+   },
+   "energy_ratio_to_previous": {
+    "value": 0.0008625396911354291,
+    "relative_uncertainty": 0.2772391228716057,
+    "refinement_mode": "ESTIMATE",
+    "value_levels": [
+     0.0008625397882907537,
+     0.0008625396964961348,
+     0.0008625396911354291
+    ],
+    "truncated_window": false
+   },
+   "spacing_t_peak": {
+    "value": 150.32689182326857,
+    "uncertainty": 0.3412577492916853,
+    "refinement_mode": "LEVELS",
+    "value_levels": [
+     150.32688441548873,
+     150.32689041483945,
+     150.32689182326857
+    ],
+    "truncated_window": false
+   },
+   "spacing_t_centroid": {
+    "value": 148.1207372755444,
+    "uncertainty": 6.98196116702093,
+    "refinement_mode": "ESTIMATE",
+    "value_levels": [
+     148.12071742663682,
+     148.12073610717465,
+     148.1207372755444
+    ],
+    "truncated_window": false
+   },
+   "identity_check": {
+    "max_mismatch_levels": [
+     7.109124964430365e-06,
+     7.109311114250411e-06,
+     7.109320742104282e-06
+    ],
+    "l2_mismatch_levels": [
+     3.367253095908181e-06,
+     3.367238058382353e-06,
+     3.3672430590703835e-06
+    ],
+    "status": "PASS",
+    "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
+   },
+   "forward_prediction": {
+    "uses_data_before_M": 590.3100000000001,
+    "max_mismatch_levels": [
+     0.003624929570294237,
+     0.003624920570049412,
+     0.0036249200015428295
+    ],
+    "max_mismatch_controls": 7.1399668573166215e-06,
+    "max_mismatch_terms": {
+     "construction": 4.365119178444121e-09,
+     "start": 2.829907585610164e-09,
+     "independent": 7.039763848636169e-06,
+     "interpolation": 9.3007981916398e-08
+    },
+    "max_mismatch_method": 0.0012572195889944977,
+    "max_mismatch_method_levels": [
+     0.0012572195889944977,
+     0.0012572163762554962,
+     0.001257216171724502
+    ],
+    "max_mismatch_edge_variants": [
+     {
+      "start-": 0.003624929570294237,
+      "start+": 0.003624929570294237,
+      "end-": 0.00265317502566386,
+      "end+": 0.004882149159288735
+     },
+     {
+      "start-": 0.003624920570049412,
+      "start+": 0.003624920570049412,
+      "end-": 0.0026531686644265177,
+      "end+": 0.004882136946304908
+     },
+     {
+      "start-": 0.0036249200015428295,
+      "start+": 0.0036249200015428295,
+      "end-": 0.0026531682606164915,
+      "end+": 0.0048821361732673315
+     }
+    ],
+    "comparison_window_M": [
+     590.3100000000001,
+     728.7700000000001
+    ],
+    "max_mismatch_construction_by_variant": {
+     "jost_step": 9.240642105667884e-12,
+     "plane50": 2.046133952375573e-09,
+     "fftgrid2": 2.2877725616710087e-09,
+     "lowfreq": 3.475355420112791e-10,
+     "cutoff2": 1.5070644385217769e-12,
+     "half_dt": 1.889219466630343e-11,
+     "right_dom": 0.0,
+     "left_dom": 3.0798276255683543e-12,
+     "source_rec": 1.608402213498783e-12
+    },
+    "max_mismatch_start_by_variant": {
+     "series1300": 2.829907585610164e-09,
+     "radius1200": 2.2873943203959024e-09
+    },
+    "l2_mismatch_levels": [
+     0.0016837392421524635,
+     0.0016837355107070272,
+     0.0016837352776634096
+    ],
+    "identity_part": 7.109320742104282e-06,
+    "post_cut_part": 0.003624320833435468,
+    "dt": -0.0035487886494820486,
+    "dt_levels": {
+     "state": "NON_ASYMPTOTIC",
+     "sigma_num": 4.488325771490054e-06,
+     "levels": [
+      -0.003553277666583199,
+      -0.003548789340811709,
+      -0.0035487886494820486
+     ],
+     "p_obs": 12.664515949871285,
+     "reason": "observed order 12.66 outside 4+-0.5; descriptive level spread",
+     "sigma_kind": "DESCRIPTIVE_SPREAD"
+    },
+    "sigma_method_dt": 0.0012127524719289795,
+    "uncertainty_dt": 0.0012172407977004696,
+    "refinement_mode_dt": "LEVELS",
+    "amplitude_ratio": 1.0002034920798555,
+    "amplitude_ratio_levels": {
+     "state": "NON_ASYMPTOTIC",
+     "sigma_num": 6.037761401955777e-09,
+     "levels": [
+      1.000203485797588,
+      1.0002034918353495,
+      1.0002034920798555
+     ],
+     "p_obs": 4.626072143631555,
+     "reason": "observed order 4.63 outside 4+-0.5; descriptive level spread",
+     "sigma_kind": "DESCRIPTIVE_SPREAD"
+    },
+    "refinement_mode_amplitude_ratio": "LEVELS",
+    "status": "PASS",
+    "basis": "COMPLETE",
+    "rule": "PASS if max over the levels of max|c - prediction| / max|c| + max_mismatch_controls + max_mismatch_method <= 0.05; FAIL (COMPLETE basis only) if every level exceeds by more than their sum; otherwise NOT_DECISIVE.  max_mismatch_method: the comparison window's edges moved by +-0.125 carrier period (rules.QH_FP_EDGE_SHIFT_CARRIER); unknown, it decides nothing; with only a controls term unknown, levels + method decide a PASS (REFINEMENT_ONLY)",
+    "note": "earlier record only.  c - prediction = identity_part (direct term) + post_cut_part (loop kernel shorter than the distance to the cut) exactly, so the peak-time shift dt and the amplitude ratio are descriptive: they carry these two terms, and uncertainty_dt (refinement + envelope-variant spread) is their numerical uncertainty only (a descriptive level spread when refinement_mode_dt is LEVELS; no decision uses it)"
+   }
+  },
+  {
+   "index": 4,
+   "window": [
+    728.7700000000001,
+    867.72
+   ],
+   "window_closed_by_valley": true,
+   "amplitude_over_A_ref": 2.3756651349196403e-08,
+   "amplitude_uncertainty_over_A_ref": 6.68133698339129e-11,
+   "amplitude_refinement_mode": "ESTIMATE",
+   "amplitude_levels_over_A_ref": [
+    2.3756646188436225e-08,
+    2.375665104805476e-08,
+    2.3756651349196403e-08
+   ],
+   "crest_over_A_ref": 2.3422440471115144e-08,
+   "observables": {
+    "amplitude": {
+     "value": 1.4777238209538084e-08,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 1.5468205678013075e-17,
+      "levels": [
+       1.477723499941468e-08,
+       1.4777238022220363e-08,
+       1.4777238209538084e-08
+      ],
+      "p_obs": 4.012328940566471,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 2.6052959239500775e-14,
+     "construction_by_variant": {
+      "jost_step": 1.4402802651324314e-18,
+      "plane50": 1.142583256630517e-17,
+      "fftgrid2": 2.6037571125773557e-14,
+      "lowfreq": 2.6949229532036504e-16,
+      "cutoff2": 6.10593295323368e-19,
+      "half_dt": 1.1655686206198956e-18,
+      "right_dom": 0.0,
+      "left_dom": 1.3599841887106839e-19,
+      "source_rec": 1.3564322751603812e-18
+     },
+     "construction_sum_all_variants": 2.6323198126535334e-14,
+     "start": 2.762121090824614e-14,
+     "start_terms": {
+      "series1300": 2.762121090824614e-14,
+      "radius1200": 2.6037171759665094e-14
+     },
+     "independent": 1.912622264281748e-13,
+     "independent_refinement_indicator": 9.59600034549516e-13,
+     "interpolation": 4.682616723170446e-16,
+     "method": 4.131418636459703e-11,
+     "refinement_mode": "ESTIMATE",
+     "total": 4.1559606491050945e-11,
+     "total_non_refinement": 4.155959102284527e-11,
+     "total_with_descriptive_spread": null
+    },
+    "t_peak": {
+     "value": 783.4148477995296,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 2.099776633551857e-08,
+      "levels": [
+       783.4148534529972,
+       783.414848091358,
+       783.4148477995296
+      ],
+      "p_obs": 4.199482393917221,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 3.3709143167470756e-05,
+     "construction_by_variant": {
+      "jost_step": 7.534140422649216e-09,
+      "plane50": 4.1655437144072494e-07,
+      "fftgrid2": 3.326332750930305e-05,
+      "lowfreq": 3.118873337371042e-08,
+      "cutoff2": 4.362163963378407e-10,
+      "half_dt": 8.202619028452318e-09,
+      "right_dom": 0.0,
+      "left_dom": 1.0093117452925071e-08,
+      "source_rec": 1.3524527275876608e-08
+     },
+     "construction_sum_all_variants": 3.375086123469373e-05,
+     "start": 3.3251975082748686e-05,
+     "start_terms": {
+      "series1300": 3.1180204587144544e-05,
+      "radius1200": 3.3251975082748686e-05
+     },
+     "independent": 0.00222301304904704,
+     "independent_refinement_indicator": 9.45171884723095e-05,
+     "interpolation": 0.0005258949967128501,
+     "method": 0.2736133466070214,
+     "refinement_mode": "ESTIMATE",
+     "total": 0.2764292367687979,
+     "total_non_refinement": 0.2764292157710315,
+     "total_with_descriptive_spread": null
+    },
+    "t_centroid": {
+     "value": 780.4158270443777,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 2.4794908961532206e-08,
+      "levels": [
+       780.4158320679251,
+       780.4158273408331,
+       780.4158270443777
+      ],
+      "p_obs": 3.9950661158616847,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 2.2162423647387186e-06,
+     "construction_by_variant": {
+      "jost_step": 2.0108927856199443e-09,
+      "plane50": 1.291460876018391e-07,
+      "fftgrid2": 2.07796790618886e-06,
+      "lowfreq": 8.010260899027344e-09,
+      "cutoff2": 1.1709744285326451e-11,
+      "half_dt": 6.7298060457687825e-09,
+      "right_dom": 0.0,
+      "left_dom": 3.8767211663071066e-10,
+      "source_rec": 4.774847184307873e-12
+     },
+     "construction_sum_all_variants": 2.2242691102292156e-06,
+     "start": 2.9398396463875542e-06,
+     "start_terms": {
+      "series1300": 2.9398396463875542e-06,
+      "radius1200": 2.0786783352377824e-06
+     },
+     "independent": 0.0002209342602554898,
+     "independent_refinement_indicator": 0.0010604745315276887,
+     "interpolation": 8.717826983684063e-05,
+     "method": 2.258755684079574,
+     "refinement_mode": "ESTIMATE",
+     "total": 2.2590689774865864,
+     "total_non_refinement": 2.2590689526916776,
+     "total_with_descriptive_spread": null
+    },
+    "energy": {
+     "value": 4.013410508536235e-15,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 4.7532806000660656e-24,
+      "levels": [
+       4.013409521617102e-15,
+       4.013410450960176e-15,
+       4.013410508536235e-15
+      ],
+      "p_obs": 4.012670325311894,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 1.0139591696391614e-22,
+     "construction_by_variant": {
+      "jost_step": 2.0420216734279545e-25,
+      "plane50": 8.716700799108676e-24,
+      "fftgrid2": 9.086008398470608e-23,
+      "lowfreq": 4.934343894819154e-24,
+      "cutoff2": 1.072850831100576e-27,
+      "half_dt": 1.3206888394156718e-24,
+      "right_dom": 0.0,
+      "left_dom": 2.942411733429113e-25,
+      "source_rec": 3.4954426710343033e-26
+     },
+     "construction_sum_all_variants": 1.0636628813627674e-22,
+     "start": 9.081337158620342e-23,
+     "start_terms": {
+      "series1300": 6.785123596716189e-23,
+      "radius1200": 9.081337158620342e-23
+     },
+     "independent": 2.0307010333577204e-19,
+     "independent_refinement_indicator": 5.9102259851579865e-19,
+     "interpolation": 8.209836158422734e-21,
+     "method": 2.3568631191382267e-16,
+     "refinement_mode": "ESTIMATE",
+     "total": 2.35897788815886e-16,
+     "total_non_refinement": 2.358977840626054e-16,
+     "total_with_descriptive_spread": null
+    },
+    "fwhm": {
+     "value": 49.46613081929968,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 5.0484457226390295e-08,
+      "levels": [
+       49.466141219915016,
+       49.46613142828619,
+       49.46613081929968
+      ],
+      "p_obs": 4.007066692533971,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 0.00017235826771866414,
+     "construction_by_variant": {
+      "jost_step": 7.62940999265993e-09,
+      "plane50": 5.383234338296461e-07,
+      "fftgrid2": 0.00017179045892135036,
+      "lowfreq": 1.571888219586981e-06,
+      "cutoff2": 6.616573955398053e-10,
+      "half_dt": 2.1171331354707945e-08,
+      "right_dom": 0.0,
+      "left_dom": 2.5011104298755527e-11,
+      "source_rec": 6.846221367595717e-10
+     },
+     "construction_sum_all_variants": 0.00017393084260675096,
+     "start": 0.00018244480702378496,
+     "start_terms": {
+      "series1300": 0.00018244480702378496,
+      "radius1200": 0.00017178749408230942
+     },
+     "independent": 0.0022580197634169963,
+     "independent_refinement_indicator": 0.0006675097222341719,
+     "interpolation": 1.3491128811438102e-05,
+     "method": 0.5863458119307552,
+     "refinement_mode": "ESTIMATE",
+     "total": 0.5889721763821834,
+     "total_non_refinement": 0.5889721258977261,
+     "total_with_descriptive_spread": null
+    }
+   },
+   "fwhm_by_construction": {
+    "production_fine": 49.46613081929968,
+    "jost_step": 49.4661314359156,
+    "plane50": 49.46613196660962,
+    "fftgrid2": 49.46595963782727,
+    "lowfreq": 49.46613300017441,
+    "cutoff2": 49.46613142762453,
+    "half_dt": 49.46613140711486,
+    "right_dom": 49.46613142828619,
+    "left_dom": 49.4661314283112,
+    "source_rec": 49.46613142760157,
+    "series1300": 49.465948374492655,
+    "radius1200": 49.46595964079211,
+    "independent": 49.46387279953626
+   },
+   "edge_variant": {
+    "t_peak": 783.4128892604014,
+    "amplitude": 1.4776810788395748e-08
+   },
+   "isolation_windows": {
+    "start-": {
+     "window": [
+      723.73,
+      867.72
+     ],
+     "t_peak": 783.5577337772087,
+     "amplitude": 1.4758135232494257e-08,
+     "fwhm": 49.721120229278654
+    },
+    "start+": {
+     "window": [
+      733.8100000000001,
+      867.72
+     ],
+     "t_peak": 783.1412344529226,
+     "amplitude": 1.4818552395902681e-08,
+     "fwhm": 48.87978500736892
+    },
+    "end-": {
+     "window": [
+      728.7700000000001,
+      862.6800000000001
+     ],
+     "t_peak": 783.5271058906617,
+     "amplitude": 1.4762161700330355e-08,
+     "fwhm": 49.65531151430832
+    },
+    "end+": {
+     "window": [
+      728.7700000000001,
+      872.7600000000001
+     ],
+     "t_peak": 783.5018976517856,
+     "amplitude": 1.4765724550629164e-08,
+     "fwhm": 49.61925238255128
+    },
+    "valleys_crest_0.5": {
+     "window": [
+      724.9900000000001,
+      863.0300000000001
+     ],
+     "t_peak": 783.587621130752,
+     "amplitude": 1.4754159735211241e-08,
+     "fwhm": 49.769104722754946
+    },
+    "valleys_crest_1.5": {
+     "window": [
+      732.9000000000001,
+      870.3800000000001
+     ],
+     "t_peak": 783.2088701729873,
+     "amplitude": 1.4808048015752338e-08,
+     "fwhm": 49.028246081047996
+    },
+    "valleys_analytic": {
+     "window": [
+      723.1700000000001,
+      864.71
+     ],
+     "t_peak": 783.5377134940578,
+     "amplitude": 1.4760807398834096e-08,
+     "fwhm": 49.68730040521041
+    }
+   },
+   "local_refinement_state": "CONVERGED",
+   "local_refinement_mode": "ESTIMATE",
+   "local_uncertainty_at_peak_over_A_ref": {
+    "refinement": 3.5004081067017335e-17,
+    "construction": 4.4073121058805726e-14,
+    "start": 4.553468430756766e-14,
+    "independent": 8.253221250622985e-13,
+    "interpolation": 3.5461820648918596e-25,
+    "noncausal_floor": 1.1754507992775462e-11
+   },
+   "local_construction_sum_all_variants_over_A_ref": 4.445524377225916e-14,
+   "local_total_over_A_ref": 1.2669472927285555e-11,
+   "local_total_with_descriptive_spread_over_A_ref": null,
+   "local_crest_levels_over_A_ref": [
+    2.342243617903812e-08,
+    2.342244021964541e-08,
+    2.3422440471115144e-08
+   ],
+   "local_support_state": "SUPPORTED",
+   "local_level_states": null,
+   "peak_over_local_uncertainty": 1848.730456708385,
+   "peak_over_local_uncertainty_levels": null,
+   "present_in_all_constructions": true,
+   "supported": true,
+   "reason": "",
+   "edge_energy_fraction": 0.0003243544976791266,
+   "amplitude_ratio_to_previous": {
+    "value": 0.07418849376228423,
+    "relative_uncertainty": 0.013447535358208643,
+    "refinement_mode": "ESTIMATE",
+    "value_levels": [
+     0.07418850191283959,
+     0.07418849424945906,
+     0.07418849376228423
+    ],
+    "truncated_window": false
+   },
+   "energy_ratio_to_previous": {
+    "value": 0.005784529678998422,
+    "relative_uncertainty": 0.18386687274842417,
+    "refinement_mode": "ESTIMATE",
+    "value_levels": [
+     0.005784528560898238,
+     0.005784529612262856,
+     0.005784529678998422
+    ],
+    "truncated_window": false
+   },
+   "spacing_t_peak": {
+    "value": 148.17259015183186,
+    "uncertainty": 0.4724934578542843,
+    "refinement_mode": "LEVELS",
+    "value_levels": [
+     148.17258007470036,
+     148.1725897793666,
+     148.17259015183186
+    ],
+    "truncated_window": false
+   },
+   "spacing_t_centroid": {
+    "value": 144.08240793542814,
+    "uncertainty": 5.6233373461113185,
+    "refinement_mode": "ESTIMATE",
+    "value_levels": [
+     144.0823982374959,
+     144.0824073629633,
+     144.08240793542814
+    ],
+    "truncated_window": false
+   },
+   "identity_check": {
+    "max_mismatch_levels": [
+     8.100301365269142e-06,
+     8.100190616113099e-06,
+     8.100246414985637e-06
+    ],
+    "l2_mismatch_levels": [
+     2.1586138569482863e-05,
+     2.1586131016265582e-05,
+     2.1586138650966074e-05
+    ],
+    "status": "PASS",
+    "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
+   },
+   "forward_prediction": {
+    "uses_data_before_M": 728.7700000000001,
+    "max_mismatch_levels": [
+     0.0031493944560714686,
+     0.003149405559818879,
+     0.0031494061903365243
+    ],
+    "max_mismatch_controls": 6.425361801168459e-06,
+    "max_mismatch_terms": {
+     "construction": 5.853742995670305e-08,
+     "start": 5.663121942049709e-08,
+     "independent": 6.297405703480519e-06,
+     "interpolation": 1.2787448310739441e-08
+    },
+    "max_mismatch_method": 0.0012513916727902208,
+    "max_mismatch_method_levels": [
+     0.0012513873864437577,
+     0.0012513912590259345,
+     0.0012513916727902208
+    ],
+    "max_mismatch_edge_variants": [
+     {
+      "start-": 0.0031493944560714686,
+      "start+": 0.0031493944560714686,
+      "end-": 0.0022250295513585234,
+      "end+": 0.004400781842515226
+     },
+     {
+      "start-": 0.003149405559818879,
+      "start+": 0.003149405559818879,
+      "end-": 0.002225037544199456,
+      "end+": 0.004400796818844813
+     },
+     {
+      "start-": 0.0031494061903365243,
+      "start+": 0.0031494061903365243,
+      "end-": 0.0022250378384754375,
+      "end+": 0.004400797863126745
+     }
+    ],
+    "comparison_window_M": [
+     728.7700000000001,
+     867.72
+    ],
+    "max_mismatch_construction_by_variant": {
+     "jost_step": 9.635976912225619e-12,
+     "plane50": 1.7511230855117577e-09,
+     "fftgrid2": 5.668676826076427e-08,
+     "lowfreq": 1.913875301729623e-08,
+     "cutoff2": 3.921208019744271e-11,
+     "half_dt": 3.3849056370327535e-11,
+     "right_dom": 0.0,
+     "left_dom": 5.137077395411804e-12,
+     "source_rec": 5.6053577144471456e-11
+    },
+    "max_mismatch_start_by_variant": {
+     "series1300": 4.5584132592722815e-08,
+     "radius1200": 5.663121942049709e-08
+    },
+    "l2_mismatch_levels": [
+     0.0014374797458239956,
+     0.0014374848676220577,
+     0.0014374851240492943
+    ],
+    "identity_part": 8.100246414985637e-06,
+    "post_cut_part": 0.00315750643675151,
+    "dt": -0.1325446302656701,
+    "dt_levels": {
+     "state": "NON_ASYMPTOTIC",
+     "sigma_num": 2.6951749987347284e-07,
+     "levels": [
+      -0.13254487247058933,
+      -0.13254460295308945,
+      -0.1325446302656701
+     ],
+     "p_obs": 3.3027414114026543,
+     "reason": "observed order 3.30 below 4-0.5: max(d_cm, 1.25 d_mf/(2^p - 1)), descriptive level spread",
+     "sigma_kind": "DESCRIPTIVE_SPREAD"
+    },
+    "sigma_method_dt": 0.12423260022001159,
+    "uncertainty_dt": 0.12423286973751146,
+    "refinement_mode_dt": "LEVELS",
+    "amplitude_ratio": 1.001276695596249,
+    "amplitude_ratio_levels": {
+     "state": "CONVERGED",
+     "sigma_num": 3.0290183664837566e-11,
+     "levels": [
+      1.001276691704591,
+      1.0012766953124383,
+      1.001276695596249
+     ],
+     "p_obs": 3.668137145723358,
+     "reason": "observed order within the declared band",
+     "sigma_kind": "RICHARDSON_ESTIMATE"
+    },
+    "refinement_mode_amplitude_ratio": "ESTIMATE",
+    "status": "PASS",
+    "basis": "COMPLETE",
+    "rule": "PASS if max over the levels of max|c - prediction| / max|c| + max_mismatch_controls + max_mismatch_method <= 0.05; FAIL (COMPLETE basis only) if every level exceeds by more than their sum; otherwise NOT_DECISIVE.  max_mismatch_method: the comparison window's edges moved by +-0.125 carrier period (rules.QH_FP_EDGE_SHIFT_CARRIER); unknown, it decides nothing; with only a controls term unknown, levels + method decide a PASS (REFINEMENT_ONLY)",
+    "note": "earlier record only.  c - prediction = identity_part (direct term) + post_cut_part (loop kernel shorter than the distance to the cut) exactly, so the peak-time shift dt and the amplitude ratio are descriptive: they carry these two terms, and uncertainty_dt (refinement + envelope-variant spread) is their numerical uncertainty only (a descriptive level spread when refinement_mode_dt is LEVELS; no decision uses it)"
+   }
+  },
+  {
+   "index": 5,
+   "window": [
+    867.72,
+    969.9200000000001
+   ],
+   "window_closed_by_valley": false,
+   "amplitude_over_A_ref": 3.4012081531671177e-09,
+   "amplitude_uncertainty_over_A_ref": 1.7384632822174358e-11,
+   "amplitude_refinement_mode": "ESTIMATE",
+   "amplitude_levels_over_A_ref": [
+    3.4012072934935247e-09,
+    3.4012080998923283e-09,
+    3.4012081531671177e-09
+   ],
+   "crest_over_A_ref": 3.2841211810960978e-09,
+   "observables": {
+    "amplitude": {
+     "value": 2.115637525710193e-09,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 2.93018506670437e-18,
+      "levels": [
+       2.1156369909714674e-09,
+       2.115637492571926e-09,
+       2.115637525710193e-09
+      ],
+      "p_obs": 3.919968608039061,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 5.827469800624936e-16,
+     "construction_by_variant": {
+      "jost_step": 1.1133032136157325e-18,
+      "plane50": 4.1291590592309935e-18,
+      "fftgrid2": 5.756527449482713e-16,
+      "lowfreq": 2.1676563669021078e-16,
+      "cutoff2": 1.2281605503911706e-19,
+      "half_dt": 9.37471912347173e-19,
+      "right_dom": 0.0,
+      "left_dom": 3.905574621199748e-19,
+      "source_rec": 9.143009290283377e-19
+     },
+     "construction_sum_all_variants": 8.000259902698634e-16,
+     "start": 1.087984610932768e-15,
+     "start_terms": {
+      "series1300": 1.087984610932768e-15,
+      "radius1200": 5.76477999470768e-16
+     },
+     "independent": 8.098876853644396e-14,
+     "independent_refinement_indicator": 9.74775124627291e-14,
+     "interpolation": 5.729009495560111e-18,
+     "method": 1.0731013307081918e-11,
+     "refinement_mode": "ESTIMATE",
+     "total": 1.0813681466403919e-11,
+     "total_non_refinement": 1.0813678536218853e-11,
+     "total_with_descriptive_spread": null
+    },
+    "t_peak": {
+     "value": 932.0498196392267,
+     "refinement": {
+      "state": "NON_ASYMPTOTIC",
+      "sigma_num": 9.092228765439359e-07,
+      "levels": [
+       932.0498205562934,
+       932.0498196470705,
+       932.0498196392267
+      ],
+      "p_obs": 6.8569331248623335,
+      "reason": "observed order 6.86 outside 4+-0.5; descriptive level spread",
+      "sigma_kind": "DESCRIPTIVE_SPREAD"
+     },
+     "construction": 0.00039875619518170424,
+     "construction_by_variant": {
+      "jost_step": 6.983782441238873e-09,
+      "plane50": 9.869461337075336e-08,
+      "fftgrid2": 0.00039848386836638383,
+      "lowfreq": 9.002034175864537e-07,
+      "cutoff2": 1.3791157016385114e-07,
+      "half_dt": 5.6550788940512575e-08,
+      "right_dom": 0.0,
+      "left_dom": 1.4385136637429241e-08,
+      "source_rec": 1.1009763056790689e-07
+     },
+     "construction_sum_all_variants": 0.000399808695306092,
+     "start": 0.0004258720952066142,
+     "start_terms": {
+      "series1300": 0.0004258720952066142,
+      "radius1200": 0.0003984743935916413
+     },
+     "independent": 0.004644708635282768,
+     "independent_refinement_indicator": 0.0066189473328677195,
+     "interpolation": 0.00010506232229090529,
+     "method": 0.5832451226984858,
+     "refinement_mode": "LEVELS",
+     "total": 0.5888195219464478,
+     "total_non_refinement": 0.5888195219464478,
+     "total_with_descriptive_spread": 0.5888204311693244
+    },
+    "t_centroid": {
+     "value": 927.4210789198517,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 1.2019259746487577e-08,
+      "levels": [
+       927.421081621264,
+       927.421079071691,
+       927.4210789198517
+      ],
+      "p_obs": 4.0696380526238665,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 6.240825280201534e-05,
+     "construction_by_variant": {
+      "jost_step": 3.1798208510736004e-10,
+      "plane50": 2.51547021434817e-07,
+      "fftgrid2": 6.215499843165162e-05,
+      "lowfreq": 1.4837191883998457e-06,
+      "cutoff2": 4.956746124662459e-11,
+      "half_dt": 3.8460257201222703e-10,
+      "right_dom": 0.0,
+      "left_dom": 3.7334757507778704e-10,
+      "source_rec": 1.0047642717836425e-09
+     },
+     "construction_sum_all_variants": 6.389239490545151e-05,
+     "start": 7.209199782209907e-05,
+     "start_terms": {
+      "series1300": 7.209199782209907e-05,
+      "radius1200": 6.215950702426198e-05
+     },
+     "independent": 0.0007223442499935118,
+     "independent_refinement_indicator": 0.0005704197787963494,
+     "interpolation": 8.131461208904511e-05,
+     "method": 1.8210097617558176,
+     "refinement_mode": "ESTIMATE",
+     "total": 1.8219479328877841,
+     "total_non_refinement": 1.8219479208685243,
+     "total_with_descriptive_spread": null
+    },
+    "energy": {
+     "value": 9.692398968107675e-17,
+     "refinement": {
+      "state": "CONVERGED",
+      "sigma_num": 2.28031693479841e-25,
+      "levels": [
+       9.692394348126346e-17,
+       9.692398695467135e-17,
+       9.692398968107675e-17
+      ],
+      "p_obs": 3.995061191873798,
+      "reason": "observed order within the declared band",
+      "sigma_kind": "RICHARDSON_ESTIMATE"
+     },
+     "construction": 5.793644125441758e-23,
+     "construction_by_variant": {
+      "jost_step": 6.003527311571358e-27,
+      "plane50": 2.4929783239806214e-25,
+      "fftgrid2": 5.766736978526544e-23,
+      "lowfreq": 2.4846256058711568e-24,
+      "cutoff2": 5.946039073103376e-29,
+      "half_dt": 1.281532890220315e-26,
+      "right_dom": 0.0,
+      "left_dom": 9.5478054030195e-28,
+      "source_rec": 4.385820113995944e-28
+     },
+     "construction_sum_all_variants": 6.042156490269087e-23,
+     "start": 6.755371500599791e-23,
+     "start_terms": {
+      "series1300": 6.755371500599791e-23,
+      "radius1200": 5.767537726579531e-23
+     },
+     "independent": 3.625030550525051e-21,
+     "independent_refinement_indicator": 1.0059705120084217e-20,
+     "interpolation": 1.4510137942240046e-21,
+     "method": 9.704047001162513e-18,
+     "refinement_mode": "ESTIMATE",
+     "total": 9.709248763695217e-18,
+     "total_non_refinement": 9.709248535663523e-18,
+     "total_with_descriptive_spread": null
+    },
+    "fwhm": {
+     "value": 58.28345778829964,
+     "refinement": {
+      "state": "NON_ASYMPTOTIC",
+      "sigma_num": 2.5261078917537816e-06,
+      "levels": [
+       58.28346057186013,
+       58.28345804575224,
+       58.28345778829964
+      ],
+      "p_obs": 3.2945375256159255,
+      "reason": "observed order 3.29 below 4-0.5: max(d_cm, 1.25 d_mf/(2^p - 1)), descriptive level spread",
+      "sigma_kind": "DESCRIPTIVE_SPREAD"
+     },
+     "construction": 1.3704702723771334e-05,
+     "construction_by_variant": {
+      "jost_step": 3.245793323003454e-08,
+      "plane50": 3.9513565752713475e-08,
+      "fftgrid2": 5.487811677085119e-06,
+      "lowfreq": 1.3554550037042645e-05,
+      "cutoff2": 7.337234819715377e-09,
+      "half_dt": 4.0993654693011194e-08,
+      "right_dom": 0.0,
+      "left_dom": 1.5954128684825264e-08,
+      "source_rec": 3.718753305292921e-08
+     },
+     "construction_sum_all_variants": 1.9215805764360994e-05,
+     "start": 2.568452578088909e-05,
+     "start_terms": {
+      "series1300": 2.568452578088909e-05,
+      "radius1200": 5.423990501185472e-06
+     },
+     "independent": 0.00021203121400503733,
+     "independent_refinement_indicator": 0.00025696596549096284,
+     "interpolation": 0.0001797666459424363,
+     "method": 1.286162550754966,
+     "refinement_mode": "LEVELS",
+     "total": 1.2865937378434182,
+     "total_non_refinement": 1.2865937378434182,
+     "total_with_descriptive_spread": 1.28659626395131
+    }
+   },
+   "fwhm_by_construction": {
+    "production_fine": 58.28345778829964,
+    "jost_step": 58.283458078210174,
+    "plane50": 58.283458006238675,
+    "fftgrid2": 58.28346353356392,
+    "lowfreq": 58.28347160030228,
+    "cutoff2": 58.283458038415006,
+    "half_dt": 58.283458004758586,
+    "right_dom": 58.28345804575224,
+    "left_dom": 58.28345806170637,
+    "source_rec": 58.283458082939774,
+    "series1300": 58.28343210377386,
+    "radius1200": 58.28346346974274,
+    "independent": 58.28324575708564
+   },
+   "edge_variant": {
+    "t_peak": 932.1225359798991,
+    "amplitude": 2.118586237926771e-09
+   },
+   "isolation_windows": {
+    "start-": {
+     "window": [
+      862.6800000000001,
+      969.9200000000001
+     ],
+     "t_peak": 932.0771603180355,
+     "amplitude": 2.112486275009154e-09,
+     "fwhm": 58.16021261365802
+    },
+    "start+": {
+     "window": [
+      872.7600000000001,
+      969.9200000000001
+     ],
+     "t_peak": 931.9022304017955,
+     "amplitude": 2.106209297157956e-09,
+     "fwhm": 58.47780437164499
+    },
+    "end-": {
+     "window": [
+      867.72,
+      964.8800000000001
+     ],
+     "t_peak": 932.6330647619252,
+     "amplitude": 2.1263685390172748e-09,
+     "fwhm": 56.99729523754468
+    },
+    "valleys_crest_0.5": {
+     "window": [
+      863.0300000000001,
+      969.9200000000001
+     ],
+     "t_peak": 932.0739507487203,
+     "amplitude": 2.112371241120593e-09,
+     "fwhm": 58.166355086702424
+    },
+    "valleys_crest_1.5": {
+     "window": [
+      870.3800000000001,
+      969.9200000000001
+     ],
+     "t_peak": 931.9341861379825,
+     "amplitude": 2.1073142714979886e-09,
+     "fwhm": 58.41994260661659
+    },
+    "valleys_analytic": {
+     "window": [
+      864.71,
+      969.9200000000001
+     ],
+     "t_peak": 932.0522049745166,
+     "amplitude": 2.1115824190906947e-09,
+     "fwhm": 58.20685390001506
+    }
+   },
+   "local_refinement_state": "CONVERGED",
+   "local_refinement_mode": "ESTIMATE",
+   "local_uncertainty_at_peak_over_A_ref": {
+    "refinement": 4.1649051535369956e-18,
+    "construction": 2.8157553079890464e-14,
+    "start": 2.959537183899214e-14,
+    "independent": 9.137082662243884e-14,
+    "interpolation": 4.4327275811148245e-26,
+    "noncausal_floor": 1.1754507992775462e-11
+   },
+   "local_construction_sum_all_variants_over_A_ref": 2.847101014711021e-14,
+   "local_total_over_A_ref": 1.190363590922198e-11,
+   "local_total_with_descriptive_spread_over_A_ref": null,
+   "local_crest_levels_over_A_ref": [
+    3.284120312150611e-09,
+    3.2841211304051736e-09,
+    3.2841211810960978e-09
+   ],
+   "local_support_state": "SUPPORTED",
+   "local_level_states": null,
+   "peak_over_local_uncertainty": 275.892274103564,
+   "peak_over_local_uncertainty_levels": null,
+   "present_in_all_constructions": true,
+   "supported": true,
+   "reason": "",
+   "edge_energy_fraction": 0.08406684276516797,
+   "amplitude_ratio_to_previous": {
+    "value": 0.14316866898339894,
+    "relative_uncertainty": 0.007923717937255884,
+    "refinement_mode": "ESTIMATE",
+    "value_levels": [
+     0.1431686638978988,
+     0.14316866855569804,
+     0.14316866898339894
+    ],
+    "truncated_window": false
+   },
+   "energy_ratio_to_previous": {
+    "value": 0.02415003136981039,
+    "relative_uncertainty": 0.1589512339964648,
+    "refinement_mode": "ESTIMATE",
+    "value_levels": [
+     0.02415002579707102,
+     0.024150031036940932,
+     0.02415003136981039
+    ],
+    "truncated_window": true
+   },
+   "spacing_t_peak": {
+    "value": 148.63497183969707,
+    "uncertainty": 0.8652487377174793,
+    "refinement_mode": "LEVELS",
+    "value_levels": [
+     148.63496710329616,
+     148.63497155571258,
+     148.63497183969707
+    ],
+    "truncated_window": false
+   },
+   "spacing_t_centroid": {
+    "value": 147.00525187547396,
+    "uncertainty": 4.0810169103743705,
+    "refinement_mode": "ESTIMATE",
+    "value_levels": [
+     147.0052495533389,
+     147.00525173085794,
+     147.00525187547396
+    ],
+    "truncated_window": true
+   },
+   "identity_check": {
+    "max_mismatch_levels": [
+     5.8633279381234055e-05,
+     5.863364663583366e-05,
+     5.8633734399447165e-05
+    ],
+    "l2_mismatch_levels": [
+     0.00012220989651202209,
+     0.00012220994297806523,
+     0.00012220988180740457
+    ],
+    "status": "PASS",
+    "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
+   },
+   "forward_prediction": {
+    "uses_data_before_M": 867.72,
+    "max_mismatch_levels": [
+     0.0004696466394166085,
+     0.00046964633041906596,
+     0.00046964624626391903
+    ],
+    "max_mismatch_controls": 1.9700248078199087e-05,
+    "max_mismatch_terms": {
+     "construction": 5.16417540900177e-07,
+     "start": 8.243964548299747e-07,
+     "independent": 1.835862058946773e-05,
+     "interpolation": 8.13493001205947e-10
+    },
+    "max_mismatch_method": 1.97548888753612e-06,
+    "max_mismatch_method_levels": [
+     1.97548888753612e-06,
+     1.9752434985804914e-06,
+     1.9754723762042134e-06
+    ],
+    "max_mismatch_edge_variants": [
+     {
+      "start-": 0.0004696466394166085,
+      "start+": 0.0004696466394166085,
+      "end-": 0.0004676711505290724
+     },
+     {
+      "start-": 0.00046964633041906596,
+      "start+": 0.00046964633041906596,
+      "end-": 0.0004676710869204855
+     },
+     {
+      "start-": 0.00046964624626391903,
+      "start+": 0.00046964624626391903,
+      "end-": 0.0004676707738877148
+     }
+    ],
+    "comparison_window_M": [
+     867.72,
+     969.9200000000001
+    ],
+    "max_mismatch_construction_by_variant": {
+     "jost_step": 1.6889011565136836e-10,
+     "plane50": 8.200909606351919e-10,
+     "fftgrid2": 5.14616761619277e-07,
+     "lowfreq": 1.3618852221121544e-07,
+     "cutoff2": 1.95723168412449e-10,
+     "half_dt": 2.285963336483808e-10,
+     "right_dom": 0.0,
+     "left_dom": 1.6723065423759897e-10,
+     "source_rec": 5.832018709650034e-10
+    },
+    "max_mismatch_start_by_variant": {
+     "series1300": 8.243964548299747e-07,
+     "radius1200": 5.145137099420052e-07
+    },
+    "l2_mismatch_levels": [
+     0.0009723576566988885,
+     0.0009723577271958925,
+     0.0009723577955114883
+    ],
+    "identity_part": 5.8633734399447165e-05,
+    "post_cut_part": 0.0005282799806633661,
+    "dt": -0.003871806276379175,
+    "dt_levels": {
+     "state": "NON_ASYMPTOTIC",
+     "sigma_num": 9.600857908993926e-08,
+     "levels": [
+      -0.003871660800996324,
+      -0.003871752420309349,
+      -0.003871806276379175
+     ],
+     "p_obs": 0.7665427930817745,
+     "reason": "observed order 0.77 below 4-0.5: max(d_cm, 1.25 d_mf/(2^p - 1)), descriptive level spread",
+     "sigma_kind": "DESCRIPTIVE_SPREAD"
+    },
+    "sigma_method_dt": 0.018508786308188974,
+    "uncertainty_dt": 0.018508882316768064,
+    "refinement_mode_dt": "LEVELS",
+    "amplitude_ratio": 1.000591847423866,
+    "amplitude_ratio_levels": {
+     "state": "NON_ASYMPTOTIC",
+     "sigma_num": 9.263669831227617e-10,
+     "levels": [
+      1.0005918487916952,
+      1.000591848350233,
+      1.000591847423866
+     ],
+     "p_obs": null,
+     "reason": "differences do not decrease; descriptive level spread",
+     "sigma_kind": "DESCRIPTIVE_SPREAD"
+    },
+    "refinement_mode_amplitude_ratio": "LEVELS",
+    "status": "PASS",
+    "basis": "COMPLETE",
+    "rule": "PASS if max over the levels of max|c - prediction| / max|c| + max_mismatch_controls + max_mismatch_method <= 0.05; FAIL (COMPLETE basis only) if every level exceeds by more than their sum; otherwise NOT_DECISIVE.  max_mismatch_method: the comparison window's edges moved by +-0.125 carrier period (rules.QH_FP_EDGE_SHIFT_CARRIER); unknown, it decides nothing; with only a controls term unknown, levels + method decide a PASS (REFINEMENT_ONLY)",
+    "note": "earlier record only.  c - prediction = identity_part (direct term) + post_cut_part (loop kernel shorter than the distance to the cut) exactly, so the peak-time shift dt and the amplitude ratio are descriptive: they carry these two terms, and uncertainty_dt (refinement + envelope-variant spread) is their numerical uncertainty only (a descriptive level spread when refinement_mode_dt is LEVELS; no decision uses it)"
+   }
+  }
+ ],
+ "n_packets_found": 5,
+ "supported_packets": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "n_packets_supported_contiguous": 5,
+ "independent_negative_lag_fraction": 2.818044197835304e-05,
+ "inputs": {
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-xR600-fftgrid.npz": "aaeb1f357760f74ac16693b4c606a0ad242b6976ab6af89c32a2974453bce2d5",
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-medium-xR600-fftgrid.npz": "aeb4727a633d80664f1bb780d4eaeaa18cd3a53ea5b400dd745cb00ea58776ce",
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-fine-xR600-fftgrid.npz": "ed109d8a35e61fa23f07adcacc6de5c751649ccf14eab9803a47e3454f564c63",
+  "signatures/runs/qh-long-controls/base-medium.npz": "985133721b9e2c801d3ca864fb2a425fba0b41e8ed73130f27c9999beee6cbad",
+  "signatures/runs/qh-long-controls/base-coarse.npz": "ffb9d90fee9357559192cba04ee2b07ae2b531ce6dac6df2389adf624787c9f0",
+  "signatures/runs/qh-long-controls/jost_step-medium.npz": "10a8a87cd1f71559a0ae14b485993ad3012f441665831ca5078ba66d04b60e78",
+  "signatures/runs/qh-long-controls/plane50-medium.npz": "8aaf6c50c7042610f9856242a1cdb8fa346043fe82f2ef92bc44fcbc4e2ce484",
+  "signatures/runs/qh-long-controls/fftgrid2-medium.npz": "c2244d30f3d279eab6289d93195b428397532f06a4a1d8f02f004a9e2f762a7e",
+  "signatures/runs/qh-long-controls/lowfreq-medium.npz": "46eb8f06e8075c3b85a0d732ddd2f6b345f1d3472429397d3173d350b5eb94d0",
+  "signatures/runs/qh-long-controls/cutoff2-medium.npz": "0d8a94b1c5c84fce6f90f9baeaff7114612f6c6153049c50d245e0f71726b449",
+  "signatures/runs/qh-long-controls/half_dt-medium.npz": "af52b2a0ca5b59c9a6f7932b125191a65672cc64a2cb346e409ab40f12e0bf9c",
+  "signatures/runs/qh-long-controls/right_dom-medium.npz": "de4a7a16940715c1b221d8ce3d2be09c9fbb40443f55acc74dcb31318fa489b5",
+  "signatures/runs/qh-long-controls/left_dom-medium.npz": "5bf6561b208bba13d23389aafbe9904e24b99b6e5e48ec6aeb56af6ee2e0fb02",
+  "signatures/runs/qh-long-controls/source_rec-medium.npz": "266591613d5b6445ea09fdcc1aab42f3c039d2d0436f56abbf75e1384d8513eb",
+  "signatures/runs/qh-long-controls/series1300-fine.npz": "7aa5c6707994a3e420329f379bdc65b3cc1e77d132d47379eee562a282c149f3",
+  "signatures/runs/qh-long-controls/radius1200-medium.npz": "8b88768651db1d90bac71886c202a387e7cf2ce5df1beeaafb9eada0e39e166b",
+  "signatures/runs/qh-long-controls/independent-dx0.05.npz": "16e8b2ee10fdd48baa0fe3913f71852e280a8a24582413bdedd2ef6d89af1bbd",
+  "signatures/runs/qh-long-controls/independent-dx0.025.npz": "220c65c8b65f21ff82c1a159f7a2c22b5327b43ebb03fe102069d63ee7e8c200",
+  "signatures/runs/qh-long-controls/independent-dx0.0125.npz": "1aed7fa9f0ede8e01554da75aa8593b73f60c642a12ed94598f904e690b9550b",
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-medium-xR600.npz": "8a6483e87be15f8455f606469ade149dae3f56786400bc7b03c420d87795f3c9",
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-fftgrid.npz": "3b384584f0601d6e496da2688ef210e8a1449070541422e26c951566e5313319",
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-xR300-fftgrid.npz": "63706bd217890218db9fd24f0ea93379fd762dc63c7725f80fa98555548a96f9"
+ }
+}

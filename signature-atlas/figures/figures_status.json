@@ -1,0 +1,85 @@
+{
+ "note": "outcome of each atlas figure (figures.py): DRAWN; DRAWN_FROM_STALE_SIGNATURES (stamped STALE INPUT); NOT_DRAWN_* (a placeholder with the reasons replaces the figure).  level_dependent lists the drawn comparisons that were decided on the refinement levels of a NON_ASYMPTOTIC ladder and change with resolution (not decisive; each is noted on its figure, with its own marker on fig2 and fig8; on fig9 a long-QH packet support test, drawn as not supported)",
+ "signatures_sha256": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96",
+ "version": "0.5.0",
+ "rules_version": "signature-rules/5",
+ "code_sha256": "cfcd734e107740f342d8f0dbcb5f30a154c19061102b1046faddccdba26f0a38",
+ "figures_py_sha256_lf": "ad102259ca251a4662a54d53510a986e5204199eeab8c799843225c55c30b10d",
+ "atlas_py_sha256_lf": "2121b4caad6b9900af80d1796bdf91fa83d8baaa6ac909ff9e2cf918b4d299ed",
+ "figures": {
+  "fig1_residuals.png": {
+   "state": "DRAWN",
+   "reasons": [],
+   "inputs": {
+    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+   },
+   "level_dependent": []
+  },
+  "fig2_modes_complex_plane.png": {
+   "state": "DRAWN",
+   "reasons": [],
+   "inputs": {
+    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+   },
+   "level_dependent": []
+  },
+  "fig3_cavity.png": {
+   "state": "DRAWN",
+   "reasons": [],
+   "inputs": {
+    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+   },
+   "level_dependent": []
+  },
+  "fig4_late_spectra.png": {
+   "state": "DRAWN",
+   "reasons": [],
+   "inputs": {
+    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+   },
+   "level_dependent": []
+  },
+  "fig5_qh.png": {
+   "state": "DRAWN",
+   "reasons": [],
+   "inputs": {
+    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+   },
+   "level_dependent": []
+  },
+  "fig6_bs.png": {
+   "state": "DRAWN",
+   "reasons": [],
+   "inputs": {
+    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+   },
+   "level_dependent": []
+  },
+  "fig7_trends.png": {
+   "state": "DRAWN",
+   "reasons": [],
+   "inputs": {
+    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+   },
+   "level_dependent": []
+  },
+  "fig8_controls.png": {
+   "state": "DRAWN",
+   "reasons": [],
+   "inputs": {
+    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96",
+    "controls.json": "88c636170a22e276cf081c56ceacf247ac5d0569d2c587947c08d5255efc241d"
+   },
+   "level_dependent": []
+  },
+  "fig9_qh_long.png": {
+   "state": "DRAWN",
+   "reasons": [],
+   "inputs": {
+    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96",
+    "qh_long_packets.json": "f38fcb6d6722adc5c9c026dca3310a3d6c0a2988273983b4d209a24f0bf98d5b"
+   },
+   "level_dependent": []
+  }
+ }
+}

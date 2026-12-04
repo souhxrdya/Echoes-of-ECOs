@@ -1,127 +1,500 @@
-# Handoff for independent review (signature analysis and atlas, first version)
+# Handoff for independent review: signature atlas, closure pass
 
-Reviewer: please re-derive, do not trust. Everything below is reproducible with
-`cd signatures && python -m eco_signatures all && python -m pytest tests -q` (targeted additions: §7) (Python 3.11.9, NumPy 1.26.4,
-SciPy 1.15.3, h5py 3.13.0, Windows). Inputs: `response-library/results` at catalogue SHA-256
-`c62d01fd…3995` (unchanged; `python -m eco_library audit` → PASS before and after). Rules:
-`signature-rules/1` (`signatures/eco_signatures/rules.py`).
+Reviewer: please re-derive, do not trust. This pass answers the review of the first atlas (seven items). Everything
+below is reproducible with the commands in §7 (Python 3.11.9, NumPy 1.26.4, SciPy 1.15.3, h5py 3.13.0, Matplotlib
+3.10.3, Windows). Inputs: `response-library/results` at catalogue SHA-256 `c62d01fd…3995`, unchanged
+(`python -m eco_library audit` → PASS before and after); nothing under `baseline/` or `response-library/` was
+modified, and no solver was changed. Rules `signature-rules/5`, package 0.5.0. Tests: 2529 passed
+and 53 subtests passed, with one Matplotlib `tight_layout` warning from a figure test.
 
-## 1. What was implemented
+## 1. How the review was handled
 
-* `signatures/eco_signatures/` — read-only adapter, evidence, measures, matrix-pencil ringing, cavity, spectra,
-  pulses, delays, QH loop, warnings, classes, pipeline, atlas, figures (module table in `signatures/README.md`).
-* `signatures/tests/` — 42 tests (37 below, plus 5 for the targeted additions in §7): adapter on the real library and 9 tampering cases (experiment, areal radius,
-  interface, level checksum, usable flag, declared order, QH correction, residual source, mode counterpart /
-  sigma_num / exhaustiveness / evidence, BS modes, identical reflectivity variants, relabelled delay state,
-  array bytes in a file copy, index/catalogue mismatch), write guard; synthetic controls (ladder orders,
-  identical/NaN/non-monotone/out-of-band levels, no cancellation credit, two-mode matrix pencil, stable vs
-  level-only components, amplitude-only levels must stay unquantified, taper own widths, resolved vs
-  window-limited linewidths against the exact one-sided Lorentzian, blended lines, 3-packet train, single and
-  double packets, merged close packets, two-mode beat not pulse-like, no spurious pulse before a sharp onset,
-  below-floor packet, constant-modulus cavity, BH-deficit removal and delayed copy); library regressions
-  (floors vs library budgets within 25%, OWA = frozen notebook, hierarchy shift, QH loop recurrence, classes,
-  mode recovery, BH-mode amplitude identity, claim inputs accepted-only, deterministic recomputation).
-* Outputs: `signatures/results/signatures.json`; `signature-atlas/atlas.json`, `atlas_entries.csv`,
-  `CLAIMS.md`, `figures/fig1…fig7`, `README.md`, `NARRATIVE.md`, this file.
-* No file under `baseline/` or `response-library/` was modified; the write guard refuses both.
+Each item was first reproduced (scratch scripts, and the adversarial tests named below, which mutate evidence and
+check the downgrade); then the method was changed, never the narrative alone, and no test asserts a stored JSON value.
+Every output was regenerated from the raw inputs and `verify` reproduces it. No threshold was tuned; where a rule was
+wrong it was replaced by its principle, named below. An adversarial re-audit of the regenerated outputs (one auditor
+per item, then an independent verifier that tries to refute each of that item's findings) was run before handing back (§2, item 8).
 
-## 2. Donor branch (`claude/signature-analysis` @ e9090e0, read-only)
+## 2. What was corrected
 
-Verified in a scratch export: 190 passed only with a NumPy-2 shim; as is, under NumPy 1.26.4, 31 failed +
-7 errors (all `numpy.trapezoid`). Reused as design (re-implemented, not copied): three-level ladder with
-roundoff refusal and non-finite refusal; no-cancellation residual composition; causal onset t_c(n);
-interface/barrier plane conventions and L = R_b R_i at a common plane; "modal shift only with a branch
-proof"; BH-deficit idea; evidence-table classes with "not run ≠ passed". Replaced, with the reason:
+**Item 1, evidence and claim logic.**
+* `controls.compare` requires the Re and the Im uncertainty separately, each composed by `evidence.combine` from
+  refinement, method and controls terms on both sides; an unknown term makes the row UNQUANTIFIED (the comparison
+  within the known terms is kept as a descriptive record), a NON_ASYMPTOTIC ladder is decided on each refinement
+  level (LEVEL_DEPENDENT when the levels disagree: not decisive; the levels rule under item 2). Matching is
+  one-to-one (Hungarian) in both directions; an unmatched pole is MOVED, NOT_SEEN or NEW, never dropped.
+* `rootcheck.check_component` keeps an unknown sigma as None (ROOT_FOUND, never CONFIRMED or TENSION on a zero); a
+  component lost in a control leaves the comparison UNQUANTIFIED. The family is ambiguous only when two or more
+  parities have roots that the comparison cannot separate from the component; a parity whose root the comparison
+  decides BEYOND on some axis on complete terms (root VERIFIED_BY_VARIATION, every component term known, controls
+  ASSESSED) has found another pole of its parity, recorded in `other_family_roots`; WITHIN, LEVEL_DEPENDENT or
+  incomplete terms never separate a root, so the parity stays ambiguous. The previous rule counted every converging
+  parity, so at WH 2.005 the odd solver's root 0.836 − 0.343i (0.33 from the component 0.5796 − 0.1366i, whose even
+  root lies 9.6e-6 away) made UNL-1 undetermined. fig2's note on a root check decided on the refinement levels states
+  the terms that decision used (the component's method and controls terms, or its known terms on a REFINEMENT_ONLY
+  row, plus the root's σ_num).
+* CTL-1 has one clause per E0 object pole and per new control object component.
+  * A pole not recovered in a control passes only as "not recovered above the control's bracketed injection
+    threshold", and only when its whole expected amplitude range lies below that threshold.
+  * The range is the pole's E0 amplitude times the excitation ratios (control/E0) of the two matched object poles
+    adjacent to it in Re(ω²). For a Gaussian source the log of that ratio is linear in Re(ω²).
+  * Outside the matched poles' span, or with fewer than two matched poles, the ratio is not bracketed by any
+    measurement and the clause is UNTESTED (`controls._expected_range`). The extreme ratios are never applied to an
+    arbitrary frequency.
+  * A range that straddles the threshold, or no threshold, is UNTESTED; a range above a COMPLETE threshold is a FAIL.
+  * A new control component is judged the same way against E0's recovery threshold.
+  * An unobserved component is never read as a changed pole, nor silently passed.
+* NEG-1 is decided from each entry's packet evidence (completed search on all three levels against a quantified
+  pointwise floor; rejected crest maxima counted as possible packets), not from class labels.
+* QH-3 is decided from per-packet clauses, never from a stored class: support against the complete assessed local
+  uncertainty, and a forward prediction with its control sensitivity and its comparison-window edge term. It needs two
+  supported packets and the raw records.
+* Every clause carries an evidence basis; a FAIL needs a COMPLETE basis, a tolerance test fails only when every level
+  exceeds the tolerance by more than its uncertainty, a producer's stored PASS/FAIL is never read as decisive, and no
+  claim, figure or summary says "absent". The four cases are kept apart: a completed search with nothing above a
+  quantified floor (NO_SIGNAL, not recovered above A_thr, NEGATIVE); a failed or unquantified search (FLOOR_UNKNOWN,
+  UNQUANTIFIED: UNTESTED); a detected feature (a positive finding only on a COMPLETE floor); a comparison that could
+  not be made (UNQUANTIFIED, not comparable: UNTESTED).
+* Tests: `tests/test_closure_atlas.py`, `test_closure_classes.py`, `test_closure_controls.py` (Sigma, PoleRows,
+  Thresholds, RootCheck), `test_closure_signatures.py`.
+
+**Item 2, numerical uncertainty.**
+* Every floor has separate refinement, controls, interpolation (and, for fitted quantities, method) terms, each with
+  a state; a floor is COMPLETE only when all are assessed, REFINEMENT_ONLY results are kept and labelled, and an
+  unknown term is never zero (`evidence.py`). NON_ASYMPTOTIC level spreads are labelled DESCRIPTIVE_SPREAD.
+* Controls: the library's 26 systematic control jobs were re-run with its own block runner for all 16 E0 points
+  (`runs/E0-B0..B3`) and for each control experiment (`runs/S3-B0`, `S5-B0`, `O120-B0`); they enter as actual
+  control-difference waveforms, only where the re-run reproduces the exported levels to 1e-12 (`numerics.py`). The
+  empty `observable_resolution` no longer gives a zero controls RMS: without these runs the term is NOT_ASSESSED.
+* Non-QH residual floors: max(e_ECO + e_BH, e_res) sample by sample (no ECO/BH cancellation credited); QH graded on
+  the stored correction. Pointwise floors are graded per segment (never 2× a window RMS); identical levels give an
+  undefined floor (no spectral line or pulse can be "above" it); a zero floor is not a known floor.
+* Scalars (frequencies, damping, delays, amplitude ratios, energies) get their refinement term from their own three
+  values and their controls term from the observable recomputed on the control records, in their own units.
+* The QH hierarchy delay and shape mismatch (QH-1) now carry, besides refinement, a systematic-controls term (each
+  record's own control waveforms applied to that record alone, summed over controls and both records: no correlation
+  between the two runs credited), an interpolation term and a method term (delay, 1.9e-4 M: the largest change over the
+  window enlarged from ±60 to ±100 M in 0.25 M steps (QH_SHIFT_WINDOW_SCAN), a log-parabolic peak, a normalized
+  cross-correlation, a least-squares phase-factor fit, and the estimator's error on an exact copy; mismatch: a
+  cubic-spline shift); a control that is not finite where it is read makes the
+  term LOST_IN_CONTROL (unknown, never zero). A window that cuts into the packet (±40 M) is not a variant of the
+  estimator: its bias (6.5e-3 M) is reported descriptively (`delays._hierarchy_terms`). QH-1 moved from
+  REFINEMENT_ONLY to a COMPLETE basis. An unknown other term never enters QH-1 as zero (`atlas._other_terms`, for the
+  delay on its estimate or on its levels and for the mismatch): every term known gives a COMPLETE basis; the controls
+  NOT_ASSESSED alone keeps the known interpolation and method terms on a REFINEMENT_ONLY basis; any other unknown term
+  (method, interpolation, LOST_IN_CONTROL) decides nothing.
+* Pulse searches report realized limitations only (FLOOR_UNKNOWN at a crest maximum on an unknown floor,
+  LEAKAGE_LIMITED when the local support test rejected a maximum, counted downstream as a possible packet).
+* **Levels rule** (`evidence.decide`). A NON_ASYMPTOTIC ladder's level spread max(d_cm, d_mf) is kept in every record
+  (DESCRIPTIVE_SPREAD) but never used as an uncertainty, neither in a decision nor in a stated ±. A decision on a
+  quantity computed from ladders is made on the Richardson-type estimate when every ladder is CONVERGED (ESTIMATE); on
+  each of the three refinement levels, with the other terms alone, when some ladder is NON_ASYMPTOTIC (LEVELS: the same
+  index on every input; the outcome the three levels share, else LEVEL_DEPENDENT, which decides nothing); and not at
+  all when a ladder is UNQUANTIFIED or another term is unknown. It is applied at every decision site: mode matches
+  (SEEN_LEVEL_DEPENDENT), root checks (ROOT_FOUND_LEVEL_DEPENDENT), control pole rows and their known-terms
+  comparison, the BH-ringing comparison, the loop-delay rows, BH_DEFICIT, amplitude measures, ratios and packet
+  support, BH-likeness, the TRAPPED share, the lifetime qualifier, the WEAK amplitude terms, the GS-2/WH-2 trends and
+  the atlas clauses and figures. The GS-1, WH-1 and UNL-1 statements say how many of their comparisons were made on
+  the levels (none, 1 of 15 and 2 of 6), and QH-2 reports the forward prediction's peak-time shift and amplitude ratio
+  on each level beside the other-terms ±. Effect on the regenerated outputs, compared state by state with the outputs
+  before this rule: no class changed, and no claim status changed except UNL-1 (the root-check rule under item 1);
+  three control rows changed from DESCRIPTIVE to UNCHANGED (the subtracted Schwarzschild mode at GS O120 and S5, and the
+  WH pole 0.5796 − 0.1366i at σ = 5, which agrees on each refinement level within its other terms, so that CTL-1
+  clause now passes on a complete basis); the BHQ-1 uncertainties at GS 0.40–0.47 fell to u/|a_BH| = 9.3e-5, 1.3e-5 and
+  8.2e-5, as the descriptive spread they had included left them (all three still pass); several statements and
+  numbers (GS-2, WH-2, QH-2, QH-3, the TRAPPED and WEAK tables) now name the levels where a ladder is NON_ASYMPTOTIC.
+* **BH-likeness is one stored three-way decision** (`ringing.likeness`): `bh_qnm_like_state` is WITHIN, BEYOND or
+  LEVEL_DEPENDENT, and the flag `bh_qnm_like` is True exactly when WITHIN. A component whose BH-likeness changes with
+  resolution is neither the subtracted mode nor an object pole (`controls.category` bh_likeness_undecided): STELLAR's
+  only-BH row, TRAPPED (a), GS-1's dominant component and CTL-1's object-pole and BS clauses decide nothing on it, and
+  fig2 draws it as its own kind. Before, it was read as "not BH-like", i.e. as another component.
+* **The WEAK amplitude terms are decided symmetrically** (`classify._below`): a late amplitude term fails
+  WEAK_DELAYED_CORRECTION only when it is decisively at or above 0.01 A_ref (value − 3σ ≥ 0.01, on every level when
+  decided on the levels); a 3σ band that straddles the threshold, an outcome that changes with resolution or an unknown
+  uncertainty decides nothing. Before, each of these failed the class.
+* Tests: `tests/test_closure_levels_poles.py`, `test_closure_levels_signals.py`, `test_closure_levels_classes.py`,
+  `test_closure_levels_atlas.py` (per decision site: a spread that used to decide, a negligible spread, a
+  level-dependent case, an unknown term, and all-CONVERGED inputs deciding exactly as before), and
+  `test_closure_bh_undecided.py` (the readers of an undecided BH-likeness, and the statements' levels notes);
+  `tests/test_closure_floors.py` (including the hierarchy terms), `test_closure_atlas.py` (QH-1 full terms).
+
+**Item 3, long QH** (`qhlong.py`, `scripts/qh_long_record.py`, `scripts/qh_long_controls.py`).
+* Packet-local windows between envelope minima over the whole record (to 985 M), no E0 budget, no assumed count.
+* The Jost data are computed at the reconstruction's own FFT nodes (π/dω = 2294 M, alias guard 2x_R + 200 < π/dω):
+  on the library's default grid (883 M) the start-plane copies of x_R = 600 fold back into the record (up to 5% of
+  packet 5's crest; kept only as a descriptive demonstration). The first handoff's statement that the copies are
+  "gone for x_R = 600" was true only of the FFT-node construction.
+* x_R artefact controls (descriptive, no budget term): coarse records with the start plane at x_R = 200 (the library's
+  production value) and 300, otherwise the production construction, identity-checked like every long record, locate
+  the copies of packet 1 where predicted (§4).
+* Per-packet terms, kept apart (`qhlong.py` module doc). A packet is supported when its crest, over one carrier
+  period around its peak, exceeds K_FLOOR × the local uncertainty there: refinement (the local ladder; on each
+  refinement level against the other terms where it is NON_ASYMPTOTIC), construction (9 controls in 5 groups: Jost
+  step, computational plane, frequency grid ×3, time step, domains ×3), start condition (improved outgoing-series start
+  at r* = 1300, plane-wave start at 1200; r(r*) of the frozen inverse saturates near 1402), the library's independent
+  causal PDE at its finest step (dx = 0.0125, against the production fine level; its coarser steps 0.05 and 0.025 give
+  the solver's own refinement indicator, reported beside it), interpolation, and the pre-onset non-causal floor of the
+  frequency-domain construction (1.2e-11 A_ref, the largest local term of packets 4 and 5). There is no method term in
+  the support test. The measured peak times, amplitudes, spacings and ratios add a method term: envelope variants, the
+  record-edge cut, and the isolation variants (each valley edge moved by ¼ carrier period, QH_ISOLATION_EDGE_SHIFT_CARRIER,
+  an edge at the record end inward only, and the windows between the valleys of the 0.5× and 1.5× crest and analytic
+  envelopes); energy and centroid use windows shrunk by 20% at each end. Record identity (settings, checks,
+  construction, code hashes) is enforced.
+* Identity (L applied to the complete record) and forward prediction (packet k+1 from the record before the valley that
+  precedes it) are separate. The prediction's mismatch carries its own control sensitivity and a comparison-window edge
+  term: each edge moved by ±1/8 carrier period (QH_FP_EDGE_SHIFT_CARRIER), an edge at the record end inward only.
+* Tests: `test_closure_signatures.py` (LongQH*, including LongQHArtefactControls), `test_closure_atlas.py` (qh3_*),
+  `test_closure_figures.py` (fig9).
+
+**Item 4, ringing** (`ringing.py`).
+* The fit window ends locally: the crest envelope (running max over one carrier period) against MP_FLOOR_FACTOR × the
+  pointwise floor, at the first drop; the floor is the partial pointwise floor of L, the end stops at the first
+  undefined floor sample, and the floor state is graded on the realized window. An undefined floor at the start is
+  FLOOR_UNKNOWN (a failed search), never NO_SIGNAL. GS 0.44's window now ends at a local criterion.
+* Method variants (start, end, decimation, rank, order caps) enter ω and the complex amplitude; candidates are selected
+  once; stability is one-to-one with an amplitude-and-phase test; tail approximants are flagged.
+* Absence statements are injection-calibrated: A_thr is the smallest injected amplitude recovered at every tested
+  phase, in the signal's own realized window; a pole is "not recovered above A_thr", never "absent".
+* "Minus BH ringing" compares complex amplitudes (sign and phase) with their uncertainties.
+* Tests: `tests/test_closure_ringing.py` (synthetic tails, weak, near-degenerate, doublet and amplitude-inconsistent
+  components; realized floor).
+
+**Item 5, controls interpretation** (`controls.py`, CTL-1, the atlas documents). Categories are separate (object pole,
+subtracted BH mode, tail approximant, other component); BS controls compare the prompt residual, the BH deficit and
+the subtracted mode, never "BS poles"; QH has "no complex-frequency mode spectrum computed or defined by this
+implementation"; robustness statements are limited to the B0 points and the three experiments; the hierarchy caveats
+(γ = 1 fixed, the phase depends on E_Pl M/γ, timing depends on source and conventions, a 0.73 M shift is about 0.09 in
+ln(E_Pl M), a 9.6% change, not parameter estimation) are stated in QH-1 and NARRATIVE §8. README.md and NARRATIVE.md
+were rewritten: no unique-identification or observability claim, no "absent" or "missing ringing" wording, statuses
+as computed.
+
+**Item 6, cavity** (`cavity.py`, `atlas._cav_terms`).
+* The first-order checks are evaluated directly at the exact Re(ω) with the library's functions, not interpolated on
+  the exported grid. The resonance condition is corrected with the pole's own Im ω. The first atlas used the
+  first-order predicted Im ω, and under that definition the reviewer's values are reproduced (WH 2.0005 at
+  Mω = 0.389: −0.1666 rad from the grid, −0.1627 rad direct).
+* CAV-1 and CAV-2 are decided per pole against K_SIG × three listed terms: the derivative spread over three
+  finite-difference steps, the library's reflection tolerance propagated to the quantity, and the pole's σ_num times
+  the quantity's sensitivity to the pole. An unknown term leaves the clause UNTESTED.
+* Listed beside them, not inside the uncertainty: the grid value with its interpolation shift, and a second-order
+  estimate of each tested formula's neglected terms (damping: the second-order root; phase: τ|Re(O1 − O2)|). The
+  second-order estimate names the poles where the first-order formula itself is not expected to pass. Example, WH
+  2.0005 (Q = 18.5): phase residual −0.1626 rad from the grid, −0.1587 rad direct, second-order estimate 0.14 rad;
+  damping ratio 1.0477 grid, 1.0488 direct.
+* A pole with Q < 10 is BELOW_Q_GATE (not tested by CAV-1/2) and is named with its exact-loop state.
+* The exact loop condition L(ω_n) = 1 is tested by analytic continuation (CAV-3).
+  * Each pole starts at its own X_out = min(band radius, CAVITY_EXACT_SCALE/|Im ω|), with CAVITY_EXACT_SCALE = 6.
+  * The root's uncertainty is the largest complex distance of the variants' roots (start radius ×1.5, half step)
+    from the base root, plus the iteration uncertainty. CAV-3 quotes the residual |1 − L| together with the
+    continuation uncertainty of L there.
+  * A Newton iteration whose steps stop halving at or above CAVITY_NEWTON_STALL = 1e-8 is NOT_CONVERGED. The
+    constant is in `rules.py` and replaces `cavity.NEWTON_STALL`, with the same value.
+* No threshold was changed (CAV-2 phase 0.1 rad, CAV-1 10%, Q ≥ 10).
+
+**Item 7, reproducibility.** The long-QH script defaults to x_R = 600 with the FFT-node construction. The
+signatures README gives every command that produces a raw run: the E0 block re-runs `runs/E0-B0..B3` (plan and run,
+with the labels, budget and run times), the control experiments with their 26 control labels, the long-QH records and
+their construction controls, and the x_R = 200/300 artefact controls; each `plan` command was re-run into an empty
+folder and reproduces its root's stored plan.json exactly (all seven roots). Every targeted output records the SHA-256
+of each raw run it reads (plans, archives, including the control-only archives behind each control record's own
+controls term, npz records, code); `load_control` validates experiment, levels, spacing, matched resolution, coverage,
+plan digest and every ECO, BH-reference, block-BH and QH-stage check, and a control-only job is validated as strictly
+as a production job (`numerics._payload`: the plan's experiment, every check passed, an empty check set failing,
+solver status OK, produced under this plan, measured dx and dt; a rejected job is a missing control, never a term).
+The atlas refuses inputs that are stale with respect to each other, to the analysis code (SHA-256 of the analysis
+modules) or to the raw runs: it re-hashes every raw input recorded in signatures.json (the library's entries index,
+each exported entry, the E0 block plans and archives) and in the targeted results. `python -m eco_signatures verify`
+regenerates every output from the raw inputs, figures included, into a temporary folder and compares it with the
+stored files (JSON value by value, the CSV field by field, CLAIMS.md line by line, each PNG by its bytes, else pixel by
+pixel); atlas.json and figures_status.json record the SHA-256 of atlas.py and figures.py, which the analysis-code hash
+leaves out. Hashes of source code are of the LF-normalized source and are labelled so (a CRLF checkout has the same
+identity); hashes of data files (exports, plans, archives, records) are of their raw bytes. The derived outputs record the
+raw-byte SHA-256 of `signatures.json` and of one another, so Git now keeps them byte for byte (`.gitattributes`, as
+it already kept the library's results).
+
+**Item 8, the final adversarial re-audit.** The regenerated outputs were then re-audited item by item: one auditor
+per review item, and each finding attacked by an independent verifier that tried to refute it from the code and the
+raw records. Of 46 findings, 43 were confirmed and fixed in the method, after which everything was regenerated.
+Three were refuted:
+* the long-QH independent-solver term is the documented finest-step difference, with the solver's refinement
+  indicator reported beside it;
+* the start-condition variants are taken at the finest level available, and that choice is recorded and reproducible;
+* CLAIMS.md and the CSV are generated views of atlas.json and are verified with it.
+
+The confirmed findings, by review item:
+* **Item 1.**
+  * An unmatched control pole is judged against an injection bracket (A_thr, the first failing amplitude, A_none).
+    Its expected amplitude comes from the two matched object poles adjacent in Re(ω²), not from the extreme excitation
+    ratios (`controls._limit`, `_expected_range`).
+  * An unknown term in a BH-likeness tolerance leaves the tolerance open, never BEYOND.
+  * The readings at a frequency are FOUND, UNDECIDED or NOT_FOUND (`ringing.near`); BHQ-1 passes the ECO total only on
+    NOT_FOUND.
+  * A stored long-QH "supported" is read only together with the numbers that make it.
+  * fig8's limit note gives the whole range.
+* **Item 2.**
+  * Pointwise floors label their refinement term, ESTIMATE or DESCRIPTIVE_SPREAD, and NEG-1 lists the floors searched
+    against a descriptive spread.
+  * The QH-1 delay's method term is a dense window scan with three estimators, plus the estimator's error on an exact
+    copy (QH_SHIFT_WINDOW_SCAN).
+  * A ringing floor uses one set of terms for both its value and its label.
+  * An interpolation term (the observable refitted or re-detected on the fine record plus its signed interpolation
+    estimate) now enters every stable component, the BHQ-1 sum, every packet and every spacing. A COMPLETE basis needs
+    it; when it is not assessed the basis is REFINEMENT_ONLY; when it is lost the result is unknown.
+  * The atlas rows publish the gated resolution.
+* **Item 3.**
+  * The forward predictions (E0 and the long record) and the packet isolation carry comparison-window edge terms
+    (QH_FP_EDGE_SHIFT_CARRIER, QH_ISOLATION_EDGE_SHIFT_CARRIER).
+  * The support test is described as it is computed (item 3 above, §4).
+* **Item 4.**
+  * A method variant that loses a component makes its method term unknown.
+  * An UNQUANTIFIED ladder with three levels is decided on those levels.
+  * Each control extraction records why its window ends.
+* **Item 5.**
+  * controls.json records the control-only archives behind each control record's controls term.
+  * Each measure is perturbed only over the span it reads, so the O120 records no longer lose terms to one sample
+    outside every window.
+  * fig8's controls note is built from controls.json.
+  * Control-only jobs are validated like production jobs.
+  * CTL-1 judges a matched pair whose category changes, and a category change decides nothing.
+  * CTL-1 states its refinement levels.
+  * CLAIMS.md carries every caveat.
+* **Item 6.**
+  * The exact loop root is continued per pole (CAVITY_EXACT_SCALE). Its uncertainty is the largest complex distance of
+    a variant's root from the base root, plus the iteration uncertainty.
+  * CAV-3 quotes the loop residual together with that uncertainty.
+  * CAV-1/2 are decided against K_SIG × their listed terms (derivative spread, the library's reflection tolerance, the
+    pole's σ_num). A second-order estimate of each tested formula's neglected terms is listed beside them; it names
+    the poles where the first-order formula itself is not expected to pass.
+  * Poles with Q < 10 are named as below the gate, with their exact-loop state.
+  * The stall criterion is a rules constant, CAVITY_NEWTON_STALL, at the same value 1e-8.
+  * Item 6 above now says that the phase correction uses the pole's own Im ω.
+* **Item 7.**
+  * The atlas re-hashes every raw input recorded in signatures.json.
+  * The E0 block commands are in the README.
+  * verify compares the figures and figures_status.json, which record the hashes of atlas.py and figures.py.
+  * The fallback without `runs/` is stated correctly.
+  * The long-QH record check refuses an empty check set or a missing solver status.
+  * The requirements pin Matplotlib 3.10.3.
+  * Source-code hashes are labelled as LF-normalized.
+
+Effect on the regenerated outputs, compared state by state with the outputs the re-audit examined:
+* No entry class changed. One claim status changed: QH-3, from internal consistency to UNDETERMINED.
+* Three clauses changed from PASS to UNTESTED:
+  * the forward predictions of the second QH packet, in QH-3 (long record) and QH-2 (E0), because of their
+    comparison-window edge term (§4, §6);
+  * CTL-1's new WH component at σ = 3, whose expected E0 amplitude is no longer extrapolated beyond the measured
+    excitation ratios (§5).
+* The interpolation term is at most 0.5% of any stable component's method and control terms, and decided
+  nothing.
+* Numbers that moved:
+  * the QH-1 delay's method term, from 1.3–1.4e-5 M to 1.9e-4 M. QH-1 still passes: three times the total, 5.8e-4 M,
+    is below the 1e-3 M tolerance.
+  * the long-QH method terms, which now include the isolation-window variants: amplitude uncertainties 3.0e-8 to
+    1.7e-11 A_ref, spacing uncertainties 0.15–0.87 M (§4).
+* The atlas rows now publish the gated resolution (resolved_L_before_gate, resolved_PR_before_gate).
+
+Found in the final check of the regenerated outputs, and fixed:
+* Two stored-results oracles (`tests/test_library_regression.py`, `StoredResults`) re-derived the mode rows and the
+  BHQ-1 sum without the interpolation term, so they failed on the regenerated outputs by exactly that term (1.8e-10
+  and 3.6e-15). They now follow the implemented rule: the term is included when ASSESSED, is unknown when lost, and
+  COMPLETE needs it.
+* fig5 and fig9 labelled the undecided forward prediction of packet 2 "above tolerance", although its mismatch (0.029)
+  is within the tolerance and only its terms carry it beyond. They now say "within tolerance only without its
+  terms", and the atlas clause names that case.
+* Git would have stored the derived outputs with LF line endings, but they are written with CRLF on Windows and
+  atlas.json, figures_status.json, controls.json and unlisted_poles.json record the raw-byte SHA-256 of
+  signatures.json. On an LF checkout that hash would not match (a258c32c… recorded, 18957e9b… for the LF bytes),
+  and the atlas would refuse its inputs. `.gitattributes` now keeps `signatures/results` and the generated atlas
+  files byte for byte, as it already kept the library's results. No output changed.
+
+## 3. Which scientific conclusions survived or changed
+
+| Claim | First atlas | Now | Why |
+|---|---|---|---|
+| GS-1 time-domain pole = verified GS pole | internal consistency | internal consistency | Re and Im separately, complete basis; largest difference 2.2e-6 (≤ 0.80 σ) |
+| GS-2 lower, longer-lived pole with compactness | established | established | decay 9.0, 15.7, 40.0, 285 M; every step beyond 3σ |
+| WH-1 verified WH poles recovered | internal consistency | internal consistency | largest difference 7.4e-6 (one of the 15 comparisons made on each refinement level); one verified pole (2.05, 0.561 − 0.230i) not recovered, where the method recovers no injected pole up to 0.01 A_ref (no longer "decayed before 190 M") |
+| WH-2 lifetime grows as r0 → 2M | established | established | 170, 754, 7.2e3, 1.5e5 M |
+| CAV-1 damping = leakage per round trip | internal consistency | internal consistency | 10/10 within 10%, evaluated directly at Re ω |
+| CAV-2 resonance phase | not established | not established | same pole fails (−0.159 rad); its |O1 − O2| estimate (0.14 rad) shows the first-order limit |
+| CAV-3 exact loop condition (new) | – | undetermined | 19 of 20 poles; GS 0.40 (Q = 2.0) continuation variant does not converge |
+| BHQ-1 BH ringing enters as subtracted signal | established | undetermined | complex-amplitude test: MINUS_BH at 6 entries; uninformative at GS 0.49 and 4 WH (uncertainty > 1e-3 tolerance) |
+| BS-1 stellar response | established | undetermined | resolved oscillatory late remainder not modelled by any stable pole; BS class INCONCLUSIVE |
+| QH-1 hierarchy = pure delay | internal consistency | internal consistency | now on a complete basis (controls, interpolation, method terms); statement limited to the first packet in ±60 M |
+| QH-2 weak delayed packet | established | undetermined | E0 classes INCONCLUSIVE: the trapped-resonance test cannot be evaluated (first-order Q 5.9–9.3 < 10); the forward prediction of the second packet is not decided (the first packet's tail in its window, §6) |
+| NEG-1 no clean echo train in E0 | negative | negative | now from packet evidence on all levels |
+| CTL-1 poles/classes vs width and observer | established | undetermined | GS/WH object poles unchanged (the WH pole 0.5796 − 0.1366i at σ = 5 on each refinement level, its control ladder in Re being NON_ASYMPTOTIC); BS/QH classes INCONCLUSIVE in E0 (nothing to compare); whether E0 would have recovered the new WH component at σ = 3 is not decided (its excitation ratio is not bracketed) |
+| UNL-1 unlisted components are poles | internal consistency | internal consistency | 6 of 6 are roots of the library's pole conditions within 3σ on complete terms (2 of them on each refinement level); at WH 2.005 the even root agrees and the odd solver reaches another odd pole (recorded, not an ambiguity) |
+| QH-3 packets to 1000 M | established (clean echo train) | undetermined | five packets supported by the complete per-packet uncertainty; the loop predicts packets 3–5 from the earlier record; packet 2's forward prediction is not decided (§6); no echo-train class from one parameter point |
+| UNT-2 modal shifts | untested | untested | no branch proof |
+
+The physical picture of NARRATIVE.md survives (one trapped gravastar pole, long-lived wormhole doublets, a BS late
+residual that is the removed BH ringdown, a QH delay set by the reflectivity phase); what changed is the strength of
+several statements, which now rest only on the evidence that decides them.
+
+## 4. Long-QH packets supported by the complete assessed uncertainty
+
+E_Pl M = 10^8, γ = 1, E0 source and observer, recorded to 1000 M (x_R = 600, FFT-node Jost data), analysed to 985 M
+(`results/qh_long_packets.json`, claim QH-3, UNDETERMINED). All five envelope packets are supported. Over one carrier
+period around each peak the crest exceeds K_FLOOR = 10 × the complete local uncertainty there, by the factor in the
+last column. That uncertainty is refinement, construction controls, start condition, the independent causal PDE at
+its finest step, interpolation, and the pre-onset non-causal floor of the construction; there is no method term. The
+amplitudes, ratios and spacings carry the same terms except that floor, plus a method term (envelope, record-edge and
+isolation-window variants).
+
+| packet | peak time (M) | amplitude (A_ref) | ratio to previous | spacing (M) | peak / local uncertainty |
+|---|---|---|---|---|---|
+| 1 | 324.70 | 1.1145e-3 ± 3.0e-8 | – | – | 1.3e4 |
+| 2 | 484.92 | 1.107e-5 ± 3.2e-8 | 0.00994 (± 0.29%) | 160.2 ± 0.15 | 1.6e4 |
+| 3 | 635.24 | 3.20e-7 ± 3.4e-9 | 0.0289 (± 1.3%) | 150.3 ± 0.34 | 8.5e3 |
+| 4 | 783.41 | 2.38e-8 ± 6.7e-11 | 0.0742 (± 1.3%) | 148.2 ± 0.47 | 1.8e3 |
+| 5 | 932.05 | 3.40e-9 ± 1.7e-11 | 0.143 (± 0.79%) | 148.6 ± 0.87 | 276 |
+
+Where a ladder is NON_ASYMPTOTIC (packet 1's amplitude, packet 2's ratio and the four spacings; also the peak times of
+packets 2, 3 and 5) its level spread is descriptive, not an uncertainty: the ± there holds the other terms only, and the
+value is the same on the three refinement levels to the digits shown (QH-3 lists them). Every packet's support is
+decided on CONVERGED local ladders.
+
+Packets 3–5 are each predicted from the earlier record alone by the loop L = R_b R_QH: max|c − prediction| is
+0.0036, 0.0031 and 0.00047 of max|c| in the packet's window on every level, within 0.05 together with the
+construction-control sensitivity and the comparison-window edge term (≤ 1.3e-3). Packet 2's forward prediction is not
+decided, so QH-3 is UNDETERMINED (§6). The identity c = c_1 + L∗c is reported separately as a check of the
+construction, not as a prediction. The artefact controls
+locate the start-plane copies of packet 1 where predicted: for x_R = 200 at 531.7 and 732.3 M (predicted 534.7 M and
+724.7 M + τ_b, τ_b ≈ 7.6 M), reaching 0.03, 0.66, 10.5 and 1.5 of the crests of packets 2–5; for x_R = 300 at 731.6 and
+932.3 M, reaching 0.34, 6.4 and 33 of packets 3–5; packet 1 is untouched (≤ 2e-9). At x_R = 600 those lags exceed the
+record. Everything here is internal consistency of the prescription's construction; the independent causal solver
+shares the prescription.
+
+## 5. What the source and observer controls establish
+
+At GS 0.44, WH 2.005, BS 0.22 and QH 10^10, for σ = 3 M, σ = 5 M and observer r* = 120 M (compared at retarded time
+t − 25 M), each re-run with the library's 26 systematic controls (so every control record has complete late floors):
+
+* **Established there:** the GS object pole is unchanged (relative change ≤ 3.8e-9) and the WH object poles are
+  unchanged within 3× the combined uncertainty in Re and Im (relative change ≤ 2.0e-5; 1.4e-4 for the strongly damped
+  0.5796 − 0.1366i at σ = 5, whose control ladder in Re is NON_ASYMPTOTIC: there the Re difference, 6.0e-5 on each
+  refinement level, is compared with the other terms, 3.5e-3, on every level); the GS and WH classes are unchanged; the BS
+  late residual remains the removed BH ringdown (BH_DEFICIT confirmed, f_0 = 0.976–0.997), and the only oscillatory late
+  component recovered in its controls is the subtracted Schwarzschild mode.
+* **Not established:** the BS and QH classes (INCONCLUSIVE in E0 and in every control, so there is nothing to compare).
+  At σ = 3 one new WH object component appears, 0.6438 − 0.1950i at 5.6e-3 A_ref. Whether E0 would have recovered
+  it is not decided. E0 recovers injected poles at that frequency from 0.01 A_ref (bracketed: 3.2e-3 fails). Its
+  expected E0 amplitude would need the excitation ratio at Re(ω²) = 0.376, outside the span of the matched object
+  poles (0.063–0.317, ratios 1.04–2.55), where no measurement brackets it.
+* **Descriptive (properties of the injected pulse):** late residual amplitude ×1.25–1.63 (σ = 3), ×0.52–0.67 (σ = 5),
+  ×0.98–0.99 (observer); first QH packet shifted by −0.73, +0.31 and +0.06 M with carrier Mω 0.388, 0.363 and 0.376.
+* **Scope:** the B0 points and these three experiments only. Object poles are intrinsic, but observed components and
+  classifications can depend on excitation, observer and record length; amplitudes depend on both the object and the
+  experiment. The edge points (GS 0.49, WH 2.0005), other sources, the QH hierarchy identity under other sources and
+  long records of other QH points were not re-run. Nothing here demonstrates parameter-estimation accuracy, unique
+  family identification or detector observability.
+
+## 6. Remaining blockers (calculations attempted, evidence)
+
+* **CAV-3 at GS 0.40** (Q = 2.02, Mω = 0.4502 − 0.1114i). The continued loop function gives |1 − L| = 7.3e-9 at the
+  library pole. Newton on 1 − L converges for the base continuation (start radius 53.9 M = 6/|Im ω|) and the
+  half-step variant, but the start-radius ×1.5 variant (80.8 M) gives |1 − L| = 1.1e-6 at the pole and its Newton steps
+  stall at ≈ 2.5e-8 for 12 iterations, above the 1e-8 noise criterion (`rules.CAVITY_NEWTON_STALL`), so the continuation
+  spread is not identifiable (scratch probe: per-variant steps). The pole stays untested; the criterion was not
+  relaxed.
+* **BHQ-1 at GS 0.49 and the four WH points.** The residual's n = 0 amplitude is −1 × the BH's within 3.5e-5, but its
+  uncertainty (1.4–2.3e-3 of |a_BH|; controls ≤ 1e-10 A_ref) exceeds the 1e-3 tolerance. It is the method term: the
+  spread of the residual's BH-mode amplitude over the start, end, decimation and rank variants is 1.1–4.4e-5 A_ref per
+  axis there, against ≤ 1.4e-6 at GS 0.40–0.47 and ≤ 2e-7 for BS. The refinement term is 3.2e-9 A_ref at the WH
+  points; at GS 0.49 the residual's a(190) ladders are NON_ASYMPTOTIC, so the comparison is made on each refinement
+  level (the levels agree to 2.3e-7 A_ref, a descriptive spread, and each level is uninformative). The large method
+  values occur exactly where the late residual also carries long-lived cavity poles (GS 0.49: Q = 48 at Mω = 0.337;
+  the WH poles, Q up to 1.4e4).
+  Uninformative, not a failure; the tolerance was not widened.
+* **BS-1 and the BS class.** After the stable poles (the Schwarzschild mode only) the late residual leaves a resolved
+  oscillatory remainder of 0.13–0.24% rms (resolved over 92–100% of the window, largest just after 190 M, 2.6–4.7e4 ×
+  the floor). Whether it is tail, prompt leakage or stellar structure is not decided by any stable pole, so "only the
+  Schwarzschild mode" is NOT_RUN; the class is INCONCLUSIVE rather than STELLAR_RESPONSE.
+* **QH-2 and the QH classes.** TRAPPED_RESONANCE criterion (a) needs the loop's first-order Q on the packet band; it is
+  5.9–9.3 (< 10, outside the expansion's validity), and the OWA prescription (|ω| in the reflectivity) has no
+  complex-frequency continuation, so neither TRAPPED_RESONANCE nor WEAK_DELAYED_CORRECTION ("not a trapped resonance")
+  can be decided. The loop's forward prediction of the second packet is not decided either: see QH-3 below (the same
+  comparison in E0: 0.0289 on every level, 0.0517 with the window start 2.5 M earlier).
+* **QH-3 (packet 2's forward prediction).**
+  * max|c − prediction| is 0.0289 of max|c| on every level.
+  * The stored decomposition: 0.0289 is the direct term c_1 inside the window, that is, the tail of packet 1, which
+    the loop prediction does not contain. The data after the cut add 0.0015.
+  * The window-edge variants give 0.0517 with the start moved 2.5 M (1/8 carrier period) earlier, further into
+    packet 1's tail, and 0.0289 for the other three. The method term is therefore 0.0227, and 0.0289 + 0.0228
+    exceeds 0.05: NOT_DECISIVE.
+  * For packets 3–5 the previous packet's tail is small in the window, and they pass.
+  * Comparing the loop part alone (c − c_1 against L∗c before the cut) would remove the tail. But c_1 is a
+    construction quantity, not the earlier record, and that test was not introduced after seeing this result. The
+    tolerance and the window rule were not changed.
+* **CTL-1.** Seven clauses are undecided; the other 31 pass on a complete basis.
+  * Six are the BS and QH class comparisons: INCONCLUSIVE against INCONCLUSIVE, UNTESTED by rule. Resolving them
+    needs the BS and QH blockers above.
+  * The seventh is the new WH component at σ = 3. Its expected E0 amplitude needs the excitation ratio at
+    Re(ω²) = 0.376, outside the matched object poles' span (0.063–0.317), and the ratio was not extrapolated.
+    Deciding it needs a matched object pole above that frequency in both experiments.
+* **CAV-2** is not a blocker but a negative result of the first-order approximation at one Q = 18.5 pole, kept as a
+  FAIL on a complete basis.
+
+## 7. Reproduction
+
+From the repository root (Windows paths as in this repository; the library's Python environment):
+
+```
+cd response-library && python -m eco_library audit && cd ..        # PASS: frozen inputs unchanged
+git status -- baseline response-library                              # clean
+cd signatures
+python -m eco_signatures all --workers 8                             # results, atlas, CLAIMS.md, figures (≈ 17 min)
+python -m eco_signatures verify --workers 8                          # regenerate into a temp folder, compare
+python -m pytest tests -q -p no:cacheprovider                        # 2529 passed, 53 subtests, 1 warning
+```
+
+`all` and `verify` read the targeted runs in `signatures/runs` (untracked): the E0 systematic-control blocks
+`runs/E0-B0..B3`, the control experiments `runs/S3-B0`, `S5-B0`, `O120-B0` (production sequences plus 26 control
+jobs each), and the long-QH records `runs/qh-long`, `runs/qh-long-controls`. The exact commands that produce them,
+with their run times, are in [`../signatures/README.md`](../signatures/README.md) ("Run"). Without the runs `analyse`
+records every E0 controls term as NOT_ASSESSED (its signatures.json is then not the published one) and `atlas` refuses
+to build (`StaleInputError`: the recorded raw inputs are missing), rather than computing from stale data.
+
+## 8. Files to review first
+
+* `signatures/eco_signatures/evidence.py`, `numerics.py`, `measures.py`: floors, terms, states (item 2).
+* `ringing.py` (`extract`, `end_detail`, `recoverability`), `signatures.py` (`_ringing`, `_bh_ringing`,
+  `minus_bh_state`, `_cavity_pole`): item 4 and the BHQ-1/BS-1 inputs.
+* `controls.py` (`load_control`, `compare`, `_expected_range`, `_limit`, `category`), `rootcheck.py`: items 1 and 5.
+* `delays.py` (`qh_hierarchy_shift`, `_hierarchy_terms`), `qhlong.py` (packets, terms, `_artefact_controls`),
+  `scripts/qh_long_record.py`, `scripts/qh_long_controls.py`: items 2 and 3.
+* `cavity.py` (direct evaluation, exact loop condition): item 6.
+* `classify.py`, `atlas.py` (every clause and its basis), `figures.py`, `paths.py` (code hash), `__main__.py`
+  (`verify`): items 1 and 7.
+* Tests: `signatures/tests/test_closure_*.py`; outputs: `signatures/results/*.json`, `signature-atlas/atlas.json`,
+  `CLAIMS.md`, `figures/` with `figures_status.json`.
+
+## Appendix: first version (record kept for audit)
+
+**Donor branch** (`claude/signature-analysis` @ e9090e0, read-only). Verified in a scratch export: 190 passed only with
+a NumPy-2 shim; as is, under NumPy 1.26.4, 31 failed + 7 errors (all `numpy.trapezoid`). Reused as design
+(re-implemented, not copied): three-level ladder with roundoff refusal and non-finite refusal; no-cancellation residual
+composition; causal onset t_c(n); interface/barrier plane conventions and L = R_b R_i at a common plane; "modal shift
+only with a branch proof"; BH-deficit idea; evidence-table classes with "not run ≠ passed". Replaced, with the reason:
 
 | Donor element | Problem found | Replacement |
 |---|---|---|
-| scalar observable ladder | an order outside ±0.5 made the observable NOT_CONVERGED (unusable) even at 1e-9 relative change | NON_ASYMPTOTIC with the conservative level spread max(d_cm, d_mf) |
+| scalar observable ladder | an order outside ±0.5 made the observable NOT_CONVERGED (unusable) even at 1e-9 relative change | NON_ASYMPTOTIC with the conservative level spread max(d_cm, d_mf), descriptive only |
 | spectral width test vs 2π/T | ignores the taper (Hann is 1.44×2π/T wide) | measured own FWHM of the taper; WINDOW_LIMITED below 1.5× |
 | line–pole association max(FWHM/2, 2π/T) | broad lines claimed poles 0.08 away; sidelobes of truncated long-lived lines associated | sidelobe (taper-leakage) rejection; tolerance max(0.5 own width, 0.25 FWHM); one line per pole |
 | pulse separation ≥ 1.5× BH prompt width (54 M) | excludes short-period echoes by construction | valley ≤ 0.5 + spacing ≥ 2 carrier periods + duty ≤ 0.5 |
-| analytic (Hilbert) envelope for pulses | non-local leakage created "pulses" at 1e-5 of a nearby packet where |r| ~ 1e-10 (found on WH 2.0005, BS) | local crest envelope; analytic envelope only for timing |
+| analytic (Hilbert) envelope for pulses | non-local leakage created "pulses" at 1e-5 of a nearby packet where \|r\| ~ 1e-10 (found on WH 2.0005, BS) | local crest envelope; analytic envelope only for timing |
 | single damped sinusoid in windows at the BH ringdown | cannot represent multi-pole WH ringing; wrong time | matrix pencil on the late residual with start/level stability |
 | BH-deficit f_E on the full residual | degenerate: a delayed damped sinusoid is a rescaled one (BS: f_0 = 0.992, f_E = 0.98 → wrongly CLEARED) | zero-lag fraction decides; delayed copy fitted to the remainder |
 
 Not ported: baseline adapter/targets, mismatch, detector proxy, pairwise, source-width, stored-K actions.
 
-## 3. Development corrections (made before any claim was frozen; record for audit)
-
-1. Matrix-pencil start variants whose window holds < 40 M of signal are dropped (≥ 3 must remain): GS 0.40
-   decays to its floor by 270 M. 2. Crest envelope and control floor in pulses (above). 3. BH-deficit logic
-   (above). 4. Sidelobe rejection and tighter association (above). 5. Trapping qualifier added (decay time of
-   the slowest cavity pole vs 2× the BH n = 0 decay time). 6. CAV split into damping (CAV-1) and phase
-   (CAV-2), both thresholds unchanged; CAV-2 fails for one pole and is reported so. 7. Test specifications
-   corrected (A_ref expectation, ladder spread, exact one-sided Lorentzian, realistic level convergence); no
-   code tolerance was loosened to pass a test.
-
-## 4. Results and status (numbers in atlas.json)
-
-| Claim | Status | Core evidence |
-|---|---|---|
-| GS-1 time-domain pole = verified GS pole | internal consistency | Δω ≤ 2.2e-6, within 3× combined σ at all 4 points |
-| GS-2 pole lower and longer-lived with compactness | established | decay 9.0, 15.7, 40.0, 285 M; |L| 0.41 → 0.90 |
-| WH-1 verified WH poles recovered | internal consistency | Δω ≤ 6e-8; unseen poles have |Im ω| ≥ 0.13 |
-| WH-2 lifetime grows as r0 → 2M | established | 170, 754, 7.2e3, 1.5e5 M |
-| CAV-1 damping = leakage per round trip (Q ≥ 10) | internal consistency | 10/10 within 5% |
-| CAV-2 resonance phase (Q ≥ 10) | not established | 9/10; WH 2.0005 Mω = 0.389: 0.17 rad |
-| BHQ-1 no BH ringing in late GS/WH/BS signals | established | residual BH-mode amplitude = BH's to 1e-3; none in ECO totals |
-| BS-1 stellar response, missing BH ringing | established | f_0 = 0.992, c_0 = −1.005; prompt 0.38–0.47 A_ref |
-| QH-1 hierarchy = pure delay 8 ln(E_Pl M) | internal consistency | 36.84135 vs 36.84136 M; mismatch 6e-7, 9e-8 |
-| QH-2 weak delayed packet, one recurrence at 1e8 | established | 2nd packet: suppression 2% after L∗c; ratio 0.0099 vs 0.0099 |
-| NEG-1 no clean echo train in E0 | negative | pulse counts stable on 3 levels |
-| CTL-1 poles/classes independent of width and observer (targeted) | established | 12 control rows; largest relative pole change 1.1e-6 (within 3σ); amplitudes ×0.53–1.63 |
-| UNL-1 unlisted components are poles (targeted) | internal consistency | library solver seeded from the TD values; Δ ≤ 1.1e-6; one parity each |
-| QH-3 clean echo train to 1000 M at 1e8 (targeted) | established | 5 packets on 3 levels; scatter 0.08; L∗c leaves 0.009–3.4% of packets 2–5 |
-| UNT-2 | untested | modal shifts vs BH overtones undefined |
-
-## 5. Open limitations
-
-* Controls cover the four B0 points only; the edge points (GS 0.49, WH 2.0005) and the QH hierarchy identity
-  under other sources were not re-run. Only the production sequences were re-run for the controls (no library
-  systematic controls), so the control floors have no control term.
-* The long QH record exists only for E_Pl M = 10^8; its classification uses the E0 rules unchanged, and it uses
-  `scattering_x_right` = 600 instead of the production 200 (reason in §7).
-* BS: no independent waveform method (library gap); fixed-background axial test field only.
-* No exhaustive pole search: the lists (library + UNL-1) remain non-exhaustive.
-* The control-term propagation to scalar observables is not done (controls enter the waveform floors only);
-  for the claims above the controls are ≤ 2e-6 of the observable.
-
-## 6. Files to audit first
-
-`signatures/eco_signatures/adapter.py` (every refusal), `evidence.py` (`window_evidence` composition and
-controls), `ringing.py` (`extract` stability rule, `compare_with_modes`), `cavity.py` (sign/plane convention
-vs `response-library/eco_library/reflection.py`), `pulses.py` (`detect`), `qh.py` + `delays.py` (the
-rfft-conjugate convention in `qh_loop_consistency`), `classify.py`, `atlas.py` (claim conditions), and the
-figures against the numbers in `atlas.json`.
-
-## 7. Targeted additions (run after the first commit; not version 1)
-
-Runs (outputs in `signatures/runs/`, untracked; commands in `signatures/README.md`), all with the library's own
-production code, unchanged:
-
-* **Controls** `S3-B0`, `S5-B0`, `O120-B0`: `python -m eco_library offfiducial plan --experiment sigma=3 | sigma=5 |
-  observer=120`, then `run --only` the 18 production labels (three levels of GS, WH, BS, QH and the BH/BHGS
-  references). Every record check passed. The runner's default wall-time budget (150 s) left `QH_fine` pending
-  in each block; it was resumed with `--budget 3600` (same job, reused archives verified by the runner).
-  `controls.py` turns the archives into analysis records (O120 at retarded time t − 25 M, the library's
-  convention) and compares every observable with the E0 entry; → `results/controls.json`, claim CTL-1.
-* **Unlisted poles**: `rootcheck.py` seeds `eco_library.modes.solve` (exact pole condition, library tolerance)
-  with each unlisted time-domain component and runs `variation` with `CONTOUR_VARIANTS`; WH tries both
-  parities; → `results/unlisted_poles.json`, claim UNL-1.
-* **Long QH record**: `signatures/scripts/qh_long_record.py` calls `run_quantum_horizon` for E_Pl M = 1e8 at the
-  three levels with t_end 1000, x_left −480, x_right 640, source_t_end 1150, source_x_left −600 (every run check
-  passed, including both boundary-causality checks). A first run with the production `scattering_x_right` = 200
-  showed a resolution-independent packet at 732 M (2.3e-7 A_ref). Coarse reruns with 300 and 600 moved it to
-  932 M and beyond 1000 M, as a weak reflection at the plane-wave start plane predicts (delays ≈ 2(x_R − 95) and
-  ≈ 2x_R + τ_b after each packet). The analysed record therefore uses x_R = 600. Inside E0 the same effect is the
-  library's `QH_RADIUS300` control (1.6e-6 relative in [190, 500] M; pointwise ≤ 4e-9 A_ref up to 500 M), already
-  in the QH floors, so no E0 claim changes. → `results/qh_long.json` (with the start-plane test), claim QH-3.
-
-Development corrections in this step: the CTL-1 condition first required poles for QH, which has none by
-construction; it now judges QH on class and delay (no threshold changed). A tick-label string bug in the new
-figure was fixed. Tests: `tests/test_targeted.py` (5 tests) reads the stored results back; suite 42 passed.
-
-Additional files to audit: `signatures/eco_signatures/controls.py` (retarded-time shift, comparison rule),
-`rootcheck.py` (consistency rule), `signatures/scripts/qh_long_record.py` (settings), `results/qh_long.json`
-(`scattering_plane_test`), and `figures/fig8_controls.png`, `fig9_qh_long.png`.
+**Development corrections of the first version** (made before any claim was frozen). 1. Matrix-pencil start
+variants whose window holds < 40 M of signal are dropped (≥ 3 must remain): GS 0.40 decays to its floor by 270 M.
+2. Crest envelope and control floor in pulses (above). 3. BH-deficit logic (above). 4. Sidelobe rejection and tighter
+association (above). 5. Trapping qualifier (decay time of the slowest cavity pole vs 2× the BH n = 0 decay time).
+6. CAV split into damping (CAV-1) and phase (CAV-2), both thresholds unchanged; CAV-2 fails for one pole and is
+reported so. 7. Test specifications corrected (A_ref expectation, ladder spread, exact one-sided Lorentzian,
+realistic level convergence); no code tolerance was loosened to pass a test. In the first targeted step the CTL-1
+condition first required poles for QH, which has none by construction; it now judges QH on class and timing.

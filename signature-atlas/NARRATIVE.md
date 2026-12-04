@@ -1,151 +1,248 @@
 # What the version-1 responses show, and why
 
 All statements are about experiment E0 (unit left-going Gaussian, σ = 4 M, from r* = 55 M, observed at
-r* = 95 M, 520 M), axial l = 2, G = c = M = 1, at the library's four points per family. Amplitudes are
-over A_ref = 0.6220, the BH prompt peak. "Floor" is the residual's numerical estimate (three levels,
-matched BH reference, no error cancellation credited, library controls added); it is a Richardson-type
-estimate, not a bound. Claim ids refer to [CLAIMS.md](CLAIMS.md).
+r* = 95 M, record 520 M), axial l = 2, G = c = M = 1, at the library's sampled points of each family (nothing is
+claimed between them). Amplitudes are over A_ref = 0.6220, the BH prompt peak. A *floor* is the pointwise numerical
+uncertainty of a residual: refinement over three levels (matched BH reference, no ECO/BH error cancellation
+credited), the library's 26 systematic controls re-run and applied as actual waveforms, and interpolation. It is a
+Richardson-type estimate, not a bound; a floor with a term not assessed is labelled REFINEMENT_ONLY or UNQUANTIFIED
+and supports no positive finding. "Not recovered above A_thr" means the extraction did not find the component and
+an injected one of amplitude A_thr would have been recovered in the same window; it never means "absent". Claim ids
+refer to [CLAIMS.md](CLAIMS.md) (rules `signature-rules/5`); their statuses are in [README.md](README.md).
 
-## 1. One common fact: after the prompt response, no ECO rings like the black hole
+## 1. After the prompt response, the BH ringing enters the GS, WH and BS residuals as subtracted reference signal
 
-In every accepted GS, WH and BS entry the late residual (ECO − BH) contains the Schwarzschild fundamental
-mode 0.37367 − 0.08896i with exactly the amplitude of the BH reference's own ringing (3.043e-2 A_ref at
-190 M, equal to 1e-3), and the total ECO signal has no stable component at that frequency (BHQ-1). The BH
-quasinormal mode is a pole of the BH Green's function, not of the ECO's: the prompt ECO response looks
-BH-like only until reflections from inside the photon-sphere barrier return, and after that the ECO's own
-poles (or, for BS, nothing) carry the signal. In the residual the BH mode therefore appears with the BH's
-amplitude and the opposite sign. Two consequences for the atlas: (i) a BH-like component in a late residual is
-not an ECO feature, and is removed from every "ECO pole" list here (rule `BH_QNM_LIKE_REL`); (ii) for low-Q
-gravastars the late spectral peak is a blend of the gravastar pole and this subtracted BH ringing (GS 0.40:
-peak at 0.385 between 0.450 and 0.374), which only the time-domain decomposition separates.
+In every accepted GS, WH and BS entry the late residual (ECO − BH) contains the Schwarzschild l = 2, n = 0 mode
+0.37367 − 0.08896i. Compared as a complex amplitude at 190 M (sign and phase), it is minus the BH reference's own
+ringing (|a| = 3.04e-2 A_ref) to 2.2e-6 relative or better at GS 0.40, 0.44, 0.47 and the three BS points, with
+3x its uncertainty below the 1e-3 tolerance (at GS 0.40–0.47 on each refinement level against the method and control
+terms: the residual's a(190) ladders there are NON_ASYMPTOTIC, so their level spread is descriptive, not an
+uncertainty). At GS 0.49 and the four WH points the measured ratio is also −1 within 3.5e-5, but the uncertainty of
+the comparison (its method term, 1.4–2.3e-3 of |a|; refinement 3.2e-9 A_ref at the WH points, while GS 0.49 is decided
+on each refinement level; the controls add ≤ 1e-10 A_ref) exceeds the tolerance, so the comparison is uninformative
+there (BHQ-1 UNDETERMINED). In the total ECO signal of every
+one of these entries no stable component at the BH frequency is recovered above the injection threshold A_thr
+(1e-6 to 1e-2 of the BH's own |a(190)|, bracketed, in each entry's own realized window).
 
-QH is different by construction: its record is the BH signal plus a stored correction, so it keeps the BH
-ringing and adds delayed packets.
+This is the expected structure: the BH quasinormal mode is a pole of the BH Green's function, not of the ECO's, so
+the prompt ECO response looks BH-like only until reflections from inside the photon-sphere barrier return, and after
+that the ECO's own poles (or, for BS, no recovered pole) carry the signal; in the residual the BH mode then appears
+with the opposite sign. Two consequences for the atlas: (i) a BH-like component in a late residual is not an ECO
+feature: it is kept as its own category (`subtracted_bh_mode`) and never listed as an ECO pole; (ii) for low-Q
+gravastars the late spectral peak blends the gravastar pole and this subtracted ringing (GS 0.40: peak at 0.385,
+between 0.450 and 0.374), which only the time-domain decomposition separates.
+
+QH is different by construction: its record is the BH signal plus a stored correction, so it keeps the BH ringing
+and adds delayed packets.
 
 ## 2. Gravastar: one trapped cavity pole whose lifetime grows toward M/a = 1/2
 
-The gravastar shell sits at a = M/C = 2.5 M down to 2.04 M, inside the photon-sphere barrier; the regular
-de Sitter centre reflects totally (|R_interface| = 1 to 1e-15 on the exported grid). The cavity between
-centre and barrier leaks only through the barrier, so the loop modulus is |L| = |R_barrier|. The late
-residual of every accepted point is, to a relative fit residual of 1e-9, the sum of one gravastar pole and
-the subtracted BH mode; the time-domain pole equals the library's complex-plane root within its combined
-uncertainty (difference ≤ 2.2e-6, GS-1). With increasing compactness the shell sinks deeper (round trip
-τ_loop at the pole 9.0 → 28.3 M) and the pole moves to lower frequency (0.450 → 0.337), further below the
-barrier top where the barrier reflects more (|L| = 0.41 → 0.90). Less leakage per round trip and a longer
-round trip both lengthen the lifetime: decay time 9.0, 15.7, 40.0 and 285 M at M/a = 0.40, 0.44, 0.47, 0.49
-(GS-2). For the Q = 48 pole at 0.49 the first-order cavity estimate ln|L|/τ_loop gives the damping to 0.7%
-and the resonance phase to 0.001 rad (CAV-1, CAV-2). At 0.40 and 0.44 the pole decays as fast as the BH
-ringing (short-lived "trapped" class); at 0.47 and 0.49 it lives 3.6 and 25 times longer. The residual
-appears after the causal onset t_c(8) of the shell (first 1e-3 A_ref crossing 141–156 M vs t_c(8) 119–129 M);
-the pre-onset residual is below its floor at every point.
+The gravastar shell sits at a = M/C = 2.5 M down to 2.04 M, inside the photon-sphere barrier; the regular de Sitter
+centre reflects totally on the exported grid. The cavity between centre and barrier leaks only through the barrier,
+so the loop modulus is |L| = |R_barrier|. The dominant stable damped exponential of every accepted late residual
+(matrix pencil over start, window-end, decimation and rank variants and all levels) is matched one-to-one to the
+library's verified gravastar pole and agrees with it within 3x the combined uncertainty, separately in Re and Im
+(largest difference 2.2e-6, at most 0.80 of the combined sigma; GS-1). With increasing compactness the pole moves to
+lower frequency (0.450 → 0.337), further below the barrier top where the barrier reflects more (|L| = 0.41 → 0.90),
+and the round trip lengthens (τ_loop = 9.0 → 28.3 M). Less leakage per round trip and a longer round trip both
+lengthen the lifetime: decay time 9.0, 15.7, 40.0 and 285 M at M/a = 0.40, 0.44, 0.47, 0.49, each step beyond 3x the
+combined uncertainty (GS-2). Against the BH n = 0 decay time (11.2 M) the pole lives 0.8, 1.4, 3.6 and 25 times as
+long. The first 1e-3 A_ref crossing of the residual is at 141.5–155.5 M, after the shell's causal onset t_c(8)
+(118.5–129.5 M).
 
-This is the axial behaviour Pani et al. (2009) describe for thin-shell gravastars, whose axial modes become
-long-lived as the shell approaches the would-be horizon; no tabulated value of that paper was compared (as
-in the library). At M/a = 0.49 the late window also holds a stable component 0.500 − 0.087i that is not in
-the (non-exhaustive) verified list. Seeded into the library's own pole condition and root solver (targeted
-addition, UNL-1), it converges to 0.5004355 − 0.0868511i (residual 6e-14, VERIFIED_BY_VARIATION, σ 8e-13), within
-1.1e-6 of the time-domain value: a second, strongly damped (Q = 2.9) gravastar pole.
+The cavity picture is tested in two ways. For the Q = 48 pole at 0.49 the first-order estimate ln|L|/τ_loop gives the
+damping to 0.65% and the resonance phase to 7e-4 rad, evaluated directly at the pole's Re(ω) (CAV-1, CAV-2). The
+exact loop condition L(ω_n) = 1, with L continued analytically to complex frequency, holds at 0.44, 0.47 and 0.49
+(Newton root within 3x the pole's sigma plus the continuation spread); at 0.40 (Q = 2.0) one continuation variant
+(start radius ×1.5) does not converge, so that pole is untested (CAV-3 UNDETERMINED).
+
+This is the axial behaviour Pani et al. (2009) describe for thin-shell gravastars, whose axial modes become long-lived
+as the shell approaches the would-be horizon; no tabulated value of that paper was compared (as in the library). The
+late windows at 0.47 and 0.49 also hold stable components that are not in the (non-exhaustive) verified list. Seeded
+into the library's own pole condition and root solver (targeted addition, UNL-1), they converge to
+0.5631574 − 0.2091502i and 0.5004355 − 0.0868511i (VERIFIED_BY_VARIATION), within 3x the combined uncertainty of the
+time-domain values (for Re at 0.47 on each refinement level against the other terms: that ladder is NON_ASYMPTOTIC):
+second, strongly damped gravastar poles (Q ≈ 1.35 and 2.9).
 
 ## 3. Thin-shell wormhole: long-lived even/odd doublets, not echoes
 
 The throat (r0 = 2.0005–2.05 M) lies deep inside the photon-sphere barrier of each side, so waves are trapped
-between the two barriers and partly reflected by the δ-throat (Λ = 2(r0 − M)/r0²). The late residual is a
-superposition of several stable poles; every verified pole still excited after 190 M is recovered in the
-time domain within 6e-8 of its complex-plane root, including the Q = 14,000 pole 0.18692 − 6.6e-6i at
-r0/M = 2.0005 (WH-1). Poles with |Im ω| ≥ 0.13 have decayed before 190 M and are not seen. The beating
-of the even/odd pairs makes the late envelope rise and fall (maxima 63–235 M apart), but these maxima are not
-pulse-like (envelope widths 40–110 M) and their spacing is not stable, so they are beats, not echoes. For
-every WH pole with Q ≥ 10 the damping equals the leakage per round trip to 5% (CAV-1); the resonance phase
-holds for all but one (WH 2.0005, Q = 18.5, 0.17 rad, where τ_loop changes rapidly between doublets; CAV-2 is
-reported as not established rather than re-tuned). As the throat approaches 2M the cavity lengthens and the
-lowest resonances sit further below the barrier top (|L| → 0.9995), so the slowest decay time grows from 170 M
-(2.05) to 754, 7.2e3 and 1.5e5 M (2.02, 2.005, 2.0005) (WH-2): the record shows frequencies and damping
-rates, not the decay itself, and the lines of the slowest poles are window-limited in any 310 M spectrum.
-The two stable components at r0/M = 2.0005 that are missing from the verified list are poles of the same
-equations (UNL-1): 0.4754163 − 0.0438138i satisfies the even-parity condition and 0.5232682 − 0.0715154i the
-odd one (the other parity does not converge), continuing the alternating even/odd sequence of the list.
-The only benchmark used for this geometry is the library's (Yang–Xia–Miao 2025); Damour–Solodukhin and
-Qian et al. describe a different wormhole and are not used.
+between the two barriers and partly reflected by the δ-throat. The late residual is a superposition of several stable
+poles. Every verified pole matched one-to-one to a stable late component agrees with its complex-plane root within 3x
+the combined uncertainty in Re and in Im (largest difference 7.4e-6; for Re of 0.5117 − 0.1373i at r0/M = 2.05 on
+each refinement level against the other terms, its ladder being NON_ASYMPTOTIC), including the Q = 14,000 pole
+0.18692 − 6.6e-6i at r0/M = 2.0005 (WH-1). One verified pole is not recovered: 0.561 − 0.230i at r0/M = 2.05, where
+the method recovers no injected pole at any tested amplitude (up to 0.01 A_ref). It is an unobserved component, and
+the method is blind there; nothing is said about why it is unseen.
 
-## 4. Mini boson star: a stellar response, and then the BH ringing is missing
+The beating of the even/odd pairs makes the late envelope rise and fall: the pulse search finds two or three separated
+maxima per entry (177–442 M), with envelope widths of 41–108 M where defined; where they are tested for being
+pulse-like (r0/M = 2.005, 2.02, 2.05) they are not, so these are beats, not echoes (NEG-1). For every WH pole with Q ≥ 10 the damping
+equals the leakage per round trip (τ_loop = 47–86 M) to 5% (CAV-1). The resonance phase holds for all but one: WH
+2.0005, Q = 18.5, Mω = 0.389, phase residual −0.159 rad against the 0.1 rad tolerance (CAV-2, NOT_ESTABLISHED; the
+threshold was not changed). There the estimate of the neglected higher-order terms (|O1 − O2| = 0.14 rad) is itself
+comparable with the tolerance: a limit of the first-order approximation, and the exact loop condition holds at that
+pole (CAV-3).
 
-The mini boson stars have no photon sphere and no sharp interface. Their axial response differs from the BH's
-already in the prompt window (residual peak 0.47, 0.41, 0.38 A_ref for σ_c = 0.18, 0.22, 0.25; onset of the
-1e-3 residual at 115–121 M, before any reflection from an interior could matter, because the background
-departs from Schwarzschild over the whole star). After 190 M the residual is −1.00 × the BH signal to 99.2% of
-its energy (zero-lag fraction f_0 = 0.992), its only stable component is the Schwarzschild mode, and the star
-keeps 9% of the BH's late norm (the common tail): no long-lived stellar mode, no cavity, no echo (BS-1).
-This matches the library's withdrawal of the baseline BS poles (matching artefacts). The BS waveform has no
-independent-method check (library gap), and the perturbation is a fixed-background axial test field, not the
-coupled polar system.
+As the throat approaches 2M the cavity lengthens and the lowest resonances sit further below the barrier top
+(|L| → 0.9995), so the slowest decay time grows from 170 M (2.05) to 754, 7.2e3 and 1.5e5 M (2.02, 2.005, 2.0005),
+each step beyond 3x the combined uncertainty (WH-2). Inside the 310 M fit window these poles decay by 1.8, 0.41, 0.043
+and 0.002 e-folds: the record shows their frequencies and damping rates, not the decay itself.
+
+Stable components missing from the verified list (UNL-1): at r0/M = 2.0005, 0.4754163 − 0.0438138i and
+0.6183581 − 0.1186518i satisfy the even-parity condition and 0.5232682 − 0.0715154i the odd one (each converges in one
+parity only; for Im of 0.6183581 the comparison is made on each refinement level against the other terms, that ladder
+being NON_ASYMPTOTIC), continuing the alternating even/odd sequence. At r0/M = 2.005 the component 0.57962 − 0.13660i
+is an even-parity root (0.5796162 − 0.1366004i, 9.6e-6 away, within 3x the complete uncertainty); seeded at the same
+value, the odd-parity solver converges to a different odd root, 0.8358528 − 0.3426825i (0.33 away, far beyond that
+uncertainty), which is another pole of that parity and not a root at the component (recorded, not used). All six
+unlisted GS and WH components are therefore roots of the library's pole conditions (UNL-1, internal consistency). The
+only benchmark used for this geometry is the library's (Yang–Xia–Miao 2025); Damour–Solodukhin and Qian et al.
+describe a different wormhole and are not used.
+
+## 4. Mini boson star: a stellar prompt response, after which the residual is the removed BH ringdown
+
+The mini boson stars have no photon sphere and no sharp interface. Their axial response differs from the BH's already
+in the prompt window (residual peak 0.469, 0.412, 0.378 A_ref for σ_c = 0.18, 0.22, 0.25; first 1e-3 crossing at
+115.4–120.8 M, before any reflection from an interior could matter, because the background departs from
+Schwarzschild over the whole star). After 190 M the residual is minus the BH signal to 99.2% of its energy (zero-lag
+BH fraction f_0 = 0.992, BH_DEFICIT confirmed), its n = 0 component is minus the BH's to 1.5e-7 relative, and the star
+keeps 8.8–9.2% of the BH's late norm. No damped component is recovered above A_thr = 1e-8 to 3.2e-8 A_ref at three test
+poles (0.25 − 0.01i, 0.35 − 0.03i, 0.5 − 0.08i).
+
+What is not settled: after the stable poles are removed, the late residual keeps a resolved oscillatory remainder
+(0.13–0.24% rms of the late residual, largest just after 190 M) that no stable pole models. "The only oscillatory late
+component is the Schwarzschild mode" is therefore neither shown nor refuted, the STELLAR_RESPONSE class stays
+UNDETERMINED, each BS entry's computed class is INCONCLUSIVE and BS-1 is UNDETERMINED. This matches the library's
+withdrawal of the baseline BS poles (matching artefacts) but does not by itself show that the star has no late
+structure of its own. The BS waveform has no independent-method check (library gap), and the perturbation is a
+fixed-background axial test field, not the coupled polar system.
 
 ## 5. Quantum-horizon prescription: a delayed copy, set by the reflectivity's phase
 
-The OWA reflectivity has |R_QH| = e^{−4π|Mω|} (independent of E_Pl M) and phase 8ω ln(E_Pl M) plus
-E_Pl M-independent terms. With the Schwarzschild barrier this gives a loop of modulus |R_b R_QH| = 0.28 at
-Mω = 0.1 and 6.5e-3 at Mω = 0.375, and a round trip τ_loop ≈ 168 M at Mω = 0.375 for E_Pl M = 10^8. The
-correction is one packet of 1.1145e-3 A_ref at 324.7, 361.5 and 398.4 M for E_Pl M = 10^8, 10^10, 10^12;
-shifted by 8 ln(E2/E1) = 36.8414 M the packets coincide to a relative mismatch of 6e-7 (measured delay
-36.84135 M), so the hierarchy is a pure delay (QH-1). At 10^8 a second packet (ratio 0.0099) arrives before
-the record ends; removing L∗c from the record leaves 2% of it, and its predicted peak time and ratio match
-(QH-2): it is the next round trip, reddened (packet-weighted Mω = 0.31) because the Boltzmann factor removes
-~99% of each packet. Two packets are one spacing (160 ± 13 M vs 164.5 M predicted) and no regularity test, so
-the class is a weak delayed correction. The early correction (~1e-10 A_ref before 200 M) is resolution
-independent but changes by 10–100% under the library's Fourier-setting controls: it is construction content,
-below the floor, and no claim is made about it. All QH agreements are with the prescription the library
-implements (internal consistency), not with an independent physical model.
+The OWA reflectivity has |R_QH| = e^{−4π|Mω|}, independent of E_Pl M, and phase 8ω ln(E_Pl M/γ) plus E_Pl M-independent
+terms, with γ = 1 fixed in this implementation. With the Schwarzschild barrier the loop keeps |R_b R_QH| = 0.0105,
+0.0065 and 0.0037 of the amplitude per round trip at Mω = 0.35, 0.375 and 0.40, with τ_loop ≈ 168, 205 and 242 M at
+Mω = 0.375 for E_Pl M = 10^8, 10^10, 10^12. The correction is one packet of 1.0986e-3 A_ref (crest; analytic envelope
+1.1145e-3) at 324.7, 361.5 and 398.4 M. Shifted by 8 ln(E2/E1) = 36.8414 M the packets of consecutive accepted values
+coincide to a relative mismatch of 6.1e-7 (10^8 → 10^10) and 9.0e-8 (10^10 → 10^12) on every level; the measured delay
+is 36.84135 M, 1.4–1.5e-5 M from the prediction. Its uncertainty has a refinement term (3e-12 M), a systematic-controls
+term (each record's control waveforms applied to that record alone, 5e-7 M), a method term (1.9e-4 M: the window
+enlarged from ±60 to ±100 M in 0.25 M steps, a log-parabolic peak, a normalized cross-correlation, a phase-factor
+fit, and the estimator's error on an exact copy) and an interpolation term (zero on the native grid); three times its
+total stays below the 1e-3 M tolerance, and the mismatch plus its own terms stays below 1e-6 against 1e-5 (QH-1). The statement
+is about the first packet in its ±60 M window: cutting the window to ±40 M biases the delay by 6.5e-3 M, and over
+±100 M the mismatch grows to 1.2e-5 as later content enters. Within the prescription E_Pl M therefore acts as a pure time delay; this is a property
+of the implemented reflectivity, not an independent physical result.
 
-Recorded to 1000 M (targeted addition, QH-3), the E_Pl M = 10^8 correction is a clean echo train by the same
-rules: five separated, pulse-like packets at 324.7, 484.9, 635.2, 783.4 and 932.2 M, counted identically on all
-three levels, with amplitudes 1.1e-3, 1.1e-5, 3.2e-7, 2.4e-8 and 3.4e-9 A_ref. The amplitude ratio per round trip
-grows (0.0099, 0.029, 0.074, 0.144) because the Boltzmann factor removes high frequencies first and each packet
-is redder than the last, which is also why the crest spacings shrink slightly (160.2, then ≈ 149 M; scatter
-0.08). Carrying each packet once around the loop (L∗c) reproduces the next one: the predicted crest times
-equal the measured ones and the amplitudes agree to ≤ 0.2%; what remains after subtracting L∗c is 2.1, 0.009,
-0.12 and 3.4% of packets 2–5. The production scattering data start the outgoing solution as a plane wave at
-x = 200 M; that plane reflects weakly and gives every packet spurious copies ≈ 2(x_R − 95) and ≈ 2x_R + τ_b later
-(found at 732 M for x_R = 200, moved to 932 M for x_R = 300, gone for x_R = 600). Inside E0 this is the
-library's own `QH_RADIUS300` control (1.6e-6 of the correction in [190, 500] M, in the QH floors); the long
-record uses x_R = 600. The early ~1e-10 A_ref content also drops (to 3e-11) with x_R = 600, more evidence that
-it is construction content.
+At 10^8 a second packet (485.2 M, amplitude ratio 0.0099) arrives before the record ends. The loop L = R_b R_QH,
+applied to the record before the valley alone, reproduces it to a largest mismatch of 0.029 of max|c| on every level.
+Its peak-time shift is 0.14 M on each refinement level, ± 0.17 M from the other terms, its ladder being
+NON_ASYMPTOTIC. That mismatch is almost entirely the first packet's own tail inside the comparison window, which the
+loop prediction does not contain. Starting the window 2.5 M earlier raises it to 0.052, so against the 0.05 tolerance
+the forward prediction is not decided (QH-2). The construction identity c − L∗c leaves 1.9% of the second packet, a
+check of the construction rather than a prediction. Each round trip reddens a packet, because |R_QH| falls with frequency. The E0
+classes are INCONCLUSIVE: whether the loop admits a long-lived pole on the packet band cannot be decided (the
+first-order Q there is 5.9–9.3, outside the expansion's validity domain, and the prescription has no complex-frequency
+continuation), so neither TRAPPED_RESONANCE nor WEAK_DELAYED_CORRECTION is decided (QH-2 UNDETERMINED). Two packets
+give one spacing and no regularity test. All QH agreements are with the prescription the library implements (internal
+consistency), not with an independent physical model.
 
-## 6. What separates the families (within E0)
+Recorded to 1000 M (targeted addition, E_Pl M = 10^8 only, QH-3), the correction has five envelope packets, all
+supported: over one carrier period around each packet's peak the crest exceeds K_FLOOR times the complete assessed
+local uncertainty there (refinement; nine construction controls; start condition; the library's independent causal
+solver at its finest step; interpolation; the pre-onset non-causal floor of the frequency-domain construction, the
+largest local term of packets 4 and 5). The amplitudes, times, spacings and ratios carry the same terms except that
+floor, plus a method term (envelope and window variants):
+
+| packet | peak time (M) | amplitude (A_ref, analytic envelope) | ratio to previous | peak / local uncertainty |
+|---|---|---|---|---|
+| 1 | 324.70 | 1.1145e-3 ± 3.0e-8 | – | 1.3e4 |
+| 2 | 484.92 | 1.107e-5 ± 3.2e-8 | 0.00994 | 1.6e4 |
+| 3 | 635.24 | 3.20e-7 ± 3.4e-9 | 0.0289 | 8.5e3 |
+| 4 | 783.41 | 2.38e-8 ± 6.7e-11 | 0.0742 | 1.8e3 |
+| 5 | 932.05 | 3.40e-9 ± 1.7e-11 | 0.143 | 276 |
+
+The spacings are 160.2 ± 0.15, 150.3 ± 0.34, 148.2 ± 0.47 and 148.6 ± 0.87 M (their ladders, like packet 1's
+amplitude and packet 2's ratio, are NON_ASYMPTOTIC: each value is the same on the three refinement levels to the digits
+shown and ± holds the other terms only); the ratio per round trip grows because
+the Boltzmann factor removes high frequencies first and each packet is redder than the last. Packets 3–5 are
+predicted from the earlier record alone by the loop: forward prediction within 0.05 of max|c| on every level,
+including the construction-control sensitivity and the comparison-window edge term. Packet 2's prediction is not
+decided, for the reason given above for E0: the first packet's tail lies in its window. QH-3 is therefore
+UNDETERMINED. The identity c = c_1 + L∗c is reported separately. No echo-train class is assigned from one parameter
+point.
+
+The construction matters here. The outgoing solution is started as a plane wave at x_R, and that plane reflects
+weakly, so every packet acquires copies about 2(x_R − 95) M and 2x_R + τ_b later. The production long record uses
+x_R = 600 with the Jost data computed at the reconstruction's own FFT nodes (π/dω = 2294 M, alias guard
+2x_R + 200 < π/dω), so those copies fall beyond the record. The artefact controls show what this avoids: with x_R = 200 (the library's
+production value) the difference from the x_R = 600 record has maxima at 531.7 and 732.3 M (predicted 534.7 M and
+724.7 M + τ_b, τ_b ≈ 7.6 M), the second 44 times the production envelope at that time, and it reaches 0.03, 0.66, 10.5
+and 1.5 of the crests of packets 2–5; with x_R = 300 the maxima move to 731.6 and 932.3 M and reach 0.34, 6.4 and 33 of
+the crests of packets 3–5. Packet 1 is untouched (≤ 2e-9). These controls are descriptive and enter no budget. On
+the library's default frequency grid
+(π/dω = 883 M) the x_R = 600 copies fold back into the record (up to 5% of packet 5's crest); that record is kept only
+as a descriptive aliasing demonstration. Inside E0 the same start-plane effect is the library's own `QH_RADIUS300`
+control, already in the QH floors.
+
+## 6. What differs between the families (within E0)
 
 | Feature | GS | WH | BS | QH |
 |---|---|---|---|---|
-| late signal after 190 M | one cavity pole | several long-lived poles, beats | none of its own | delayed packet(s) |
-| BH ringing in the late ECO signal | absent | absent | absent | present (construction) |
-| late residual / A_ref | 0.05–0.18 | 0.06–0.10 | 0.03 (removed BH ringing) | 1.1e-3 |
-| first resolved residual (1e-3 A_ref) | 141–156 M | 151–170 M | 115–121 M | 321–395 M |
-| parameter enters as | pole frequency and lifetime | lifetime of the doublets | prompt amplitude | delay only |
+| computed class (accepted points) | TRAPPED_RESONANCE ×4 | TRAPPED_RESONANCE ×4 | INCONCLUSIVE ×3 | INCONCLUSIVE ×3 |
+| late signal after 190 M | one dominant cavity pole | several long-lived poles, beats | the removed BH ringdown and an unmodelled remainder | delayed packet(s) |
+| BH n = 0 ringing in the total late signal | not recovered above A_thr | not recovered above A_thr | not recovered above A_thr | present (record = BH + correction) |
+| late residual peak / A_ref | 0.052–0.18 | 0.063–0.097 | 0.030 (removed BH ringing) | 1.1e-3 |
+| first resolved residual (1e-3 A_ref) | 141.5–155.5 M | 151.1–169.9 M | 115.4–120.8 M | 321.1–394.8 M |
+| parameter enters as | pole frequency and lifetime | lifetime of the slowest pole | prompt amplitude | delay only |
 
-A BH-like late ringing would point to QH or to no ECO; its absence with a single slowly decaying line points
-to GS, with several very narrow lines to WH, and with nothing but the tail to BS. These are statements about
-noise-free responses; whether they survive detector noise is stage 5 onward.
+These are differences between the noise-free responses of four specific models at three or four sampled points each,
+for one source and one observer. They do not establish that a family can be identified uniquely from a signal, nor
+that any of these differences is observable in a detector: nothing is claimed between the sampled points, for other
+sources or observers beyond the three controls of §8, with noise, or about parameter estimation. Those questions
+belong to the later stages and were not started.
 
 ## 7. What these records cannot establish
 
-* No clean echo train in any accepted E0 record (NEG-1): in GS and WH the round trip (9–90 M) is comparable to
-  the packet duration, so reflections overlap into trapped ringing; in QH at most two packets fit in 520 M. The
-  QH train exists after the record ends (QH-3), so an E0-length record cannot distinguish "QH" from "a single
-  delayed correction" by repetition; its delay and Boltzmann-filtered spectrum can.
+* No clean echo train in any accepted E0 record (NEG-1; a completed packet search on all three levels against
+  quantified floors). In GS and WH the round trip (9–28 M and 47–86 M) is comparable with the packet duration, so
+  reflections overlap into trapped ringing; in QH at most two packets fit in 520 M. Further QH packets appear only after the
+  E0 record ends (QH-3), so an E0-length record cannot distinguish "QH" from "a single delayed correction" by repetition.
 * Modal shifts relative to BH overtones are undefined (no branch proof), not zero (UNT-2).
-* Source-width and observer controls cover the four B0 points only (CTL-1); the edge points, the QH hierarchy
-  identity under other sources and the long records of other QH points were not re-run.
-* Nothing is claimed between the four sampled points of a family or for other source positions; the 1000 M
-  record exists only for QH E_Pl M = 10^8.
+* Object poles are intrinsic, but observed components and classifications can depend on excitation, observer and
+  record length; amplitudes depend on both the object and the experiment. The controls cover the four B0 points and
+  three experiments only (CTL-1); the edge points (GS 0.49, WH 2.0005), the QH hierarchy identity under other sources
+  and the long records of other QH points were not re-run.
+* The pole lists (library plus UNL-1) are not exhaustive. Several statements are undetermined rather than negative:
+  CAV-3 at GS 0.40; BHQ-1 at GS 0.49 and the WH points; BS-1; QH-2; QH-3 (packet 2's forward prediction); and, in
+  CTL-1, the BS/QH class comparisons and the new WH component. HANDOFF.md §6 gives the calculations attempted.
 
 ## 8. Targeted additions (not version 1)
 
-All three were recomputed with the library's own production code and are kept apart from the version-1
-library (`../signatures/runs`, untracked; results in `../signatures/results`).
+All three were recomputed with the library's own production code and are kept apart from the version-1 library
+(`../signatures/runs`, untracked; results in `../signatures/results`).
 
-* **Source width and observer (CTL-1).** At GS 0.44, WH 2.005, BS 0.22 and QH 10^10, σ = 3 and 5 M and an
-  observer at r* = 120 M (compared at retarded time) leave every late pole unchanged (largest relative change
-  1.1e-6, WH at σ = 5, within 3× the combined uncertainty) and every class unchanged, while the late residual
-  scales by ×1.25–1.63 (σ = 3), ×0.53–0.67 (σ = 5) and ×0.98–0.99 (observer). The QH packet arrives 0.72 M
-  earlier for σ = 3 and 0.30 M later for σ = 5: a narrower pulse has a bluer packet (centre Mω 0.388 vs 0.376),
-  and the reflection delay 8 ln(E_Pl M/ω) is shorter at higher frequency. This is 2% of the 36.8 M step between
-  hierarchy values, so the hierarchy remains readable from the delay.
+* **Source width and observer (CTL-1).** At GS 0.44, WH 2.005, BS 0.22 and QH 10^10 the experiments σ = 3 M,
+  σ = 5 M and observer r* = 120 M (compared at retarded time t − 25 M) were re-run, each with the library's 26
+  systematic control jobs, so every control record has complete late-window floors. The GS pole is unchanged in all
+  three (relative change ≤ 3.8e-9); the WH object poles are unchanged within 3x the combined uncertainty in Re and Im
+  (relative change ≤ 2.0e-5; 1.4e-4 for the strongly damped 0.5796 − 0.1366i at σ = 5, whose control ladder in Re is
+  NON_ASYMPTOTIC, so there the Re difference, 6.0e-5 on each refinement level, is compared with the other terms, 3.5e-3,
+  on every level). At σ = 3 one new WH object component appears, 0.6438 − 0.1950i.
+  Whether E0 would have recovered it is not decided: its expected E0 amplitude needs the excitation ratio at a
+  frequency above every matched object pole (Re(ω²) = 0.376 against 0.063–0.317), where no measurement brackets it. The GS and WH classes are unchanged; the BS and QH classes are INCONCLUSIVE in E0 and in every control, so
+  their comparisons compare nothing and CTL-1 is UNDETERMINED. The BS late residual remains the removed BH ringdown
+  (BH_DEFICIT confirmed, f_0 = 0.976–0.997), and the only oscillatory late component recovered in its controls is the
+  subtracted Schwarzschild mode, a property of the reference and not a BS pole. Descriptively, the late residual
+  amplitude scales by ×1.25–1.63 (σ = 3), ×0.52–0.67 (σ = 5) and ×0.98–0.99 (observer).
+* **QH timing under the controls, and what the hierarchy delay does not show.** The analytic-envelope peak of the
+  first QH packet moves by −0.73 M (σ = 3), +0.31 M (σ = 5) and +0.06 M (observer), and its carrier moves from Mω = 0.376
+  to 0.388 and 0.363: a narrower pulse has a bluer packet, and the reflection delay depends on frequency. (The time of
+  the largest |c| sample moves by up to 0.80 M differently, because it depends on the carrier phase under the
+  envelope.) In this implementation γ = 1 is fixed and the phase depends only on E_Pl M/γ, so a delay could at most
+  inform E_Pl M/γ; absolute timing depends on the source and on the propagation and observer conventions. The 0.73 M
+  shift corresponds to 0.09 in ln(E_Pl M), a 9.6% change of E_Pl M at fixed physics. None of this is a
+  parameter-estimation accuracy demonstration or a statement about observability.
 * **Unlisted poles (UNL-1)**, see §2 and §3.
-* **QH echo train to 1000 M (QH-3)**, see §5.
+* **QH packets to 1000 M (QH-3)**, see §5.

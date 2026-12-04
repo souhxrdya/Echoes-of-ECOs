@@ -5,3 +5,11 @@
 *.png -text -diff
 baseline/eco_outputs_final/** -text
 response-library/results/** -text
+
+# Derived outputs of the signature analysis, byte for byte as well: they record the raw-byte sha256 of
+# signatures.json and of one another (atlas staleness guard), which a line-ending conversion would break.
+signatures/results/** -text
+signature-atlas/atlas.json -text
+signature-atlas/atlas_entries.csv -text
+signature-atlas/CLAIMS.md -text
+signature-atlas/figures/figures_status.json -text

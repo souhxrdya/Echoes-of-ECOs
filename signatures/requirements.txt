@@ -1,6 +1,8 @@
-# Same versions as ../response-library/requirements.txt (the adapter imports its audit and integrators read-only).
+# Same versions as ../response-library/requirements.txt (the adapter imports its audit and integrators read-only),
+# except Matplotlib: the published figures were drawn with 3.10.3 (verify compares them byte for byte, else pixel for
+# pixel), which differs from the library notebook's pin 3.9.2.
 numpy==1.26.4
 scipy==1.15.3
 h5py==3.13.0
-matplotlib==3.9.2
+matplotlib==3.10.3
 pytest==9.2.0

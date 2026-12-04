@@ -66,12 +66,24 @@ def barrier_plane0(omega, step: Optional[float] = None) -> np.ndarray:
     return Rb * np.exp(-2j * np.asarray(omega, float) * (0.0 - PLANE_NEAR_HORIZON))
 
 
+_RB_CACHE: dict = {}
+
+
+def _barrier_on(allw: np.ndarray) -> np.ndarray:
+    """barrier_plane0 on an exact frequency array, cached by the array's bytes (R_b does not depend on E_Pl M)."""
+    import hashlib
+    key = hashlib.sha1(np.ascontiguousarray(allw).tobytes()).hexdigest()
+    if key not in _RB_CACHE:
+        _RB_CACHE[key] = barrier_plane0(allw)
+    return _RB_CACHE[key]
+
+
 def loop(omega, EplM: float, Rb0: Optional[np.ndarray] = None) -> dict:
     """L, |L| and tau_loop = d arg L/d omega (local derivative) on a positive frequency grid."""
     w = np.asarray(omega, float)
     if Rb0 is None:
         allw = np.concatenate([w, w + DELTA, w - DELTA])
-        Rb_all = barrier_plane0(allw)
+        Rb_all = _barrier_on(allw)
         n = w.size
         Rb0, Rbp, Rbm = Rb_all[:n], Rb_all[n:2 * n], Rb_all[2 * n:]
     else:

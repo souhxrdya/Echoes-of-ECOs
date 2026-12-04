@@ -7,6 +7,7 @@ import numpy as np
 
 from eco_signatures import cavity, evidence, pulses, ringing, rules, spectral
 from eco_signatures import warnings_ as warn
+from eco_signatures.numerics import ControlSet, ControlWave
 
 T = 0.07 * np.arange(7429)
 
@@ -86,14 +87,16 @@ class MatrixPencil(unittest.TestCase):
         far = types.SimpleNamespace(omega=0.6 - 0.02j, sigma_num=1e-12, branch_id="f", family="x")
         # levels whose frequency converges at order 4 to the true pole
         lv = [damped(w + (h ** 4) * (1e-3 - 1e-3j)) for h in (0.2, 0.1, 0.05)]
-        rr = ringing.extract(fake_entry(lv, order=4), 1e-12, 1.0)
+        # extract(entry, a_ref, ..., floor=pointwise floor): the floor is passed by keyword (it used to be the
+        # second positional argument), so the synthetic entry needs no controls root
+        rr = ringing.extract(fake_entry(lv, order=4), 1.0, floor=np.full(T.shape, 1e-12))
         self.assertEqual(rr.status, "OK")
         cmp = {c["branch_id"]: c["state"] for c in ringing.compare_with_modes(rr.stable, [mode, far])}
         self.assertEqual(cmp, {"m": "CONSISTENT", "f": "NOT_SEEN"})
         # adversarial: levels that differ only in amplitude give identical frequencies -> no uncertainty can be
         # inferred, and the comparison must say so instead of claiming consistency with a zero error
         lv = [damped(w) * (1 + h ** 2 * 1e-3) for h in (0.2, 0.1, 0.05)]
-        rr = ringing.extract(fake_entry(lv), 1e-12, 1.0)
+        rr = ringing.extract(fake_entry(lv), 1.0, floor=np.full(T.shape, 1e-12))
         cmp = {c["branch_id"]: c["state"] for c in ringing.compare_with_modes(rr.stable, [mode])}
         self.assertEqual(cmp, {"m": "SEEN_UNQUANTIFIED"})
 
@@ -101,7 +104,7 @@ class MatrixPencil(unittest.TestCase):
         # a component present on one level only is not reported as stable
         w = 0.4 - 0.02j
         lv = [damped(w), damped(w), damped(w) + damped(0.7 - 0.01j, amp=0.02)]
-        rr = ringing.extract(fake_entry(lv), 1e-12, 1.0)
+        rr = ringing.extract(fake_entry(lv), 1.0, floor=np.full(T.shape, 1e-12))
         self.assertFalse(any(abs(complex(*c["omega"]) - (0.7 - 0.01j)) < 1e-3 for c in rr.stable))
 
 
@@ -138,9 +141,18 @@ def packet(t0, amp=1.0, w=0.4, width=6.0):
     return amp * np.exp(-((T - t0) / width) ** 2) * np.cos(w * (T - t0))
 
 
+def stored_correction(levels):
+    """A synthetic entry whose residual is graded on its own levels (QH-style stored correction).  The plain
+    fake_entry has a BH reference identical on every level (zeros), whose refinement term is UNQUANTIFIED (unknown,
+    not zero), so its pointwise floor is undefined and no pulse may be called above it (closure pass, floors)."""
+    e = fake_entry(levels)
+    e.residual_source = "STORED_CORRECTION"
+    return e
+
+
 class Pulses(unittest.TestCase):
     def run_pulses(self, y, carrier=2 * math.pi / 0.4):
-        e = fake_entry([y * (1 + 1e-6), y * (1 + 1e-7), y])
+        e = stored_correction([y * (1 + 1e-6), y * (1 + 1e-7), y])
         return pulses.analyse(e, carrier, 120.0, t_from=100.0)
 
     def test_three_packet_train(self):
@@ -169,7 +181,7 @@ class Pulses(unittest.TestCase):
 
     def test_below_floor(self):
         y = packet(250, 1e-9)
-        e = fake_entry([y + 1e-9 * np.sin(3 * T), y - 1e-9 * np.sin(3 * T), y])
+        e = stored_correction([y + 1e-9 * np.sin(3 * T), y - 1e-9 * np.sin(3 * T), y])
         self.assertEqual(pulses.analyse(e, 2 * math.pi / 0.4, 120.0, t_from=100.0).n_separated, 0)
 
 
@@ -185,22 +197,44 @@ class Cavity(unittest.TestCase):
         wr = 2 * math.pi * 5 / Tl                          # arg L = w Tl = 2 pi k
         c = cavity.compare(lp, complex(wr, math.log(r) / Tl))
         self.assertAlmostEqual(c["tau_loop"], Tl, places=10)
-        self.assertAlmostEqual(c["im_ratio_pred_over_actual"], 1.0, places=6)
+        self.assertAlmostEqual(c["im_ratio"], 1.0, places=6)
         self.assertLess(abs(c["phase_residual"]), 1e-3)
+
+
+def converging(y, s, ratio, eps=1e-9):
+    """Three distinguishable levels (coarse, medium, fine) converging towards y, differences ``ratio`` x smaller per
+    level (ratio 4: order 2; ratio 16: order 4)."""
+    return [y + eps * ratio ** (-k) * s for k in range(3)]
+
+
+def deficit_entry(eco, bh):
+    """Members with distinguishable levels at their declared orders (eco 2, bh 4), an assessed (zero) control on each
+    member and a zero interpolation term: the floor can be COMPLETE, as a positive finding requires."""
+    eco_lv, bh_lv = converging(eco, np.sin(0.05 * T), 4.0), converging(bh, np.cos(0.07 * T), 16.0)
+    e = fake_entry([a - b for a, b in zip(eco_lv, bh_lv)], eco=eco_lv, bh=bh_lv)
+    z = np.zeros_like(T)
+    e.controls_override = ControlSet("ASSESSED", "synthetic", [ControlWave("ce", "eco", 1.0, "x_fine", "v", "f", z),
+                                                               ControlWave("cb", "bh", -1.0, "y_fine", "v", "f", z)])
+    e._numerics_cache = {"interp_signed": {"res": z, "eco": z, "bh": z}}
+    return e
 
 
 class BHDeficit(unittest.TestCase):
     def test_removal_and_delayed_copy(self):
         bh = np.where(T > 140, np.exp(-0.089 * (T - 140)) * np.cos(0.3737 * (T - 140)), 0.0) + \
             np.exp(-((T - 145) / 4) ** 2)
-        eco = 0.02 * bh
-        e = fake_entry([eco - bh] * 3, eco=[eco] * 3, bh=[bh] * 3)
-        d = warn.bh_deficit(e, "L")
-        self.assertEqual(d["state"], "CONFIRMED")             # pure removal of BH ringing (the degenerate case)
+        d = warn.bh_deficit(deficit_entry(0.02 * bh, bh), "L")
+        self.assertEqual(d["floor"]["state"], "COMPLETE")
+        self.assertEqual(d["state"], "CONFIRMED", d["reason"])   # pure removal of BH ringing (the degenerate case)
         delayed = np.roll(np.where((T > 100) & (T < 190), bh, 0.0), int(150 / 0.07))
-        e2 = fake_entry([delayed - 0.3 * bh] * 3, eco=[0.7 * bh + delayed] * 3, bh=[bh] * 3)
-        d2 = warn.bh_deficit(e2, "L")
-        self.assertIn(d2["state"], ("CLEARED", "NOT_RAISED"))
+        d2 = warn.bh_deficit(deficit_entry(0.7 * bh + delayed, bh), "L")
+        self.assertIn(d2["state"], ("CLEARED", "NOT_RAISED"), d2["reason"])
+
+    def test_identical_levels_not_confirmed(self):
+        """The same removal with identical levels: the floor is unknown, so nothing is confirmed."""
+        bh = np.where(T > 140, np.exp(-0.089 * (T - 140)) * np.cos(0.3737 * (T - 140)), 0.0)
+        e = fake_entry([0.02 * bh - bh] * 3, eco=[0.02 * bh] * 3, bh=[bh] * 3)
+        self.assertNotEqual(warn.bh_deficit(e, "L")["state"], "CONFIRMED")
 
 
 if __name__ == "__main__":
