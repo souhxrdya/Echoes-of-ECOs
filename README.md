@@ -19,7 +19,7 @@ black hole computed the same way. Later stages (planned) ask whether the differe
 ## Stages
 
 Each stage reads the outputs of the stages before it and never writes into them; stages 1 and 2 are frozen. Stages 5
-to 8 are planned and have no folder yet.
+to 8 have planning folders but no implementation yet.
 
 | Stage | Folder | Content | Depends on | Status |
 |---|---|---|---|---|
@@ -27,10 +27,10 @@ to 8 are planned and have no folder yet.
 | 2 | [`response-library`](response-library) | converged, independently checked responses of each model at four parameter points | 1 | done, frozen |
 | 3 | [`signatures`](signatures) | per-entry measurements: residual floors, late ringing, cavity poles, packets, classes; targeted source/observer controls and a long QH record | 2 (exports, library code read-only) and the raw runs in `signatures/runs` | first version (E0 only) |
 | 4 | [`signature-atlas`](signature-atlas) | the atlas: 17 claims decided clause by clause, per-entry summary, figures | 3 (its results and the raw inputs they record) | first version (E0 only) |
-| 5 | — | degeneracies: noise-weighted mismatches between the BH and the ECOs and among ECOs | | planned |
-| 6 | — | whether the differences are measurable with real detector noise | | planned |
-| 7 | — | synthetic signals in detector noise, analysed under BH and ECO hypotheses | | planned |
-| 8 | — | rotation, tides and binary systems | | later |
+| 5 | [`distinguishability`](distinguishability) | degeneracies: noise-weighted mismatches between the BH and the ECOs and among ECOs | | planned |
+| 6 | [`observability`](observability) | whether the differences are measurable with real detector noise | | planned |
+| 7 | [`injection-recovery`](injection-recovery) | synthetic signals in detector noise, analysed under BH and ECO hypotheses | | planned |
+| 8 | [`extensions`](extensions) | rotation, tides and binary systems | | later |
 
 Stage 3 is the Python package `eco_signatures` (`signatures/eco_signatures`) and stage 4 the package `eco_atlas`
 (`signature-atlas/eco_atlas`); both import the frozen library's package `eco_library` read-only. The three are installed
