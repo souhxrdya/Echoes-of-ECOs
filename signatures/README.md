@@ -48,6 +48,7 @@ Install the repository once from its root (`python -m pip install -e ".[test]"`,
 
 ```
 python -m eco_signatures check               # every library export read through the adapter and the library's audit (seconds)
+python -m eco_signatures runs                # the raw runs in runs/ (below): every declared file and its state (seconds)
 python -m eco_signatures all --workers 8     # analyse, then controls: the four results from the raw inputs (~17 min)
 python -m eco_signatures verify --workers 8  # regenerate the four results into a temporary folder and compare (~17 min)
 python -m pytest signatures/tests            # the stage-3 tests (from the repository root)
@@ -57,14 +58,38 @@ python -m pytest signatures/tests            # the stage-3 tests (from the repos
 and the figures are stage 4: `python -m eco_atlas all` after this stage (see
 [`../signature-atlas/README.md`](../signature-atlas/README.md)).
 
-`all` and `verify` need the raw runs below in `runs/` (untracked, about 370 MB, regenerated, never edited by hand).
-Without them `analyse` still runs but records every E0 controls term as NOT_ASSESSED (no re-run block root), so its
-`signatures.json` is not the published one, and stage 4 refuses to build from the published results
-(`StaleInputError`): they record raw inputs in `runs/` (the E0 block plans and archives, the control experiments'
-plans and archives, the long QH records), each of which must exist and re-hash to its recorded SHA-256. Three stage-3
-tests skip without them, each naming the records it lacks (a floor check and the recomputation of two stored entries
-read the E0 blocks, the artefact-control check the long QH records); the stored-result checks of
-`tests/test_targeted.py` skip only when a result does not come from the current code.
+**What needs the raw runs.** `analyse`, `controls`, `all` and `verify` read the raw runs in `runs/` (untracked, about
+370 MB) and check them before writing anything. Into the published folder (`results/`) they write only when every
+declared raw-run file is present and readable and every file the published results record has its recorded SHA-256,
+that is, when they recompute the published results from their own inputs, and `verify` runs only then; otherwise they
+name the missing or different files and write nothing. Results from other raw runs are written elsewhere:
+
+```
+python -m eco_signatures all --output DIR --workers 8                # complete raw runs that are not the recorded files (regenerated)
+python -m eco_signatures compare DIR                                 # DIR/results against the published results
+python -m eco_signatures all --output DIR --exploratory --workers 8  # also an incomplete set: exploratory, never the published results
+```
+
+`compare DIR` matches the SHA-256 each published result records for a raw-run file to the one `DIR/results` records
+for the same file (a regenerated run does not in general have the recorded bytes) and compares every other value,
+numbers to relative 1e-9: agreement is numerical equivalence to that tolerance, not bitwise identity. With
+`--exploratory`, entries whose control runs are missing get NOT_ASSESSED controls terms (REFINEMENT_ONLY floors) and
+targeted results without their inputs fail.
+
+Without the raw runs (a fresh clone) `check` runs, `runs` reports every file missing, and `analyse`, `controls`,
+`all` and `verify` refuse. The committed results are then checked read-only by `python -m eco_atlas audit` (stage 4:
+code and rules identities, the hash links between the results, the claim table and the figures), which reports
+`RAW_INPUTS_NOT_VERIFIED`. Four stage-3 tests skip, each naming what it lacks: a floor check and the recomputation of
+two stored entries read the E0 blocks, the artefact-control check the long QH records, and one test re-hashes every
+recorded raw-run file; the stored-result checks of `tests/test_targeted.py` skip only when a result does not come from
+the current code.
+
+**BLAS threading.** The published numbers were computed with NumPy's bundled OpenBLAS at its default threading and
+depend on the threading at roundoff level, which the fitted quantities amplify beyond the 1e-9 tolerance of `verify`
+(states, classes and claim statuses do not change; [`VALIDATION.md`](../signature-atlas/VALIDATION.md) §2). The
+command line leaves the caller's environment as it is (the raw-run check, which imports the library's runner and with
+it one-thread BLAS settings, runs in a separate process); verify without `OMP_NUM_THREADS` or `OPENBLAS_NUM_THREADS`
+set.
 
 ## Provenance
 
@@ -82,61 +107,60 @@ records they produced, and they import the library from the repository layout th
 
 ## Raw runs (`runs/`, untracked)
 
-**E0 controls.** The library's systematic controls of every E0 entry are re-run, together with the production sequences
-they are differenced against, into one root per catalogue block (`runs/E0-B0` to `runs/E0-B3`; the same 18 production
-and 26 control jobs in each; 68, 142, 113 and 84 CPU-minutes for B0 to B3, on 6 workers). `numerics.load_controls`
-uses a block only when every listed control is present and the re-run production reproduces the exported levels to
-1e-12; the 9 further jobs each plan lists are not run:
+The published results were computed from 337 raw-run files (368 MB), all made by production commands and never edited
+by hand: seven roots of the library's off-fiducial runner (`python -m eco_library offfiducial`), each a `plan.json` and
+the archives of the same 44 jobs (the 18 production jobs and the library's 26 systematic controls of the root's four
+points; the 9 further jobs each plan lists, BH_RUNTIME_REPLAY, BS_BACKGROUND_SEQUENCE, BS_TABLE_BENCHMARK, QH_CAUSAL_*
+and QH_PDE_*, are not run), and 22 long-QH records made by the two scripts in `scripts/`. The results record 323 of
+them by SHA-256 (356 MB); the other 14 are each root's 5001- and 10001-sample members of the library's BS
+profile-sampling sequence, which no listed control differences. The campaign is declared in
+`eco_signatures/__main__.py` (`RUN_ROOTS`, `JOBS`, `LONG_QH`) and made by one driver, from any folder:
 
 ```
-cd response-library                     # from the repository root
-python -m eco_library offfiducial plan --output ../signatures/runs/E0-B0              # B0 takes no --block
-python -m eco_library offfiducial plan --output ../signatures/runs/E0-B1 --block B1   # also E0-B2 --block B2,
-                                                                                      # E0-B3 --block B3
-python -m eco_library offfiducial run  --output ../signatures/runs/E0-B1 --workers 6 --budget 36000 --only LABELS
+python -m eco_signatures runs                                  # every declared file: recorded SHA-256, missing, other bytes or unreadable
+python -m eco_signatures runs make                             # the commands that would create the missing files (nothing is run)
+python -m eco_signatures runs make --yes --workers 8           # run them: about 11 CPU-hours for the full set
+python -m eco_signatures runs make --yes --workers 8 --only E0-B0 qh-long   # a subset: root names, or qh-long
 ```
 
-where `LABELS` is the 18 production labels and the 26 control labels of the two `--only` lists below, as one list.
-Each `plan` command here and below reproduces its root's stored `plan.json` exactly (checked for all seven roots by
-re-planning into an empty folder: same plan SHA-256).
+For each root with a missing file, `runs make` runs from the repository root
+`python -m eco_library offfiducial plan --output signatures/runs/ROOT OPTIONS` (only when `plan.json` is absent) and
+then one `python -m eco_library offfiducial run --output signatures/runs/ROOT --workers N --budget S --only JOBS` with
+the 44 jobs, root by root; then the missing long-QH records, each with its script and arguments (`LONG_QH`), up to N at
+a time. Nothing runs without `--yes`. It is resumable: the runner keeps every archive that exists and runs only the
+missing jobs, and `make` never recomputes or overwrites a declared file that exists. An unreadable file (an archive the
+runner cannot read back, a plan that is not the declared one, a record without its arrays) stops `make` before
+anything runs; a failed command stops it with its exit status (`--retry-failed` is passed to the runner, which
+otherwise does not repeat a job with a recorded failure); the runner starts a job only while its estimated cost fits
+the rest of `--budget` (its wall-time budget per call, default 36000 s here), and a job left out is run by the next
+`make`. Workers and budget change the scheduling, not what is computed: the runner computes every job in a worker
+process with one BLAS thread. A regenerated file has the recorded arrays but not in general the recorded bytes (a
+runner archive stores its producer's environment and wall time, a long-QH control record its wall time), so `runs`
+reports it as "readable but not the recorded file" and the published folder refuses it; compute from regenerated runs
+with `all --output DIR` and `compare DIR` (above).
 
-**Targeted runs (not version 1).** Source-width and observer controls of the four B0 points: the production sequences
-(about 15 CPU-minutes per experiment) and the library's systematic controls of each point, the same 26 control jobs as
-the E0 block `runs/E0-B0` (about 50 CPU-minutes per experiment, 6 minutes of wall time on 8 workers):
+**E0 controls** (`E0-B0` to `E0-B3`; `--block B1` to `--block B3`, B0 takes no option). The library's systematic
+controls of every E0 entry, re-run together with the production sequences they are differenced against, one root per
+catalogue block; 68, 142, 113 and 84 CPU-minutes for B0 to B3 (on 6 workers). `numerics.load_controls` uses a block
+only when every listed control is present and the re-run production reproduces the exported levels to 1e-12. Each
+root's `plan.json` is the one `offfiducial plan` writes for it (re-planning all seven roots into an empty folder gives
+the stored plans, same SHA-256).
 
-```
-cd response-library                     # from the repository root
-python -m eco_library offfiducial plan --output ../signatures/runs/S3-B0 --experiment sigma=3     # also S5-B0 sigma=5,
-                                                                                                # O120-B0 observer=120
-python -m eco_library offfiducial run  --output ../signatures/runs/S3-B0 --workers 8 --budget 3600 \
-       --only BH_coarse BH_medium BH_fine BHGS_coarse BHGS_medium BHGS_fine GS_coarse GS_medium GS_fine \
-              WH_coarse WH_medium WH_fine BS_coarse BS_medium BS_fine QH_coarse QH_medium QH_fine
-python -m eco_library offfiducial run  --output ../signatures/runs/S3-B0 --workers 8 --budget 7200 \
-       --only BHGS_HALF_TIMESTEP BHGS_LEFT_DOMAIN BHGS_RIGHT_DOMAIN BH_HALF_TIMESTEP BH_LEFT_DOMAIN BH_RIGHT_DOMAIN \
-              BS_BVP_TOL BS_DOMAIN_24001 BS_HALF_TIMESTEP BS_PROFILE_10001 BS_PROFILE_20001 BS_PROFILE_5001 \
-              BS_RIGHT_DOMAIN GS_HALF_TIMESTEP GS_RIGHT_DOMAIN QH_GRID2 QH_HALF_TIMESTEP QH_JOST_STEP QH_LEFT_DOMAIN \
-              QH_PADDING2 QH_PLANE_50 QH_RADIUS300 QH_RIGHT_DOMAIN WH_HALF_TIMESTEP WH_LEFT_DOMAIN WH_RIGHT_DOMAIN
-```
+**Targeted runs (not version 1)** (`S3-B0`, `S5-B0`, `O120-B0`; `--experiment sigma=3`, `sigma=5`, `observer=120`).
+Source-width and observer controls of the four B0 points: the production sequences (about 15 CPU-minutes per
+experiment) and the same 26 control jobs as `E0-B0` (about 50 CPU-minutes per experiment, 6 minutes of wall time on 8
+workers). `controls.load_control` reads each experiment's own control jobs at the record's retarded time (O120:
+t - 25 M); the controls term of a control record is ASSESSED only when every listed control is present, covers the
+analysis span and the root reproduces the record, otherwise NOT_ASSESSED and its floors REFINEMENT_ONLY.
 
-`controls.load_control` reads each experiment's own control jobs at the record's retarded time (O120: t - 25 M); the
-controls term of a control record is ASSESSED only when every listed control is present, covers the analysis span
-and the root reproduces the record, otherwise NOT_ASSESSED and its floors REFINEMENT_ONLY.  The 9 further jobs each
-plan lists (BH_RUNTIME_REPLAY, BS_BACKGROUND_SEQUENCE, BS_TABLE_BENCHMARK, QH_CAUSAL_*, QH_PDE_*) are not run, as in E0.
-
-**The long QH record.** The 1000 M QH record (E_Pl M = 1e8) and its construction controls, from the repository root, about 70 CPU-minutes
-(the fine record and `series1300 fine` take about 11 minutes each):
-
-```
-python signatures/scripts/qh_long_record.py coarse      # also medium and fine: x_R = 600, Jost data at the FFT nodes
-python signatures/scripts/qh_long_record.py medium 600 --default-grid   # earlier default-grid construction: only
-                                                                        # the descriptive aliasing demonstration
-python signatures/scripts/qh_long_record.py coarse 200   # x_R artefact controls (descriptive): the library's start
-python signatures/scripts/qh_long_record.py coarse 300   # plane x_R = 200 and 300, otherwise the production construction
-python signatures/scripts/qh_long_controls.py base coarse     # base medium; then at medium each of jost_step plane50
-                                                              # fftgrid2 lowfreq cutoff2 half_dt right_dom left_dom
-                                                              # source_rec radius1200 series1300; series1300 fine
-python signatures/scripts/qh_long_controls.py independent 0.05      # also 0.025 and 0.0125 (independent causal PDE)
-```
+**The long QH record** (`qh-long/`, `qh-long-controls/`; about 70 CPU-minutes, the fine record and `series1300 fine`
+about 11 minutes each). `scripts/qh_long_record.py` makes the 1000 M QH record (E_Pl M = 1e8) at three levels
+(x_R = 600, Jost data at the FFT nodes), the earlier default-grid construction (`medium 600 --default-grid`: only the
+descriptive aliasing demonstration) and the x_R artefact controls (`coarse 200`, `coarse 300`: the library's start
+plane x_R = 200 and 300, otherwise the production construction, descriptive); `scripts/qh_long_controls.py` the
+construction and start controls (`base` at coarse and medium; at medium `jost_step`, `plane50`, `fftgrid2`, `lowfreq`,
+`cutoff2`, `half_dt`, `right_dom`, `left_dom`, `source_rec`, `radius1200`; `series1300` at fine) and the independent
+causal PDE (`independent` 0.05, 0.025, 0.0125).
 
 The production record uses `scattering_x_right` = 600 (the library's production value is 200) and the Jost data at
 the reconstruction's own FFT frequencies, so that the weak reflection of the plane-wave start plane neither falls
@@ -177,7 +201,8 @@ spread), the spectral width test (2 pi/T regardless of taper), pulse separation 
 54 M) and the analytic envelope (Hilbert leakage), the single-mode ringing fit anchored at the BH ringdown
 (now matrix pencil on the late residual), the BH-deficit follow-up (degenerate for damped sinusoids).
 Not ported: the baseline adapter and targets, mismatch, detector proxy, pairwise and source-width modules
-(baseline- or stage-5-specific). Details: [`../signature-atlas/docs/HANDOFF.md`](../signature-atlas/docs/HANDOFF.md).
+(baseline- or stage-5-specific). The review record is in the Git history
+([`../signature-atlas/VALIDATION.md`](../signature-atlas/VALIDATION.md) says where).
 
 ## Scope
 

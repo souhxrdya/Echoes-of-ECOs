@@ -170,7 +170,7 @@ give one spacing and no regularity test. All QH agreements are with the prescrip
 consistency), not with an independent physical model.
 
 Recorded to 1000 M (targeted addition, E_Pl M = 10^8 only, QH-3), the correction is searched for packets from its
-causal onset (198 M) to 985 M; the last 15 M of the record are its edge zone, excluded once ([docs/HANDOFF.md](docs/HANDOFF.md) §0). It has five
+causal onset (198 M) to 985 M; the last 15 M of the record are its edge zone, excluded once ([VALIDATION.md](VALIDATION.md) §4). It has five
 envelope packets, all supported: over one carrier period around each packet's peak the crest exceeds K_FLOOR times the complete assessed
 local uncertainty there (refinement; nine construction controls; start condition; the library's independent causal
 solver at its finest step; interpolation; the pre-onset non-causal floor of the frequency-domain construction, the
@@ -241,7 +241,7 @@ belong to the later stages and were not started.
   and the long records of other QH points were not re-run.
 * The pole lists (library plus UNL-1) are not exhaustive. Several statements are undetermined rather than negative:
   CAV-3 at GS 0.40; BHQ-1 at GS 0.49 and the WH points; BS-1; QH-2; QH-3 (packet 2's forward prediction); and, in
-  CTL-1, the BS/QH class comparisons and the new WH component. [docs/HANDOFF.md](docs/HANDOFF.md) §6 gives the calculations attempted.
+  CTL-1, the BS/QH class comparisons and the new WH component. [VALIDATION.md](VALIDATION.md) §5 gives the calculations attempted.
 
 ## 8. Targeted additions (not version 1)
 

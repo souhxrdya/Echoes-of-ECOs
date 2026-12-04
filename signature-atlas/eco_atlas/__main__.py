@@ -16,6 +16,14 @@ record exists and re-hashes to its recorded SHA-256 (atlas.staleness_report).
            the bytes differ, by its pixels, which must be equal); generation timestamps are excluded; atlas.json and
            figures_status.json record the code that drew them (atlas.py, figures.py), so an edit there is a
            difference; exit status 1 on any difference
+  audit    read-only check of the committed outputs that also runs without the raw runs (a fresh clone): the
+           stage-3 results' identity and hash links, and the atlas rebuilt from them and compared as verify compares
+           it, with absent raw-run files excused and reported (RAW_INPUTS_NOT_VERIFIED; eco_atlas.audit); exit status
+           1 on any failure, 0 otherwise (also when the raw inputs were not verified)
+  compare DIR
+           build the atlas from DIR/results (``python -m eco_signatures all --output DIR``) into DIR/signature-atlas
+           (``all``, strict) and compare it with the committed atlas as verify does, the committed stage-3 results'
+           SHA-256 matched to DIR's
 
 ECO_ATLAS_OUTPUT=<folder> writes the atlas outputs under <folder> instead (verify uses it); ECO_SIGNATURES_OUTPUT=
 <folder> reads the stage-3 results from <folder>/results.  Needs the repository installed in editable mode
@@ -30,7 +38,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-COMMANDS = ("check", "atlas", "figures", "all", "verify")
+COMMANDS = ("check", "atlas", "figures", "all", "verify", "audit", "compare")
 FIGURE_FILES = ("fig1_residuals.png", "fig2_modes_complex_plane.png", "fig3_cavity.png", "fig4_late_spectra.png",
                 "fig5_qh.png", "fig6_bs.png", "fig7_trends.png", "fig8_controls.png", "fig9_qh_long.png")
 COMPARED = ("atlas.json", "atlas_entries.csv", "CLAIMS.md", "figures/figures_status.json",
@@ -103,9 +111,33 @@ def _verify() -> int:
     return 1 if bad else 0
 
 
+def _compare(directory) -> int:
+    from eco_signatures import compare
+    from eco_signatures import paths as stage3
+
+    from . import audit, paths
+    d = Path(directory).resolve()
+    new, out = d / "results", d / "signature-atlas"
+    if not all((new / n).is_file() for n in audit.STAGE3_FILES):
+        print(f"{new} lacks some of {', '.join(audit.STAGE3_FILES)}: python -m eco_signatures all --output {directory}")
+        return 2
+    env = dict(os.environ, ECO_SIGNATURES_OUTPUT=str(d), ECO_ATLAS_OUTPUT=str(out), PYTHONDONTWRITEBYTECODE="1")
+    print(f"building the atlas and the figures from {new} into {out}", flush=True)
+    r = subprocess.run([sys.executable, "-m", "eco_atlas", "all"], env=env)
+    if r.returncode:
+        print(f"build failed (exit status {r.returncode})")
+        return 1
+    stored = stage3.STAGE_ROOT / "results"
+    pairs = [(audit._sha(stored / n), audit._sha(new / n)) for n in audit.STAGE3_FILES if (stored / n).is_file()]
+    bad = compare.compare_outputs(compared_files(paths.ATLAS_ROOT, out), pairs)
+    print("compare:", f"{bad} file(s) differ" if bad else "every committed atlas output agrees with the atlas built "
+          f"from {new}")
+    return 1 if bad else 0
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
-    if not argv or argv[0] not in COMMANDS:
+    if not argv or argv[0] not in COMMANDS or len(argv) != (2 if argv[0] == "compare" else 1):
         print(__doc__)
         return 2
     from . import paths
@@ -118,6 +150,11 @@ def main(argv=None) -> int:
         return _check()
     if cmd == "verify":
         return _verify()
+    if cmd == "audit":
+        from . import audit
+        return audit.audit()
+    if cmd == "compare":
+        return _compare(argv[1])
     if cmd in ("atlas", "all"):
         from . import atlas
         try:

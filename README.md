@@ -18,7 +18,8 @@ black hole computed the same way. Later stages (planned) ask whether the differe
 
 ## Stages
 
-Each stage reads the outputs of the stages before it and never writes into them; stages 1 and 2 are frozen.
+Each stage reads the outputs of the stages before it and never writes into them; stages 1 and 2 are frozen. Stages 5
+to 8 are planned and have no folder yet.
 
 | Stage | Folder | Content | Depends on | Status |
 |---|---|---|---|---|
@@ -26,10 +27,10 @@ Each stage reads the outputs of the stages before it and never writes into them;
 | 2 | [`response-library`](response-library) | converged, independently checked responses of each model at four parameter points | 1 | done, frozen |
 | 3 | [`signatures`](signatures) | per-entry measurements: residual floors, late ringing, cavity poles, packets, classes; targeted source/observer controls and a long QH record | 2 (exports, library code read-only) and the raw runs in `signatures/runs` | first version (E0 only) |
 | 4 | [`signature-atlas`](signature-atlas) | the atlas: 17 claims decided clause by clause, per-entry summary, figures | 3 (its results and the raw inputs they record) | first version (E0 only) |
-| 5 | [`distinguishability`](distinguishability) | degeneracies: noise-weighted mismatches between the BH and the ECOs and among ECOs | | planned |
-| 6 | [`observability`](observability) | whether the differences are measurable with real detector noise | | planned |
-| 7 | [`injection-recovery`](injection-recovery) | synthetic signals in detector noise, analysed under BH and ECO hypotheses | | planned |
-| 8 | [`extensions`](extensions) | rotation, tides and binary systems | | later |
+| 5 | — | degeneracies: noise-weighted mismatches between the BH and the ECOs and among ECOs | | planned |
+| 6 | — | whether the differences are measurable with real detector noise | | planned |
+| 7 | — | synthetic signals in detector noise, analysed under BH and ECO hypotheses | | planned |
+| 8 | — | rotation, tides and binary systems | | later |
 
 Stage 3 is the Python package `eco_signatures` (`signatures/eco_signatures`) and stage 4 the package `eco_atlas`
 (`signature-atlas/eco_atlas`); both import the frozen library's package `eco_library` read-only. The three are installed
@@ -53,50 +54,106 @@ family can be identified uniquely from a signal.
 4. [`response-library/README.md`](response-library/README.md) and its walkthrough: the inputs, and
    [`baseline/README.md`](baseline/README.md): the validated equations.
 
-The review record of stages 3 and 4 (corrections, what survived review, the blockers of each undetermined claim) is
-technical documentation: [`signature-atlas/docs/HANDOFF.md`](signature-atlas/docs/HANDOFF.md).
+How the published results were produced and checked, what a clone can check and what needs the raw runs, and what
+blocks each undetermined claim: [`signature-atlas/VALIDATION.md`](signature-atlas/VALIDATION.md). The record of the
+review passes is kept in the Git history (VALIDATION.md says where).
 
-## Install
+## Quick path: install and check the published outputs (no raw runs)
 
-Python 3.10 or 3.11. From the repository root:
+Python 3.10 or 3.11. In PowerShell:
 
-```
+```powershell
+git clone https://github.com/souhxrdya/Echoes-of-ECOs.git
+cd Echoes-of-ECOs
+python -m venv .venv                  # or: py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1            # if scripts are disabled: Set-ExecutionPolicy -Scope Process RemoteSigned
 python -m pip install -e ".[test]"
+python -m eco_library audit           # the frozen library and its exported results are unchanged
+python -m eco_signatures check        # every library export read through the stage-3 adapter
+python -m eco_signatures runs         # the 337 raw-run files and their state: all missing in a clone (exit status 1)
+python -m eco_atlas audit             # the committed results, claims and figures: PASS, RAW_INPUTS_NOT_VERIFIED
+python -m pytest                      # the tests of stages 3 and 4
 ```
 
-This installs the pinned NumPy 1.26.4, SciPy 1.15.3, h5py 3.13.0, Matplotlib 3.10.3 and pytest 9.2.0 and the three
-packages in editable mode (they find the repository's data relative to their own source files, so a non-editable
-install is not supported). The `python -m eco_…` commands below then run from any folder; `python -m pytest` runs
-from the repository root.
+In a Unix shell (bash, zsh):
 
-## Quick check (a fresh clone)
+```sh
+git clone https://github.com/souhxrdya/Echoes-of-ECOs.git
+cd Echoes-of-ECOs
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[test]"
+python -m eco_library audit
+python -m eco_signatures check
+python -m eco_signatures runs
+python -m eco_atlas audit
+python -m pytest
+```
+
+The install puts the pinned NumPy 1.26.4, SciPy 1.15.3, h5py 3.13.0, Matplotlib 3.10.3 and pytest 9.2.0 and the
+three packages in editable mode into the environment (they find the repository's data relative to their own source
+files, so a non-editable install is not supported). The `python -m eco_…` commands then run from any folder;
+`python -m pytest` runs from the repository root.
+
+`python -m eco_atlas audit` is the read-only check of the committed outputs. It checks that the four stage-3 results
+come from the current analysis code, rules and package version and from the library catalogue, exports, pole solver
+and long-QH construction code they record; that the results, the atlas and the figure manifest name one another by
+SHA-256; and that `atlas.json`, `atlas_entries.csv`, `CLAIMS.md` (the 17 claims with their clauses, numbers and
+caveats), `figures/figures_status.json` and figures 1 to 8 are what the atlas code rebuilds from those results (JSON
+value by value, text line by line, figures by bytes or else by pixels). Figure 9 is drawn from the long-QH records
+and is not redrawn without them; its recorded input hashes are checked. Any changed value, claim, pixel or hash link
+fails the audit. It ends with `RAW_INPUTS_NOT_VERIFIED`: whether the stage-3 results follow from the raw runs is not
+checked without them.
+
+## Full path: raw runs, rebuild, verification (needs `signatures/runs`)
+
+The raw runs of stage 3 (`signatures/runs`: 337 files, about 370 MB) are not in Git. They are made by the production
+commands that `python -m eco_signatures runs make` lists and, with `--yes`, runs (about 11 CPU-hours; resumable; a
+file that exists is never recomputed or overwritten; [`signatures/README.md`](signatures/README.md), "Raw runs").
+In the environment of the quick path, from any folder:
 
 ```
-python -m eco_library audit          # the frozen library and its exported results are unchanged (seconds)
-python -m eco_signatures check       # every library export read through the stage-3 adapter (seconds)
-python -m pytest                     # the tests of stages 3 and 4 (from the repository root)
+python -m eco_signatures runs make                          # 1. the commands for the missing raw runs (nothing is run)
+python -m eco_signatures runs make --yes --workers 8        #    run them
+python -m eco_signatures all --output rebuilt --workers 8   # 2. stage 3 from these runs into rebuilt/results (~17 min)
+python -m eco_atlas compare rebuilt                         # 3. stage 4 from rebuilt/results into rebuilt/signature-atlas,
+                                                            #    compared with the committed atlas (~1 min)
+python -m eco_signatures compare rebuilt                    # 4. rebuilt/results compared with the published results
 ```
 
-A clone does not contain the raw targeted runs of stage 3 (`signatures/runs`, about 370 MB, untracked). Without them
-four tests skip, each naming the records it lacks: two read the re-run E0 control blocks (a floor check and the
-recomputation of two stored entries) and two the long-QH records (the artefact-control check and a smoke test of
-fig9); all other tests run. `python -m eco_atlas check` reports the stage-3 results that record raw runs
-(`signatures.json`, `controls.json`, `qh_long_packets.json`) as unverifiable, and `python -m eco_atlas atlas`,
-`figures`, `all` and `verify` refuse to rebuild rather than compute from unverified inputs. The committed results,
-tables and figures can still be read, but a clone cannot run the full verification below until the runs are recreated
-with the commands in [`signatures/README.md`](signatures/README.md) ("Raw runs", several CPU-hours).
-
-## Full reproduction (needs `signatures/runs`)
+Regenerated runs have the recorded arrays but not in general the recorded bytes (a run record stores its producer's
+environment, a long-QH control record its wall time), so the published folders refuse them and the rebuild goes to a
+folder of its own; the two `compare` commands match each recorded raw-run hash to the rebuilt one for the same file and
+compare every other value. With the raw runs the published results record (a copy of the original `signatures/runs`:
+`python -m eco_signatures runs` then says "complete"), the published outputs themselves are regenerated in temporary
+folders and compared:
 
 ```
-python -m eco_signatures all --workers 8      # stage 3: the four results from the library and the raw runs (~17 min)
-python -m eco_atlas all                       # stage 4: atlas, claim table and figures from the stage-3 results (~1 min)
 python -m eco_signatures verify --workers 8   # stage 3 regenerated into a temporary folder and compared (~17 min)
 python -m eco_atlas verify                    # stage 4 rebuilt into a temporary folder and compared (~1 min)
+python -m eco_atlas audit                     # also re-hashes the 323 recorded raw-run files: RAW_INPUTS_VERIFIED
 ```
 
-`python -m eco_atlas check` reports, for each stage-3 result, whether it comes from the current code and rules and whether
-every raw input it records still re-hashes to its recorded SHA-256; `atlas`, `figures` and `all` refuse stale inputs.
+and `python -m eco_signatures all --workers 8` and then `python -m eco_atlas all` rewrite them in place.
+
+**Numerical equivalence is not bitwise identity.** Every comparison is value by value: numbers to relative 1e-9, text
+line by line, figures by bytes or else by pixels. On another platform, BLAS or library version the raw runs and the
+quantities fitted from them can differ at roundoff level; `compare` then lists every value beyond the tolerance, and
+agreement means numerical equivalence to it, not bitwise reproduction. The stage-3 numbers also depend on the BLAS
+threading at that level: they were computed with NumPy's bundled OpenBLAS at its default threading (8 threads); with
+one BLAS thread three of the four results differ beyond 1e-9, while every state, class and claim status, `CLAIMS.md`
+and the figures stay the same ([VALIDATION.md](signature-atlas/VALIDATION.md) §2). Verify with `OMP_NUM_THREADS` and
+`OPENBLAS_NUM_THREADS` unset.
+
+### What needs the raw runs
+
+| Command | In a clone (no raw runs) | With `signatures/runs` |
+|---|---|---|
+| `python -m eco_library audit`, `python -m eco_signatures check` | complete | the same |
+| `python -m eco_atlas audit` | the committed outputs checked as above, figure 9 not redrawn; `RAW_INPUTS_NOT_VERIFIED` | also re-hashes the 323 recorded raw-run files and redraws figure 9; `RAW_INPUTS_VERIFIED` |
+| `python -m pytest` | every test but five, which skip and name the raw runs they lack | every test |
+| `python -m eco_signatures runs`, `python -m eco_atlas check` | report the raw runs missing (exit status 1) | each raw-run file's state; each result's identity and recorded inputs |
+| `python -m eco_signatures analyse`, `controls`, `all`, `verify`; `python -m eco_atlas atlas`, `figures`, `all`, `verify`, `compare` | refuse and write nothing | regenerate and compare (`verify`, and writing the published folders: only with the recorded runs) |
 
 ## References
 

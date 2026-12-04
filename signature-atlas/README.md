@@ -30,8 +30,8 @@ from a signal.
    per-row notes of fig8) are recorded in `figures/figures_status.json`.
 5. How each number is measured, with its uncertainty terms: [`../signatures/README.md`](../signatures/README.md)
    (stage 3).
-6. Technical record: [docs/HANDOFF.md](docs/HANDOFF.md), the review passes of stages 3 and 4: §0 the latest correction
-   pass, §3 how the conclusions changed in review, §6 what blocks each undetermined claim and what was tried.
+6. [VALIDATION.md](VALIDATION.md): how the outputs were produced and checked, what a fresh clone can check and what
+   needs the raw runs, and what blocks each undetermined claim and what was tried.
 
 ## How the numbers were obtained
 
@@ -102,7 +102,8 @@ Inconclusive library entries (BS σ_c = 0.270963, QH E_Pl M = 10^6) are drawn fo
 
 ## Limitations and open questions
 
-These are the undetermined claims and what blocks each one; [docs/HANDOFF.md](docs/HANDOFF.md) §6 gives the calculations attempted.
+These are the undetermined claims and what blocks each one; [VALIDATION.md](VALIDATION.md) §5 gives the calculations
+attempted.
 
 * **CAV-3 at GS M/a = 0.40** (Q = 2). One continuation variant of the loop function does not converge, so that pole's
   exact loop condition is untested.
@@ -191,9 +192,9 @@ frequencies).
 | `figures/` | the nine figures and `figures_status.json` |
 | [NARRATIVE.md](NARRATIVE.md) | mechanisms, undetermined and negative findings, literature |
 | [walkthrough.ipynb](walkthrough.ipynb) | a read-only tour of the committed results |
-| `eco_atlas/` | the stage-4 code: `atlas.py` (claims, clauses, staleness guard, tables), `figures.py`, `paths.py` (write guard), `__main__.py` (commands) |
-| `tests/` | the stage-4 tests (synthetic claim and figure cases, the stored atlas against its own clauses, the command line) |
-| [docs/HANDOFF.md](docs/HANDOFF.md) | technical record of the review passes: corrections, what survived, blockers, files to review |
+| `eco_atlas/` | the stage-4 code: `atlas.py` (claims, clauses, staleness guard, tables), `figures.py`, `paths.py` (write guard), `audit.py` (read-only audit of the committed outputs), `__main__.py` (commands) |
+| `tests/` | the stage-4 tests (synthetic claim and figure cases, the stored atlas against its own clauses, the command line, the audit and its tamper tests) |
+| [VALIDATION.md](VALIDATION.md) | how the outputs were produced and checked, what each check needs, the calculations behind each undetermined claim |
 
 Per-entry measurements with every level value and uncertainty term are in `../signatures/results/signatures.json`.
 The targeted additions are in `../signatures/results/controls.json`, `unlisted_poles.json` and
@@ -210,16 +211,18 @@ Stage 3 in turn reads the frozen response library. Install the repository once f
 (`python -m pip install -e ".[test]"`, see the [root README](../README.md)); then, from any folder:
 
 ```
-python -m eco_atlas check      # is each stage-3 result consistent with the current code and its raw inputs?
-python -m eco_atlas all        # atlas.json, atlas_entries.csv, CLAIMS.md and the figures (about 1 minute)
-python -m eco_atlas verify     # rebuild everything into a temporary folder and compare with the stored files
+python -m eco_atlas audit        # read-only check of the committed outputs; runs without the raw runs (under a minute)
+python -m eco_atlas check        # is each stage-3 result consistent with the current code and its raw inputs?
+python -m eco_atlas all          # atlas.json, atlas_entries.csv, CLAIMS.md and the figures (about 1 minute)
+python -m eco_atlas verify       # rebuild everything into a temporary folder and compare with the stored files
+python -m eco_atlas compare DIR  # build from DIR/results (eco_signatures all --output DIR) into DIR, compare
 python -m pytest signature-atlas/tests     # the stage-4 tests (from the repository root)
 ```
 
-The raw runs (`../signatures/runs`, about 370 MB) are not in the repository. Without them `check` reports the stored
-stage-3 results as unverifiable (their recorded raw inputs are missing), and `atlas`, `figures`, `all` and `verify`
-refuse to rebuild (`StaleInputError`) rather than compute from unverified inputs; the committed files can still be
-read, and of the stage-4 tests only a smoke test of fig9 on the long-QH production records skips. To regenerate
-everything from the raw inputs, run stage 3 first (`python -m eco_signatures all --workers 8`) and then
-`python -m eco_atlas all`; the commands that recreate the raw runs are in
-[`../signatures/README.md`](../signatures/README.md) ("Raw runs").
+The raw runs (`../signatures/runs`, about 370 MB) are not in the repository. Without them `audit` checks that the
+committed stage-3 results, claims, tables and figures are consistent with one another and with the current code, and
+says `RAW_INPUTS_NOT_VERIFIED` ([VALIDATION.md](VALIDATION.md) §3: what it checks and what it cannot). `check` reports
+the stored stage-3 results as unverifiable (their recorded raw inputs are missing), and `atlas`, `figures`, `all` and
+`verify` refuse to rebuild (`StaleInputError`) rather than compute from unverified inputs; of the stage-4 tests only a
+smoke test of fig9 on the long-QH production records skips. To regenerate everything from the raw inputs, follow the
+full path of the [root README](../README.md): create the raw runs, then stage 3, then this stage.

@@ -1,5 +1,6 @@
-"""Comparison of regenerated outputs with the stored ones: the ``verify`` command of both stages
-(``python -m eco_signatures verify`` for the stage-3 results, ``python -m eco_atlas verify`` for the atlas).
+"""Comparison of regenerated outputs with the stored ones: the ``verify`` and ``compare DIR`` commands of both stages
+(``python -m eco_signatures`` for the stage-3 results, ``python -m eco_atlas`` for the atlas) and the atlas's
+read-only ``audit``.
 
 JSON is compared value by value and CSV field by field (numbers to relative tolerance REL_TOL), text line by line,
 and a figure PNG by its bytes, else by its decoded pixels, which must be equal.  Generation timestamps are excluded
@@ -107,13 +108,18 @@ def _diff_text(old: str, new: str, name: str, out: list, pairs=()) -> None:
 
 
 def _diff_png(old: Path, new: Path, name: str, out: list) -> str:
-    """A figure: identical bytes, else identical pixels (decoded RGBA arrays equal), else a difference."""
+    """A figure: identical bytes, else identical pixels (decoded RGBA arrays equal), else a difference (also when
+    either file does not decode as an image)."""
     if old.read_bytes() == new.read_bytes():
         return "identical"
     import matplotlib
     matplotlib.use("Agg")
     from matplotlib import image
-    a, b = image.imread(str(old)), image.imread(str(new))
+    try:
+        a, b = image.imread(str(old)), image.imread(str(new))
+    except Exception as exc:                 # noqa: BLE001 - a figure that does not decode differs
+        out.append((name, f"not a readable image ({type(exc).__name__}: {exc})", None))
+        return "unreadable"
     if a.shape != b.shape:
         out.append((name, f"image shape {a.shape} vs {b.shape}", None))
     elif not (a == b).all():
@@ -121,12 +127,14 @@ def _diff_png(old: Path, new: Path, name: str, out: list) -> str:
     return "identical pixels (bytes differ)"
 
 
-def compare_outputs(files) -> int:
+def compare_outputs(files, pairs=()) -> int:
     """Compare each (label, stored file, regenerated file) of ``files``; print one line per file (and up to 20
-    differing values); return the number of files that differ (a missing file differs)."""
+    differing values); return the number of files that differ (a missing file differs).  ``pairs``: further (stored
+    sha256, regenerated sha256) of files that are not compared here but whose hashes the outputs record (the stage-3
+    results of a rebuilt atlas, raw-run files that were regenerated: ``compare`` of either stage)."""
     files = [(label, Path(old), Path(new)) for label, old, new in files]
     pairs = {(hashlib.sha256(o.read_bytes()).hexdigest(), hashlib.sha256(r.read_bytes()).hexdigest())
-             for _, o, r in files if o.exists() and r.exists()}
+             for _, o, r in files if o.exists() and r.exists()} | set(pairs)
     bad = 0
     for label, old, new in files:
         if not old.exists() or not new.exists():
