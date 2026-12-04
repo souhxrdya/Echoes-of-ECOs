@@ -277,7 +277,9 @@ def qh_long_file(repo, n=3, supported=None, fwd=None, x_r=300.0) -> dict:
     return {"computed_from": {"rules_version": RULES_VERSION, "version": __version__, "code_sha256": "CODE"},
             "code_sha256": "CODE",
             "record": {"params": {"EplM": 1e8, "gamma": 1.0}, "settings": {"t_end": 1000.0, "scattering_x_right": x_r},
-                       "coverage_M": [0.0, 985.0]},
+                       "endpoints": {"record_coverage_M": [0.0, 1000.0], "envelope_samples_M": [0.0, 999.95],
+                                     "packet_search_M": [198.0, 985.0], "record_edge_M": 15.0,
+                                     "edge_sensitivity_cut_M": 985.0}},
             "packets": pk, "inputs": {"signatures/runs/qh-long/fine.npz": sha(f)},
             "aliasing_demonstration": {"state": "REPORTED", "max_deviation_over_A_ref": 0.5, "summary": "descriptive"}}
 
@@ -549,6 +551,24 @@ def test_bhq1_total_signal_threshold(cat):
     assert one(c, "BS sigma_c=0.22: no stable n = 0")["status"] == UNT and c["status"] == "UNDETERMINED"
 
 
+def test_bhq1_qh_note_is_read_from_the_qh_measurements(cat):
+    """QH is not part of BHQ-1: its statement about the QH total is limited to a finite window and read from the QH
+    entries' own graded measurements (the pre-onset test and the correction's first 1e-6 A_ref crossing, which is
+    None where its threshold does not clear the floor); a measurement that is missing is named, never filled in, and
+    the stored decomposition (BH signal + correction) is no evidence about the total after that window."""
+    sig = make_sig()
+    c = run(sig)["BHQ-1"]["caveats"]
+    assert "QH is not part of this claim" in c and "no mode extraction is made on the QH total" in c
+    assert "t_c(8) (not recorded)" in c and "pre-onset test not recorded" in c and "crossing not measured" in c
+    assert "is no evidence about the content of its total after it" in c and "None" not in c
+    for eid, t6 in zip(QH_IDS, (282.465, None)):
+        sig["entries"][eid]["onset"] = {"t_c": {"8": 198.0}, "measured": {"1e-06": {"value": t6}}}
+        sig["entries"][eid]["warnings"] = {"PRE_ONSET": {"state": "NOT_RAISED"}}
+    c = run(sig)["BHQ-1"]["caveats"]
+    assert "causal onset t_c(8) = 198 M" in c and "(pre-onset test NOT_RAISED at the accepted QH points)" in c
+    assert "until the correction first reaches 1e-6 A_ref (282.5 (1 not measured) M" in c
+
+
 def test_bhq1_component_found_in_the_total_signal(cat):
     sig = make_sig()
     b = bh_ringing(found=[0.3737, -0.0890])
@@ -609,7 +629,7 @@ def test_qh1_bases_and_unknown_terms(cat):
     c = run(sig)["QH-1"]
     assert c["evidence_basis"] == REFINEMENT_ONLY
     assert "gamma = 1 fixed" in c["caveats"] and "not parameter estimation" in c["caveats"]
-    assert "no complex-frequency mode spectrum" in c["caveats"]
+    assert "no validated complex-frequency continuation" in c["caveats"]
     sig["qh_hierarchy_shifts"][0]["delay_measured_xcorr_levels"]["state"] = "NON_ASYMPTOTIC"
     c = run(sig)["QH-1"]
     assert one(c, "measured delay")["status"] == UNT and c["status"] == "UNDETERMINED"

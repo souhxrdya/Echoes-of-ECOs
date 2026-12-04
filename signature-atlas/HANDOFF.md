@@ -1,11 +1,109 @@
 # Handoff for independent review: signature atlas, closure pass
 
-Reviewer: please re-derive, do not trust. This pass answers the review of the first atlas (seven items). Everything
-below is reproducible with the commands in §7 (Python 3.11.9, NumPy 1.26.4, SciPy 1.15.3, h5py 3.13.0, Matplotlib
-3.10.3, Windows). Inputs: `response-library/results` at catalogue SHA-256 `c62d01fd…3995`, unchanged
-(`python -m eco_library audit` → PASS before and after); nothing under `baseline/` or `response-library/` was
-modified, and no solver was changed. Rules `signature-rules/5`, package 0.5.0. Tests: 2529 passed
-and 53 subtests passed, with one Matplotlib `tight_layout` warning from a figure test.
+Reviewer: please re-derive, do not trust. §0 is the latest pass (a bounded correction and presentation pass after
+an independent rerun of commit e4671ca); §1–§8 record the closure pass that answered the review of the first atlas
+(seven items). Everything is reproducible with the commands in §7 (Python 3.11.9, NumPy 1.26.4, SciPy 1.15.3,
+h5py 3.13.0, Matplotlib 3.10.3, Windows). Inputs: `response-library/results` at catalogue SHA-256 `c62d01fd…3995`,
+unchanged (`python -m eco_library audit` → PASS before and after); nothing under `baseline/` or `response-library/`
+was modified, and no solver was changed. Rules `signature-rules/5`, package 0.5.0. Test counts are in §7.
+
+## 0. Bounded correction and presentation pass (after e4671ca)
+
+An independent rerun of e4671ca passed 2529 tests and 53 subtests, `verify` reproduced all 17 compared outputs
+(the nine figures included), the frozen-library audit passed, and comparisons recomputed from the saved QH causal-PDE
+runs supported the five long-record packets. Five requests followed. No threshold, solver, protected folder or claim
+status changed in answering them.
+
+**1. The long-QH endpoint.** The discrepancy was reproduced. The analysis grid ended at 984.97 M (RECORD_EDGE_M = 15 M
+before the 1000 M record end), and `packet_windows` removed RECORD_EDGE_M a second time. The last window therefore
+ended at 969.92 M, while the documents said "analysed to 985 M". The second exclusion was not intentional: it made up
+for the truncated grid, because the crest envelope's running maximum (one carrier period, about 20 M) needs samples
+beyond the last window edge. There is now one convention, `qhlong.endpoints()`, recorded in `qh_long_packets.json`
+under `record.endpoints`:
+
+* (a) record coverage, [0, 1000] M: every record read must start at 0 and end within one native step of the declared
+  length;
+* (b) envelope samples: the analysis grid runs to 999.95 M, the last grid time inside every record read (the earliest
+  record end is the construction control `half_dt-medium.npz`);
+* (c) packet search: from the QH causal onset t_c(8) = 198 M to 985 M, with no window edge beyond 985 M; the record's
+  last 15 M are its one edge zone, excluded once;
+* (d) record-edge sensitivity: the envelope variant from the record cut at 985 M, part of the method term of amplitude,
+  peak time and FWHM.
+
+The endpoints are derived from the records actually read and the named settings. The true search coverage is
+198–985 M; before it was 198–969.92 M. Tests (`LongQHEndpoints` in `tests/test_closure_signatures.py`) check (a)–(d)
+from validated record spans. A synthetic separated packet at 978 M is found and its window ends at the search end;
+under the old double exclusion it was missed. Boundary cases are covered: a peak at the last grid time inside the
+interval and one step beyond it, a maximum before the causal onset, a record short of its declared length or not
+starting at 0, and the edge variant equal to the record cut at 985 M. Everything affected was recomputed (`all`,
+then `verify`). The changes, with every claim and clause status unchanged (QH-3 UNDETERMINED, packets 1–5 supported):
+
+* Packet 5's window now ends at 984.97 M instead of 969.92 M:
+  * amplitude 3.4012e-9 → 3.4039e-9 A_ref (+0.08%), uncertainty 1.7e-11 → 3.1e-11;
+  * peak time 932.050 ± 0.589 → 932.115 ± 0.598 M; centroid 927.42 ± 1.82 → 927.46 ± 0.52 M;
+  * FWHM 58.28 ± 1.29 → 58.19 ± 0.90 M; ratio to packet 4 0.1432 (± 0.79%) → 0.1433 (± 1.19%);
+  * spacing 148.63 ± 0.87 → 148.70 ± 0.88 M;
+  * forward prediction 4.70e-4 → 5.10e-4 of max|c| (control sensitivity 2.1e-5, window-edge term 1.3e-5), still within 0.05;
+  * support (peak / local uncertainty 276) unchanged.
+* The analytic envelope and the whole-record identity see the longer grid:
+  * packet 4's peak time 783.415 → 783.416 M, amplitude 2.37567e-8 → 2.37561e-8 A_ref, spacing 148.173 → 148.174 M;
+  * the construction-identity mismatch of packets 3, 4 and 5 changes 7.1e-6 → 7.6e-6, 8.1e-6 → 1.46e-5 and
+    5.9e-5 → 1.05e-4 (descriptive);
+  * packets 1–3 otherwise change by less than 1e-7 relative.
+* Packet 2's forward prediction is unchanged (0.0289 + 0.0228 > 0.05: not decisive), and so are the artefact-control
+  copies.
+
+**2. QH and the BH ringing.** The atlas gave "record = BH signal + stored correction" as the reason QH keeps the BH
+ringing. That describes how the record is stored and is no evidence about the total signal. Mark et al. (2017,
+arXiv:1706.06155, v1) were read; the request's "§IV.1" is their §IV A, "New Modes". In their model (a test scalar field,
+a Schwarzschild exterior and a reflecting boundary with a reflection coefficient R̃(ω)) the early total waveform is the
+BH waveform, ringing at the BH frequencies until the reflections return (§III D). The BH frequencies are not poles of
+the full Green's function, because the poles of its two terms cancel (§IV A, Eq. 2.17). Their footnote 2 adds that
+showing a complex pole requires examining the transfer function in the complex ω plane. The cancellation is not
+carried over: it would need the QH reflectivity continued to complex frequency, and this implementation gives it on
+the real axis through |ω| with no validated continuation.
+
+The text is narrowed to what is measured, a finite window of the total. From 100 M to t_c(8) = 198 M the correction is
+below its numerical floor (PRE_ONSET NOT_RAISED). It first reaches 1e-6 A_ref at 282.5, 319.3 and 356.1 M
+(E_Pl M = 10^8, 10^10, 10^12), a crossing measured on every refinement level with its threshold above the floor
+(`measures.onset`). Until then the total equals the BH waveform to better than 1e-6 A_ref. No mode is extracted from
+the QH total, so nothing is said about a BH-frequency component after the correction arrives, nor about the poles of
+the QH Green's function. BHQ-1's caveat reads both measurements from `signatures.json` and names a missing one
+(`test_bhq1_qh_note_is_read_from_the_qh_measurements`). NARRATIVE §1 and §6 follow; §6 now has separate rows for the
+late residual, its modal content and the total signal.
+
+**3. Scope wording** (no evidence rule changed).
+
+* **QH-3.** It no longer says "no echo-train class is assigned from one parameter point". A single record could
+  satisfy a waveform classification, but the E0 classes are not applied to this targeted record. QH-3 decides support
+  and loop recurrence clause by clause and names the criterion it leaves open: packet 2's forward prediction,
+  0.0289 + 0.0228 > 0.05, from the first packet's tail in the comparison window. It also states that one record
+  establishes nothing about other E_Pl M, γ or sources.
+* **Wormholes.** "Wormholes are not echoes" (NARRATIVE §3) now reads: no clean separated echo train under our criteria
+  in the sampled E0 records. NEG-1's own statement already lists its criteria and is limited to the E0 records.
+* **QH continuation.** "The prescription has no complex-frequency continuation" and "none is computed or defined" (the
+  QH-1, QH-2 and QH-3 caveats, `signatures.json`, `classify`, fig5 and the documents) now read: this implementation has
+  no validated complex-frequency continuation of its reflectivity.
+* **Kinds of number.** The README and NARRATIVE distinguish assessed uncertainties (estimates, not bounds),
+  descriptive finite-resolution comparisons (NON_ASYMPTOTIC level spreads, never uncertainties) and thresholds. No
+  rigorous error bound is claimed.
+
+**4. Presentation.**
+
+* **Entry points.** The atlas README covers the question and experiment, what was computed, the findings, literature
+  agreement against this study's additions, the open questions, figure captions (total, residual or modal content),
+  the scope, the reading order, and what the checkout holds against what regeneration needs. NARRATIVE is the second
+  document, and the repository README points to both.
+* **Figures.** fig2, fig8 and fig9 were redrawn for document size, with text at least about 0.72 × the figure width
+  (points per inch), which stays legible at about 1000 px. Their per-item audit notes are recorded with the figure's
+  outcome (`figures_status.json`, "notes") instead of drawn. fig9 marks the search interval and the edge zone and draws
+  a compact packet table, adding the peak time with its uncertainty; the full table is in its notes. The figure tests
+  read the drawn texts together with those notes.
+
+**5. Validation** (§7). The full test suite passed (2535 tests, 53 subtests). `verify --workers 8` regenerated every
+output from the raw inputs and found all 17 compared outputs identical, the nine figures included. The library audit
+passed, and `git status -- baseline response-library` is clean.
+
 
 ## 1. How the review was handled
 
@@ -119,7 +217,8 @@ per item, then an independent verifier that tries to refute each of that item's 
   `tests/test_closure_floors.py` (including the hierarchy terms), `test_closure_atlas.py` (QH-1 full terms).
 
 **Item 3, long QH** (`qhlong.py`, `scripts/qh_long_record.py`, `scripts/qh_long_controls.py`).
-* Packet-local windows between envelope minima over the whole record (to 985 M), no E0 budget, no assumed count.
+* Packet-local windows between envelope minima over the whole search interval (198–985 M; the endpoint convention
+  is in §0), no E0 budget, no assumed count.
 * The Jost data are computed at the reconstruction's own FFT nodes (π/dω = 2294 M, alias guard 2x_R + 200 < π/dω):
   on the library's default grid (883 M) the start-plane copies of x_R = 600 fold back into the record (up to 5% of
   packet 5's crest; kept only as a descriptive demonstration). The first handoff's statement that the copies are
@@ -161,8 +260,8 @@ per item, then an independent verifier that tries to refute each of that item's 
 
 **Item 5, controls interpretation** (`controls.py`, CTL-1, the atlas documents). Categories are separate (object pole,
 subtracted BH mode, tail approximant, other component); BS controls compare the prompt residual, the BH deficit and
-the subtracted mode, never "BS poles"; QH has "no complex-frequency mode spectrum computed or defined by this
-implementation"; robustness statements are limited to the B0 points and the three experiments; the hierarchy caveats
+the subtracted mode, never "BS poles"; QH computes no mode spectrum (reworded in §0: this implementation has no
+validated complex-frequency continuation of its reflectivity); robustness statements are limited to the B0 points and the three experiments; the hierarchy caveats
 (γ = 1 fixed, the phase depends on E_Pl M/γ, timing depends on source and conventions, a 0.73 M shift is about 0.09 in
 ln(E_Pl M), a 9.6% change, not parameter estimation) are stated in QH-1 and NARRATIVE §8. README.md and NARRATIVE.md
 were rewritten: no unique-identification or observability claim, no "absent" or "missing ringing" wording, statuses
@@ -290,7 +389,8 @@ Effect on the regenerated outputs, compared state by state with the outputs the 
   * the QH-1 delay's method term, from 1.3–1.4e-5 M to 1.9e-4 M. QH-1 still passes: three times the total, 5.8e-4 M,
     is below the 1e-3 M tolerance.
   * the long-QH method terms, which now include the isolation-window variants: amplitude uncertainties 3.0e-8 to
-    1.7e-11 A_ref, spacing uncertainties 0.15–0.87 M (§4).
+    1.7e-11 A_ref, spacing uncertainties 0.15–0.87 M (values at e4671ca; after the endpoint correction of §0 the
+    last packet's are 3.1e-11 A_ref and 0.88 M, §4).
 * The atlas rows now publish the gated resolution (resolved_L_before_gate, resolved_PR_before_gate).
 
 Found in the final check of the regenerated outputs, and fixed:
@@ -325,7 +425,7 @@ Found in the final check of the regenerated outputs, and fixed:
 | NEG-1 no clean echo train in E0 | negative | negative | now from packet evidence on all levels |
 | CTL-1 poles/classes vs width and observer | established | undetermined | GS/WH object poles unchanged (the WH pole 0.5796 − 0.1366i at σ = 5 on each refinement level, its control ladder in Re being NON_ASYMPTOTIC); BS/QH classes INCONCLUSIVE in E0 (nothing to compare); whether E0 would have recovered the new WH component at σ = 3 is not decided (its excitation ratio is not bracketed) |
 | UNL-1 unlisted components are poles | internal consistency | internal consistency | 6 of 6 are roots of the library's pole conditions within 3σ on complete terms (2 of them on each refinement level); at WH 2.005 the even root agrees and the odd solver reaches another odd pole (recorded, not an ambiguity) |
-| QH-3 packets to 1000 M | established (clean echo train) | undetermined | five packets supported by the complete per-packet uncertainty; the loop predicts packets 3–5 from the earlier record; packet 2's forward prediction is not decided (§6); no echo-train class from one parameter point |
+| QH-3 packets to 1000 M | established (clean echo train) | undetermined | five packets supported by the complete per-packet uncertainty; the loop predicts packets 3–5 from the earlier record; its one open criterion is packet 2's forward prediction (§6); the E0 waveform classes are not applied to this one record (§0) |
 | UNT-2 modal shifts | untested | untested | no branch proof |
 
 The physical picture of NARRATIVE.md survives (one trapped gravastar pole, long-lived wormhole doublets, a BS late
@@ -334,8 +434,8 @@ several statements, which now rest only on the evidence that decides them.
 
 ## 4. Long-QH packets supported by the complete assessed uncertainty
 
-E_Pl M = 10^8, γ = 1, E0 source and observer, recorded to 1000 M (x_R = 600, FFT-node Jost data), analysed to 985 M
-(`results/qh_long_packets.json`, claim QH-3, UNDETERMINED). All five envelope packets are supported. Over one carrier
+E_Pl M = 10^8, γ = 1, E0 source and observer, recorded to 1000 M (x_R = 600, FFT-node Jost data), packets searched
+from 198 to 985 M (§0; `results/qh_long_packets.json`, claim QH-3, UNDETERMINED). All five envelope packets are supported. Over one carrier
 period around each peak the crest exceeds K_FLOOR = 10 × the complete local uncertainty there, by the factor in the
 last column. That uncertainty is refinement, construction controls, start condition, the independent causal PDE at
 its finest step, interpolation, and the pre-onset non-causal floor of the construction; there is no method term. The
@@ -347,8 +447,8 @@ isolation-window variants).
 | 1 | 324.70 | 1.1145e-3 ± 3.0e-8 | – | – | 1.3e4 |
 | 2 | 484.92 | 1.107e-5 ± 3.2e-8 | 0.00994 (± 0.29%) | 160.2 ± 0.15 | 1.6e4 |
 | 3 | 635.24 | 3.20e-7 ± 3.4e-9 | 0.0289 (± 1.3%) | 150.3 ± 0.34 | 8.5e3 |
-| 4 | 783.41 | 2.38e-8 ± 6.7e-11 | 0.0742 (± 1.3%) | 148.2 ± 0.47 | 1.8e3 |
-| 5 | 932.05 | 3.40e-9 ± 1.7e-11 | 0.143 (± 0.79%) | 148.6 ± 0.87 | 276 |
+| 4 | 783.42 | 2.38e-8 ± 6.7e-11 | 0.0742 (± 1.3%) | 148.2 ± 0.47 | 1.8e3 |
+| 5 | 932.12 | 3.40e-9 ± 3.1e-11 | 0.143 (± 1.2%) | 148.7 ± 0.88 | 276 |
 
 Where a ladder is NON_ASYMPTOTIC (packet 1's amplitude, packet 2's ratio and the four spacings; also the peak times of
 packets 2, 3 and 5) its level spread is descriptive, not an uncertainty: the ± there holds the other terms only, and the
@@ -356,7 +456,7 @@ value is the same on the three refinement levels to the digits shown (QH-3 lists
 decided on CONVERGED local ladders.
 
 Packets 3–5 are each predicted from the earlier record alone by the loop L = R_b R_QH: max|c − prediction| is
-0.0036, 0.0031 and 0.00047 of max|c| in the packet's window on every level, within 0.05 together with the
+0.0036, 0.0031 and 0.00051 of max|c| in the packet's window on every level, within 0.05 together with the
 construction-control sensitivity and the comparison-window edge term (≤ 1.3e-3). Packet 2's forward prediction is not
 decided, so QH-3 is UNDETERMINED (§6). The identity c = c_1 + L∗c is reported separately as a check of the
 construction, not as a prediction. The artefact controls
@@ -412,9 +512,9 @@ t − 25 M), each re-run with the library's 26 systematic controls (so every con
   the floor). Whether it is tail, prompt leakage or stellar structure is not decided by any stable pole, so "only the
   Schwarzschild mode" is NOT_RUN; the class is INCONCLUSIVE rather than STELLAR_RESPONSE.
 * **QH-2 and the QH classes.** TRAPPED_RESONANCE criterion (a) needs the loop's first-order Q on the packet band; it is
-  5.9–9.3 (< 10, outside the expansion's validity), and the OWA prescription (|ω| in the reflectivity) has no
-  complex-frequency continuation, so neither TRAPPED_RESONANCE nor WEAK_DELAYED_CORRECTION ("not a trapped resonance")
-  can be decided. The loop's forward prediction of the second packet is not decided either: see QH-3 below (the same
+  5.9–9.3 (< 10, outside the expansion's validity), and this implementation of the OWA prescription (|ω| in the
+  reflectivity) has no validated complex-frequency continuation, so neither TRAPPED_RESONANCE nor
+  WEAK_DELAYED_CORRECTION ("not a trapped resonance") can be decided. The loop's forward prediction of the second packet is not decided either: see QH-3 below (the same
   comparison in E0: 0.0289 on every level, 0.0517 with the window start 2.5 M earlier).
 * **QH-3 (packet 2's forward prediction).**
   * max|c − prediction| is 0.0289 of max|c| on every level.
@@ -446,7 +546,7 @@ git status -- baseline response-library                              # clean
 cd signatures
 python -m eco_signatures all --workers 8                             # results, atlas, CLAIMS.md, figures (≈ 17 min)
 python -m eco_signatures verify --workers 8                          # regenerate into a temp folder, compare
-python -m pytest tests -q -p no:cacheprovider                        # 2529 passed, 53 subtests, 1 warning
+python -m pytest tests -q -p no:cacheprovider                        # 2535 passed, 53 subtests
 ```
 
 `all` and `verify` read the targeted runs in `signatures/runs` (untracked): the E0 systematic-control blocks

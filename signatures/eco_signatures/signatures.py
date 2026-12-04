@@ -911,8 +911,9 @@ def analyse_entry(entry) -> dict:
     sig["onset"] = measures.onset(entry)
     sig["ringing"] = _ringing(entry, a_ref) if entry.model != "QH" else {
         "status": "NOT_APPLIED", "stable_components": [],
-        "note": "no complex-frequency mode spectrum is computed or defined by this QH implementation (the "
-                "prescription is given on the real axis); its late signal is analysed as delayed packets"}
+        "note": "no mode spectrum is computed for QH: this implementation gives the reflectivity on the real axis "
+                "(through |omega|) and has no validated continuation of it to complex frequency; its late signal is "
+                "analysed as delayed packets"}
     comps = sig["ringing"].get("stable_components", [])
     sig["spectral"] = _spectral(entry, entry.modes, comps)
     sig["cavity"] = _cavity(entry)

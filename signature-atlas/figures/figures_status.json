@@ -1,85 +1,126 @@
 {
  "note": "outcome of each atlas figure (figures.py): DRAWN; DRAWN_FROM_STALE_SIGNATURES (stamped STALE INPUT); NOT_DRAWN_* (a placeholder with the reasons replaces the figure).  level_dependent lists the drawn comparisons that were decided on the refinement levels of a NON_ASYMPTOTIC ladder and change with resolution (not decisive; each is noted on its figure, with its own marker on fig2 and fig8; on fig9 a long-QH packet support test, drawn as not supported)",
- "signatures_sha256": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96",
+ "signatures_sha256": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17",
  "version": "0.5.0",
  "rules_version": "signature-rules/5",
- "code_sha256": "cfcd734e107740f342d8f0dbcb5f30a154c19061102b1046faddccdba26f0a38",
- "figures_py_sha256_lf": "ad102259ca251a4662a54d53510a986e5204199eeab8c799843225c55c30b10d",
- "atlas_py_sha256_lf": "2121b4caad6b9900af80d1796bdf91fa83d8baaa6ac909ff9e2cf918b4d299ed",
+ "code_sha256": "3dec5af5bfa864b27bbc13584e26cbb09a5a41fb56ddf13e71db65a37d1e0a37",
+ "figures_py_sha256_lf": "360657e550c2263a5cdaa5c09bace6f8722c833eebdf16cf6dbb7443955f27fe",
+ "atlas_py_sha256_lf": "d033ce0883b46149bca42a43298fc8e7f564f2f134ef94944e363a4b2793ff41",
  "figures": {
   "fig1_residuals.png": {
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+    "signatures.json": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17"
    },
-   "level_dependent": []
+   "level_dependent": [],
+   "notes": []
   },
   "fig2_modes_complex_plane.png": {
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+    "signatures.json": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17"
    },
-   "level_dependent": []
+   "level_dependent": [],
+   "notes": [
+    "GS: stable components by kind: bh_like 4, consistent 4, unlisted_confirmed 2",
+    "n1 WH r0/M=2.05 WH-odd-3@r0=2.0005->2.05 (log(r0/M-2) path) at 0.5610-0.2298i: no stable component assigned (CANDIDATE_REJECTED); not recovered at any tested amplitude (up to 0.01 A_ref): no limit",
+    "WH: stable components by kind: bh_like 4, consistent 15, unlisted_confirmed 4",
+    "BS: no verified library pole (library: NOT_VALIDATED_MATCHING_ILL_CONDITIONED)",
+    "BS: stable components by kind: bh_like 4"
+   ]
   },
   "fig3_cavity.png": {
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+    "signatures.json": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17"
    },
-   "level_dependent": []
+   "level_dependent": [],
+   "notes": []
   },
   "fig4_late_spectra.png": {
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+    "signatures.json": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17"
    },
-   "level_dependent": []
+   "level_dependent": [],
+   "notes": []
   },
   "fig5_qh.png": {
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+    "signatures.json": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17"
    },
-   "level_dependent": []
+   "level_dependent": [],
+   "notes": []
   },
   "fig6_bs.png": {
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+    "signatures.json": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17"
    },
-   "level_dependent": []
+   "level_dependent": [],
+   "notes": []
   },
   "fig7_trends.png": {
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96"
+    "signatures.json": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17"
    },
-   "level_dependent": []
+   "level_dependent": [],
+   "notes": []
   },
   "fig8_controls.png": {
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96",
-    "controls.json": "88c636170a22e276cf081c56ceacf247ac5d0569d2c587947c08d5255efc241d"
+    "signatures.json": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17",
+    "controls.json": "55a39a13cc4f4ec9715fb304bfc3d4f1c574a1cdde0897a19af9474ecc9a79e7"
    },
-   "level_dependent": []
+   "level_dependent": [],
+   "notes": [
+    "Every control record carries its own systematic controls (COMPLETE L floors).",
+    "GS@O120 subtracted_bh_mode: UNCHANGED at 0.3737-0.0890i: decided on each refinement level (a NON_ASYMPTOTIC ladder: its spread is descriptive, never a sigma); z per level 0.15/0.02/0.00096, drawn at the worst level with the span dotted",
+    "GS@S3 subtracted_bh_mode: UNQUANTIFIED at 0.3737-0.0890i: difference or uncertainty unknown (top edge, not on the scale)",
+    "GS@S5 subtracted_bh_mode: UNCHANGED at 0.3737-0.0890i: decided on each refinement level (a NON_ASYMPTOTIC ladder: its spread is descriptive, never a sigma); z per level 0.022/0.027/0.03, drawn at the worst level with the span dotted",
+    "QH@O120: first QH packet shifted by 0.0584 M (sigma_num 7.3e-07), amplitude ratio 0.9833",
+    "QH@S3: first QH packet shifted by -0.732 M (sigma_num 8.4e-07), amplitude ratio 1.434",
+    "QH@S5: first QH packet shifted by 0.305 M (sigma_num 8.9e-07), amplitude ratio 0.6428",
+    "WH@S3 object_pole: NEW_UNCALIBRATED at 0.6438-0.1950i; no expected range (the excitation ratio varies with frequency; Re(omega^2) = 0.3765 lies outside the matched object poles' span [0.06261, 0.3173]: the ratio there is not bracketed); bracket: all phases from A_thr = 0.01, first failed 0.0032, no phase at or below A_none = 0.001 A_ref (CALIBRATED, floor COMPLETE); limit usable False (the excitation ratio varies with frequency; Re(omega^2) = 0.3765 lies outside the matched object poles' span [0.06261, 0.3173]: the ratio there is not bracketed): no usable E0 limit (no bracket, no expected range, or a range reaching amplitudes recovered at some phases only or untested): not decisive",
+    "WH@S5 object_pole: UNCHANGED at 0.5796-0.1366i: decided on each refinement level (a NON_ASYMPTOTIC ladder: its spread is descriptive, never a sigma); z per level 0.0088/0.0088/0.0088, drawn at the worst level with the span dotted"
+   ]
   },
   "fig9_qh_long.png": {
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96",
-    "qh_long_packets.json": "f38fcb6d6722adc5c9c026dca3310a3d6c0a2988273983b4d209a24f0bf98d5b"
+    "signatures.json": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17",
+    "qh_long_packets.json": "0a0a047d33569d05ea7e95382297b2797a16d9095d179c19a73d5e416edf208f"
    },
-   "level_dependent": []
+   "level_dependent": [],
+   "notes": [
+    "packet 1: amplitude ladder NON_ASYMPTOTIC: dash-dot bar = the other terms only (the level spread is descriptive), levels 0.00111/0.00111/0.00111",
+    "packet 2: peak-time ladder NON_ASYMPTOTIC: dash-dot bar = the other terms only, levels 484.915/484.915/484.915 M",
+    "packet 3: peak-time ladder NON_ASYMPTOTIC: dash-dot bar = the other terms only, levels 635.242/635.242/635.242 M",
+    "packet 5: peak-time ladder NON_ASYMPTOTIC: dash-dot bar = the other terms only, levels 932.115/932.115/932.115 M",
+    "packet table:",
+    " #  window [M]    sup  peak/A_ref    +- unc   ratio to previous      spacing [M]        identity*       forward prediction**",
+    " 1     198-443    yes    0.00111 +- 3e-08 L  -                      -                  -               - (first packet)",
+    " 2     443-590.3  yes   1.11e-05 +- 3.2e-08  0.00994 (rel 0.0029) L 160.22 +- 0.15 L   PASS 0.029      within tolerance only without its terms, not decisive (COMPLETE) 0.029 + control sensitivity 3.8e-05 + window-edge term 0.023",
+    " 3   590.3-728.8  yes    3.2e-07 +- 3.4e-09  0.0289 (rel 0.013)     150.33 +- 0.34 L   PASS 7.6e-06    PASS (COMPLETE) 0.0036 + control sensitivity 7.1e-06 + window-edge term 0.0013 (data < 590.3 M)",
+    " 4   728.8-867.7  yes   2.38e-08 +- 6.7e-11  0.0742 (rel 0.013)     148.17 +- 0.47 L   PASS 1.5e-05    PASS (COMPLETE) 0.0031 + control sensitivity 6.4e-06 + window-edge term 0.0013 (data < 728.8 M)",
+    " 5   867.7-985    yes    3.4e-09 +- 3.1e-11  0.143 (rel 0.012)      148.7 +- 0.88 L    PASS 0.00011    PASS (COMPLETE) 0.00051 + control sensitivity 2.1e-05 + window-edge term 1.3e-05 (data < 867.7 M)",
+    "L: a NON_ASYMPTOTIC refinement ladder (LEVELS): +- holds the other terms only; decided on its level values (its spread is descriptive).",
+    "* construction identity: L applied to the whole record (c - L*c = c_1 by construction; uses the packet itself; not a prediction); max|c - L*c| / max|c| in the window, worst level (every level when one is unknown).",
+    "** forward prediction from the record before the preceding valley only: max|c - prediction| / max|c| <= 0.05 on every level, decided as atlas QH-3 decides it from the levels, the mismatch's control sensitivity (construction controls, start variants, independent solver, interpolation) and its comparison-window edge term (the window's edges moved by +-0.125 carrier period): PASS when every level plus both terms is within the tolerance, FAIL only when every level exceeds it by more than both, otherwise not decisive; a record without the sensitivity passes at best on a REFINEMENT_ONLY basis, and an unknown edge term decides nothing; a stored status that disagrees with its own levels is not judged; judged only for supported packets after the first; its peak-time shift and amplitude ratio are descriptive.",
+    "Internal consistency of the prescription's construction on one record, not an independent validation; one parameter point (no statement about other E_Pl M, gamma or sources).  No mode spectrum is computed for QH: this implementation has no validated complex-frequency continuation of its reflectivity."
+   ]
   }
  }
 }

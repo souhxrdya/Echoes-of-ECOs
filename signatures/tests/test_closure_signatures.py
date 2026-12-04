@@ -236,6 +236,12 @@ class ForwardPredictionRule(unittest.TestCase):
         self.assertEqual(self._e0([0.2] * 3, [hi] * 3)["status"], "NOT_DECISIVE")
 
 
+def _grid(t_end: float = 1000.0, last: float = None, step: float = 0.07):
+    """The analysis grid of a record covering [0, t_end] whose last native sample is ``last`` (qhlong.endpoints (b))."""
+    e = qhlong.endpoints({"rec": (0.0, t_end + step if last is None else last, step)}, t_end)
+    return qhlong.DT * np.arange(e["n_grid"] + 1)
+
+
 class LongQHRecordIdentity(unittest.TestCase):
     """qhlong._load must refuse records that are not what they claim (stale code, other grid, other settings)."""
 
@@ -260,7 +266,7 @@ class LongQHRecordIdentity(unittest.TestCase):
         return p
 
     def _check(self, mutate, msg):
-        t = qhlong.DT * np.arange(int(np.floor(985.0 / qhlong.DT)) + 1)
+        t = _grid()
         with tempfile.TemporaryDirectory(dir=paths.EXTRA_RUNS) as d:
             p = self._record(Path(d), mutate)
             if msg is None:
@@ -364,17 +370,19 @@ class LongQHArtefactControls(unittest.TestCase):
     def test_missing_mislabelled_and_reported(self):
         from unittest import mock
         paths.EXTRA_RUNS.mkdir(parents=True, exist_ok=True)
-        t = qhlong.DT * np.arange(int(np.floor(985.0 / qhlong.DT)) + 1)
+        t = _grid()
+        end = 1000.0 - rules.RECORD_EDGE_M
         prod = {"coarse": {"corr": np.zeros_like(t)}}
         with mock.patch.dict(qhlong.ARTEFACT_CONTROLS, {200.0: paths.EXTRA_RUNS / "absent.npz"}, clear=True):
-            self.assertEqual(qhlong._artefact_controls(t, prod, 1.0, [], 324.7)["x_R = 200"]["state"], "NOT_AVAILABLE")
+            self.assertEqual(qhlong._artefact_controls(t, prod, 1.0, [], 324.7, end)["x_R = 200"]["state"],
+                             "NOT_AVAILABLE")
         with tempfile.TemporaryDirectory(dir=paths.EXTRA_RUNS) as d:
             p = self._coarse(Path(d), 300.0)
             with mock.patch.dict(qhlong.ARTEFACT_CONTROLS, {200.0: p}, clear=True):
                 with self.assertRaisesRegex(ValueError, "settings differ"):
-                    qhlong._artefact_controls(t, prod, 1.0, [], 324.7)
+                    qhlong._artefact_controls(t, prod, 1.0, [], 324.7, end)
             with mock.patch.dict(qhlong.ARTEFACT_CONTROLS, {300.0: p}, clear=True):
-                r = qhlong._artefact_controls(t, prod, 1.0, [], 324.7)["x_R = 300"]
+                r = qhlong._artefact_controls(t, prod, 1.0, [], 324.7, end)["x_R = 300"]
         self.assertEqual((r["state"], r["x_R"], r["level"]), ("REPORTED", 300.0, "coarse"))
         self.assertEqual(r["predicted_copies_of_packet_1"], {"start_plane_copy_M": 324.7 + 410.0,
                                                              "far_copy_M_before_tau_b": 324.7 + 600.0})
@@ -384,11 +392,12 @@ class LongQHArtefactControls(unittest.TestCase):
         files = list(qhlong.ARTEFACT_CONTROLS.values()) + [qhlong.PROD["coarse"], qhlong.PROD["fine"]]
         if not all(p.exists() for p in files):
             self.skipTest("artefact or production records not present (README: targeted runs)")
-        t = qhlong.DT * np.arange(int(np.floor(985.0 / qhlong.DT)) + 1)
+        e = qhlong.endpoints({p.name: qhlong.native_span(p) for p in files}, qhlong.EXPECTED["t_end"])
+        t, end = qhlong.DT * np.arange(e["n_grid"] + 1), e["packet_search_M"][1]
         prod = {lv: qhlong._load(qhlong.PROD[lv], t, qhlong.EXPECTED, lv) for lv in ("coarse", "fine")}
         aref = float(np.max(np.abs(prod["fine"]["bh"][(t >= 100) & (t < 190)])))
-        wins = qhlong.packet_windows(t, prod["fine"]["corr"], int(round(qhlong.CARRIER / qhlong.DT)))
-        out = qhlong._artefact_controls(t, prod, aref, wins, 324.6984)
+        wins = qhlong.packet_windows(t, prod["fine"]["corr"], int(round(qhlong.CARRIER / qhlong.DT)), end)
+        out = qhlong._artefact_controls(t, prod, aref, wins, 324.6984, end)
         for key in ("x_R = 200", "x_R = 300"):
             r = out[key]
             ts = [c["t_M"] for c in r["maxima_of_the_difference"]]
@@ -396,6 +405,119 @@ class LongQHArtefactControls(unittest.TestCase):
             self.assertTrue(any(abs(x - pred["start_plane_copy_M"]) < 10.0 for x in ts), (key, ts))
             self.assertTrue(any(0.0 < x - pred["far_copy_M_before_tau_b"] < 20.0 for x in ts), (key, ts))  # tau_b > 0
             self.assertLess(r["per_packet"][0]["max_difference_over_packet_crest"], 1e-6)   # packet 1 is untouched
+
+
+class LongQHEndpoints(unittest.TestCase):
+    """The long record's endpoints (qhlong module doc, Endpoints): (a) the record coverage from the records' declared
+    length, validated; (b) the envelope samples to the last grid time inside every record; (c) the packet search
+    interval [T_ONSET, t_end - RECORD_EDGE_M], the record's one edge zone excluded once; (d) the record-edge
+    sensitivity cut at the end of (c).  The analysis used to end its grid at a literal 985 M and then remove
+    RECORD_EDGE_M again, so packets were searched only to 970 M while 985 M was stated."""
+
+    T_END = 1000.0
+    SPANS = {"fine": (0.0, 999.985, 0.035), "medium": (0.0, 1000.02, 0.07), "half_dt": (0.0, 999.95, 0.07),
+             "independent": (0.0, 1000.0, 0.025)}            # the native spans of the real records (native_span)
+    WIDTH = int(round(qhlong.CARRIER / qhlong.DT))
+
+    def _ends(self, **extra):
+        return qhlong.endpoints({**self.SPANS, **extra}, self.T_END)
+
+    def _record(self, centres, ends=None, sigma=6.0):
+        """Separated Gaussian packets (carrier 2 pi / CARRIER) on the analysis grid of ``ends``; each packet's largest
+        |c| sample is its centre, a grid time, so its crest-envelope plateau is centred there."""
+        ends = ends or self._ends()
+        t = qhlong.DT * np.arange(ends["n_grid"] + 1)
+        c = np.zeros_like(t)
+        for i, m in enumerate(centres):
+            m = t[int(round(m / qhlong.DT))]
+            c += 0.8 ** i * np.exp(-0.5 * ((t - m) / sigma) ** 2) * np.cos(2 * np.pi / qhlong.CARRIER * (t - m))
+        return t, c, ends
+
+    def test_endpoints_from_validated_coverage_and_named_settings(self):
+        e = self._ends()
+        self.assertEqual(e["record_coverage_M"], [0.0, self.T_END])                                      # (a)
+        self.assertTrue(999.95 - qhlong.DT < e["envelope_samples_M"][1] <= 999.95)                       # (b)
+        self.assertEqual(e["earliest_record_end"]["record"], "half_dt")
+        self.assertEqual(e["packet_search_M"], [qhlong.T_ONSET, self.T_END - rules.RECORD_EDGE_M])        # (c)
+        self.assertEqual(e["packet_search_M"][1], 985.0)                                                # once, not 970
+        self.assertEqual(e["edge_sensitivity_cut_M"], e["packet_search_M"][1])                           # (d)
+        with self.assertRaisesRegex(ValueError, "do not cover"):
+            self._ends(short=(0.0, 990.0, 0.07))                 # stops short of its declared length
+        with self.assertRaisesRegex(ValueError, "do not cover"):
+            self._ends(late=(5.0, 1000.0, 0.07))                 # does not start at 0
+        # a record ending within one native step of t_end is accepted, and the grid stays inside it (no extrapolation)
+        self.assertLessEqual(self._ends(x=(0.0, 999.94, 0.07))["envelope_samples_M"][1], 999.94)
+
+    def test_separated_packet_near_978_is_found_and_ends_at_the_search_end(self):
+        t, c, e = self._record([330, 480, 630, 780, 930, 978])
+        wins = qhlong.packet_windows(t, c, self.WIDTH, e["packet_search_M"][1])
+        peaks = [float(t[k]) for _, _, k in wins]
+        self.assertEqual(len(wins), 6, peaks)
+        self.assertAlmostEqual(peaks[-1], 978.0, delta=qhlong.DT)
+        k_end = qhlong.search_end_index(t, e["packet_search_M"][1])
+        self.assertTrue(985.0 - qhlong.DT < t[k_end] <= 985.0)
+        self.assertEqual(wins[-1][1], k_end)                     # the last window ends at the search end
+        self.assertLess(wins[-2][1], wins[-1][2])                # 930's window closes at the valley before 978
+        # what the old analysis did: the grid cut at 985 M and the search ending RECORD_EDGE_M earlier (970 M) misses
+        # the packet; so does a search to 985 M on an envelope cut at 985 M, whose crest plateau (one carrier period
+        # wide, to about 988 M) then reaches the end of the samples and is no maximum
+        n = int(np.searchsorted(t, 985.0, side="right"))
+        self.assertEqual(len(qhlong.packet_windows(t[:n], c[:n], self.WIDTH, t[n - 1] - rules.RECORD_EDGE_M)), 5)
+        self.assertEqual(len(qhlong.packet_windows(t[:n], c[:n], self.WIDTH, 985.0)), 5)
+
+    def test_inclusion_and_exclusion_at_the_search_end(self):
+        e = self._ends()
+        t0, _, _ = self._record([], e)
+        k_end = qhlong.search_end_index(t0, e["packet_search_M"][1])
+        for k_pk, inside in ((k_end, True), (k_end + 1, False), (k_end - 100, True), (k_end + 100, False)):
+            t, c, _ = self._record([330, 480, float(t0[k_pk])], e)
+            wins = qhlong.packet_windows(t, c, self.WIDTH, e["packet_search_M"][1])
+            got = [k for _, _, k in wins]
+            self.assertEqual(k_pk in got, inside, (float(t[k_pk]), [float(t[k]) for k in got]))
+            self.assertEqual(len(wins), 3 if inside else 2)
+            self.assertTrue(all(hi <= k_end for _, hi, _ in wins))         # no window edge beyond the search end
+            if not inside and k_pk == k_end + 1:
+                # a separated maximum just beyond the search end is no packet; the window before it closes at the
+                # valley between the two, not at the search end
+                self.assertLess(wins[-1][1], k_end)
+        # the start of the interval: a maximum before the causal onset is no packet, the first window starts there
+        t, c, _ = self._record([150, 330], e)
+        wins = qhlong.packet_windows(t, c, self.WIDTH, e["packet_search_M"][1])
+        self.assertEqual(len(wins), 1)
+        self.assertAlmostEqual(float(t[wins[0][0]]), qhlong.T_ONSET, delta=qhlong.DT)
+        # a search interval outside the grid is refused
+        with self.assertRaisesRegex(ValueError, "not inside the grid"):
+            qhlong.packet_windows(t, c, self.WIDTH, qhlong.T_ONSET - 50.0)
+
+    def test_record_edge_variant_is_the_record_cut_at_the_search_end(self):
+        t, c, e = self._record([330, 480, 630, 780, 930, 978])
+        lo, hi, _ = qhlong.packet_windows(t, c, self.WIDTH, e["packet_search_M"][1])[-1]
+        cut = e["edge_sensitivity_cut_M"]
+        o = qhlong.observables(t, c, lo, hi, self.WIDTH, edge_cut=cut)
+        ke = qhlong.search_end_index(t, cut) + 1
+        o_cut = qhlong.observables(t[:ke], c[:ke], lo, min(hi, ke - 1), self.WIDTH, edge_cut=cut)
+        self.assertAlmostEqual(o["edge_variant"]["amplitude"], o_cut["amplitude"], places=12)
+        self.assertAlmostEqual(o["edge_variant"]["t_peak"], o_cut["t_peak"], places=9)
+        self.assertIn(o["edge_variant"]["amplitude"], o["variants"]["amplitude"])     # a method variant (d)
+        self.assertNotEqual(o["edge_variant"]["amplitude"], o["amplitude"])            # the samples beyond it matter
+
+    def test_stored_result_follows_the_convention(self):
+        """The stored long-QH result states its endpoints and its packets obey them (a rule check re-derived from the
+        stored endpoints; no stored value is asserted)."""
+        p = paths.RESULTS / "qh_long_packets.json"
+        if not p.exists():
+            self.skipTest("results/qh_long_packets.json not present")
+        q = json.loads(p.read_text(encoding="utf8"))
+        e = q["record"]["endpoints"]
+        s0, s1 = e["packet_search_M"]
+        self.assertEqual(s1, e["record_coverage_M"][1] - e["record_edge_M"])
+        self.assertEqual(e["edge_sensitivity_cut_M"], s1)
+        self.assertLessEqual(s1, e["envelope_samples_M"][1])
+        for pk in q["packets"]:
+            lo, hi = pk["window"]
+            self.assertTrue(s0 - 1e-9 <= lo < hi <= s1 + 1e-9, pk["window"])
+            self.assertTrue(lo <= pk["observables"]["t_peak"]["value"] <= hi)
+        self.assertGreater(q["packets"][-1]["window"][1], s1 - qhlong.DT)     # the last window reaches the search end
 
 
 class ExactLoopCondition(unittest.TestCase):

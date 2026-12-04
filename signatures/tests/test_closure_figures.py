@@ -219,7 +219,9 @@ def make_qh_long():
     return {
         "code_sha256": "0" * 64,
         "record": {"params": {"EplM": 1e8, "gamma": 1.0}, "settings": {"t_end": 1000.0, "scattering_x_right": 600.0},
-                   "coverage_M": [0.0, 699.93]},
+                   "endpoints": {"record_coverage_M": [0.0, 700.0], "envelope_samples_M": [0.0, 699.93],
+                                 "packet_search_M": [198.0, 685.0], "record_edge_M": 15.0,
+                                 "edge_sensitivity_cut_M": 685.0}},
         "A_ref": 0.62, "T_onset": 198.0, "noncausal_floor_over_A_ref": None,
         "inputs": {"runs/qh-long/medium.npz": "aa" * 32, "runs/qh-long/fine.npz": "bb" * 32},
         "packets": [
@@ -256,6 +258,7 @@ def out(tmp_path, monkeypatch):
 
     def spy(fig, name, *a, **k):
         saved[name] = fig
+        fig._atlas_figure = name                 # its recorded notes (STATUS[name]["notes"]) belong to its text
         return orig(fig, name, *a, **k)
     monkeypatch.setattr(figures, "_save", spy)
     return SimpleNamespace(results=res, figs=atl / "figures", saved=saved, tmp=tmp_path)
@@ -286,12 +289,20 @@ def write(path, obj):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def recorded_notes(fig):
+    """The audit notes recorded with the figure's outcome rather than drawn (figures.STATUS[name]["notes"]: fig2, fig8
+    and fig9 keep their per-item notes there, in figures_status.json, to stay legible at document size)."""
+    return [str(x) for x in (figures.STATUS.get(getattr(fig, "_atlas_figure", None)) or {}).get("notes") or []]
+
+
 def texts(fig):
-    return [t.get_text() for t in fig.findobj(Text) if t.get_text()]
+    """The figure's texts: every drawn text and its recorded notes."""
+    return [t.get_text() for t in fig.findobj(Text) if t.get_text()] + recorded_notes(fig)
 
 
 def joined(fig):
-    """Every drawn text of the figure, line breaks of wrapped notes and labels folded into single spaces."""
+    """Every text of the figure (drawn or recorded with it), line breaks of wrapped notes and labels folded into
+    single spaces."""
     return " ".join(" ".join(texts(fig)).split())
 
 
@@ -529,7 +540,7 @@ def test_no_figure_says_absent_and_every_figure_regenerates(out, fresh, cheap_qh
     assert "not recovered above a_thr" in joined(out.saved["fig6_bs.png"]).lower()
     qtext = joined(out.saved["fig5_qh.png"])
     for caveat in ("gamma = 1 fixed", "E_Pl M / gamma", "depends on the source and the conventions",
-                   "not parameter estimation", "no complex-frequency mode spectrum", "construction identity"):
+                   "not parameter estimation", "no validated complex-frequency continuation", "construction identity"):
         assert caveat in qtext, caveat
     assert "(1 pairs without three levels)" in qtext
 
@@ -641,9 +652,11 @@ def _legend_ids(fig):
 
 
 def drawn_texts(fig):
-    """Texts drawn outside the legends (notes, annotations, titles), line breaks folded into single spaces."""
+    """Texts outside the legends (notes drawn or recorded with the figure, annotations, titles), line breaks folded
+    into single spaces."""
     leg = _legend_ids(fig)
-    return [" ".join(t.get_text().split()) for t in fig.findobj(Text) if t.get_text() and id(t) not in leg]
+    return ([" ".join(t.get_text().split()) for t in fig.findobj(Text) if t.get_text() and id(t) not in leg]
+            + [" ".join(x.split()) for x in recorded_notes(fig)])
 
 
 def legend_texts(fig):

@@ -1,16 +1,16 @@
 {
  "atlas_version": "0.5.0",
  "rules_version": "signature-rules/5",
- "generated_utc": "2026-12-04T09:05:04Z",
+ "generated_utc": "2026-12-04T11:32:37Z",
  "inputs": {
   "signatures_json": "signatures/results/signatures.json",
-  "signatures_sha256": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96",
-  "analysis_code_sha256": "cfcd734e107740f342d8f0dbcb5f30a154c19061102b1046faddccdba26f0a38",
-  "atlas_py_sha256_lf": "2121b4caad6b9900af80d1796bdf91fa83d8baaa6ac909ff9e2cf918b4d299ed",
+  "signatures_sha256": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17",
+  "analysis_code_sha256": "3dec5af5bfa864b27bbc13584e26cbb09a5a41fb56ddf13e71db65a37d1e0a37",
+  "atlas_py_sha256_lf": "d033ce0883b46149bca42a43298fc8e7f564f2f134ef94944e363a4b2793ff41",
   "targeted": {
-   "controls.json": "88c636170a22e276cf081c56ceacf247ac5d0569d2c587947c08d5255efc241d",
-   "unlisted_poles.json": "7adbc0aeb4d2ae1b3a025f985a5255bdc4ee74a41ab53838a7b48ae0c33ef62a",
-   "qh_long_packets.json": "f38fcb6d6722adc5c9c026dca3310a3d6c0a2988273983b4d209a24f0bf98d5b"
+   "controls.json": "55a39a13cc4f4ec9715fb304bfc3d4f1c574a1cdde0897a19af9474ecc9a79e7",
+   "unlisted_poles.json": "088be67006a2a9a75b0fc907e87f71146221350d8b673c3258f4675598a57857",
+   "qh_long_packets.json": "0a0a047d33569d05ea7e95382297b2797a16d9095d179c19a73d5e416edf208f"
   },
   "catalogue_sha256": "c62d01fd0b2cbadb68d443173ecf3e7b8eb640cb22794202538a71eaa92c3995",
   "entries_index_sha256": "280f7038a547e6dd54e02f62c7085ae2216ddea64dc10698b2578c6ed06c3310",
@@ -8192,7 +8192,7 @@
     }
    },
    "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
-   "caveats": "'not recovered above the injection threshold A_thr' is a statement about this extraction method in this window, not absence; the residual-vs-reference comparison decides only with its controls term and a COMPLETE floor; where an a(190) ladder is NON_ASYMPTOTIC (a descriptive level spread, never an uncertainty) it is made on each refinement level with the method and control terms alone, and one that changes with resolution (LEVEL_DEPENDENT) decides nothing; QH differs by construction (record = BH signal + stored correction)"
+   "caveats": "'not recovered above the injection threshold A_thr' is a statement about this extraction method in this window, not absence; the residual-vs-reference comparison decides only with its controls term and a COMPLETE floor; where an a(190) ladder is NON_ASYMPTOTIC (a descriptive level spread, never an uncertainty) it is made on each refinement level with the method and control terms alone, and one that changes with resolution (LEVEL_DEPENDENT) decides nothing; QH is not part of this claim: no mode extraction is made on the QH total, so nothing is said about a BH mode in its late total signal; from 100 M to the correction's causal onset t_c(8) = 198 M the QH total is the BH waveform within the correction's numerical floor (pre-onset test NOT_RAISED at the accepted QH points), and it stays within 1e-6 A_ref of the BH waveform until the correction first reaches 1e-6 A_ref (282.5-356.1 M, a crossing measured on every refinement level with its threshold above the floor): a statement about that finite window of the total; the way the QH record is stored (BH signal + correction) is no evidence about the content of its total after it"
   },
   {
    "id": "BS-1",
@@ -8824,7 +8824,7 @@
     },
     {
      "file": "signatures/results/controls.json",
-     "sha256": "88c636170a22e276cf081c56ceacf247ac5d0569d2c587947c08d5255efc241d",
+     "sha256": "55a39a13cc4f4ec9715fb304bfc3d4f1c574a1cdde0897a19af9474ecc9a79e7",
      "kind": "derived"
     }
    ],
@@ -9090,7 +9090,7 @@
     }
    ],
    "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
-   "caveats": "a consequence of the implemented prescription with gamma = 1 fixed: |R_QH| = exp(-4 pi |omega|) does not depend on E_Pl M and the phase 8 omega ln(E_Pl M/gamma) depends only on E_Pl M/gamma.  The QH source-width and observer controls move the first packet by up to 0.73 M, which corresponds to 0.092 in ln(E_Pl M) (about 9.6% in E_Pl M) at fixed physics: absolute timing depends on the source and the conventions.  The delay and the shape mismatch carry refinement, systematic-control (each record's actual control waveforms applied to that record alone, summed over the controls and the two records: no correlation between the two runs is credited), interpolation and method terms (delay: the largest change over the window enlarged from +-60 to +-100 M in 0.25 M steps, a log-parabolic peak, a normalized cross-correlation, a least-squares phase-factor fit, and the estimator's error on an exact copy; mismatch: a cubic-spline shift).  The production +-60 M window already cuts the decaying packet tail at about 5% of the crest; a narrower window cuts further into the packet and is not a variant (at +-40 M the delay moves by up to 0.0065 M, reported only); over enlarged windows the mismatch grows (up to 1.2e-05 at +-100 M), which takes in content outside the first packet, so the pure-delay statement is about the first packet in its +-60 M window.  A NON_ASYMPTOTIC delay or first-packet amplitude ladder has no uncertainty (its level spread is descriptive): the delay or the amplitude ratio is then tested on each of the three refinement levels with the other terms alone (0 of 2 pairs); there a delay whose controls were not assessed keeps its interpolation and method terms (REFINEMENT_ONLY), and one with an other term unknown (method, interpolation, or lost in a control) is not decided.  This is not parameter estimation, and no statement about unique identification or observability is made; the QH implementation has no complex-frequency mode spectrum (none is computed or defined)"
+   "caveats": "a consequence of the implemented prescription with gamma = 1 fixed: |R_QH| = exp(-4 pi |omega|) does not depend on E_Pl M and the phase 8 omega ln(E_Pl M/gamma) depends only on E_Pl M/gamma.  The QH source-width and observer controls move the first packet by up to 0.73 M, which corresponds to 0.092 in ln(E_Pl M) (about 9.6% in E_Pl M) at fixed physics: absolute timing depends on the source and the conventions.  The delay and the shape mismatch carry refinement, systematic-control (each record's actual control waveforms applied to that record alone, summed over the controls and the two records: no correlation between the two runs is credited), interpolation and method terms (delay: the largest change over the window enlarged from +-60 to +-100 M in 0.25 M steps, a log-parabolic peak, a normalized cross-correlation, a least-squares phase-factor fit, and the estimator's error on an exact copy; mismatch: a cubic-spline shift).  The production +-60 M window already cuts the decaying packet tail at about 5% of the crest; a narrower window cuts further into the packet and is not a variant (at +-40 M the delay moves by up to 0.0065 M, reported only); over enlarged windows the mismatch grows (up to 1.2e-05 at +-100 M), which takes in content outside the first packet, so the pure-delay statement is about the first packet in its +-60 M window.  A NON_ASYMPTOTIC delay or first-packet amplitude ladder has no uncertainty (its level spread is descriptive): the delay or the amplitude ratio is then tested on each of the three refinement levels with the other terms alone (0 of 2 pairs); there a delay whose controls were not assessed keeps its interpolation and method terms (REFINEMENT_ONLY), and one with an other term unknown (method, interpolation, or lost in a control) is not decided.  This is not parameter estimation, and no statement about unique identification or observability is made; the QH implementation computes no mode spectrum (it has no validated complex-frequency continuation of its reflectivity)"
   },
   {
    "id": "QH-2",
@@ -9490,7 +9490,7 @@
     }
    },
    "scope": "E0 only (unit left-going Gaussian, sigma = 4 M, r*_s = 55 M, r*_o = 95 M, record 520 M); axial l = 2, G = c = M = 1; four discrete parameter points per family, no statement between them",
-   "caveats": "the class is the one computed by classify, reported as it is (an INCONCLUSIVE entry is not counted as a weak correction); two packets give one spacing and no regularity test: no echo-train statement from E0; the forward prediction and the identity are internal consistency of the prescription's construction; the forward prediction is decided on its mismatch levels with their control sensitivity and the mismatch's change when the comparison window's edges move by +-1/8 carrier period (a method term; no refinement sigma enters), and its dt and amplitude-ratio uncertainties are descriptive (no decision uses them; their refinement modes are listed: with LEVELS they hold a descriptive level spread); the QH implementation has no complex-frequency mode spectrum (none is computed or defined)"
+   "caveats": "the class is the one computed by classify, reported as it is (an INCONCLUSIVE entry is not counted as a weak correction); two packets give one spacing and no regularity test: no echo-train statement from E0; the forward prediction and the identity are internal consistency of the prescription's construction; the forward prediction is decided on its mismatch levels with their control sensitivity and the mismatch's change when the comparison window's edges move by +-1/8 carrier period (a method term; no refinement sigma enters), and its dt and amplitude-ratio uncertainties are descriptive (no decision uses them; their refinement modes are listed: with LEVELS they hold a descriptive level spread); the QH implementation computes no mode spectrum (it has no validated complex-frequency continuation of its reflectivity)"
   },
   {
    "id": "NEG-1",
@@ -11722,7 +11722,7 @@
     },
     {
      "file": "signatures/results/controls.json",
-     "sha256": "88c636170a22e276cf081c56ceacf247ac5d0569d2c587947c08d5255efc241d",
+     "sha256": "55a39a13cc4f4ec9715fb304bfc3d4f1c574a1cdde0897a19af9474ecc9a79e7",
      "kind": "derived"
     },
     {
@@ -14422,7 +14422,7 @@
     },
     {
      "file": "signatures/results/unlisted_poles.json",
-     "sha256": "7adbc0aeb4d2ae1b3a025f985a5255bdc4ee74a41ab53838a7b48ae0c33ef62a",
+     "sha256": "088be67006a2a9a75b0fc907e87f71146221350d8b673c3258f4675598a57857",
      "kind": "derived"
     },
     {
@@ -14570,7 +14570,7 @@
   {
    "id": "QH-3",
    "title": "QH E_Pl M = 1e+08 recorded to 1000 M: packets supported by the complete uncertainty",
-   "statement": "Recorded to 1000 M (x_R = 600; packets analysed to 985 M), the E_Pl M = 1e+08 correction has 5 envelope packets, of which 5 (1, 2, 3, 4, 5) are supported by the complete assessed local uncertainty at the packet peak (refinement, or each level against the other terms where the local ladder is NON_ASYMPTOTIC; construction controls; start condition; the independent time-domain solver at its finest step; interpolation; the pre-onset non-causal floor of the frequency-domain construction; each packet in its own window): peak times 324.7, 484.92, 635.24, 783.41, 932.05 M; spacings between consecutive supported packets 160.2 (levels 160.2/160.2/160.2) +- 0.15 (other terms), 150.3 (levels 150.3/150.3/150.3) +- 0.34 (other terms), 148.2 (levels 148.2/148.2/148.2) +- 0.47 (other terms), 148.6 (levels 148.6/148.6/148.6) +- 0.87 (other terms) M; amplitude ratios 0.00994 (levels 0.00994/0.00994/0.00994) (rel. +- 0.0029, other terms), 0.0289 (rel. +- 0.013), 0.0742 (rel. +- 0.013), 0.143 (rel. +- 0.0079) (where a ladder is NON_ASYMPTOTIC its level spread is descriptive: the value on each refinement level is listed and +- holds the other terms only).  Later supported packets: for packet 3, packet 4, packet 5 the loop L = R_b R_QH predicts the packet from the earlier record alone (max|c - prediction| + its control sensitivity + its comparison-window edge term <= 0.05 max|c| in its window on every level); for packet 2 the forward prediction is not decided (with its sensitivity to where the comparison window starts and ends, the mismatch is not shown within the tolerance); the identity c = c_1 + L*c is reported separately as a construction identity, not as a prediction.",
+   "statement": "Recorded to 1000 M (x_R = 600; packets searched from 198 to 985 M, the record's last 15 M being its edge zone), the E_Pl M = 1e+08 correction has 5 envelope packets, of which 5 (1, 2, 3, 4, 5) are supported by the complete assessed local uncertainty at the packet peak (refinement, or each level against the other terms where the local ladder is NON_ASYMPTOTIC; construction controls; start condition; the independent time-domain solver at its finest step; interpolation; the pre-onset non-causal floor of the frequency-domain construction; each packet in its own window): peak times 324.7, 484.92, 635.24, 783.42, 932.12 M; spacings between consecutive supported packets 160.2 (levels 160.2/160.2/160.2) +- 0.15 (other terms), 150.3 (levels 150.3/150.3/150.3) +- 0.34 (other terms), 148.2 (levels 148.2/148.2/148.2) +- 0.47 (other terms), 148.7 (levels 148.7/148.7/148.7) +- 0.88 (other terms) M; amplitude ratios 0.00994 (levels 0.00994/0.00994/0.00994) (rel. +- 0.0029, other terms), 0.0289 (rel. +- 0.013), 0.0742 (rel. +- 0.013), 0.143 (rel. +- 0.012) (where a ladder is NON_ASYMPTOTIC its level spread is descriptive: the value on each refinement level is listed and +- holds the other terms only).  Later supported packets: for packet 3, packet 4, packet 5 the loop L = R_b R_QH predicts the packet from the earlier record alone (max|c - prediction| + its control sensitivity + its comparison-window edge term <= 0.05 max|c| in its window on every level); for packet 2 the forward prediction is not decided (with its sensitivity to where the comparison window starts and ends, the mismatch is not shown within the tolerance); the identity c = c_1 + L*c is reported separately as a construction identity, not as a prediction.",
    "kind": "INTERNAL_CONSISTENCY",
    "status": "UNDETERMINED",
    "targeted_addition": true,
@@ -14642,11 +14642,11 @@
        0.022738289437592075,
        0.022738278535967278
       ],
-      "identity_part": 0.028911640606792015,
-      "post_cut_part": 0.001514659660032772,
-      "dt": 0.03203327508867915,
-      "uncertainty_dt": 0.007439293817412818,
-      "amplitude_ratio": 0.9984808261908195,
+      "identity_part": 0.028911626534953737,
+      "post_cut_part": 0.0015146737347124708,
+      "dt": 0.03203638338015935,
+      "uncertainty_dt": 0.007442401785397124,
+      "amplitude_ratio": 0.99848085205527,
       "status": "NOT_DECISIVE",
       "basis": "COMPLETE"
      },
@@ -14699,18 +14699,18 @@
        0.0012572163762554962,
        0.001257216171724502
       ],
-      "identity_part": 7.109320742104282e-06,
-      "post_cut_part": 0.003624320833435468,
-      "dt": -0.0035487886494820486,
-      "uncertainty_dt": 0.0012172407977004696,
-      "amplitude_ratio": 1.0002034920798555,
+      "identity_part": 7.6138096059864265e-06,
+      "post_cut_part": 0.0036238162550380074,
+      "dt": -0.00358267945409807,
+      "uncertainty_dt": 0.0012510662052136468,
+      "amplitude_ratio": 1.0002053969616786,
       "status": "PASS",
       "basis": "COMPLETE"
      },
      "basis": "COMPLETE"
     },
     {
-     "clause": "packet 4 (t_peak = 783.41 M) supported: peak >= 10x the complete local uncertainty, present in every construction, every term quantified",
+     "clause": "packet 4 (t_peak = 783.42 M) supported: peak >= 10x the complete local uncertainty, present in every construction, every term quantified",
      "status": "PASS",
      "value": {
       "supported": true,
@@ -14756,18 +14756,18 @@
        0.0012513912590259345,
        0.0012513916727902208
       ],
-      "identity_part": 8.100246414985637e-06,
-      "post_cut_part": 0.00315750643675151,
-      "dt": -0.1325446302656701,
-      "uncertainty_dt": 0.12423286973751146,
-      "amplitude_ratio": 1.001276695596249,
+      "identity_part": 1.4649553228612059e-05,
+      "post_cut_part": 0.0031640557435651364,
+      "dt": -0.13400466636880992,
+      "uncertainty_dt": 0.12569313304982188,
+      "amplitude_ratio": 1.0013048720419362,
       "status": "PASS",
       "basis": "COMPLETE"
      },
      "basis": "COMPLETE"
     },
     {
-     "clause": "packet 5 (t_peak = 932.05 M) supported: peak >= 10x the complete local uncertainty, present in every construction, every term quantified",
+     "clause": "packet 5 (t_peak = 932.12 M) supported: peak >= 10x the complete local uncertainty, present in every construction, every term quantified",
      "status": "PASS",
      "value": {
       "supported": true,
@@ -14784,40 +14784,40 @@
      "status": "PASS",
      "value": {
       "levels": [
-       0.0004696466394166085,
-       0.00046964633041906596,
-       0.00046964624626391903
+       0.000509580726038203,
+       0.0005095805120825396,
+       0.0005095799800374524
       ],
-      "uncertainty": 2.1675736965735208e-05,
+      "uncertainty": 3.451187612477666e-05,
       "tolerance": 0.05,
       "uses_data_before_M": 867.72,
       "comparison_window_M": [
        867.72,
-       969.9200000000001
+       984.9700000000001
       ],
       "max_mismatch_levels": [
-       0.0004696466394166085,
-       0.00046964633041906596,
-       0.00046964624626391903
+       0.000509580726038203,
+       0.0005095805120825396,
+       0.0005095799800374524
       ],
-      "max_mismatch_controls": 1.9700248078199087e-05,
+      "max_mismatch_controls": 2.1469368646444406e-05,
       "max_mismatch_terms": {
-       "construction": 5.16417540900177e-07,
-       "start": 8.243964548299747e-07,
-       "independent": 1.835862058946773e-05,
-       "interpolation": 8.13493001205947e-10
+       "construction": 5.2624244287799e-07,
+       "start": 7.928857198209478e-07,
+       "independent": 2.0149823205257663e-05,
+       "interpolation": 4.1727848780481747e-10
       },
-      "max_mismatch_method": 1.97548888753612e-06,
+      "max_mismatch_method": 1.3042507478332253e-05,
       "max_mismatch_method_levels": [
-       1.97548888753612e-06,
-       1.9752434985804914e-06,
-       1.9754723762042134e-06
+       1.304216197834415e-05,
+       1.304243697764721e-05,
+       1.3042507478332253e-05
       ],
-      "identity_part": 5.8633734399447165e-05,
-      "post_cut_part": 0.0005282799806633661,
-      "dt": -0.003871806276379175,
-      "uncertainty_dt": 0.018508882316768064,
-      "amplitude_ratio": 1.000591847423866,
+      "identity_part": 0.00010544407457339003,
+      "post_cut_part": 0.0006150240546108424,
+      "dt": -0.003573428381400845,
+      "uncertainty_dt": 0.021717365443578274,
+      "amplitude_ratio": 1.0005552081014661,
       "status": "PASS",
       "basis": "COMPLETE"
      },
@@ -14836,7 +14836,7 @@
     },
     {
      "file": "signatures/results/qh_long_packets.json",
-     "sha256": "f38fcb6d6722adc5c9c026dca3310a3d6c0a2988273983b4d209a24f0bf98d5b",
+     "sha256": "0a0a047d33569d05ea7e95382297b2797a16d9095d179c19a73d5e416edf208f",
      "kind": "derived"
     },
     {
@@ -14964,13 +14964,13 @@
       "peak_over_local_uncertainty": 13480.679087848614,
       "local_refinement_mode": "ESTIMATE",
       "local_support_state": "SUPPORTED",
-      "amplitude_over_A_ref": 0.0011144705325403699,
-      "amplitude_uncertainty_over_A_ref": 3.0361205635021784e-08,
+      "amplitude_over_A_ref": 0.0011144705327114585,
+      "amplitude_uncertainty_over_A_ref": 3.036137686593675e-08,
       "amplitude_refinement_mode": "LEVELS",
       "amplitude_ratio_to_previous": null,
       "spacing_t_peak": null,
       "forward_prediction": null,
-      "t_peak": 324.6984003650304,
+      "t_peak": 324.69840036862263,
       "construction_identity (descriptive)": null
      },
      {
@@ -14984,28 +14984,28 @@
       "peak_over_local_uncertainty": 16086.5243980656,
       "local_refinement_mode": "ESTIMATE",
       "local_support_state": "SUPPORTED",
-      "amplitude_over_A_ref": 1.1073476181434638e-05,
-      "amplitude_uncertainty_over_A_ref": 3.1565180406637313e-08,
+      "amplitude_over_A_ref": 1.1073475893018847e-05,
+      "amplitude_uncertainty_over_A_ref": 3.15654708536863e-08,
       "amplitude_refinement_mode": "ESTIMATE",
       "amplitude_ratio_to_previous": {
-       "value": 0.009936087010029149,
-       "relative_uncertainty": 0.0028777616316896406,
+       "value": 0.009936086749712046,
+       "relative_uncertainty": 0.0028777880886468833,
        "refinement_mode": "LEVELS",
        "value_levels": [
-        0.00993608233235241,
-        0.009936086730974548,
-        0.009936087010029149
+        0.009936082072034011,
+        0.009936086470657279,
+        0.009936086749712046
        ],
        "truncated_window": false
       },
       "spacing_t_peak": {
-       "value": 160.2169654593988,
-       "uncertainty": 0.1457919944571131,
+       "value": 160.21696257940192,
+       "uncertainty": 0.14579458178258164,
        "refinement_mode": "LEVELS",
        "value_levels": [
-        160.21687416581022,
-        160.21696254123788,
-        160.2169654593988
+        160.21687128602275,
+        160.2169596611531,
+        160.21696257940192
        ],
        "truncated_window": false
       },
@@ -15073,34 +15073,34 @@
         0.01647954648294106,
         0.016479542448325234
        ],
-       "identity_part": 0.028911640606792015,
-       "post_cut_part": 0.001514659660032772,
-       "dt": 0.03203327508867915,
+       "identity_part": 0.028911626534953737,
+       "post_cut_part": 0.0015146737347124708,
+       "dt": 0.03203638338015935,
        "dt_levels": {
         "state": "NON_ASYMPTOTIC",
-        "sigma_num": 1.2414707612151687e-05,
+        "sigma_num": 1.241438411625495e-05,
         "levels": [
-         0.032045713359707406,
-         0.032033298652095255,
-         0.03203327508867915
+         0.03204882141511689,
+         0.032036407031000635,
+         0.03203638338015935
         ],
-        "p_obs": 9.041285859508935,
+        "p_obs": 9.03590547247208,
         "reason": "observed order 9.04 outside 4+-0.5; descriptive level spread",
         "sigma_kind": "DESCRIPTIVE_SPREAD"
        },
-       "sigma_method_dt": 0.007426879109800666,
-       "uncertainty_dt": 0.007439293817412818,
+       "sigma_method_dt": 0.007429987401280869,
+       "uncertainty_dt": 0.007442401785397124,
        "refinement_mode_dt": "LEVELS",
-       "amplitude_ratio": 0.9984808261908195,
+       "amplitude_ratio": 0.99848085205527,
        "amplitude_ratio_levels": {
         "state": "NON_ASYMPTOTIC",
-        "sigma_num": 3.340332677126412e-09,
+        "sigma_num": 3.3402317578534735e-09,
         "levels": [
-         0.9984808227101845,
-         0.9984808260505171,
-         0.9984808261908195
+         0.9984808485747517,
+         0.9984808519149835,
+         0.99848085205527
         ],
-        "p_obs": 4.573380968734186,
+        "p_obs": 4.573499499405458,
         "reason": "observed order 4.57 outside 4+-0.5; descriptive level spread",
         "sigma_kind": "DESCRIPTIVE_SPREAD"
        },
@@ -15110,17 +15110,17 @@
        "rule": "PASS if max over the levels of max|c - prediction| / max|c| + max_mismatch_controls + max_mismatch_method <= 0.05; FAIL (COMPLETE basis only) if every level exceeds by more than their sum; otherwise NOT_DECISIVE.  max_mismatch_method: the comparison window's edges moved by +-0.125 carrier period (rules.QH_FP_EDGE_SHIFT_CARRIER); unknown, it decides nothing; with only a controls term unknown, levels + method decide a PASS (REFINEMENT_ONLY)",
        "note": "earlier record only.  c - prediction = identity_part (direct term) + post_cut_part (loop kernel shorter than the distance to the cut) exactly, so the peak-time shift dt and the amplitude ratio are descriptive: they carry these two terms, and uncertainty_dt (refinement + envelope-variant spread) is their numerical uncertainty only (a descriptive level spread when refinement_mode_dt is LEVELS; no decision uses it)"
       },
-      "t_peak": 484.9153658244292,
+      "t_peak": 484.91536294802455,
       "construction_identity (descriptive)": {
        "max_mismatch_levels": [
-        0.028911771561441528,
-        0.02891164834605761,
-        0.028911640606792015
+        0.028911757489606893,
+        0.02891163427421982,
+        0.028911626534953737
        ],
        "l2_mismatch_levels": [
-        0.016451697636422898,
-        0.016451633259223514,
-        0.016451629229899786
+        0.016451693138136752,
+        0.016451628760924816,
+        0.016451624731600212
        ],
        "status": "PASS",
        "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
@@ -15137,28 +15137,28 @@
       "peak_over_local_uncertainty": 8449.50401496702,
       "local_refinement_mode": "ESTIMATE",
       "local_support_state": "SUPPORTED",
-      "amplitude_over_A_ref": 3.2022016008732813e-07,
-      "amplitude_uncertainty_over_A_ref": 3.40558254203949e-09,
+      "amplitude_over_A_ref": 3.20219608036506e-07,
+      "amplitude_uncertainty_over_A_ref": 3.4050317322459048e-09,
       "amplitude_refinement_mode": "ESTIMATE",
       "amplitude_ratio_to_previous": {
-       "value": 0.028917763025868688,
-       "relative_uncertainty": 0.013485649834569268,
+       "value": 0.028917713925614357,
+       "relative_uncertainty": 0.013483974372449662,
        "refinement_mode": "ESTIMATE",
        "value_levels": [
-        0.0289177682990937,
-        0.028917763327871878,
-        0.028917763025868688
+        0.028917719198914563,
+        0.02891771422762741,
+        0.028917713925614357
        ],
        "truncated_window": false
       },
       "spacing_t_peak": {
-       "value": 150.32689182326857,
-       "uncertainty": 0.3412577492916853,
+       "value": 150.3269274585819,
+       "uncertainty": 0.34124313291789576,
        "refinement_mode": "LEVELS",
        "value_levels": [
-        150.32688441548873,
-        150.32689041483945,
-        150.32689182326857
+        150.32691998257638,
+        150.32692604795443,
+        150.3269274585819
        ],
        "truncated_window": false
       },
@@ -15226,35 +15226,35 @@
         0.0016837355107070272,
         0.0016837352776634096
        ],
-       "identity_part": 7.109320742104282e-06,
-       "post_cut_part": 0.003624320833435468,
-       "dt": -0.0035487886494820486,
+       "identity_part": 7.6138096059864265e-06,
+       "post_cut_part": 0.0036238162550380074,
+       "dt": -0.00358267945409807,
        "dt_levels": {
         "state": "NON_ASYMPTOTIC",
-        "sigma_num": 4.488325771490054e-06,
+        "sigma_num": 4.422928668645909e-06,
         "levels": [
-         -0.003553277666583199,
-         -0.003548789340811709,
-         -0.0035487886494820486
+         -0.0035871008111598712,
+         -0.0035826778824912253,
+         -0.00358267945409807
         ],
-        "p_obs": 12.664515949871285,
-        "reason": "observed order 12.66 outside 4+-0.5; descriptive level spread",
+        "p_obs": 11.458545903685698,
+        "reason": "observed order 11.46 outside 4+-0.5; descriptive level spread",
         "sigma_kind": "DESCRIPTIVE_SPREAD"
        },
-       "sigma_method_dt": 0.0012127524719289795,
-       "uncertainty_dt": 0.0012172407977004696,
+       "sigma_method_dt": 0.0012466432765450008,
+       "uncertainty_dt": 0.0012510662052136468,
        "refinement_mode_dt": "LEVELS",
-       "amplitude_ratio": 1.0002034920798555,
+       "amplitude_ratio": 1.0002053969616786,
        "amplitude_ratio_levels": {
         "state": "NON_ASYMPTOTIC",
-        "sigma_num": 6.037761401955777e-09,
+        "sigma_num": 6.040914435345712e-09,
         "levels": [
-         1.000203485797588,
-         1.0002034918353495,
-         1.0002034920798555
+         1.0002053906758668,
+         1.0002053967167812,
+         1.0002053969616786
         ],
-        "p_obs": 4.626072143631555,
-        "reason": "observed order 4.63 outside 4+-0.5; descriptive level spread",
+        "p_obs": 4.624517379568574,
+        "reason": "observed order 4.62 outside 4+-0.5; descriptive level spread",
         "sigma_kind": "DESCRIPTIVE_SPREAD"
        },
        "refinement_mode_amplitude_ratio": "LEVELS",
@@ -15263,17 +15263,17 @@
        "rule": "PASS if max over the levels of max|c - prediction| / max|c| + max_mismatch_controls + max_mismatch_method <= 0.05; FAIL (COMPLETE basis only) if every level exceeds by more than their sum; otherwise NOT_DECISIVE.  max_mismatch_method: the comparison window's edges moved by +-0.125 carrier period (rules.QH_FP_EDGE_SHIFT_CARRIER); unknown, it decides nothing; with only a controls term unknown, levels + method decide a PASS (REFINEMENT_ONLY)",
        "note": "earlier record only.  c - prediction = identity_part (direct term) + post_cut_part (loop kernel shorter than the distance to the cut) exactly, so the peak-time shift dt and the amplitude ratio are descriptive: they carry these two terms, and uncertainty_dt (refinement + envelope-variant spread) is their numerical uncertainty only (a descriptive level spread when refinement_mode_dt is LEVELS; no decision uses it)"
       },
-      "t_peak": 635.2422576476978,
+      "t_peak": 635.2422904066065,
       "construction_identity (descriptive)": {
        "max_mismatch_levels": [
-        7.109124964430365e-06,
-        7.109311114250411e-06,
-        7.109320742104282e-06
+        7.613613386297985e-06,
+        7.613799941241375e-06,
+        7.6138096059864265e-06
        ],
        "l2_mismatch_levels": [
-        3.367253095908181e-06,
-        3.367238058382353e-06,
-        3.3672430590703835e-06
+        4.21632006647216e-06,
+        4.216308344188657e-06,
+        4.216312296117903e-06
        ],
        "status": "PASS",
        "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
@@ -15290,28 +15290,28 @@
       "peak_over_local_uncertainty": 1848.730456708385,
       "local_refinement_mode": "ESTIMATE",
       "local_support_state": "SUPPORTED",
-      "amplitude_over_A_ref": 2.3756651349196403e-08,
-      "amplitude_uncertainty_over_A_ref": 6.68133698339129e-11,
+      "amplitude_over_A_ref": 2.3756069319249775e-08,
+      "amplitude_uncertainty_over_A_ref": 6.73972573928088e-11,
       "amplitude_refinement_mode": "ESTIMATE",
       "amplitude_ratio_to_previous": {
-       "value": 0.07418849376228423,
-       "relative_uncertainty": 0.013447535358208643,
+       "value": 0.07418680406523236,
+       "relative_uncertainty": 0.013470480955766985,
        "refinement_mode": "ESTIMATE",
        "value_levels": [
-        0.07418850191283959,
-        0.07418849424945906,
-        0.07418849376228423
+        0.07418681221769434,
+        0.07418680455242915,
+        0.07418680406523236
        ],
        "truncated_window": false
       },
       "spacing_t_peak": {
-       "value": 148.17259015183186,
-       "uncertainty": 0.4724934578542843,
+       "value": 148.1736764758499,
+       "uncertainty": 0.4748853940479876,
        "refinement_mode": "LEVELS",
        "value_levels": [
-        148.17258007470036,
-        148.1725897793666,
-        148.17259015183186
+        148.17366673743845,
+        148.17367614284728,
+        148.1736764758499
        ],
        "truncated_window": false
       },
@@ -15379,34 +15379,34 @@
         0.0014374848676220577,
         0.0014374851240492943
        ],
-       "identity_part": 8.100246414985637e-06,
-       "post_cut_part": 0.00315750643675151,
-       "dt": -0.1325446302656701,
+       "identity_part": 1.4649553228612059e-05,
+       "post_cut_part": 0.0031640557435651364,
+       "dt": -0.13400466636880992,
        "dt_levels": {
         "state": "NON_ASYMPTOTIC",
-        "sigma_num": 2.6951749987347284e-07,
+        "sigma_num": 4.967266704625217e-07,
         "levels": [
-         -0.13254487247058933,
-         -0.13254460295308945,
-         -0.1325446302656701
+         -0.1340051728735716,
+         -0.13400467614690115,
+         -0.13400466636880992
         ],
-        "p_obs": 3.3027414114026543,
-        "reason": "observed order 3.30 below 4-0.5: max(d_cm, 1.25 d_mf/(2^p - 1)), descriptive level spread",
+        "p_obs": 5.666755535269089,
+        "reason": "observed order 5.67 outside 4+-0.5; descriptive level spread",
         "sigma_kind": "DESCRIPTIVE_SPREAD"
        },
-       "sigma_method_dt": 0.12423260022001159,
-       "uncertainty_dt": 0.12423286973751146,
+       "sigma_method_dt": 0.12569263632315142,
+       "uncertainty_dt": 0.12569313304982188,
        "refinement_mode_dt": "LEVELS",
-       "amplitude_ratio": 1.001276695596249,
+       "amplitude_ratio": 1.0013048720419362,
        "amplitude_ratio_levels": {
         "state": "CONVERGED",
-        "sigma_num": 3.0290183664837566e-11,
+        "sigma_num": 3.029359403671821e-11,
         "levels": [
-         1.001276691704591,
-         1.0012766953124383,
-         1.001276695596249
+         1.0013048681021217,
+         1.0013048717562223,
+         1.0013048720419362
         ],
-        "p_obs": 3.668137145723358,
+        "p_obs": 3.6768732290408255,
         "reason": "observed order within the declared band",
         "sigma_kind": "RICHARDSON_ESTIMATE"
        },
@@ -15416,17 +15416,17 @@
        "rule": "PASS if max over the levels of max|c - prediction| / max|c| + max_mismatch_controls + max_mismatch_method <= 0.05; FAIL (COMPLETE basis only) if every level exceeds by more than their sum; otherwise NOT_DECISIVE.  max_mismatch_method: the comparison window's edges moved by +-0.125 carrier period (rules.QH_FP_EDGE_SHIFT_CARRIER); unknown, it decides nothing; with only a controls term unknown, levels + method decide a PASS (REFINEMENT_ONLY)",
        "note": "earlier record only.  c - prediction = identity_part (direct term) + post_cut_part (loop kernel shorter than the distance to the cut) exactly, so the peak-time shift dt and the amplitude ratio are descriptive: they carry these two terms, and uncertainty_dt (refinement + envelope-variant spread) is their numerical uncertainty only (a descriptive level spread when refinement_mode_dt is LEVELS; no decision uses it)"
       },
-      "t_peak": 783.4148477995296,
+      "t_peak": 783.4159668824564,
       "construction_identity (descriptive)": {
        "max_mismatch_levels": [
-        8.100301365269142e-06,
-        8.100190616113099e-06,
-        8.100246414985637e-06
+        1.4649602634864951e-05,
+        1.4649496975270832e-05,
+        1.4649553228612059e-05
        ],
        "l2_mismatch_levels": [
-        2.1586138569482863e-05,
-        2.1586131016265582e-05,
-        2.1586138650966074e-05
+        3.934299350779118e-05,
+        3.934300079167412e-05,
+        3.934300961856102e-05
        ],
        "status": "PASS",
        "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
@@ -15436,125 +15436,125 @@
       "index": 5,
       "window": [
        867.72,
-       969.9200000000001
+       984.9700000000001
       ],
       "supported": true,
       "reason": "",
       "peak_over_local_uncertainty": 275.892274103564,
       "local_refinement_mode": "ESTIMATE",
       "local_support_state": "SUPPORTED",
-      "amplitude_over_A_ref": 3.4012081531671177e-09,
-      "amplitude_uncertainty_over_A_ref": 1.7384632822174358e-11,
+      "amplitude_over_A_ref": 3.4039290332001842e-09,
+      "amplitude_uncertainty_over_A_ref": 3.0764482727161876e-11,
       "amplitude_refinement_mode": "ESTIMATE",
       "amplitude_ratio_to_previous": {
-       "value": 0.14316866898339894,
-       "relative_uncertainty": 0.007923717937255884,
+       "value": 0.14328671075403654,
+       "relative_uncertainty": 0.011874987303956358,
        "refinement_mode": "ESTIMATE",
        "value_levels": [
-        0.1431686638978988,
-        0.14316866855569804,
-        0.14316866898339894
+        0.14328670557609033,
+        0.14328671031901377,
+        0.14328671075403654
        ],
        "truncated_window": false
       },
       "spacing_t_peak": {
-       "value": 148.63497183969707,
-       "uncertainty": 0.8652487377174793,
+       "value": 148.69915952733027,
+       "uncertainty": 0.8773066326439221,
        "refinement_mode": "LEVELS",
        "value_levels": [
-        148.63496710329616,
-        148.63497155571258,
-        148.63497183969707
+        148.6991542423425,
+        148.69915920511335,
+        148.69915952733027
        ],
        "truncated_window": false
       },
       "forward_prediction": {
        "uses_data_before_M": 867.72,
        "max_mismatch_levels": [
-        0.0004696466394166085,
-        0.00046964633041906596,
-        0.00046964624626391903
+        0.000509580726038203,
+        0.0005095805120825396,
+        0.0005095799800374524
        ],
-       "max_mismatch_controls": 1.9700248078199087e-05,
+       "max_mismatch_controls": 2.1469368646444406e-05,
        "max_mismatch_terms": {
-        "construction": 5.16417540900177e-07,
-        "start": 8.243964548299747e-07,
-        "independent": 1.835862058946773e-05,
-        "interpolation": 8.13493001205947e-10
+        "construction": 5.2624244287799e-07,
+        "start": 7.928857198209478e-07,
+        "independent": 2.0149823205257663e-05,
+        "interpolation": 4.1727848780481747e-10
        },
-       "max_mismatch_method": 1.97548888753612e-06,
+       "max_mismatch_method": 1.3042507478332253e-05,
        "max_mismatch_method_levels": [
-        1.97548888753612e-06,
-        1.9752434985804914e-06,
-        1.9754723762042134e-06
+        1.304216197834415e-05,
+        1.304243697764721e-05,
+        1.3042507478332253e-05
        ],
        "max_mismatch_edge_variants": [
         {
-         "start-": 0.0004696466394166085,
-         "start+": 0.0004696466394166085,
-         "end-": 0.0004676711505290724
+         "start-": 0.000509580726038203,
+         "start+": 0.000509580726038203,
+         "end-": 0.0004965385640598589
         },
         {
-         "start-": 0.00046964633041906596,
-         "start+": 0.00046964633041906596,
-         "end-": 0.0004676710869204855
+         "start-": 0.0005095805120825396,
+         "start+": 0.0005095805120825396,
+         "end-": 0.0004965380751048924
         },
         {
-         "start-": 0.00046964624626391903,
-         "start+": 0.00046964624626391903,
-         "end-": 0.0004676707738877148
+         "start-": 0.0005095799800374524,
+         "start+": 0.0005095799800374524,
+         "end-": 0.0004965374725591201
         }
        ],
        "comparison_window_M": [
         867.72,
-        969.9200000000001
+        984.9700000000001
        ],
        "max_mismatch_construction_by_variant": {
-        "jost_step": 1.6889011565136836e-10,
-        "plane50": 8.200909606351919e-10,
-        "fftgrid2": 5.14616761619277e-07,
-        "lowfreq": 1.3618852221121544e-07,
-        "cutoff2": 1.95723168412449e-10,
-        "half_dt": 2.285963336483808e-10,
+        "jost_step": 1.1282387058029336e-10,
+        "plane50": 1.6539012839388717e-09,
+        "fftgrid2": 5.240109924269229e-07,
+        "lowfreq": 1.2322254819253312e-07,
+        "cutoff2": 2.355426859416629e-10,
+        "half_dt": 2.864651581268099e-10,
         "right_dom": 0.0,
-        "left_dom": 1.6723065423759897e-10,
-        "source_rec": 5.832018709650034e-10
+        "left_dom": 9.668317741459015e-11,
+        "source_rec": 1.7826013842120458e-10
        },
        "max_mismatch_start_by_variant": {
-        "series1300": 8.243964548299747e-07,
-        "radius1200": 5.145137099420052e-07
+        "series1300": 7.928857198209478e-07,
+        "radius1200": 5.240702335032685e-07
        },
        "l2_mismatch_levels": [
-        0.0009723576566988885,
-        0.0009723577271958925,
-        0.0009723577955114883
+        0.0010470680072886423,
+        0.001047068135570918,
+        0.00104706816583431
        ],
-       "identity_part": 5.8633734399447165e-05,
-       "post_cut_part": 0.0005282799806633661,
-       "dt": -0.003871806276379175,
+       "identity_part": 0.00010544407457339003,
+       "post_cut_part": 0.0006150240546108424,
+       "dt": -0.003573428381400845,
        "dt_levels": {
         "state": "NON_ASYMPTOTIC",
-        "sigma_num": 9.600857908993926e-08,
+        "sigma_num": 3.223885869374499e-08,
         "levels": [
-         -0.003871660800996324,
-         -0.003871752420309349,
-         -0.003871806276379175
+         -0.003573410032686297,
+         -0.003573396142542151,
+         -0.003573428381400845
         ],
-        "p_obs": 0.7665427930817745,
-        "reason": "observed order 0.77 below 4-0.5: max(d_cm, 1.25 d_mf/(2^p - 1)), descriptive level spread",
+        "p_obs": null,
+        "reason": "differences do not decrease; descriptive level spread",
         "sigma_kind": "DESCRIPTIVE_SPREAD"
        },
-       "sigma_method_dt": 0.018508786308188974,
-       "uncertainty_dt": 0.018508882316768064,
+       "sigma_method_dt": 0.02171733320471958,
+       "uncertainty_dt": 0.021717365443578274,
        "refinement_mode_dt": "LEVELS",
-       "amplitude_ratio": 1.000591847423866,
+       "amplitude_ratio": 1.0005552081014661,
        "amplitude_ratio_levels": {
         "state": "NON_ASYMPTOTIC",
-        "sigma_num": 9.263669831227617e-10,
+        "sigma_num": 9.417462365490792e-10,
         "levels": [
-         1.0005918487916952,
-         1.000591848350233,
-         1.000591847423866
+         1.0005552095129335,
+         1.0005552090432124,
+         1.0005552081014661
         ],
         "p_obs": null,
         "reason": "differences do not decrease; descriptive level spread",
@@ -15566,17 +15566,17 @@
        "rule": "PASS if max over the levels of max|c - prediction| / max|c| + max_mismatch_controls + max_mismatch_method <= 0.05; FAIL (COMPLETE basis only) if every level exceeds by more than their sum; otherwise NOT_DECISIVE.  max_mismatch_method: the comparison window's edges moved by +-0.125 carrier period (rules.QH_FP_EDGE_SHIFT_CARRIER); unknown, it decides nothing; with only a controls term unknown, levels + method decide a PASS (REFINEMENT_ONLY)",
        "note": "earlier record only.  c - prediction = identity_part (direct term) + post_cut_part (loop kernel shorter than the distance to the cut) exactly, so the peak-time shift dt and the amplitude ratio are descriptive: they carry these two terms, and uncertainty_dt (refinement + envelope-variant spread) is their numerical uncertainty only (a descriptive level spread when refinement_mode_dt is LEVELS; no decision uses it)"
       },
-      "t_peak": 932.0498196392267,
+      "t_peak": 932.1151264097866,
       "construction_identity (descriptive)": {
        "max_mismatch_levels": [
-        5.8633279381234055e-05,
-        5.863364663583366e-05,
-        5.8633734399447165e-05
+        0.00010544313301613885,
+        0.00010544353051117127,
+        0.00010544407457339003
        ],
        "l2_mismatch_levels": [
-        0.00012220989651202209,
-        0.00012220994297806523,
-        0.00012220988180740457
+        0.0002359145274744097,
+        0.0002359146146756942,
+        0.00023591459540848263
        ],
        "status": "PASS",
        "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
@@ -15613,10 +15613,27 @@
       0.1,
       0.05
      ],
-     "coverage_M": [
-      0.0,
-      984.9700000000001
-     ]
+     "endpoints": {
+      "record_coverage_M": [
+       0.0,
+       1000.0
+      ],
+      "envelope_samples_M": [
+       0.0,
+       999.95
+      ],
+      "earliest_record_end": {
+       "record": "signatures/runs/qh-long-controls/half_dt-medium.npz",
+       "t_M": 999.9500000002273
+      },
+      "packet_search_M": [
+       198.0,
+       985.0
+      ],
+      "record_edge_M": 15.0,
+      "edge_sensitivity_cut_M": 985.0,
+      "convention": "(a) record coverage: the declared record length, every record read ending within one native step of it; (b) envelope samples: the analysis grid to the last grid time inside every record read; (c) packet search: separated envelope maxima from the QH causal onset to RECORD_EDGE_M before the record end, no window edge beyond it (the record's one edge zone, excluded once); (d) record-edge sensitivity: the envelope variant from the record cut at the end of (c), part of the method term of amplitude, peak time and FWHM"
+     }
     },
     "aliasing_demonstration (descriptive)": {
      "state": "REPORTED",
@@ -15634,8 +15651,8 @@
       "x_R": 200.0,
       "level": "coarse",
       "predicted_copies_of_packet_1": {
-       "start_plane_copy_M": 534.6984003650305,
-       "far_copy_M_before_tau_b": 724.6984003650305
+       "start_plane_copy_M": 534.6984003686226,
+       "far_copy_M_before_tau_b": 724.6984003686226
       },
       "maxima_of_the_difference": [
        {
@@ -15662,8 +15679,8 @@
       "x_R": 300.0,
       "level": "coarse",
       "predicted_copies_of_packet_1": {
-       "start_plane_copy_M": 734.6984003650305,
-       "far_copy_M_before_tau_b": 924.6984003650305
+       "start_plane_copy_M": 734.6984003686226,
+       "far_copy_M_before_tau_b": 924.6984003686226
       },
       "maxima_of_the_difference": [
        {
@@ -15681,7 +15698,7 @@
     }
    },
    "scope": "E_Pl M = 1e+08, gamma = 1, E0 source and observer, record to 1000 M",
-   "caveats": "targeted addition, not version 1: recomputed with the library's own production code; only E_Pl M = 1e+08, gamma = 1, source E0; the forward prediction and the construction identity are internal consistency of the prescription's construction, and the independent causal solver shares the prescription; the forward-prediction mismatch is tested on the three levels with its sensitivity to the construction controls, start variants, independent solver and interpolation (a record without that sensitivity passes at best on a REFINEMENT_ONLY basis); the peak-time shift and amplitude ratio of a prediction are descriptive (their refinement modes are labelled; a NON_ASYMPTOTIC spread in their uncertainty decides nothing); a NON_ASYMPTOTIC ladder has no uncertainty (its level spread is descriptive): the support test then runs on each refinement level against the other local terms (one that changes with resolution decides nothing), and a spacing or ratio from such a ladder is listed on each level with the other terms only; the default-grid record (aliasing demonstration) and the x_R = 200/300 artefact controls (which locate the start-plane copies inside the record) are descriptive only and enter no budget; no echo-train class is assigned from one parameter point; the QH implementation has no complex-frequency mode spectrum"
+   "caveats": "targeted addition, not version 1: recomputed with the library's own production code; only E_Pl M = 1e+08, gamma = 1, source E0; the forward prediction and the construction identity are internal consistency of the prescription's construction, and the independent causal solver shares the prescription; the forward-prediction mismatch is tested on the three levels with its sensitivity to the construction controls, start variants, independent solver and interpolation (a record without that sensitivity passes at best on a REFINEMENT_ONLY basis); the peak-time shift and amplitude ratio of a prediction are descriptive (their refinement modes are labelled; a NON_ASYMPTOTIC spread in their uncertainty decides nothing); a NON_ASYMPTOTIC ladder has no uncertainty (its level spread is descriptive): the support test then runs on each refinement level against the other local terms (one that changes with resolution decides nothing), and a spacing or ratio from such a ladder is listed on each level with the other terms only; the default-grid record (aliasing demonstration) and the x_R = 200/300 artefact controls (which locate the start-plane copies inside the record) are descriptive only and enter no budget; the E0 waveform classes are not applied to this targeted record: QH-3 decides packet support and loop recurrence (the forward predictions) clause by clause, and the criteria it leaves open are packet 2: forward prediction from the earlier record alone (UNTESTED); it is a statement about this one record and establishes nothing about other E_Pl M, gamma or sources (no family-wide statement); the QH implementation computes no mode spectrum (it has no validated complex-frequency continuation of its reflectivity)"
   },
   {
    "id": "UNT-2",

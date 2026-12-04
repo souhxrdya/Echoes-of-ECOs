@@ -43,10 +43,16 @@ Rules (closure pass):
   must reach K_FLOOR on every level, a packet of the older layout tested against such a ladder is not supported, and a
   support test that changes with resolution decides nothing (noted on fig9 and listed under ``level_dependent``).
 * QH: the stored correction is drawn directly; the loop applied to the whole record is a construction identity, never a
-  prediction; the forward prediction uses the record before the valley only; QH has no complex-frequency mode spectrum.
+  prediction; the forward prediction uses the record before the valley only; no mode spectrum is computed for QH (the
+  implementation has no validated complex-frequency continuation of its reflectivity).
+* Readability (fig2, fig8, fig9): the figure keeps its markers, legend, uncertainty bars and scope line; the per-item
+  audit notes (states, thresholds, terms, what was not drawn, the full fig9 packet table) are not drawn but recorded
+  with the figure's outcome (``STATUS[name]["notes"]``, figures_status.json), so that the figures stay legible at
+  document size and no note is lost.  The other figures still draw their notes.
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import math
@@ -89,7 +95,9 @@ def fp_terms(fp: dict) -> tuple:
 DRAWN, DRAWN_STALE = "DRAWN", "DRAWN_FROM_STALE_SIGNATURES"
 NOT_DRAWN_STALE, NOT_DRAWN_MISSING = "NOT_DRAWN_STALE_INPUT", "NOT_DRAWN_MISSING_INPUT"
 NOT_DRAWN_REFUSED, NOT_DRAWN_ERROR = "NOT_DRAWN_INPUT_REFUSED", "NOT_DRAWN_ERROR"
-STATUS: dict = {}                     # figure file -> {"state", "reasons", "inputs", "level_dependent"} of its last drawing
+STATUS: dict = {}                     # figure file -> {"state", "reasons", "inputs", "level_dependent", "notes"}
+READABLE = {"font.size": 11, "axes.titlesize": 12, "axes.labelsize": 11.5, "xtick.labelsize": 10.5,
+            "ytick.labelsize": 10.5, "legend.fontsize": 10, "legend.title_fontsize": 10.5}   # fig2, fig8, fig9
 
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#c3c2b7", "axes.labelcolor": INK, "xtick.color": MUTED,
                      "ytick.color": MUTED, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
@@ -98,6 +106,15 @@ plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#c3c2b7", "axes.labelcol
 
 
 # ------------------------------------------------------------------------------------------------ helpers
+def _readable(f):
+    """Draw a figure with the READABLE font sizes (fig2, fig8, fig9: legible at document size)."""
+    @functools.wraps(f)
+    def wrapped(*a, **k):
+        with plt.rc_context(READABLE):
+            return f(*a, **k)
+    return wrapped
+
+
 def _num(x):
     """A finite real number as float; None for None, NaN, infinities, booleans and non-numbers (unknown, never 0)."""
     if isinstance(x, (bool, np.bool_)) or not isinstance(x, (int, float, np.integer, np.floating)):
@@ -279,10 +296,10 @@ def _staleness(sig, sig_sha, targeted) -> list:
         return [f"staleness guard not evaluated ({type(exc).__name__}: {exc})"]
 
 
-def _save(fig, name, state=DRAWN, reasons=(), inputs=None, level_dependent=()):
-    """Write the figure and record its outcome in STATUS: state, reasons, inputs and ``level_dependent``, the drawn
+def _save(fig, name, state=DRAWN, reasons=(), inputs=None, level_dependent=(), notes=()):
+    """Write the figure and record its outcome in STATUS: state, reasons, inputs, ``level_dependent``, the drawn
     comparisons that change with resolution (decided on the refinement levels of a NON_ASYMPTOTIC ladder: not
-    decisive)."""
+    decisive), and ``notes``, the figure's audit notes that are recorded rather than drawn (fig2, fig8, fig9)."""
     reasons = [str(r) for r in reasons]
     if state == DRAWN_STALE:
         fig.text(0.0, 1.0, _fill("STALE INPUT - drawn for inspection only; signatures.json does not match the "
@@ -293,15 +310,15 @@ def _save(fig, name, state=DRAWN, reasons=(), inputs=None, level_dependent=()):
     fig.savefig(p, dpi=150, bbox_inches="tight")
     plt.close(fig)
     STATUS[name] = {"state": state, "reasons": reasons, "inputs": dict(inputs or {}),
-                    "level_dependent": [str(x) for x in level_dependent]}
+                    "level_dependent": [str(x) for x in level_dependent], "notes": [str(x) for x in notes]}
     return p
 
 
-def _finish(fig, name, sig, level_dependent=()):
+def _finish(fig, name, sig, level_dependent=(), notes=()):
     """Save a figure drawn from signatures.json, stamped STALE INPUT when that file is stale (atlas.staleness)."""
     probs = _staleness(sig, None, {})
     return _save(fig, name, DRAWN_STALE if probs else DRAWN, probs, {"signatures.json": _sig_sha(sig)},
-                 level_dependent)
+                 level_dependent, notes)
 
 
 def _axis_modes(x) -> list:
@@ -525,12 +542,17 @@ def _pad_limits(ax, pts):
     ax.set_ylim(min(ys) / 3, max(ys) * 3)
 
 
+FAMILY = {"GS": "Gravastar (GS)", "WH": "Thin-shell wormhole (WH)", "BS": "Mini boson star (BS)",
+          "QH": "Quantum-horizon prescription (QH)"}
+
+
+@_readable
 def fig_modes(lib, sig):
-    fig = plt.figure(figsize=(15, 9.4))
-    gs = GridSpec(3, 3, height_ratios=[3.0, 0.75, 1.05], figure=fig)
+    fig = plt.figure(figsize=(12.5, 7.2))
+    gs = GridSpec(2, 3, height_ratios=[3.0, 1.05], figure=fig)
     axes = [fig.add_subplot(gs[0, k]) for k in range(3)]
-    ax_leg, ax_nt = fig.add_subplot(gs[1, :]), fig.add_subplot(gs[2, :])
-    notes, used, n_ns, lvd = [], set(), 0, []
+    ax_leg = fig.add_subplot(gs[1, :])
+    notes, used, n_ns, lvd, n_na = [], set(), 0, [], 0
     for ax, model in zip(axes, ("GS", "WH", "BS")):
         ents, n_lib, kinds, pts = _entries(sig, model), 0, Counter(), []
         for i, s in enumerate(ents):
@@ -550,8 +572,9 @@ def fig_modes(lib, sig):
                 ax.plot(w.real, abs(w.imag), "o", fillstyle="none", color=c, ms=12, mew=1.0, alpha=al, ls="none",
                         gid=f"mode:{eid}:{mo.get('branch_id')}")
                 if not searched:
+                    n_na += 1
                     ax.annotate(f"not analysed (ringing extraction {est})", (w.real, abs(w.imag)), xytext=(7, -9),
-                                textcoords="offset points", fontsize=6, color=c,
+                                textcoords="offset points", fontsize=9, color=c,
                                 gid=f"notanalysed:{eid}:{mo.get('branch_id')}")
                 pts.append((w.real, abs(w.imag)))
                 n_lib += 1
@@ -605,8 +628,8 @@ def fig_modes(lib, sig):
                     notes.append(f"{lab} component {k} ({kind}): frequency unknown or not damped (not drawn)")
                     continue
                 mk, fs, ms, _ = KIND[kind]
-                ax.plot(w.real, abs(w.imag), marker=mk, fillstyle=fs, color=c, ms=ms, mew=1.1, alpha=al, ls="none",
-                        gid=f"component:{eid}:{k}:{kind}")
+                ax.plot(w.real, abs(w.imag), marker=mk, fillstyle=fs, color=c, ms=ms + 1.5, mew=1.3, alpha=al,
+                        ls="none", zorder=3, gid=f"component:{eid}:{k}:{kind}")
                 pts.append((w.real, abs(w.imag)))
                 used.add(kind)
             for r in (ring.get("mode_comparison") or []) if searched else []:
@@ -615,46 +638,51 @@ def fig_modes(lib, sig):
                 n_ns += 1
                 w, rec = _cplx(r.get("mode")), r.get("recoverability")
                 if w is not None and w.imag < 0:
-                    ax.annotate(f"n{n_ns}: {not_seen_label(rec, efl)}", (w.real, abs(w.imag)), xytext=(7, 5),
-                                textcoords="offset points", fontsize=6, color=c, gid=f"notseen:{eid}:{r.get('branch_id')}")
+                    ax.annotate(_fill(f"n{n_ns}: {not_seen_label(rec, efl)}", 30), (w.real, abs(w.imag)),
+                                xytext=(-8, 6), textcoords="offset points", ha="right", va="bottom", fontsize=9.5,
+                                color=c, gid=f"notseen:{eid}:{r.get('branch_id')}")
                 notes.append(f"n{n_ns} {lab} {r.get('branch_id')} at {_w(w)}: no stable component assigned "
                              f"({r.get('not_seen_reason') or 'reason not recorded'}); {recoverability_text(rec, efl)}")
             ax.plot([], [], "o", color=c, label=f"{lab}" + ("" if _usable(s) else " (display only)")
                     + ("" if searched else f" (extraction {est}: not analysed)"))
-        ax.plot(BH_QNM.real, abs(BH_QNM.imag), "*", color=COL["BH"], ms=12, ls="none", label="Schwarzschild n = 0")
+        ax.plot(BH_QNM.real, abs(BH_QNM.imag), "*", color="#a9a8a0", ms=15, ls="none", zorder=1.5,
+                label="Schwarzschild l = 2, n = 0")
         ax.set_yscale("log")
         _pad_limits(ax, pts)
-        ax.set_xlabel("Re M omega")
-        ax.set_ylabel("|Im M omega|  (damping rate x M)")
-        sub = "verified library poles (rings) and stable late components"
+        ax.set_xlabel("Re Mω")
+        ax.set_ylabel("|Im Mω|  (damping rate × M)")
+        head = FAMILY.get(model, model)
         if n_lib == 0:
             st = sorted({str(s.get("modes_status")) for s in ents if s.get("modes_status")})
             msg = "no verified library pole" + (f" (library: {st[0][:48]})" if st else "")
             notes.append(f"{model}: {msg}")
-            sub = f"stable late components; {msg}"
-        ax.set_title(_fill(f"{model}: {sub}", 62))
-        ax.legend(fontsize=6.5, loc="lower right")
+            head += "\n" + _fill(msg, 52)
+        ax.set_title(head)
+        ax.legend(fontsize=9.5, loc="lower right")
         if kinds:
             notes.append(f"{model}: stable components by kind: " + ", ".join(f"{k} {n}" for k, n in sorted(kinds.items())))
     handles = [Line2D([], [], marker="o", fillstyle="none", color=INK, ms=11, ls="none",
-                      label="verified library pole (complex-plane root)"),
-               Line2D([], [], marker="$n$", color=INK, ls="none", label="nK: verified pole with no stable component "
-                                                                         "assigned by an extraction OK against a quantified "
-                                                                         "floor (NOT_SEEN): not recovered above A_thr of a "
-                                                                         "method calibration, qualified on an incomplete "
-                                                                         "floor (notes)"),
-               Line2D([], [], color=INK, ls="none", label="'not analysed' at a pole: the entry's ringing extraction "
-                                                                         "is not OK against a quantified floor (status "
-                                                                         "named; faint markers, display only)")]
-    handles += [Line2D([], [], marker=KIND[k][0], fillstyle=KIND[k][1], color=INK, ms=KIND[k][2], ls="none",
-                       label=KIND[k][3]) for k in KIND if k in used]
+                      label="verified library pole (complex-plane root)")]
+    if n_ns:
+        handles.append(Line2D([], [], marker="$n$", color=INK, ls="none", label=_fill(
+            "nK: verified pole with no stable component assigned by an extraction OK against a quantified floor "
+            "(NOT_SEEN): not recovered above A_thr of a method calibration (not absence; the threshold and its floor: "
+            "figures_status.json notes)", 64)))
+    if n_na:
+        handles.append(Line2D([], [], color=INK, ls="none", label=_fill(
+            "'not analysed' at a pole: the entry's ringing extraction is not OK against a quantified floor (status "
+            "named; faint markers, display only)", 64)))
+    handles += [Line2D([], [], marker=KIND[k][0], fillstyle=KIND[k][1], color=INK, ms=KIND[k][2] + 1.5, ls="none",
+                       label=_fill(KIND[k][3], 64)) for k in KIND if k in used]
     ax_leg.axis("off")
-    ax_leg.legend(handles=handles, loc="upper left", fontsize=6.5, handlelength=1.5, ncol=2,
-                  title="rings: verified library poles; small markers: stable time-domain components, by kind",
-                  title_fontsize=7)
-    _text_block(ax_nt, notes or ["every verified pole has a stable component; nothing left undrawn"], width=210)
+    ax_leg.legend(handles=handles, loc="upper center", handlelength=1.5, ncol=2,
+                  title=_fill("rings: verified library poles; markers: stable components of the late residual "
+                              "(ECO - BH) after 190 M, by kind; star: Schwarzschild l = 2, n = 0", 120))
+    fig.suptitle("Late residual of experiment E0 (axial l = 2) in the complex frequency plane: library poles and "
+                 "time-domain components", fontsize=12.5)
     fig.tight_layout()
-    return _finish(fig, "fig2_modes_complex_plane.png", sig, level_dependent=lvd)
+    return _finish(fig, "fig2_modes_complex_plane.png", sig, level_dependent=lvd,
+                   notes=notes or ["every verified pole has a stable component; nothing left undrawn"])
 
 
 # ------------------------------------------------------------------------------------------------ fig3
@@ -823,8 +851,8 @@ QH_CAVEAT = ("Scope: the implemented OWA reflection prescription (not a spacetim
              "E_Pl M / gamma (an extra 8 omega ln(E_Pl M / gamma)), so E_Pl M enters as a frequency-independent delay of "
              "8 ln(E_Pl M / gamma) M.  Absolute packet timing also depends on the source and the conventions "
              "(source-width and observer controls: fig8).  This is not parameter estimation, and no statement about "
-             "identification or observability is made.  The QH implementation has no complex-frequency mode spectrum "
-             "(none is computed or defined).")
+             "identification or observability is made.  No mode spectrum is computed for QH: this implementation has no "
+             "validated complex-frequency continuation of its reflectivity.")
 
 
 def qh2_fp_text(fp) -> str:
@@ -1281,11 +1309,11 @@ def fig_trends(lib, sig):
 
 # ------------------------------------------------------------------------------------------------ fig8
 CTL_CATEGORIES = (   # controls.category, drawn in separate panels
-    ("object_pole", "object poles (GS/WH: matched to a verified mode in any state, unlisted, or cavity_pole True)"),
-    ("subtracted_bh_mode", "subtracted Schwarzschild n = 0 mode (BH-like: the mode of the subtracted BH reference, not "
-                           "an object pole; BS components here are this mode)"),
-    ("tail_approximant", f"tail approximants (Re w < {rules.TAIL_RE_MAX:g}): fits of the power-law tail, not poles"),
-    ("other_component", "other components (no category, or none of the above)"))
+    ("object_pole", "object poles\n(GS, WH: matched to a verified mode, unlisted,\nor cavity_pole True)"),
+    ("subtracted_bh_mode", "subtracted Schwarzschild n = 0 mode\n(the BH reference's mode, not an object pole;\n"
+                           "BS components here are this mode)"),
+    ("tail_approximant", f"tail approximants\n(Re Mω < {rules.TAIL_RE_MAX:g}: power-law tail fits,\nnot poles)"),
+    ("other_component", "other components\n(no category, or none of the above)"))
 CTL_STATE = {"UNCHANGED": ("o", "full"), "CHANGED": ("X", "full"), "LEVEL_DEPENDENT": ("h", "none"),
              "UNQUANTIFIED": ("d", "none"), "MOVED": (">", "full")}
 CTL_STATE_READING = {   # controls._compare_pair states (evidence.decide per axis), as the fig8 legend reads them
@@ -1466,6 +1494,8 @@ def _ctl_point(cax, p, key, i, x, color, notes, new=False, slots=None, used=None
     model = key.split("@")[0]
     dec = ctl_decisive(p, new, model, floor)
     col = WARN if dec else color
+    if dec and used is not None:
+        used.add("warn")
     edge = new or st.startswith("NOT_SEEN")
     z, basis = (None, None) if edge else _ctl_z(p)
     if not edge and not dec and model in ("GS", "WH") and cat == "object_pole" and st in ("CHANGED", "MOVED"):
@@ -1504,9 +1534,13 @@ def _ctl_point(cax, p, key, i, x, color, notes, new=False, slots=None, used=None
         else:
             ax.plot([x + dx], [y], "d", color=col, fillstyle="none", ms=6, ls="none", transform=top, clip_on=False,
                     gid=gid)
+            if used is not None:
+                used.add("unknown_edge")
             notes.append(f"{tag}: {st} at {_w(w)}: difference or uncertainty unknown (top edge, not on the scale)")
         return None
     mk, fs = CTL_STATE.get(st, ("o", "none"))
+    if used is not None and st in CTL_STATE:
+        used.add(st)
     if basis != "complete":
         fs = "none"
         notes.append(f"{tag}: {st} at {_w(w)}: drawn against the known terms only (the controls term unknown; known "
@@ -1525,6 +1559,8 @@ def _ctl_point(cax, p, key, i, x, color, notes, new=False, slots=None, used=None
         pos = [v for v in zl if v > 0]
         if pos:
             ax.vlines(x, min(pos), max(pos), colors=col, linestyles=":", lw=0.8, gid=f"{gid}:levels")
+            if used is not None:
+                used.add("levels_span")
         notes.append(f"{tag}: {st} at {_w(w)}: decided on each refinement level (a NON_ASYMPTOTIC ladder: its spread is "
                      f"descriptive, never a sigma); z per level {'/'.join(_g(v, 2) for v in zl)}, drawn at the worst "
                      "level with the span dotted")
@@ -1546,6 +1582,13 @@ def ctl_floor_note(rows: dict) -> str:
             "Control records without a COMPLETE L floor (their components are not decisive): " + "; ".join(inc) + ".")
 
 
+def _changes_text(ch: dict) -> str:
+    """'S3: sigma = 3; ...' from controls.json experiment_changes ({experiment: {setting: value}})."""
+    return "; ".join(f"{k}: " + (", ".join(f"{kk} = {_g(vv)}" for kk, vv in v.items()) if isinstance(v, dict) else str(v))
+                     for k, v in (ch or {}).items())
+
+
+@_readable
 def fig_controls(lib, sig):
     name, title = "fig8_controls.png", "fig8 source-width and observer controls (targeted addition, not version 1)"
     ctl, inputs, ph = _guarded(sig, "controls", "controls.json", name, title)
@@ -1553,14 +1596,19 @@ def fig_controls(lib, sig):
         return ph
     pts, exps = list(ctl.get("points") or {}), list(ctl.get("experiments") or {})
     xpos = {f"{m}@{t}": a * (len(exps) + 1) + b for a, m in enumerate(pts) for b, t in enumerate(exps)}
-    fig = plt.figure(figsize=(17, 11.5))
-    gs = GridSpec(3, 4, height_ratios=[1.25, 0.85, 0.9], figure=fig)
+    known = dict(CTL_CATEGORIES)
+    n_cat = Counter(p.get("category") if p.get("category") in known else "other_component"
+                    for row in (ctl.get("rows") or {}).values()
+                    for p in list(row.get("poles") or []) + list(row.get("new_in_control") or []))
+    fig = plt.figure(figsize=(14, 10.2))
+    gs = GridSpec(2, 4, height_ratios=[1.0, 0.95], width_ratios=[1.3 if n_cat[c] else 0.42 for c, _ in CTL_CATEGORIES],
+                  figure=fig)
     cax = {}
     for k, (cat, text) in enumerate(CTL_CATEGORIES):
         ax = cax[cat] = fig.add_subplot(gs[0, k])
         ax.set_gid(f"category:{cat}")
-        ax.set_title(_fill(text, 46), fontsize=7.5)
-    ax_amp, ax_key, ax_nt = fig.add_subplot(gs[1, :2]), fig.add_subplot(gs[1, 2:]), fig.add_subplot(gs[2, :])
+        ax.set_title(text, fontsize=10.5, pad=18)
+    ax_amp, ax_key = fig.add_subplot(gs[1, :2]), fig.add_subplot(gs[1, 2:])
     notes, zs, uncat, slots, used, lvd = [], {cat: [] for cat in cax}, 0, Counter(), set(), []
     for key, row in sorted((ctl.get("rows") or {}).items()):
         model, x = key.split("@")[0], xpos.get(key)
@@ -1621,48 +1669,62 @@ def fig_controls(lib, sig):
     if uncat:
         notes.insert(0, f"{uncat} component(s) record no controls.category (drawn under other components)")
     ticks = sorted(xpos.values())
-    labels = [k.replace("@", "\n") for k, _ in sorted(xpos.items(), key=lambda kv: kv[1])]
+    # tick labels: the experiment at every tick, the model once under the middle tick of its group
+    mid = len(exps) // 2
+    labels = [f"{t}\n{m if b == mid else ''}" for a, m in enumerate(pts) for b, t in enumerate(exps)]
     for ax in list(cax.values()) + [ax_amp]:
         ax.set_xticks(ticks)
-        ax.set_xticklabels(labels, fontsize=6.5)
+        ax.set_xticklabels(labels, fontsize=10 if ax is ax_amp else 9)
         ax.set_xlim(-1, max(ticks + [0]) + 1)
-    for cat, ax in cax.items():
+    for k, (cat, ax) in enumerate(cax.items()):
         ax.set_yscale("log")
         ax.set_ylim(min(zs[cat] + [0.1]) / 3, max(zs[cat] + [10.0]) * 3)
-        ax.axhline(1.0, color=INK, lw=0.7, ls="--")
-        ax.set_ylabel(f"max(|dRe| / {rules.K_SIG:g} sigma_Re, |dIm| / {rules.K_SIG:g} sigma_Im)", fontsize=7)
-        if not any((ln.get_gid() or "").startswith("row:") for ln in ax.get_lines()):
-            ax.text(0.5, 0.75, "no component of this category", transform=ax.transAxes, ha="center", fontsize=7,
-                    color=MUTED)
+        if k == 0:
+            ax.set_ylabel(f"z = max(|ΔRe| / {rules.K_SIG:g}σ_Re, |ΔIm| / {rules.K_SIG:g}σ_Im)")
+        if any((ln.get_gid() or "").startswith("row:") for ln in ax.get_lines()):
+            ax.axhline(1.0, color=INK, lw=0.7, ls="--")
+            continue
+        # nothing in this category in these records: its name and 'none' (no scale, no grid; narrow panel)
+        ax.set_title(_fill(dict(CTL_CATEGORIES)[cat].split("\n")[0], 12), fontsize=10.5, pad=18)
+        ax.text(0.5, 0.75, "none in\nthese records", transform=ax.transAxes, ha="center", fontsize=10, color=MUTED)
+        ax.tick_params(axis="both", which="both", left=False, bottom=False, labelleft=False, labelbottom=False)
+        ax.grid(False)
     ax_amp.axhline(1.0, color=INK, lw=0.6)
     ax_amp.set_ylabel("late residual peak, control / E0")
-    ch = ctl.get("experiment_changes") or {}
-    chs = "; ".join(f"{k}: {v}" for k, v in ch.items())
-    ax_amp.set_title("amplitudes depend on the source" + (f" ({chs})" if chs else "")
-                     + "; bar: relative uncertainty, dotted: lower bound only, hatched: unknown", fontsize=8)
+    chs = _changes_text(ctl.get("experiment_changes") or {})
+    ax_amp.set_title("late residual amplitude, control / E0: it depends on the source and observer"
+                     + (f"\n({chs})" if chs else "")
+                     + "\nbar: relative uncertainty; dotted: lower bound only; hatched: unknown", fontsize=11)
     ax_key.axis("off")
-    edge_keys = [Line2D([], [], marker=CTL_EDGE[k][0], fillstyle=CTL_EDGE[k][1], color=INK, ls="none",
-                        label=_fill(f"{k.replace('_NOT_DECISIVE', ' (not decisive)')} (top edge, "
-                                    f"{'right' if k.startswith('NEW') else 'left'} of the tick): {CTL_EDGE[k][3]}", 120))
-                 for k in CTL_EDGE if k in used]
-    ax_key.legend(handles=[Line2D([], [], marker=CTL_STATE[k][0], fillstyle=CTL_STATE[k][1], color=INK, ls="none",
-                                  label=_fill(CTL_STATE_READING[k], 120)) for k in CTL_STATE] + edge_keys
-                  + [Line2D([], [], marker="d", fillstyle="none", color=INK, ls="none",
-                            label="top edge at the tick, any state: difference or uncertainty unknown (not on the scale)"),
-                     Line2D([], [], marker="s", color=WARN, ls="none",
-                            label="WARN colour: atlas CTL-1 fails on the row (decisive); every other row decides nothing"),
-                     Line2D([], [], color=INK, ls="--", label="dashed line: |d| = K_SIG sigma on the larger axis"),
-                     Line2D([], [], color=INK, ls=":", label="dotted span: z on each refinement level of a row decided "
-                                                             "on the levels (marker at the worst level)")],
-                  loc="upper left", fontsize=6, title="hollow: not decisive (LEVEL_DEPENDENT, UNQUANTIFIED, or drawn "
-                                                      "against the known terms only: the controls term unknown); "
-                                                      "NOT_SEEN*: E0 component without a control counterpart; NEW*: "
-                                                      "control component without an E0 one",
-                  title_fontsize=6.3)
-    _text_block(ax_nt, [ctl_floor_note(ctl.get("rows") or {})] + notes, width=230, max_lines=34)
-    fig.suptitle(f"{title}; E0 against each control at the B0 points", fontsize=10)
+    wrap = 64
+    keys = [Line2D([], [], marker=CTL_STATE[k][0], fillstyle=CTL_STATE[k][1], color=INK, ls="none",
+                   label=_fill(CTL_STATE_READING[k], wrap)) for k in CTL_STATE if k in used]
+    keys += [Line2D([], [], marker=CTL_EDGE[k][0], fillstyle=CTL_EDGE[k][1], color=INK, ls="none",
+                    label=_fill(f"{k.replace('_NOT_DECISIVE', ' (not decisive)')} (top edge, "
+                                f"{'right' if k.startswith('NEW') else 'left'} of the tick): {CTL_EDGE[k][3]}", wrap))
+             for k in CTL_EDGE if k in used]
+    if "unknown_edge" in used:
+        keys.append(Line2D([], [], marker="d", fillstyle="none", color=INK, ls="none", label=_fill(
+            "top edge at the tick, any state: difference or uncertainty unknown (not on the scale)", wrap)))
+    if "warn" in used:
+        keys.append(Line2D([], [], marker="s", color=WARN, ls="none", label=_fill(
+            "WARN colour: atlas CTL-1 fails on the row (decisive); every other row decides nothing", wrap)))
+    keys.append(Line2D([], [], color=INK, ls="--", label=f"dashed line: z = 1 (|difference| = {rules.K_SIG:g}σ on "
+                                                          "the larger axis)"))
+    if "levels_span" in used:
+        keys.append(Line2D([], [], color=INK, ls=":", label=_fill(
+            "dotted span: z on each refinement level of a row decided on the levels (marker at the worst level)",
+            wrap)))
+    ax_key.legend(handles=keys, loc="upper left", fontsize=10,
+                  title=_fill("hollow: not decisive (level-dependent, unquantified, or drawn against the known "
+                              "terms only: the controls term unknown); NOT_SEEN*: an E0 component without a control "
+                              "counterpart; NEW*: a control component without an E0 one; every row is listed in the "
+                              "notes of figures_status.json", wrap + 6))
+    fig.suptitle("Source-width and observer controls at the B0 points (targeted addition, not version 1): "
+                 "each control against E0", fontsize=13)
     fig.tight_layout()
-    return _save(fig, name, DRAWN, [], inputs, level_dependent=lvd)
+    return _save(fig, name, DRAWN, [], inputs, level_dependent=lvd,
+                 notes=[ctl_floor_note(ctl.get("rows") or {})] + notes)
 
 
 # ------------------------------------------------------------------------------------------------ fig9
@@ -1806,24 +1868,92 @@ def _pk_row(p, first=False):
 
 
 def _pk_has_levels(p) -> bool:
-    """Whether a packet's table row carries an L mark (_pk_row): a NON_ASYMPTOTIC ladder decided on its levels."""
+    """Whether a packet's table rows (the full _pk_row, the compact _pk_cells) carry an L mark: a NON_ASYMPTOTIC
+    ladder decided on its levels."""
     return p.get("amplitude_refinement_mode") == "LEVELS" or any(
         isinstance(d, dict) and d.get("refinement_mode") == "LEVELS"
-        for d in (p.get("amplitude_ratio_to_previous"), p.get("spacing_t_peak")))
+        for d in (p.get("amplitude_ratio_to_previous"), p.get("spacing_t_peak"),
+                  (p.get("observables") or {}).get("t_peak")))
 
 
+def _fp_cell(p, first=False) -> str:
+    """The forward-prediction cell of the compact fig9 table, as atlas QH-3 judges it (_fp_judgement; the full text is
+    in the figure's notes): a decided test reads '<verdict> (<basis>): worst level + its terms' against the tolerance
+    (the terms: control sensitivity + comparison-window edge term, fp_terms); any other outcome its short words."""
+    short = " ".join(_fp_judgement(p, first)[0].split())
+    fp = p.get("forward_prediction")
+    if first or not qh_support(p)[0] or not isinstance(fp, dict) or not fp:
+        return short
+    u, b, why = fp_terms(fp)
+    if why:
+        return short
+    v, bb = _tol_verdict(fp.get("max_mismatch_levels"), u, rules.LOOP_IDENTITY_MAX, b)
+    st = fp.get("status")
+    if v == "UNTESTED" or (st is not None and (st == "PASS") != (v == "PASS")):
+        return short
+    worst = max(_num(x) for x in fp["max_mismatch_levels"])
+    word = "not decisive" if v == "NOT_DECISIVE" else v
+    return (f"{word} ({bb}): {_g(worst, 2)} + {_g(u, 2)} {'≤' if v == 'PASS' else '>'} "
+            f"{rules.LOOP_IDENTITY_MAX:g}")
+
+
+def _pk_cells(p, first=False) -> list:
+    """The cells of a packet in the compact fig9 table (the full line, _pk_row, is in the figure's notes): index,
+    window, support as atlas QH-3 reads it, peak time and peak amplitude with their total uncertainties, amplitude
+    ratio to the previous packet (relative uncertainty), spacing of the peak times, forward prediction (_fp_cell).
+    Unknowns are printed as such and '-' only where a column does not apply (the first packet); ' L' marks a
+    NON_ASYMPTOTIC ladder decided on its levels (its uncertainty holds the other terms only)."""
+    win = p.get("window") or [None, None]
+    lv = lambda d: " L" if isinstance(d, dict) and d.get("refinement_mode") == "LEVELS" else ""
+    ar, sp = p.get("amplitude_ratio_to_previous") or {}, p.get("spacing_t_peak") or {}
+    tp = (p.get("observables") or {}).get("t_peak") or {}
+    na = "-" if first else "not recorded"
+    return [str(p.get("index")), f"{_g(win[0], 4)}–{_g(win[1], 4)}", "yes" if qh_support(p)[0] else "no",
+            f"{_g(tp.get('value'), 5)} ± {_g(tp.get('total'), 2)}{lv(tp)}",
+            f"{_g(p.get('amplitude_over_A_ref'), 3)} ± {_g(p.get('amplitude_uncertainty_over_A_ref'), 2)}"
+            + lv({"refinement_mode": p.get("amplitude_refinement_mode")}),
+            na if not ar else f"{_g(ar.get('value'), 3)} (rel. {_g(ar.get('relative_uncertainty'), 2)}){lv(ar)}",
+            na if not sp else f"{_g(sp.get('value'), 5)} ± {_g(sp.get('uncertainty'), 2)}{lv(sp)}",
+            _fp_cell(p, first)]
+
+
+def _cell_table(ax, header, rows, size=9.0, gap=11.0, line=1.55, gid="table", x0=0.0) -> float:
+    """Rows of text cells in an axis without frame, columns aligned on their widest cell; each cell a Text placed in
+    points from the axis' top-left corner (the table does not depend on the axis size: draw it after tight_layout).
+    ``x0``: the left edge in points from the axis' left.  Returns the table's height in points."""
+    ax.axis("off")
+    r, k, x = ax.figure.canvas.get_renderer(), 72.0 / ax.figure.dpi, x0
+    for j, col in enumerate(zip(*([header] + rows))):
+        ts = [ax.annotate(c, (0.0, 1.0), xycoords="axes fraction", xytext=(x, -i * line * size),
+                          textcoords="offset points", ha="left", va="top", fontsize=size, color=INK,
+                          weight="bold" if i == 0 else "normal", annotation_clip=False, gid=f"{gid}:{i}:{j}")
+              for i, c in enumerate(col)]
+        x += max(t.get_window_extent(r).width for t in ts) * k + gap
+    return (1 + len(rows)) * line * size
+
+
+@_readable
 def fig_qh_long(lib, sig):
+    """fig9: the correction of the long QH record (QH total - BH waveform, as stored) with its packets as atlas QH-3
+    reads them.  Drawn: its envelope, the construction identity, the refinement indicator, the packet markers with their
+    total uncertainties and forward-prediction verdicts, the packet search interval (qhlong endpoints (c)) and the
+    record's edge zone, and a compact packet table with the key to its marks.  The full table, every per-packet audit
+    note, the reasons a packet is not supported and the footnotes are recorded with the figure's outcome
+    (STATUS[name]["notes"], figures_status.json)."""
     name, title = "fig9_qh_long.png", "fig9 long QH record (targeted addition, not version 1)"
     lng, inputs, ph = _guarded(sig, "qh_long", "qh_long_packets.json", name, title)
     if ph is not None:
         return ph
     from . import qhlong
     rec = lng.get("record") or {}
-    st, prm, cov = rec.get("settings") or {}, rec.get("params") or {}, rec.get("coverage_M") or []
+    st, prm, ends = rec.get("settings") or {}, rec.get("params") or {}, rec.get("endpoints") or {}
     aref, EplM = _num(lng.get("A_ref")), _num(prm.get("EplM"))
+    cov = ends.get("envelope_samples_M") or []                # qhlong endpoints (b): the analysis grid
     t_hi = _num(cov[1]) if len(cov) == 2 else None
+    srch = [_num(x) for x in (ends.get("packet_search_M") or [])]   # qhlong endpoints (c): the packet search interval
+    srch = srch if len(srch) == 2 and None not in srch else None
     probs = [m for m, bad in (("A_ref unknown", aref is None or aref <= 0), ("E_Pl M not recorded", EplM is None),
-                              ("coverage_M not recorded", t_hi is None)) if bad]
+                              ("endpoints (envelope samples) not recorded", t_hi is None)) if bad]
     recs = {}
     if not probs:
         t = qhlong.DT * np.arange(int(round(t_hi / qhlong.DT)) + 1)
@@ -1841,33 +1971,66 @@ def fig_qh_long(lib, sig):
     c = recs["fine"]["corr"]
     width = int(round(qhlong.CARRIER / qhlong.DT))
     Lc = qhlong._loop_conv(t, c, EplM, 1 << 16)
-    fig = plt.figure(figsize=(12, 7.6))
-    gs = GridSpec(2, 1, height_ratios=[3.0, 1.55], figure=fig)
-    ax, ax_tb = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
+    pk, notes, amps, drawn = lng.get("packets") or [], [], [], []
+    sup_ids = [p.get("index") for p in pk if qh_support(p)[0]]        # supported as atlas QH-3 reads it
+    stored_ids = lng.get("supported_packets")
+    if stored_ids is not None and stored_ids != sup_ids:
+        notes.append(f"stored supported_packets {stored_ids}; supported as atlas QH-3 reads each packet's own record: "
+                     f"{sup_ids or 'none'} (filled markers, the table's supported column and the title follow the "
+                     "atlas)")
+        drawn.append(notes[-1])
+    reasons = [f"packet {p.get('index')} not supported: {_support_reason(p)}" for p in pk if not qh_support(p)[0]]
+    if reasons:
+        drawn.append("Hollow: packet(s) " + ", ".join(str(p.get("index")) for p in pk if not qh_support(p)[0])
+                     + " not supported as atlas QH-3 reads the support test; their reasons are in the figure's notes "
+                     "(figures_status.json).")
+    if any(_pk_has_levels(p) for p in pk):      # the key to the table's L marks sits under the table (never cut)
+        drawn.append("L: a NON_ASYMPTOTIC refinement ladder (LEVELS): ± holds the other terms only; decided on its "
+                     "level values (its spread is descriptive).")
+    drawn += [f"Forward prediction: each packet after the first predicted from the record before the valley preceding "
+              f"it only, compared on every refinement level; its worst level + its terms (control sensitivity + "
+              f"comparison-window edge term) against {rules.LOOP_IDENTITY_MAX:g}; judged only for supported packets. "
+              "Peak time and amplitude: total uncertainties.",
+              "Scope: internal consistency of the prescription's construction on this one record (E_Pl M and gamma "
+              "as in the title), not an independent validation and no statement about other E_Pl M, gamma or sources; "
+              "no mode spectrum is computed for QH (no validated complex-frequency continuation in this "
+              "implementation)."]
+    head = ["#", "window [M]", "supported", "peak time [M]", "peak / A_ref", "ratio to previous", "spacing [M]",
+            "forward prediction"]
+    cells = [_pk_cells(p, j == 0) for j, p in enumerate(pk)]
+    if not cells:
+        head, cells = ["no packet found in the search interval"], []
+    foot = [ln for x in drawn for ln in textwrap.wrap(x, 150, subsequent_indent="   ", break_on_hyphens=False)]
+    tb_in = ((1 + len(cells)) * 1.55 * 9.0 + 10.0 + len(foot) * 1.2 * 8.5) / 72.0 + 0.15
+    fig = plt.figure(figsize=(11.5, 5.6 + 1.2 + tb_in))
+    gs = GridSpec(3, 1, height_ratios=[5.6, 1.2, tb_in], figure=fig)
+    ax, ax_leg, ax_tb = fig.add_subplot(gs[0]), fig.add_subplot(gs[1]), fig.add_subplot(gs[2])
     env = crest_envelope(c, width) / aref
-    ax.semilogy(t, _pos(env), color=COL["QH"], lw=1.0, label="production fine record (crest envelope)")
-    ax.semilogy(t, _pos(crest_envelope(Lc, width) / aref), color=INK, lw=0.7, ls="--",
-                label="L * record: construction identity (uses the whole record; not a prediction)")
-    ax.semilogy(t, _pos(np.abs(recs["medium"]["corr"] - c) / aref), color=MUTED, lw=0.4,
+    ax.semilogy(t, _pos(env), color=COL["QH"], lw=1.2,
+                label="residual QH - BH (the stored correction), fine level: crest envelope")
+    ax.semilogy(t, _pos(crest_envelope(Lc, width) / aref), color=INK, lw=0.8, ls="--",
+                label="L * record: construction identity (whole record; not a prediction)")
+    ax.semilogy(t, _pos(np.abs(recs["medium"]["corr"] - c) / aref), color=MUTED, lw=0.5,
                 label="|medium - fine| (refinement indicator)")
     nf = _num(lng.get("noncausal_floor_over_A_ref"))
     if nf is not None:
         ax.axhline(nf, color=MUTED, lw=0.8, ls=":", label="pre-onset non-causal floor of the construction")
     t_on = _num(lng.get("T_onset"))
     if t_on is not None:
-        ax.axvline(t_on, color=INK, lw=0.6, ls="--")
+        ax.axvline(t_on, color=INK, lw=0.7, ls="--")
+    t_end = _num(st.get("t_end"))
+    if srch is not None:
+        ax.axvline(srch[1], color=WARN, lw=1.0, ls="-", label=f"end of the packet search ({_g(srch[1], 4)} M)")
+        if t_end is not None and t_end > srch[1]:
+            ax.axvspan(srch[1], t_end, color=WARN, alpha=0.12, lw=0,
+                       label=f"record edge zone ({_g(t_end - srch[1], 3)} M): not searched")
     qref = next((e for e in (lib.by_model("QH") if lib is not None else []) if e.params.get("EplM") == EplM), None)
     if qref is not None:
         ax.axvline(float(qref.t[-1]), color=MUTED, lw=0.8)
-        ax.text(float(qref.t[-1]) + 5, 0.5, "E0 record ends", fontsize=7, color=MUTED,
-                transform=blended_transform_factory(ax.transData, ax.transAxes))
-    pk, notes, amps = lng.get("packets") or [], [], []
-    sup_ids = [p.get("index") for p in pk if qh_support(p)[0]]        # supported as atlas QH-3 reads it
-    stored_ids = lng.get("supported_packets")
-    if stored_ids is not None and stored_ids != sup_ids:
-        notes.append(f"stored supported_packets {stored_ids}; supported as atlas QH-3 reads each packet's own record: "
-                     f"{sup_ids or 'none'} (filled markers, the table's sup column and the title follow the atlas)")
+        ax.text(float(qref.t[-1]) - 4, 0.03, "E0 record ends", fontsize=9, color=MUTED, rotation=90, ha="right",
+                va="bottom", transform=blended_transform_factory(ax.transData, ax.transAxes))
     lvd = []                     # support tests made on the levels of a NON_ASYMPTOTIC local ladder that change with them
+    any_lv = any_local = False
     for j, p in enumerate(pk):
         k, sup = p.get("index"), qh_support(p)[0]
         if p.get("local_support_state") == "LEVEL_DEPENDENT":
@@ -1881,7 +2044,7 @@ def fig_qh_long(lib, sig):
             notes.append(f"packet {k}: peak time or amplitude unknown (not drawn)")
             continue
         amps.append(a)
-        ax.plot(tp, a, "D", color=COL["QH"], mec=INK, fillstyle="full" if sup else "none", ms=7, ls="none",
+        ax.plot(tp, a, "D", color=COL["QH"], mec=INK, fillstyle="full" if sup else "none", ms=8, ls="none",
                 gid=f"packet{k}:{'supported' if sup else 'unsupported'}")
         # a NON_ASYMPTOTIC ladder (refinement_mode LEVELS, qhlong._totals): the stored total holds the other terms only
         # and is drawn dash-dot; the level values are drawn beside it (the level spread is descriptive, never a bar)
@@ -1890,6 +2053,7 @@ def fig_qh_long(lib, sig):
                  gid=f"packet{k}:yerr", notes=notes, tag=f"packet {k} amplitude") is None:
             notes.append(f"packet {k}: amplitude uncertainty unknown (no bar)")
         if a_lv:
+            any_lv = True
             alv = [_num(v) for v in (p.get("amplitude_levels_over_A_ref") or [])]
             alv = [v for v in alv if v is not None and v > 0]
             if alv:
@@ -1903,6 +2067,7 @@ def fig_qh_long(lib, sig):
         else:
             notes.append(f"packet {k}: peak-time uncertainty unknown (no bar)")
         if t_lv:
+            any_lv = True
             tlv = [_num(v) for v in ((tobs.get("refinement") or {}).get("levels") or [])]
             tlv = [v for v in tlv if v is not None]
             if tlv:
@@ -1911,6 +2076,7 @@ def fig_qh_long(lib, sig):
                          + ("/".join(_g(v, 6) for v in tlv) if tlv else "not recorded") + " M")
         lt = _num(p.get("local_total_over_A_ref"))
         if lt is not None and lt > 0:
+            any_local = True
             ax.plot(tp, lt, "_", color=INK, ms=10, ls="none", gid=f"packet{k}:local")
         if p.get("local_refinement_mode") == "LEVELS":
             sl = [_num(v) for v in (p.get("peak_over_local_uncertainty_levels") or [])]
@@ -1920,30 +2086,48 @@ def fig_qh_long(lib, sig):
                          + f" against {rules.K_FLOOR:g} (local support {p.get('local_support_state') or 'not recorded'}"
                          + (": changes with resolution, not decisive" if p.get("local_support_state") == "LEVEL_DEPENDENT"
                             else "") + ")")
-        ax.annotate(f"{k}\nFP {_fp_judgement(p, j == 0)[0]}", (tp, a), xytext=(0, 10), textcoords="offset points",
-                    ha="center", fontsize=6.5, gid=f"packet{k}:fp")
-    t_end = _num(st.get("t_end"))
+        ax.annotate(f"{k}\nFP {_fp_judgement(p, j == 0)[0]}", (tp, a), xytext=(0, 11), textcoords="offset points",
+                    ha="center", fontsize=9, gid=f"packet{k}:fp",
+                    bbox={"boxstyle": "round,pad=0.15", "fc": "white", "ec": "none", "alpha": 0.85})
     ax.set_xlim((t_on or 190.0) - 10, t_end or float(t[-1]))
     lows = [v for v in [nf] + amps if v is not None and v > 0]
-    ax.set_ylim(10 ** (math.floor(math.log10(min(lows))) - 2) if lows else 1e-14, 10 * float(np.nanmax(_pos(env))))
+    ax.set_ylim(10 ** (math.floor(math.log10(min(lows))) - 2) if lows else 1e-14, 30 * float(np.nanmax(_pos(env))))
     ax.set_xlabel("t [M]")
     ax.set_ylabel("envelope / A_ref")
-    ax.set_title(f"QH E_Pl M = {_g(EplM)}, gamma = {_g(prm.get('gamma'))}, record to {_g(t_end, 5)} M (targeted addition, "
-                 f"not version 1), plane-wave Jost start x_R = {_g(st.get('scattering_x_right'), 5)} M: "
-                 f"{len(pk)} packet(s) found, supported {sup_ids if sup_ids else 'none'}\nfilled: supported (as atlas QH-3 "
-                 "reads the support test); hollow: not supported; FP: forward-prediction verdict with its basis (judged "
-                 "for supported packets after the first)\nbars: total packet uncertainty (amplitude, peak time; dash-dot: "
-                 "the other terms only of a NON_ASYMPTOTIC ladder, its level values as ticks); dash: local total "
-                 "uncertainty at the peak", fontsize=8)
-    ax.legend(fontsize=6.5, loc="upper right")
-    head = (f"{'#':>2}  {'window [M]':<13} {'sup':<4} {'peak/A_ref':>9}    {'+- unc':<8} {'ratio to previous':<22} "
-            f"{'spacing [M]':<18} {'identity*':<15} forward prediction**")
-    rows = [head] + [_pk_row(p, j == 0) for j, p in enumerate(pk)] if pk else ["no packet found after the onset"]
-    if any(_pk_has_levels(p) for p in pk):      # the key to the table's L marks sits under the table (never cut)
+    ax.set_title(f"Long QH record (targeted addition, not version 1): E_Pl M = {_g(EplM)}, gamma = "
+                 f"{_g(prm.get('gamma'))}, record to {_g(t_end, 5)} M\nplane-wave Jost start x_R = "
+                 f"{_g(st.get('scattering_x_right'), 5)} M; packets searched "
+                 + (f"{_g(srch[0], 4)}-{_g(srch[1], 4)} M" if srch else "(interval not recorded)")
+                 + f": {len(pk)} packet(s) found, supported {sup_ids if sup_ids else 'none'}")
+    hs = [Line2D([], [], marker="D", color=COL["QH"], mec=INK, ms=8, ls="none",
+                 label="packet supported (QH-3 support test); FP: forward-prediction verdict")]
+    if reasons:
+        hs.append(Line2D([], [], marker="D", color=COL["QH"], mec=INK, fillstyle="none", ms=8, ls="none",
+                         label="packet not supported"))
+    hs.append(Line2D([], [], color=INK, lw=1.0, label="bars: total uncertainty (amplitude, peak time)"))
+    if any_lv:
+        hs.append(Line2D([], [], color=INK, lw=1.0, ls="-.", label="dash-dot bar: other terms only, "
+                                                                   "NON_ASYMPTOTIC ladder (levels: ticks)"))
+    if any_local:
+        hs.append(Line2D([], [], marker="_", color=INK, ms=10, ls="none",
+                         label="local total uncertainty at the peak"))
+    h0, l0 = ax.get_legend_handles_labels()
+    ax_leg.axis("off")
+    ax_leg.legend(h0 + hs, l0 + [h.get_label() for h in hs], fontsize=9, loc="upper left", ncol=2,
+                  handlelength=2.2, columnspacing=1.5)
+    n_leg = (len(h0) + len(hs) + 1) // 2                     # legend rows: the legend's slot fits them
+    leg_in = (n_leg * 1.75 * 9.0 + 6.0) / 72.0
+    fig.set_size_inches(11.5, 5.6 + leg_in + tb_in)
+    gs.set_height_ratios([5.6, leg_in, tb_in])
+    ax_tb.axis("off")
+    fig.tight_layout()
+    rows = ([f"{'#':>2}  {'window [M]':<13} {'sup':<4} {'peak/A_ref':>9}    {'+- unc':<8} {'ratio to previous':<22} "
+             f"{'spacing [M]':<18} {'identity*':<15} forward prediction**"] + [_pk_row(p, j == 0) for j, p in enumerate(pk)]
+            if pk else ["no packet found after the onset"])
+    if any(_pk_has_levels(p) for p in pk):
         rows.append("L: a NON_ASYMPTOTIC refinement ladder (LEVELS): +- holds the other terms only; decided on its level "
                     "values (its spread is descriptive).")
-    reasons = [f"packet {p.get('index')} not supported: {_support_reason(p)}" for p in pk if not qh_support(p)[0]]
-    foot = ["* construction identity: L applied to the whole record (c - L*c = c_1 by construction; uses the packet "
+    full = ["* construction identity: L applied to the whole record (c - L*c = c_1 by construction; uses the packet "
             "itself; not a prediction); max|c - L*c| / max|c| in the window, worst level (every level when one is "
             "unknown).",
             f"** forward prediction from the record before the preceding valley only: max|c - prediction| / max|c| "
@@ -1955,13 +2139,13 @@ def fig_qh_long(lib, sig):
             f"without the sensitivity passes at best on a {REFINEMENT_ONLY} basis, and an unknown edge term decides "
             "nothing; a stored status that disagrees with its own levels is not judged; judged only for supported "
             "packets after the first; its peak-time shift and amplitude ratio are descriptive.",
-            "Internal consistency of the prescription's construction, not an independent validation; one parameter "
-            "point (no echo-train class).  The QH implementation has no complex-frequency mode spectrum."]
-    ax_tb.axis("off")
-    ax_tb.text(0.0, 1.0, "\n".join(rows), transform=ax_tb.transAxes, va="top", family="monospace", fontsize=6.6)
-    _text_block(ax_tb, reasons + notes + foot, width=170, y=0.98 - 0.075 * (len(rows) + 1), max_lines=16, size=6.5)
-    fig.tight_layout()
-    return _save(fig, name, DRAWN, [], inputs, lvd)
+            "Internal consistency of the prescription's construction on one record, not an independent validation; "
+            "one parameter point (no statement about other E_Pl M, gamma or sources).  No mode spectrum is computed for "
+            "QH: this implementation has no validated complex-frequency continuation of its reflectivity."]
+    h = _cell_table(ax_tb, head, cells, x0=-40.0)   # after tight_layout: its texts stay inside the saved bbox
+    ax_tb.annotate("\n".join(foot), (0.0, 1.0), xycoords="axes fraction", xytext=(-40.0, -(h + 6.0)),
+                   textcoords="offset points", ha="left", va="top", fontsize=8.5, color=INK, annotation_clip=False)
+    return _save(fig, name, DRAWN, [], inputs, lvd, notes=notes + reasons + ["packet table:"] + rows + full)
 
 
 # ------------------------------------------------------------------------------------------------ all

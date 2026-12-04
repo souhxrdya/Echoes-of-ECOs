@@ -1,10 +1,10 @@
 {
  "note": "Packet-local validation of the long QH record (targeted addition, not version 1).",
- "code_sha256": "cfcd734e107740f342d8f0dbcb5f30a154c19061102b1046faddccdba26f0a38",
+ "code_sha256": "3dec5af5bfa864b27bbc13584e26cbb09a5a41fb56ddf13e71db65a37d1e0a37",
  "computed_from": {
   "rules_version": "signature-rules/5",
   "version": "0.5.0",
-  "code_sha256": "cfcd734e107740f342d8f0dbcb5f30a154c19061102b1046faddccdba26f0a38"
+  "code_sha256": "3dec5af5bfa864b27bbc13584e26cbb09a5a41fb56ddf13e71db65a37d1e0a37"
  },
  "record": {
   "params": {
@@ -33,10 +33,27 @@
    0.1,
    0.05
   ],
-  "coverage_M": [
-   0.0,
-   984.9700000000001
-  ],
+  "endpoints": {
+   "record_coverage_M": [
+    0.0,
+    1000.0
+   ],
+   "envelope_samples_M": [
+    0.0,
+    999.95
+   ],
+   "earliest_record_end": {
+    "record": "signatures/runs/qh-long-controls/half_dt-medium.npz",
+    "t_M": 999.9500000002273
+   },
+   "packet_search_M": [
+    198.0,
+    985.0
+   ],
+   "record_edge_M": 15.0,
+   "edge_sensitivity_cut_M": 985.0,
+   "convention": "(a) record coverage: the declared record length, every record read ending within one native step of it; (b) envelope samples: the analysis grid to the last grid time inside every record read; (c) packet search: separated envelope maxima from the QH causal onset to RECORD_EDGE_M before the record end, no window edge beyond it (the record's one edge zone, excluded once); (d) record-edge sensitivity: the envelope variant from the record cut at the end of (c), part of the method term of amplitude, peak time and FWHM"
+  },
   "construction": {
    "coarse": {
     "jost_grid": "fft_nodes",
@@ -166,7 +183,7 @@
     "packet": 5,
     "window": [
      867.72,
-     969.9200000000001
+     984.9700000000001
     ],
     "max_deviation_over_packet_crest": 0.053522121427884
    }
@@ -182,8 +199,8 @@
    "x_R": 200.0,
    "level": "coarse",
    "predicted_copies_of_packet_1": {
-    "start_plane_copy_M": 534.6984003650305,
-    "far_copy_M_before_tau_b": 724.6984003650305
+    "start_plane_copy_M": 534.6984003686226,
+    "far_copy_M_before_tau_b": 724.6984003686226
    },
    "maxima_of_the_difference": [
     {
@@ -239,7 +256,7 @@
      "packet": 5,
      "window": [
       867.72,
-      969.9200000000001
+      984.9700000000001
      ],
      "max_difference_over_packet_crest": 1.4810148865028363
     }
@@ -253,8 +270,8 @@
    "x_R": 300.0,
    "level": "coarse",
    "predicted_copies_of_packet_1": {
-    "start_plane_copy_M": 734.6984003650305,
-    "far_copy_M_before_tau_b": 924.6984003650305
+    "start_plane_copy_M": 734.6984003686226,
+    "far_copy_M_before_tau_b": 924.6984003686226
    },
    "maxima_of_the_difference": [
     {
@@ -305,7 +322,7 @@
      "packet": 5,
      "window": [
       867.72,
-      969.9200000000001
+      984.9700000000001
      ],
      "max_difference_over_packet_crest": 32.62486401195702
     }
@@ -338,96 +355,96 @@
     442.96000000000004
    ],
    "window_closed_by_valley": true,
-   "amplitude_over_A_ref": 0.0011144705325403699,
-   "amplitude_uncertainty_over_A_ref": 3.0361205635021784e-08,
+   "amplitude_over_A_ref": 0.0011144705327114585,
+   "amplitude_uncertainty_over_A_ref": 3.036137686593675e-08,
    "amplitude_refinement_mode": "LEVELS",
    "amplitude_levels_over_A_ref": [
-    0.0011144704894405426,
-    0.0011144705307556864,
-    0.0011144705325403699
+    0.001114470489611632,
+    0.0011144705309267752,
+    0.0011144705327114585
    ],
    "crest_over_A_ref": 0.0010986007483932234,
    "observables": {
     "amplitude": {
-     "value": 0.0006932288686139635,
+     "value": 0.0006932288687203849,
      "refinement": {
       "state": "NON_ASYMPTOTIC",
-      "sigma_num": 2.569906483798623e-11,
+      "sigma_num": 2.569906440430536e-11,
       "levels": [
-       0.0006932288418047803,
-       0.0006932288675038452,
-       0.0006932288686139635
+       0.0006932288419112024,
+       0.0006932288676102668,
+       0.0006932288687203849
       ],
-      "p_obs": 4.532930543313651,
+      "p_obs": 4.532930800770645,
       "reason": "observed order 4.53 outside 4+-0.5; descriptive level spread",
       "sigma_kind": "DESCRIPTIVE_SPREAD"
      },
-     "construction": 3.789846800099361e-12,
+     "construction": 3.78976960490468e-12,
      "construction_by_variant": {
-      "jost_step": 6.078026536932013e-14,
-      "plane50": 2.4292888664220746e-12,
-      "fftgrid2": 4.7950250540995665e-14,
-      "lowfreq": 2.2605615296322767e-16,
-      "cutoff2": 6.5052130349130266e-18,
-      "half_dt": 1.2518265504052328e-12,
+      "jost_step": 6.078004852888563e-14,
+      "plane50": 2.429288974842292e-12,
+      "fftgrid2": 4.787294692609745e-14,
+      "lowfreq": 2.259477327459791e-16,
+      "cutoff2": 6.396792817664476e-18,
+      "half_dt": 1.25182665882545e-12,
       "right_dom": 0.0,
-      "left_dom": 4.336808689942018e-19,
-      "source_rec": 8.673617379884035e-19
+      "left_dom": 3.2526065174565133e-19,
+      "source_rec": 9.75781955236954e-19
      },
-     "construction_sum_all_variants": 3.790079795146228e-12,
-     "start": 4.7948082136650694e-14,
+     "construction_sum_all_variants": 3.790002274690896e-12,
+     "start": 4.7870236420666235e-14,
      "start_terms": {
-      "series1300": 4.775303416582055e-14,
-      "radius1200": 4.7948082136650694e-14
+      "series1300": 4.766879165701843e-14,
+      "radius1200": 4.7870236420666235e-14
      },
-     "independent": 1.6490894021430752e-08,
-     "independent_refinement_indicator": 6.036346007266304e-08,
-     "interpolation": 3.28863206198321e-12,
-     "method": 2.3874176296925093e-09,
+     "independent": 1.6490893877990805e-08,
+     "independent_refinement_indicator": 6.036346000967089e-08,
+     "interpolation": 3.2890191221587872e-12,
+     "method": 2.3875240510746326e-09,
      "refinement_mode": "LEVELS",
-     "total": 1.888543807806748e-08,
-     "total_non_refinement": 1.888543807806748e-08,
-     "total_with_descriptive_spread": 1.8911137142905467e-08
+     "total": 1.888554458802892e-08,
+     "total_non_refinement": 1.888554458802892e-08,
+     "total_with_descriptive_spread": 1.8911243652433227e-08
     },
     "t_peak": {
-     "value": 324.6984003650304,
+     "value": 324.69840036862263,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 2.9809563722288116e-07,
+      "sigma_num": 2.980958872115928e-07,
       "levels": [
-       324.6985147969979,
-       324.698405355914,
-       324.6984003650304
+       324.69851480060726,
+       324.6984053595086,
+       324.69840036862263
       ],
-      "p_obs": 4.4547153537247075,
+      "p_obs": 4.454714857678756,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 8.054593649831077e-07,
+     "construction": 8.054671525314916e-07,
      "construction_by_variant": {
-      "jost_step": 1.6694968962838175e-08,
-      "plane50": 6.479205580944836e-07,
-      "fftgrid2": 1.8040964278043248e-09,
-      "lowfreq": 8.526512829121202e-12,
-      "cutoff2": 5.684341886080801e-13,
-      "half_dt": 1.3903775197832147e-07,
+      "jost_step": 1.6696503735147417e-08,
+      "plane50": 6.47920785468159e-07,
+      "fftgrid2": 1.8110881683242042e-09,
+      "lowfreq": 7.503331289626658e-12,
+      "cutoff2": 0.0,
+      "half_dt": 1.3903724038755172e-07,
       "right_dom": 0.0,
-      "left_dom": 1.9895196601282805e-12,
-      "source_rec": 5.684341886080801e-13
+      "left_dom": 1.5347723092418164e-12,
+      "source_rec": 9.663381206337363e-13
      },
-     "construction_sum_all_variants": 8.05469028364314e-07,
-     "start": 1.968999185919529e-09,
+     "construction_sum_all_variants": 8.054756222009019e-07,
+     "start": 1.9799699657596648e-09,
      "start_terms": {
-      "series1300": 1.968999185919529e-09,
-      "radius1200": 1.8042101146420464e-09
+      "series1300": 1.9799699657596648e-09,
+      "radius1200": 1.812054506444838e-09
      },
-     "independent": 0.00037582814638881246,
-     "independent_refinement_indicator": 0.0008411431040826756,
-     "interpolation": 6.334437046007224e-06,
-     "method": 0.00021551723688162383,
+     "independent": 0.00037582820868919953,
+     "independent_refinement_indicator": 0.000841143250568166,
+     "interpolation": 6.3299169141828315e-06,
+     "method": 0.00021552082910147874,
      "refinement_mode": "ESTIMATE",
-     "total": 0.0005987853443178354,
-     "total_non_refinement": 0.0005984872486806125,
+     "total": 0.00059878449771457,
+     "total_non_refinement": 0.0005984864018273583,
      "total_with_descriptive_spread": null
     },
     "t_centroid": {
@@ -513,65 +530,65 @@
      "total_with_descriptive_spread": null
     },
     "fwhm": {
-     "value": 37.54611858380326,
+     "value": 37.546118584884425,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 1.5138578301573783e-07,
+      "sigma_num": 1.5138578269765753e-07,
       "levels": [
-       37.54608790979,
-       37.54611677370633,
-       37.54611858380326
+       37.54608791087111,
+       37.54611677478749,
+       37.546118584884425
       ],
-      "p_obs": 3.995128199048456,
+      "p_obs": 3.9951282018896412,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 3.2680941330909263e-07,
+     "construction": 3.268102091169567e-07,
      "construction_by_variant": {
       "jost_step": 7.613834895892069e-09,
       "plane50": 2.7548884418138186e-07,
-      "fftgrid2": 1.474177224736195e-09,
-      "lowfreq": 5.115907697472721e-13,
+      "fftgrid2": 1.4749730326002464e-09,
+      "lowfreq": 4.547473508864641e-13,
       "cutoff2": 1.1368683772161603e-13,
       "half_dt": 4.2232443320244784e-08,
       "right_dom": 0.0,
       "left_dom": 1.1368683772161603e-13,
       "source_rec": 1.1368683772161603e-13
      },
-     "construction_sum_all_variants": 3.268101522735378e-07,
-     "start": 1.568650986882858e-09,
+     "construction_sum_all_variants": 3.26810891237983e-07,
+     "start": 1.5694467947469093e-09,
      "start_terms": {
-      "series1300": 1.568650986882858e-09,
-      "radius1200": 1.4742909115739167e-09
+      "series1300": 1.5694467947469093e-09,
+      "radius1200": 1.4750298760191072e-09
      },
-     "independent": 2.587326355296682e-05,
-     "independent_refinement_indicator": 0.0007555816545163907,
-     "interpolation": 7.430932419083547e-05,
-     "method": 2.487679870455395e-05,
+     "independent": 2.5873262188724766e-05,
+     "independent_refinement_indicator": 0.0007555816538911131,
+     "interpolation": 7.430932470242624e-05,
+     "method": 2.487787986638068e-05,
      "refinement_mode": "ESTIMATE",
-     "total": 0.00012553915029566795,
-     "total_non_refinement": 0.0001253877645126522,
+     "total": 0.00012554023219614105,
+     "total_non_refinement": 0.0001253888464134434,
      "total_with_descriptive_spread": null
     }
    },
    "fwhm_by_construction": {
-    "production_fine": 37.54611858380326,
-    "jost_step": 37.546116766092496,
-    "plane50": 37.546116498217486,
-    "fftgrid2": 37.54611677518051,
-    "lowfreq": 37.54611677370684,
-    "cutoff2": 37.546116773706444,
-    "half_dt": 37.546116815938774,
-    "right_dom": 37.54611677370633,
-    "left_dom": 37.546116773706444,
-    "source_rec": 37.546116773706444,
-    "series1300": 37.546118585371914,
-    "radius1200": 37.54611677518062,
-    "independent": 37.546144457066816
+    "production_fine": 37.546118584884425,
+    "jost_step": 37.54611676717366,
+    "plane50": 37.54611649929865,
+    "fftgrid2": 37.546116776262465,
+    "lowfreq": 37.54611677478795,
+    "cutoff2": 37.546116774787606,
+    "half_dt": 37.546116817019936,
+    "right_dom": 37.54611677478749,
+    "left_dom": 37.546116774787606,
+    "source_rec": 37.546116774787606,
+    "series1300": 37.54611858645387,
+    "radius1200": 37.54611677626252,
+    "independent": 37.546144458146614
    },
    "edge_variant": {
-    "t_peak": 324.698400355525,
-    "amplitude": 0.0006932288687203469
+    "t_peak": 324.6984003650304,
+    "amplitude": 0.0006932288686139635
    },
    "isolation_windows": {
     "start-": {
@@ -672,97 +689,97 @@
     590.3100000000001
    ],
    "window_closed_by_valley": true,
-   "amplitude_over_A_ref": 1.1073476181434638e-05,
-   "amplitude_uncertainty_over_A_ref": 3.1565180406637313e-08,
+   "amplitude_over_A_ref": 1.1073475893018847e-05,
+   "amplitude_uncertainty_over_A_ref": 3.15654708536863e-08,
    "amplitude_refinement_mode": "ESTIMATE",
    "amplitude_levels_over_A_ref": [
-    1.1073470540058317e-05,
-    1.1073475852703738e-05,
-    1.1073476181434638e-05
+    1.1073470251641105e-05,
+    1.1073475564287766e-05,
+    1.1073475893018847e-05
    ],
    "crest_over_A_ref": 1.0895346361233238e-05,
    "observables": {
     "amplitude": {
-     "value": 6.887982356412406e-06,
+     "value": 6.887982177010487e-06,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 1.685887275840258e-14,
+      "sigma_num": 1.6858887895412984e-14,
       "levels": [
-       6.887978847333601e-06,
-       6.887982151933469e-06,
-       6.887982356412406e-06
+       6.8879786679307975e-06,
+       6.887981972531437e-06,
+       6.887982177010487e-06
       ],
-      "p_obs": 4.014451453207224,
+      "p_obs": 4.014450989273811,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 7.858490046170436e-14,
+     "construction": 7.871642011445749e-14,
      "construction_by_variant": {
-      "jost_step": 9.829529361684089e-16,
-      "plane50": 3.7025853167954245e-14,
-      "fftgrid2": 3.9171780646636914e-14,
-      "lowfreq": 6.117271945070557e-17,
-      "cutoff2": 1.3781226051827467e-18,
-      "half_dt": 1.4039316990855852e-15,
+      "jost_step": 9.829910526510353e-16,
+      "plane50": 3.702595650597381e-14,
+      "fftgrid2": 3.9303170703349107e-14,
+      "lowfreq": 6.129045703037392e-17,
+      "cutoff2": 1.4009924947586128e-18,
+      "half_dt": 1.4039249228220071e-15,
       "right_dom": 0.0,
-      "left_dom": 3.8201185921168945e-19,
-      "source_rec": 3.5575383784680614e-20
+      "left_dom": 3.7692966152816365e-19,
+      "source_rec": 5.929230630780102e-21
      },
-     "construction_sum_all_variants": 7.864748687914404e-14,
-     "start": 3.9169321709991035e-14,
+     "construction_sum_all_variants": 7.877911749321325e-14,
+     "start": 3.9300613510881346e-14,
      "start_terms": {
-      "series1300": 3.9017974710008584e-14,
-      "radius1200": 3.9169321709991035e-14
+      "series1300": 3.915999079504408e-14,
+      "radius1200": 3.9300613510881346e-14
      },
-     "independent": 2.557963557970103e-10,
-     "independent_refinement_indicator": 6.753844757253753e-10,
-     "interpolation": 1.2864788071908096e-14,
-     "method": 1.9378397014265372e-08,
+     "independent": 2.5579661540752645e-10,
+     "independent_refinement_indicator": 6.753845063176643e-10,
+     "interpolation": 1.3605845338999622e-14,
+     "method": 1.9378576416184108e-08,
      "refinement_mode": "ESTIMATE",
-     "total": 1.9634340847945385e-08,
-     "total_non_refinement": 1.9634323989072626e-08,
+     "total": 1.9634521513358495e-08,
+     "total_non_refinement": 1.96345046544706e-08,
      "total_with_descriptive_spread": null
     },
     "t_peak": {
-     "value": 484.9153658244292,
+     "value": 484.91536294802455,
      "refinement": {
       "state": "NON_ASYMPTOTIC",
-      "sigma_num": 2.1065656255814247e-05,
+      "sigma_num": 2.1065968269340374e-05,
       "levels": [
-       484.91538896280815,
-       484.9153678971519,
-       484.9153658244292
+       484.91538608663,
+       484.91536502066174,
+       484.91536294802455
       ],
-      "p_obs": 3.3452938518612396,
+      "p_obs": 3.345374727460984,
       "reason": "observed order 3.35 below 4-0.5: max(d_cm, 1.25 d_mf/(2^p - 1)), descriptive level spread",
       "sigma_kind": "DESCRIPTIVE_SPREAD"
      },
-     "construction": 7.361400093941484e-07,
+     "construction": 7.348251074290602e-07,
      "construction_by_variant": {
-      "jost_step": 1.2440011687431252e-08,
-      "plane50": 4.0501845433027484e-07,
-      "fftgrid2": 2.4800192477414384e-07,
-      "lowfreq": 3.1740796657686587e-09,
-      "cutoff2": 5.587708074017428e-11,
-      "half_dt": 7.062254780976218e-08,
+      "jost_step": 1.2451437214622274e-08,
+      "plane50": 4.0499509168512304e-07,
+      "fftgrid2": 2.467217541379796e-07,
+      "lowfreq": 3.1851641324465163e-09,
+      "cutoff2": 5.917399903410114e-11,
+      "half_dt": 7.063221119096852e-08,
       "right_dom": 0.0,
-      "left_dom": 3.802824721788056e-11,
-      "source_rec": 5.707079253625125e-11
+      "left_dom": 2.461320036672987e-11,
+      "source_rec": 1.3528733688872308e-11
      },
-     "construction_sum_all_variants": 7.394079943878751e-07,
-     "start": 2.683884190446406e-07,
+     "construction_sum_all_variants": 7.380829742942296e-07,
+     "start": 2.6703543198891566e-07,
      "start_terms": {
-      "series1300": 2.683884190446406e-07,
-      "radius1200": 2.4800220899123815e-07
+      "series1300": 2.6703543198891566e-07,
+      "radius1200": 2.467430704200524e-07
      },
-     "independent": 4.4262730057198496e-05,
-     "independent_refinement_indicator": 0.001413357376179647,
-     "interpolation": 1.069454231128475e-05,
-     "method": 0.14513754540763557,
+     "independent": 4.425812539921026e-05,
+     "independent_refinement_indicator": 0.001413296274449749,
+     "interpolation": 1.041358251541169e-05,
+     "method": 0.14514042181230025,
      "refinement_mode": "LEVELS",
-     "total": 0.1451935072084325,
-     "total_non_refinement": 0.1451935072084325,
-     "total_with_descriptive_spread": 0.1452145728646883
+     "total": 0.1451960953807543,
+     "total_non_refinement": 0.1451960953807543,
+     "total_with_descriptive_spread": 0.14521716134902363
     },
     "t_centroid": {
      "value": 488.21268183340516,
@@ -847,65 +864,65 @@
      "total_with_descriptive_spread": null
     },
     "fwhm": {
-     "value": 45.042444504755736,
+     "value": 45.042444580664096,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 1.9656982501927492e-07,
+      "sigma_num": 1.965698227480907e-07,
       "levels": [
-       45.042484344147624,
-       45.04244685542875,
-       45.042444504755736
+       45.042484420076335,
+       45.042446931337736,
+       45.042444580664096
       ],
-      "p_obs": 3.9953107493990117,
+      "p_obs": 3.9953111247159576,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 6.418982252398564e-07,
+     "construction": 6.419641067623161e-07,
      "construction_by_variant": {
-      "jost_step": 1.2900557067041518e-08,
-      "plane50": 2.410678803244082e-07,
-      "fftgrid2": 3.1542737133349874e-07,
-      "lowfreq": 2.332001258764649e-09,
-      "cutoff2": 8.412825991399586e-12,
-      "half_dt": 7.249809641507454e-08,
+      "jost_step": 1.290135287490557e-08,
+      "plane50": 2.4106867613227223e-07,
+      "fftgrid2": 3.1549143386655487e-07,
+      "lowfreq": 2.3324560061155353e-09,
+      "cutoff2": 7.673861546209082e-12,
+      "half_dt": 7.249752798088593e-08,
       "right_dom": 0.0,
-      "left_dom": 1.0231815394945443e-12,
-      "source_rec": 4.320099833421409e-12
+      "left_dom": 2.3305801732931286e-12,
+      "source_rec": 5.115907697472721e-12
      },
-     "construction_sum_all_variants": 6.442396625061519e-07,
-     "start": 3.2955858841887675e-07,
+     "construction_sum_all_variants": 6.443065672101511e-07,
+     "start": 3.296269710517663e-07,
      "start_terms": {
-      "series1300": 3.2955858841887675e-07,
-      "radius1200": 3.154260070914461e-07
+      "series1300": 3.296269710517663e-07,
+      "radius1200": 3.1548916012980044e-07
      },
-     "independent": 0.002006814304309046,
-     "independent_refinement_indicator": 0.001261809560560323,
-     "interpolation": 4.386827464486487e-05,
-     "method": 0.07851480650873555,
+     "independent": 0.0020068144688139,
+     "independent_refinement_indicator": 0.0012618099934229576,
+     "interpolation": 4.3847210918102064e-05,
+     "method": 0.07851473060037506,
      "refinement_mode": "ESTIMATE",
-     "total": 0.08056665711432813,
-     "total_non_refinement": 0.08056646054450312,
+     "total": 0.08056656044100763,
+     "total_non_refinement": 0.08056636387118488,
      "total_with_descriptive_spread": null
     }
    },
    "fwhm_by_construction": {
-    "production_fine": 45.042444504755736,
-    "jost_step": 45.04244686832931,
-    "plane50": 45.04244709649663,
-    "fftgrid2": 45.04244717085612,
-    "lowfreq": 45.04244685776075,
-    "cutoff2": 45.04244685542034,
-    "half_dt": 45.042446782930654,
-    "right_dom": 45.04244685542875,
-    "left_dom": 45.04244685542977,
-    "source_rec": 45.04244685543307,
-    "series1300": 45.042444834314324,
-    "radius1200": 45.04244717085476,
-    "independent": 45.044451319060045
+    "production_fine": 45.042444580664096,
+    "jost_step": 45.04244694423909,
+    "plane50": 45.04244717240641,
+    "fftgrid2": 45.04244724682917,
+    "lowfreq": 45.04244693367019,
+    "cutoff2": 45.04244693133006,
+    "half_dt": 45.04244685884021,
+    "right_dom": 45.042446931337736,
+    "left_dom": 45.042446931340066,
+    "source_rec": 45.04244693134285,
+    "series1300": 45.04244491029107,
+    "radius1200": 45.042447246826896,
+    "independent": 45.04445139513291
    },
    "edge_variant": {
-    "t_peak": 484.9153602552236,
-    "amplitude": 6.887982167806246e-06
+    "t_peak": 484.9153658244292,
+    "amplitude": 6.887982356412406e-06
    },
    "isolation_windows": {
     "start-": {
@@ -999,13 +1016,13 @@
    "reason": "",
    "edge_energy_fraction": 5.1590361997432985e-05,
    "amplitude_ratio_to_previous": {
-    "value": 0.009936087010029149,
-    "relative_uncertainty": 0.0028777616316896406,
+    "value": 0.009936086749712046,
+    "relative_uncertainty": 0.0028777880886468833,
     "refinement_mode": "LEVELS",
     "value_levels": [
-     0.00993608233235241,
-     0.009936086730974548,
-     0.009936087010029149
+     0.009936082072034011,
+     0.009936086470657279,
+     0.009936086749712046
     ],
     "truncated_window": false
    },
@@ -1021,13 +1038,13 @@
     "truncated_window": false
    },
    "spacing_t_peak": {
-    "value": 160.2169654593988,
-    "uncertainty": 0.1457919944571131,
+    "value": 160.21696257940192,
+    "uncertainty": 0.14579458178258164,
     "refinement_mode": "LEVELS",
     "value_levels": [
-     160.21687416581022,
-     160.21696254123788,
-     160.2169654593988
+     160.21687128602275,
+     160.2169596611531,
+     160.21696257940192
     ],
     "truncated_window": false
    },
@@ -1044,14 +1061,14 @@
    },
    "identity_check": {
     "max_mismatch_levels": [
-     0.028911771561441528,
-     0.02891164834605761,
-     0.028911640606792015
+     0.028911757489606893,
+     0.02891163427421982,
+     0.028911626534953737
     ],
     "l2_mismatch_levels": [
-     0.016451697636422898,
-     0.016451633259223514,
-     0.016451629229899786
+     0.016451693138136752,
+     0.016451628760924816,
+     0.016451624731600212
     ],
     "status": "PASS",
     "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
@@ -1120,34 +1137,34 @@
      0.01647954648294106,
      0.016479542448325234
     ],
-    "identity_part": 0.028911640606792015,
-    "post_cut_part": 0.001514659660032772,
-    "dt": 0.03203327508867915,
+    "identity_part": 0.028911626534953737,
+    "post_cut_part": 0.0015146737347124708,
+    "dt": 0.03203638338015935,
     "dt_levels": {
      "state": "NON_ASYMPTOTIC",
-     "sigma_num": 1.2414707612151687e-05,
+     "sigma_num": 1.241438411625495e-05,
      "levels": [
-      0.032045713359707406,
-      0.032033298652095255,
-      0.03203327508867915
+      0.03204882141511689,
+      0.032036407031000635,
+      0.03203638338015935
      ],
-     "p_obs": 9.041285859508935,
+     "p_obs": 9.03590547247208,
      "reason": "observed order 9.04 outside 4+-0.5; descriptive level spread",
      "sigma_kind": "DESCRIPTIVE_SPREAD"
     },
-    "sigma_method_dt": 0.007426879109800666,
-    "uncertainty_dt": 0.007439293817412818,
+    "sigma_method_dt": 0.007429987401280869,
+    "uncertainty_dt": 0.007442401785397124,
     "refinement_mode_dt": "LEVELS",
-    "amplitude_ratio": 0.9984808261908195,
+    "amplitude_ratio": 0.99848085205527,
     "amplitude_ratio_levels": {
      "state": "NON_ASYMPTOTIC",
-     "sigma_num": 3.340332677126412e-09,
+     "sigma_num": 3.3402317578534735e-09,
      "levels": [
-      0.9984808227101845,
-      0.9984808260505171,
-      0.9984808261908195
+      0.9984808485747517,
+      0.9984808519149835,
+      0.99848085205527
      ],
-     "p_obs": 4.573380968734186,
+     "p_obs": 4.573499499405458,
      "reason": "observed order 4.57 outside 4+-0.5; descriptive level spread",
      "sigma_kind": "DESCRIPTIVE_SPREAD"
     },
@@ -1165,97 +1182,97 @@
     728.7700000000001
    ],
    "window_closed_by_valley": true,
-   "amplitude_over_A_ref": 3.2022016008732813e-07,
-   "amplitude_uncertainty_over_A_ref": 3.40558254203949e-09,
+   "amplitude_over_A_ref": 3.20219608036506e-07,
+   "amplitude_uncertainty_over_A_ref": 3.4050317322459048e-09,
    "amplitude_refinement_mode": "ESTIMATE",
    "amplitude_levels_over_A_ref": [
-    3.202200553442464e-07,
-    3.20220153925391e-07,
-    3.2022016008732813e-07
+    3.202195032944912e-07,
+    3.2021960187468876e-07,
+    3.20219608036506e-07
    ],
    "crest_over_A_ref": 3.039681926981786e-07,
    "observables": {
     "amplitude": {
-     "value": 1.9918504150909855e-07,
+     "value": 1.9918469811951967e-07,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 3.1944078051998346e-16,
+      "sigma_num": 3.1943120145521164e-16,
       "levels": [
-       1.991849763562516e-07,
-       1.991850376762177e-07,
-       1.9918504150909855e-07
+       1.9918463296733638e-07,
+       1.9918469428671345e-07,
+       1.9918469811951967e-07
       ],
-      "p_obs": 3.9998558487254057,
+      "p_obs": 3.9998700762654202,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 3.6690584716057666e-16,
+     "construction": 3.198005185489725e-16,
      "construction_by_variant": {
-      "jost_step": 2.870568188465222e-17,
-      "plane50": 4.0893427204457536e-17,
-      "fftgrid2": 2.7398225650072125e-16,
-      "lowfreq": 2.270548312778201e-16,
-      "cutoff2": 2.474130299370608e-19,
-      "half_dt": 2.3254627822376773e-17,
+      "jost_step": 2.870007029137666e-17,
+      "plane50": 4.0621661977286914e-17,
+      "fftgrid2": 2.369042627373911e-17,
+      "lowfreq": 2.2720224148042195e-16,
+      "cutoff2": 2.0273204196939645e-19,
+      "half_dt": 2.3244463427009722e-17,
       "right_dom": 0.0,
-      "left_dom": 6.175399581075883e-20,
-      "source_rec": 6.985374836887808e-20
+      "left_dom": 1.6596551810263947e-20,
+      "source_rec": 3.2081372877256625e-20
      },
-     "construction_sum_all_variants": 5.942698454641446e-16,
-     "start": 8.629674369371666e-16,
+     "construction_sum_all_variants": 3.4371027341649127e-16,
+     "start": 1.133804368937157e-15,
      "start_terms": {
-      "series1300": 8.629674369371666e-16,
-      "radius1200": 2.7258158164331786e-16
+      "series1300": 1.133804368937157e-15,
+      "radius1200": 2.2266272721829013e-17
      },
-     "independent": 8.47297820669364e-12,
-     "independent_refinement_indicator": 1.6487078270831902e-11,
-     "interpolation": 6.73597657348062e-18,
-     "method": 2.1098839720090946e-09,
+     "independent": 8.473489773539154e-12,
+     "independent_refinement_indicator": 1.6487288398000896e-11,
+     "interpolation": 4.339826244816611e-17,
+     "method": 2.1095405824302135e-09,
      "refinement_mode": "ESTIMATE",
-     "total": 2.1183585062658295e-09,
-     "total_non_refinement": 2.118358186825049e-09,
+     "total": 2.118015888638104e-09,
+     "total_non_refinement": 2.1180155692069025e-09,
      "total_with_descriptive_spread": null
     },
     "t_peak": {
-     "value": 635.2422576476978,
+     "value": 635.2422904066065,
      "refinement": {
       "state": "NON_ASYMPTOTIC",
-      "sigma_num": 1.5066305536493019e-05,
+      "sigma_num": 1.5000590224190091e-05,
       "levels": [
-       635.2422733782969,
-       635.2422583119913,
-       635.2422576476978
+       635.2423060692064,
+       635.2422910686162,
+       635.2422904066065
       ],
-      "p_obs": 4.503360940437386,
+      "p_obs": 4.502023076801072,
       "reason": "observed order 4.50 outside 4+-0.5; descriptive level spread",
       "sigma_kind": "DESCRIPTIVE_SPREAD"
      },
-     "construction": 1.2760030017489044e-05,
+     "construction": 1.271707799332944e-05,
      "construction_by_variant": {
-      "jost_step": 6.299273991317023e-09,
-      "plane50": 1.0246674264635658e-07,
-      "fftgrid2": 1.2625809176824987e-05,
-      "lowfreq": 4.532000730250729e-08,
-      "cutoff2": 2.3693473849561997e-09,
-      "half_dt": 2.5245981305488385e-08,
+      "jost_step": 6.8876033765263855e-09,
+      "plane50": 1.0207156719843624e-07,
+      "fftgrid2": 1.2583165471369284e-05,
+      "lowfreq": 4.45805881099659e-08,
+      "cutoff2": 2.269530341436621e-09,
+      "half_dt": 2.4740302251302637e-08,
       "right_dom": 0.0,
-      "left_dom": 2.0884272089460865e-10,
-      "source_rec": 9.85664883046411e-11
+      "left_dom": 2.1304913389030844e-10,
+      "source_rec": 1.6962076188065112e-10
      },
-     "construction_sum_all_variants": 1.2807817938664812e-05,
-     "start": 1.3009744520786626e-05,
+     "construction_sum_all_variants": 1.2764097732542723e-05,
+     "start": 1.2965058772351767e-05,
      "start_terms": {
-      "series1300": 1.3009744520786626e-05,
-      "radius1200": 1.262542082258733e-05
+      "series1300": 1.2965058772351767e-05,
+      "radius1200": 1.2582359772750351e-05
      },
-     "independent": 0.000852559114377982,
-     "independent_refinement_indicator": 0.0017330808269662157,
-     "interpolation": 2.664502517291112e-06,
-     "method": 0.19518324869181924,
+     "independent": 0.000849895858095806,
+     "independent_refinement_indicator": 0.0017278354479230984,
+     "interpolation": 2.096975913445931e-05,
+     "method": 0.19515048978314553,
      "refinement_mode": "LEVELS",
-     "total": 0.1960642420832528,
-     "total_non_refinement": 0.1960642420832528,
-     "total_with_descriptive_spread": 0.1960793083887893
+     "total": 0.19604703753714148,
+     "total_non_refinement": 0.19604703753714148,
+     "total_with_descriptive_spread": 0.19606203812736567
     },
     "t_centroid": {
      "value": 636.3334191089496,
@@ -1340,65 +1357,65 @@
      "total_with_descriptive_spread": null
     },
     "fwhm": {
-     "value": 46.4416462596231,
+     "value": 46.44163237943212,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 1.4323273437277858e-07,
+      "sigma_num": 1.4323735346258368e-07,
       "levels": [
-       46.44167515396589,
-       46.44164796822713,
-       46.4416462596231
+       46.44166127411461,
+       46.44163408807265,
+       46.44163237943212
       ],
-      "p_obs": 3.991960036409526,
+      "p_obs": 3.9919453130220846,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 3.5495412475938792e-06,
+     "construction": 3.5589274602898513e-06,
      "construction_by_variant": {
-      "jost_step": 1.322564457950648e-08,
-      "plane50": 3.265962504883646e-07,
-      "fftgrid2": 3.1503099080509855e-06,
-      "lowfreq": 1.463411081203958e-08,
-      "cutoff2": 1.9872459233738482e-10,
-      "half_dt": 5.9168428379052784e-08,
+      "jost_step": 1.320461251452798e-08,
+      "plane50": 3.265968189225532e-07,
+      "fftgrid2": 3.159695552312769e-06,
+      "lowfreq": 1.46116008181707e-08,
+      "cutoff2": 1.8883383745560423e-10,
+      "half_dt": 5.9185254031035583e-08,
       "right_dom": 0.0,
-      "left_dom": 1.8974333215737715e-10,
-      "source_rec": 2.41016095969826e-10
+      "left_dom": 2.006572685786523e-10,
+      "source_rec": 2.452225089655258e-10
      },
-     "construction_sum_all_variants": 3.5645638263304136e-06,
-     "start": 3.1507178164247307e-06,
+     "construction_sum_all_variants": 3.5739285522140563e-06,
+     "start": 3.160928940815211e-06,
      "start_terms": {
-      "series1300": 3.1507178164247307e-06,
-      "radius1200": 3.1500138675255585e-06
+      "series1300": 3.160928940815211e-06,
+      "radius1200": 3.1594230449627503e-06
      },
-     "independent": 0.000433496783443843,
-     "independent_refinement_indicator": 0.0016368039161989145,
-     "interpolation": 2.1955248257654603e-05,
-     "method": 0.09260609195564484,
+     "independent": 0.00043342588878658717,
+     "independent_refinement_indicator": 0.0016368542735563096,
+     "interpolation": 2.1762029518868076e-05,
+     "method": 0.09261997214662188,
      "refinement_mode": "ESTIMATE",
-     "total": 0.09306838747914473,
-     "total_non_refinement": 0.09306824424641036,
+     "total": 0.0930820231586819,
+     "total_non_refinement": 0.09308187992132844,
      "total_with_descriptive_spread": null
     }
    },
    "fwhm_by_construction": {
-    "production_fine": 46.4416462596231,
-    "jost_step": 46.441647981452775,
-    "plane50": 46.44164764163088,
-    "fftgrid2": 46.44164481791722,
-    "lowfreq": 46.44164798286124,
-    "cutoff2": 46.441647968425855,
-    "half_dt": 46.4416479090587,
-    "right_dom": 46.44164796822713,
-    "left_dom": 46.44164796803739,
-    "source_rec": 46.441647967986114,
-    "series1300": 46.44164310890528,
-    "radius1200": 46.44164481821326,
-    "independent": 46.441212762839655
+    "production_fine": 46.44163237943212,
+    "jost_step": 46.44163410127726,
+    "plane50": 46.44163376147583,
+    "fftgrid2": 46.441630928377094,
+    "lowfreq": 46.44163410268425,
+    "cutoff2": 46.44163408826148,
+    "half_dt": 46.44163402888739,
+    "right_dom": 46.44163408807265,
+    "left_dom": 46.44163408787199,
+    "source_rec": 46.441634087827424,
+    "series1300": 46.44162921850318,
+    "radius1200": 46.4416309286496,
+    "independent": 46.441198953543335
    },
    "edge_variant": {
-    "t_peak": 635.2423464284227,
-    "amplitude": 1.991846681168811e-07
+    "t_peak": 635.2422576476978,
+    "amplitude": 1.9918504150909855e-07
    },
    "isolation_windows": {
     "start-": {
@@ -1492,13 +1509,13 @@
    "reason": "",
    "edge_energy_fraction": 0.0003151587219649424,
    "amplitude_ratio_to_previous": {
-    "value": 0.028917763025868688,
-    "relative_uncertainty": 0.013485649834569268,
+    "value": 0.028917713925614357,
+    "relative_uncertainty": 0.013483974372449662,
     "refinement_mode": "ESTIMATE",
     "value_levels": [
-     0.0289177682990937,
-     0.028917763327871878,
-     0.028917763025868688
+     0.028917719198914563,
+     0.02891771422762741,
+     0.028917713925614357
     ],
     "truncated_window": false
    },
@@ -1514,13 +1531,13 @@
     "truncated_window": false
    },
    "spacing_t_peak": {
-    "value": 150.32689182326857,
-    "uncertainty": 0.3412577492916853,
+    "value": 150.3269274585819,
+    "uncertainty": 0.34124313291789576,
     "refinement_mode": "LEVELS",
     "value_levels": [
-     150.32688441548873,
-     150.32689041483945,
-     150.32689182326857
+     150.32691998257638,
+     150.32692604795443,
+     150.3269274585819
     ],
     "truncated_window": false
    },
@@ -1537,14 +1554,14 @@
    },
    "identity_check": {
     "max_mismatch_levels": [
-     7.109124964430365e-06,
-     7.109311114250411e-06,
-     7.109320742104282e-06
+     7.613613386297985e-06,
+     7.613799941241375e-06,
+     7.6138096059864265e-06
     ],
     "l2_mismatch_levels": [
-     3.367253095908181e-06,
-     3.367238058382353e-06,
-     3.3672430590703835e-06
+     4.21632006647216e-06,
+     4.216308344188657e-06,
+     4.216312296117903e-06
     ],
     "status": "PASS",
     "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
@@ -1613,35 +1630,35 @@
      0.0016837355107070272,
      0.0016837352776634096
     ],
-    "identity_part": 7.109320742104282e-06,
-    "post_cut_part": 0.003624320833435468,
-    "dt": -0.0035487886494820486,
+    "identity_part": 7.6138096059864265e-06,
+    "post_cut_part": 0.0036238162550380074,
+    "dt": -0.00358267945409807,
     "dt_levels": {
      "state": "NON_ASYMPTOTIC",
-     "sigma_num": 4.488325771490054e-06,
+     "sigma_num": 4.422928668645909e-06,
      "levels": [
-      -0.003553277666583199,
-      -0.003548789340811709,
-      -0.0035487886494820486
+      -0.0035871008111598712,
+      -0.0035826778824912253,
+      -0.00358267945409807
      ],
-     "p_obs": 12.664515949871285,
-     "reason": "observed order 12.66 outside 4+-0.5; descriptive level spread",
+     "p_obs": 11.458545903685698,
+     "reason": "observed order 11.46 outside 4+-0.5; descriptive level spread",
      "sigma_kind": "DESCRIPTIVE_SPREAD"
     },
-    "sigma_method_dt": 0.0012127524719289795,
-    "uncertainty_dt": 0.0012172407977004696,
+    "sigma_method_dt": 0.0012466432765450008,
+    "uncertainty_dt": 0.0012510662052136468,
     "refinement_mode_dt": "LEVELS",
-    "amplitude_ratio": 1.0002034920798555,
+    "amplitude_ratio": 1.0002053969616786,
     "amplitude_ratio_levels": {
      "state": "NON_ASYMPTOTIC",
-     "sigma_num": 6.037761401955777e-09,
+     "sigma_num": 6.040914435345712e-09,
      "levels": [
-      1.000203485797588,
-      1.0002034918353495,
-      1.0002034920798555
+      1.0002053906758668,
+      1.0002053967167812,
+      1.0002053969616786
      ],
-     "p_obs": 4.626072143631555,
-     "reason": "observed order 4.63 outside 4+-0.5; descriptive level spread",
+     "p_obs": 4.624517379568574,
+     "reason": "observed order 4.62 outside 4+-0.5; descriptive level spread",
      "sigma_kind": "DESCRIPTIVE_SPREAD"
     },
     "refinement_mode_amplitude_ratio": "LEVELS",
@@ -1658,96 +1675,96 @@
     867.72
    ],
    "window_closed_by_valley": true,
-   "amplitude_over_A_ref": 2.3756651349196403e-08,
-   "amplitude_uncertainty_over_A_ref": 6.68133698339129e-11,
+   "amplitude_over_A_ref": 2.3756069319249775e-08,
+   "amplitude_uncertainty_over_A_ref": 6.73972573928088e-11,
    "amplitude_refinement_mode": "ESTIMATE",
    "amplitude_levels_over_A_ref": [
-    2.3756646188436225e-08,
-    2.375665104805476e-08,
-    2.3756651349196403e-08
+    2.3756064159351777e-08,
+    2.3756069018134214e-08,
+    2.3756069319249775e-08
    ],
    "crest_over_A_ref": 2.3422440471115144e-08,
    "observables": {
     "amplitude": {
-     "value": 1.4777238209538084e-08,
+     "value": 1.477687617218526e-08,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 1.5468205678013075e-17,
+      "sigma_num": 1.546827489775348e-17,
       "levels": [
-       1.477723499941468e-08,
-       1.4777238022220363e-08,
-       1.4777238209538084e-08
+       1.4776872962598155e-08,
+       1.4776875984883763e-08,
+       1.477687617218526e-08
       ],
-      "p_obs": 4.012328940566471,
+      "p_obs": 4.012205665827467,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 2.6052959239500775e-14,
+     "construction": 2.5797409723568952e-14,
      "construction_by_variant": {
-      "jost_step": 1.4402802651324314e-18,
-      "plane50": 1.142583256630517e-17,
-      "fftgrid2": 2.6037571125773557e-14,
-      "lowfreq": 2.6949229532036504e-16,
-      "cutoff2": 6.10593295323368e-19,
-      "half_dt": 1.1655686206198956e-18,
+      "jost_step": 1.4738108584428809e-18,
+      "plane50": 1.1277505847584612e-17,
+      "fftgrid2": 2.5782222912515605e-14,
+      "lowfreq": 2.696871889988499e-16,
+      "cutoff2": 7.363975403253329e-19,
+      "half_dt": 1.0992105375196666e-18,
       "right_dom": 0.0,
-      "left_dom": 1.3599841887106839e-19,
-      "source_rec": 1.3564322751603812e-18
+      "left_dom": 5.217689867861988e-20,
+      "source_rec": 1.3362838097998145e-18
      },
-     "construction_sum_all_variants": 2.6323198126535334e-14,
-     "start": 2.762121090824614e-14,
+     "construction_sum_all_variants": 2.6067885487006806e-14,
+     "start": 2.7343863901043595e-14,
      "start_terms": {
-      "series1300": 2.762121090824614e-14,
-      "radius1200": 2.6037171759665094e-14
+      "series1300": 2.7343863901043595e-14,
+      "radius1200": 2.5781859364982027e-14
      },
-     "independent": 1.912622264281748e-13,
-     "independent_refinement_indicator": 9.59600034549516e-13,
-     "interpolation": 4.682616723170446e-16,
-     "method": 4.131418636459703e-11,
+     "independent": 1.9189124154528297e-13,
+     "independent_refinement_indicator": 9.597676302586262e-13,
+     "interpolation": 1.5276248385436106e-15,
+     "method": 4.167622371742114e-11,
      "refinement_mode": "ESTIMATE",
-     "total": 4.1559606491050945e-11,
-     "total_non_refinement": 4.155959102284527e-11,
+     "total": 4.1922799325704475e-11,
+     "total_non_refinement": 4.192278385742958e-11,
      "total_with_descriptive_spread": null
     },
     "t_peak": {
-     "value": 783.4148477995296,
+     "value": 783.4159668824564,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 2.099776633551857e-08,
+      "sigma_num": 2.5693620616441614e-08,
       "levels": [
-       783.4148534529972,
-       783.414848091358,
-       783.4148477995296
+       783.4159728066448,
+       783.4159672114635,
+       783.4159668824564
       ],
-      "p_obs": 4.199482393917221,
+      "p_obs": 4.087994308467554,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 3.3709143167470756e-05,
+     "construction": 3.7186849795034504e-05,
      "construction_by_variant": {
-      "jost_step": 7.534140422649216e-09,
-      "plane50": 4.1655437144072494e-07,
-      "fftgrid2": 3.326332750930305e-05,
-      "lowfreq": 3.118873337371042e-08,
-      "cutoff2": 4.362163963378407e-10,
-      "half_dt": 8.202619028452318e-09,
+      "jost_step": 8.502752280037384e-09,
+      "plane50": 4.475439254747471e-07,
+      "fftgrid2": 3.6716444697049155e-05,
+      "lowfreq": 5.204356057220139e-09,
+      "cutoff2": 1.4156285033095628e-09,
+      "half_dt": 8.081883606791962e-09,
       "right_dom": 0.0,
-      "left_dom": 1.0093117452925071e-08,
-      "source_rec": 1.3524527275876608e-08
+      "left_dom": 6.276536623772699e-09,
+      "source_rec": 5.762103683082387e-09
      },
-     "construction_sum_all_variants": 3.375086123469373e-05,
-     "start": 3.3251975082748686e-05,
+     "construction_sum_all_variants": 3.7199231883278117e-05,
+     "start": 3.673829780836968e-05,
      "start_terms": {
-      "series1300": 3.1180204587144544e-05,
-      "radius1200": 3.3251975082748686e-05
+      "series1300": 3.4689247968344716e-05,
+      "radius1200": 3.673829780836968e-05
      },
-     "independent": 0.00222301304904704,
-     "independent_refinement_indicator": 9.45171884723095e-05,
-     "interpolation": 0.0005258949967128501,
-     "method": 0.2736133466070214,
+     "independent": 0.0022038532056285476,
+     "independent_refinement_indicator": 0.00017023216241796035,
+     "interpolation": 0.001828148623872039,
+     "method": 0.2747324295337421,
      "refinement_mode": "ESTIMATE",
-     "total": 0.2764292367687979,
-     "total_non_refinement": 0.2764292157710315,
+     "total": 0.2788383822044667,
+     "total_non_refinement": 0.2788383565108461,
      "total_with_descriptive_spread": null
     },
     "t_centroid": {
@@ -1833,65 +1850,65 @@
      "total_with_descriptive_spread": null
     },
     "fwhm": {
-     "value": 49.46613081929968,
+     "value": 49.46800951905561,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 5.0484457226390295e-08,
+      "sigma_num": 5.0490299140743865e-08,
       "levels": [
-       49.466141219915016,
-       49.46613142828619,
-       49.46613081929968
+       49.46801991547966,
+       49.46801012794481,
+       49.46800951905561
       ],
-      "p_obs": 4.007066692533971,
+      "p_obs": 4.006693922177359,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 0.00017235826771866414,
+     "construction": 0.00017096493002100033,
      "construction_by_variant": {
-      "jost_step": 7.62940999265993e-09,
-      "plane50": 5.383234338296461e-07,
-      "fftgrid2": 0.00017179045892135036,
-      "lowfreq": 1.571888219586981e-06,
-      "cutoff2": 6.616573955398053e-10,
-      "half_dt": 2.1171331354707945e-08,
+      "jost_step": 7.640778676432092e-09,
+      "plane50": 5.390404567151563e-07,
+      "fftgrid2": 0.00017039635440596612,
+      "lowfreq": 1.5723672959211399e-06,
+      "cutoff2": 8.711822374607436e-10,
+      "half_dt": 2.1238179215288255e-08,
       "right_dom": 0.0,
-      "left_dom": 2.5011104298755527e-11,
-      "source_rec": 6.846221367595717e-10
+      "left_dom": 3.7186964618740603e-10,
+      "source_rec": 6.562004273291677e-10
      },
-     "construction_sum_all_variants": 0.00017393084260675096,
-     "start": 0.00018244480702378496,
+     "construction_sum_all_variants": 0.00017253854036880512,
+     "start": 0.00018093504604621558,
      "start_terms": {
-      "series1300": 0.00018244480702378496,
-      "radius1200": 0.00017178749408230942
+      "series1300": 0.00018093504604621558,
+      "radius1200": 0.0001703936925423477
      },
-     "independent": 0.0022580197634169963,
-     "independent_refinement_indicator": 0.0006675097222341719,
-     "interpolation": 1.3491128811438102e-05,
-     "method": 0.5863458119307552,
+     "independent": 0.0022617521882466463,
+     "independent_refinement_indicator": 0.0006663371084414393,
+     "interpolation": 1.3021219615438895e-05,
+     "method": 0.5882245116866898,
      "refinement_mode": "ESTIMATE",
-     "total": 0.5889721763821834,
-     "total_non_refinement": 0.5889721258977261,
+     "total": 0.5908512355609182,
+     "total_non_refinement": 0.5908511850706191,
      "total_with_descriptive_spread": null
     }
    },
    "fwhm_by_construction": {
-    "production_fine": 49.46613081929968,
-    "jost_step": 49.4661314359156,
-    "plane50": 49.46613196660962,
-    "fftgrid2": 49.46595963782727,
-    "lowfreq": 49.46613300017441,
-    "cutoff2": 49.46613142762453,
-    "half_dt": 49.46613140711486,
-    "right_dom": 49.46613142828619,
-    "left_dom": 49.4661314283112,
-    "source_rec": 49.46613142760157,
-    "series1300": 49.465948374492655,
-    "radius1200": 49.46595964079211,
-    "independent": 49.46387279953626
+    "production_fine": 49.46800951905561,
+    "jost_step": 49.46801013558559,
+    "plane50": 49.468010666985265,
+    "fftgrid2": 49.4678397315904,
+    "lowfreq": 49.468011700312104,
+    "cutoff2": 49.468010127073626,
+    "half_dt": 49.46801010670663,
+    "right_dom": 49.46801012794481,
+    "left_dom": 49.46801012757294,
+    "source_rec": 49.46801012728861,
+    "series1300": 49.46782858400957,
+    "radius1200": 49.467839734252266,
+    "independent": 49.465747766867366
    },
    "edge_variant": {
-    "t_peak": 783.4128892604014,
-    "amplitude": 1.4776810788395748e-08
+    "t_peak": 783.4148477995296,
+    "amplitude": 1.4777238209538084e-08
    },
    "isolation_windows": {
     "start-": {
@@ -1985,13 +2002,13 @@
    "reason": "",
    "edge_energy_fraction": 0.0003243544976791266,
    "amplitude_ratio_to_previous": {
-    "value": 0.07418849376228423,
-    "relative_uncertainty": 0.013447535358208643,
+    "value": 0.07418680406523236,
+    "relative_uncertainty": 0.013470480955766985,
     "refinement_mode": "ESTIMATE",
     "value_levels": [
-     0.07418850191283959,
-     0.07418849424945906,
-     0.07418849376228423
+     0.07418681221769434,
+     0.07418680455242915,
+     0.07418680406523236
     ],
     "truncated_window": false
    },
@@ -2007,13 +2024,13 @@
     "truncated_window": false
    },
    "spacing_t_peak": {
-    "value": 148.17259015183186,
-    "uncertainty": 0.4724934578542843,
+    "value": 148.1736764758499,
+    "uncertainty": 0.4748853940479876,
     "refinement_mode": "LEVELS",
     "value_levels": [
-     148.17258007470036,
-     148.1725897793666,
-     148.17259015183186
+     148.17366673743845,
+     148.17367614284728,
+     148.1736764758499
     ],
     "truncated_window": false
    },
@@ -2030,14 +2047,14 @@
    },
    "identity_check": {
     "max_mismatch_levels": [
-     8.100301365269142e-06,
-     8.100190616113099e-06,
-     8.100246414985637e-06
+     1.4649602634864951e-05,
+     1.4649496975270832e-05,
+     1.4649553228612059e-05
     ],
     "l2_mismatch_levels": [
-     2.1586138569482863e-05,
-     2.1586131016265582e-05,
-     2.1586138650966074e-05
+     3.934299350779118e-05,
+     3.934300079167412e-05,
+     3.934300961856102e-05
     ],
     "status": "PASS",
     "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
@@ -2106,34 +2123,34 @@
      0.0014374848676220577,
      0.0014374851240492943
     ],
-    "identity_part": 8.100246414985637e-06,
-    "post_cut_part": 0.00315750643675151,
-    "dt": -0.1325446302656701,
+    "identity_part": 1.4649553228612059e-05,
+    "post_cut_part": 0.0031640557435651364,
+    "dt": -0.13400466636880992,
     "dt_levels": {
      "state": "NON_ASYMPTOTIC",
-     "sigma_num": 2.6951749987347284e-07,
+     "sigma_num": 4.967266704625217e-07,
      "levels": [
-      -0.13254487247058933,
-      -0.13254460295308945,
-      -0.1325446302656701
+      -0.1340051728735716,
+      -0.13400467614690115,
+      -0.13400466636880992
      ],
-     "p_obs": 3.3027414114026543,
-     "reason": "observed order 3.30 below 4-0.5: max(d_cm, 1.25 d_mf/(2^p - 1)), descriptive level spread",
+     "p_obs": 5.666755535269089,
+     "reason": "observed order 5.67 outside 4+-0.5; descriptive level spread",
      "sigma_kind": "DESCRIPTIVE_SPREAD"
     },
-    "sigma_method_dt": 0.12423260022001159,
-    "uncertainty_dt": 0.12423286973751146,
+    "sigma_method_dt": 0.12569263632315142,
+    "uncertainty_dt": 0.12569313304982188,
     "refinement_mode_dt": "LEVELS",
-    "amplitude_ratio": 1.001276695596249,
+    "amplitude_ratio": 1.0013048720419362,
     "amplitude_ratio_levels": {
      "state": "CONVERGED",
-     "sigma_num": 3.0290183664837566e-11,
+     "sigma_num": 3.029359403671821e-11,
      "levels": [
-      1.001276691704591,
-      1.0012766953124383,
-      1.001276695596249
+      1.0013048681021217,
+      1.0013048717562223,
+      1.0013048720419362
      ],
-     "p_obs": 3.668137145723358,
+     "p_obs": 3.6768732290408255,
      "reason": "observed order within the declared band",
      "sigma_kind": "RICHARDSON_ESTIMATE"
     },
@@ -2148,298 +2165,298 @@
    "index": 5,
    "window": [
     867.72,
-    969.9200000000001
+    984.9700000000001
    ],
    "window_closed_by_valley": false,
-   "amplitude_over_A_ref": 3.4012081531671177e-09,
-   "amplitude_uncertainty_over_A_ref": 1.7384632822174358e-11,
+   "amplitude_over_A_ref": 3.4039290332001842e-09,
+   "amplitude_uncertainty_over_A_ref": 3.0764482727161876e-11,
    "amplitude_refinement_mode": "ESTIMATE",
    "amplitude_levels_over_A_ref": [
-    3.4012072934935247e-09,
-    3.4012080998923283e-09,
-    3.4012081531671177e-09
+    3.4039281708477503e-09,
+    3.4039289797198954e-09,
+    3.4039290332001842e-09
    ],
    "crest_over_A_ref": 3.2841211810960978e-09,
    "observables": {
     "amplitude": {
-     "value": 2.115637525710193e-09,
+     "value": 2.117329981932124e-09,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 2.93018506670437e-18,
+      "sigma_num": 2.943969143418154e-18,
       "levels": [
-       2.1156369909714674e-09,
-       2.115637492571926e-09,
-       2.115637525710193e-09
+       2.1173294455270916e-09,
+       2.1173299486660312e-09,
+       2.117329981932124e-09
       ],
-      "p_obs": 3.919968608039061,
+      "p_obs": 3.9188325166779734,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 5.827469800624936e-16,
+     "construction": 1.993417224944542e-15,
      "construction_by_variant": {
-      "jost_step": 1.1133032136157325e-18,
-      "plane50": 4.1291590592309935e-18,
-      "fftgrid2": 5.756527449482713e-16,
-      "lowfreq": 2.1676563669021078e-16,
-      "cutoff2": 1.2281605503911706e-19,
-      "half_dt": 9.37471912347173e-19,
+      "jost_step": 1.1429332367476882e-18,
+      "plane50": 5.475464162151888e-18,
+      "fftgrid2": 1.9849765354212983e-15,
+      "lowfreq": 2.151679245157651e-16,
+      "cutoff2": 5.0923306460295766e-20,
+      "half_dt": 1.006281345192703e-18,
       "right_dom": 0.0,
-      "left_dom": 3.905574621199748e-19,
-      "source_rec": 9.143009290283377e-19
+      "left_dom": 4.627984537366809e-19,
+      "source_rec": 8.160107791514179e-19
      },
-     "construction_sum_all_variants": 8.000259902698634e-16,
-     "start": 1.087984610932768e-15,
+     "construction_sum_all_variants": 2.209098871220504e-15,
+     "start": 2.619339443018445e-15,
      "start_terms": {
-      "series1300": 1.087984610932768e-15,
-      "radius1200": 5.76477999470768e-16
+      "series1300": 2.619339443018445e-15,
+      "radius1200": 1.9857986061256172e-15
      },
-     "independent": 8.098876853644396e-14,
-     "independent_refinement_indicator": 9.74775124627291e-14,
-     "interpolation": 5.729009495560111e-18,
-     "method": 1.0731013307081918e-11,
+     "independent": 7.770910463137169e-14,
+     "independent_refinement_indicator": 9.734552047330259e-14,
+     "interpolation": 8.423694639300736e-15,
+     "method": 1.9045538132840603e-11,
      "refinement_mode": "ESTIMATE",
-     "total": 1.0813681466403919e-11,
-     "total_non_refinement": 1.0813678536218853e-11,
+     "total": 1.913628663274838e-11,
+     "total_non_refinement": 1.9136283688779238e-11,
      "total_with_descriptive_spread": null
     },
     "t_peak": {
-     "value": 932.0498196392267,
+     "value": 932.1151264097866,
      "refinement": {
       "state": "NON_ASYMPTOTIC",
-      "sigma_num": 9.092228765439359e-07,
+      "sigma_num": 6.324105470412178e-07,
       "levels": [
-       932.0498205562934,
-       932.0498196470705,
-       932.0498196392267
+       932.1151270489873,
+       932.1151264165768,
+       932.1151264097866
       ],
-      "p_obs": 6.8569331248623335,
-      "reason": "observed order 6.86 outside 4+-0.5; descriptive level spread",
+      "p_obs": 6.541269125581106,
+      "reason": "observed order 6.54 outside 4+-0.5; descriptive level spread",
       "sigma_kind": "DESCRIPTIVE_SPREAD"
      },
-     "construction": 0.00039875619518170424,
+     "construction": 0.0002565507573990544,
      "construction_by_variant": {
-      "jost_step": 6.983782441238873e-09,
-      "plane50": 9.869461337075336e-08,
-      "fftgrid2": 0.00039848386836638383,
-      "lowfreq": 9.002034175864537e-07,
-      "cutoff2": 1.3791157016385114e-07,
-      "half_dt": 5.6550788940512575e-08,
+      "jost_step": 4.5880824472988024e-08,
+      "plane50": 6.619382020289777e-08,
+      "fftgrid2": 0.0002563368612982231,
+      "lowfreq": 5.184457450013724e-07,
+      "cutoff2": 9.403265721630305e-08,
+      "half_dt": 3.670550086098956e-08,
       "right_dom": 0.0,
-      "left_dom": 1.4385136637429241e-08,
-      "source_rec": 1.1009763056790689e-07
+      "left_dom": 2.4424480216111988e-09,
+      "source_rec": 6.511595529445913e-08
      },
-     "construction_sum_all_variants": 0.000399808695306092,
-     "start": 0.0004258720952066142,
+     "construction_sum_all_variants": 0.0002571656782492937,
+     "start": 0.00027422292646406277,
      "start_terms": {
-      "series1300": 0.0004258720952066142,
-      "radius1200": 0.0003984743935916413
+      "series1300": 0.00027422292646406277,
+      "radius1200": 0.00025626238209497387
      },
-     "independent": 0.004644708635282768,
-     "independent_refinement_indicator": 0.0066189473328677195,
-     "interpolation": 0.00010506232229090529,
-     "method": 0.5832451226984858,
+     "independent": 0.0016231838712883473,
+     "independent_refinement_indicator": 0.0013610407479518472,
+     "interpolation": 0.02548857178169328,
+     "method": 0.5708257467962312,
      "refinement_mode": "LEVELS",
-     "total": 0.5888195219464478,
-     "total_non_refinement": 0.5888195219464478,
-     "total_with_descriptive_spread": 0.5888204311693244
+     "total": 0.598468276133076,
+     "total_non_refinement": 0.598468276133076,
+     "total_with_descriptive_spread": 0.598468908543623
     },
     "t_centroid": {
-     "value": 927.4210789198517,
+     "value": 927.4555620722348,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 1.2019259746487577e-08,
+      "sigma_num": 1.208917098798953e-08,
       "levels": [
-       927.421081621264,
-       927.421079071691,
-       927.4210789198517
+       927.4555647854726,
+       927.4555622248415,
+       927.4555620722348
       ],
-      "p_obs": 4.0696380526238665,
+      "p_obs": 4.068608902457531,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 6.240825280201534e-05,
+     "construction": 5.379527954119112e-05,
      "construction_by_variant": {
-      "jost_step": 3.1798208510736004e-10,
-      "plane50": 2.51547021434817e-07,
-      "fftgrid2": 6.215499843165162e-05,
-      "lowfreq": 1.4837191883998457e-06,
-      "cutoff2": 4.956746124662459e-11,
-      "half_dt": 3.8460257201222703e-10,
+      "jost_step": 6.912159733474255e-11,
+      "plane50": 2.5362885480717523e-07,
+      "fftgrid2": 5.354102461296861e-05,
+      "lowfreq": 1.5136630509005045e-06,
+      "cutoff2": 7.844391802791506e-12,
+      "half_dt": 2.191882231272757e-10,
       "right_dom": 0.0,
-      "left_dom": 3.7334757507778704e-10,
-      "source_rec": 1.0047642717836425e-09
+      "left_dom": 3.377635948709212e-10,
+      "source_rec": 3.184368324582465e-10
      },
-     "construction_sum_all_variants": 6.389239490545151e-05,
-     "start": 7.209199782209907e-05,
+     "construction_sum_all_variants": 5.5309268873315887e-05,
+     "start": 6.277779073116108e-05,
      "start_terms": {
-      "series1300": 7.209199782209907e-05,
-      "radius1200": 6.215950702426198e-05
+      "series1300": 6.277779073116108e-05,
+      "radius1200": 5.35461607569232e-05
      },
-     "independent": 0.0007223442499935118,
-     "independent_refinement_indicator": 0.0005704197787963494,
-     "interpolation": 8.131461208904511e-05,
-     "method": 1.8210097617558176,
+     "independent": 0.0006905446607561316,
+     "independent_refinement_indicator": 0.0005859919593831364,
+     "interpolation": 0.00032053470124537853,
+     "method": 0.518182859612125,
      "refinement_mode": "ESTIMATE",
-     "total": 1.8219479328877841,
-     "total_non_refinement": 1.8219479208685243,
+     "total": 0.5193105241335698,
+     "total_non_refinement": 0.5193105120443988,
      "total_with_descriptive_spread": null
     },
     "energy": {
-     "value": 9.692398968107675e-17,
+     "value": 9.700013311301517e-17,
      "refinement": {
       "state": "CONVERGED",
-      "sigma_num": 2.28031693479841e-25,
+      "sigma_num": 2.280469845862033e-25,
       "levels": [
-       9.692394348126346e-17,
-       9.692398695467135e-17,
-       9.692398968107675e-17
+       9.700008690481615e-17,
+       9.700013038626114e-17,
+       9.700013311301517e-17
       ],
-      "p_obs": 3.995061191873798,
+      "p_obs": 3.995143417373569,
       "reason": "observed order within the declared band",
       "sigma_kind": "RICHARDSON_ESTIMATE"
      },
-     "construction": 5.793644125441758e-23,
+     "construction": 7.703078681384627e-23,
      "construction_by_variant": {
-      "jost_step": 6.003527311571358e-27,
-      "plane50": 2.4929783239806214e-25,
-      "fftgrid2": 5.766736978526544e-23,
-      "lowfreq": 2.4846256058711568e-24,
-      "cutoff2": 5.946039073103376e-29,
-      "half_dt": 1.281532890220315e-26,
+      "jost_step": 5.473708606102296e-27,
+      "plane50": 2.5469813996212394e-25,
+      "fftgrid2": 7.675621614602003e-23,
+      "lowfreq": 2.4172509557825415e-24,
+      "cutoff2": 3.719972206182834e-29,
+      "half_dt": 1.2470719946138009e-26,
       "right_dom": 0.0,
-      "left_dom": 9.5478054030195e-28,
-      "source_rec": 4.385820113995944e-28
+      "left_dom": 1.0382518848356482e-27,
+      "source_rec": 1.9280993118765936e-27
      },
-     "construction_sum_all_variants": 6.042156490269087e-23,
-     "start": 6.755371500599791e-23,
+     "construction_sum_all_variants": 7.944911322123571e-23,
+     "start": 8.818922221045975e-23,
      "start_terms": {
-      "series1300": 6.755371500599791e-23,
-      "radius1200": 5.767537726579531e-23
+      "series1300": 8.818922221045975e-23,
+      "radius1200": 7.676283419597677e-23
      },
-     "independent": 3.625030550525051e-21,
-     "independent_refinement_indicator": 1.0059705120084217e-20,
-     "interpolation": 1.4510137942240046e-21,
-     "method": 9.704047001162513e-18,
+     "independent": 3.557708712566303e-21,
+     "independent_refinement_indicator": 1.0102674773063372e-20,
+     "interpolation": 5.325838179407036e-22,
+     "method": 3.996326210150678e-18,
      "refinement_mode": "ESTIMATE",
-     "total": 9.709248763695217e-18,
-     "total_non_refinement": 9.709248535663523e-18,
+     "total": 4.000581950737194e-18,
+     "total_non_refinement": 4.0005817226902096e-18,
      "total_with_descriptive_spread": null
     },
     "fwhm": {
-     "value": 58.28345778829964,
+     "value": 58.19260221565003,
      "refinement": {
       "state": "NON_ASYMPTOTIC",
-      "sigma_num": 2.5261078917537816e-06,
+      "sigma_num": 2.58979730460851e-06,
       "levels": [
-       58.28346057186013,
-       58.28345804575224,
-       58.28345778829964
+       58.19260506658691,
+       58.1926024767896,
+       58.19260221565003
       ],
-      "p_obs": 3.2945375256159255,
-      "reason": "observed order 3.29 below 4-0.5: max(d_cm, 1.25 d_mf/(2^p - 1)), descriptive level spread",
+      "p_obs": 3.3099461670913177,
+      "reason": "observed order 3.31 below 4-0.5: max(d_cm, 1.25 d_mf/(2^p - 1)), descriptive level spread",
       "sigma_kind": "DESCRIPTIVE_SPREAD"
      },
-     "construction": 1.3704702723771334e-05,
+     "construction": 6.429506402128027e-05,
      "construction_by_variant": {
-      "jost_step": 3.245793323003454e-08,
-      "plane50": 3.9513565752713475e-08,
-      "fftgrid2": 5.487811677085119e-06,
-      "lowfreq": 1.3554550037042645e-05,
-      "cutoff2": 7.337234819715377e-09,
-      "half_dt": 4.0993654693011194e-08,
+      "jost_step": 3.3762376006052364e-08,
+      "plane50": 1.2041778063576203e-07,
+      "fftgrid2": 6.406215891274769e-05,
+      "lowfreq": 1.3489340631167579e-05,
+      "cutoff2": 5.418655746325385e-09,
+      "half_dt": 4.280570919945603e-08,
       "right_dom": 0.0,
-      "left_dom": 1.5954128684825264e-08,
-      "source_rec": 3.718753305292921e-08
+      "left_dom": 1.3692670108866878e-08,
+      "source_rec": 3.591924269130686e-08
      },
-     "construction_sum_all_variants": 1.9215805764360994e-05,
-     "start": 2.568452578088909e-05,
+     "construction_sum_all_variants": 7.780351597830304e-05,
+     "start": 0.00010141491759441124,
      "start_terms": {
-      "series1300": 2.568452578088909e-05,
-      "radius1200": 5.423990501185472e-06
+      "series1300": 0.00010141491759441124,
+      "radius1200": 6.412526590793277e-05
      },
-     "independent": 0.00021203121400503733,
-     "independent_refinement_indicator": 0.00025696596549096284,
-     "interpolation": 0.0001797666459424363,
-     "method": 1.286162550754966,
+     "independent": 0.0004772109804207503,
+     "independent_refinement_indicator": 0.0007214202556724558,
+     "interpolation": 0.0002263928882939581,
+     "method": 0.897898884309825,
      "refinement_mode": "LEVELS",
-     "total": 1.2865937378434182,
-     "total_non_refinement": 1.2865937378434182,
-     "total_with_descriptive_spread": 1.28659626395131
+     "total": 0.8987681981601554,
+     "total_non_refinement": 0.8987681981601554,
+     "total_with_descriptive_spread": 0.89877078795746
     }
    },
    "fwhm_by_construction": {
-    "production_fine": 58.28345778829964,
-    "jost_step": 58.283458078210174,
-    "plane50": 58.283458006238675,
-    "fftgrid2": 58.28346353356392,
-    "lowfreq": 58.28347160030228,
-    "cutoff2": 58.283458038415006,
-    "half_dt": 58.283458004758586,
-    "right_dom": 58.28345804575224,
-    "left_dom": 58.28345806170637,
-    "source_rec": 58.283458082939774,
-    "series1300": 58.28343210377386,
-    "radius1200": 58.28346346974274,
-    "independent": 58.28324575708564
+    "production_fine": 58.19260221565003,
+    "jost_step": 58.19260251055198,
+    "plane50": 58.19260235637182,
+    "fftgrid2": 58.19253841463069,
+    "lowfreq": 58.192615966130234,
+    "cutoff2": 58.19260247137095,
+    "half_dt": 58.19260243398389,
+    "right_dom": 58.1926024767896,
+    "left_dom": 58.19260249048227,
+    "source_rec": 58.192602512708845,
+    "series1300": 58.19250080073243,
+    "radius1200": 58.192538351523694,
+    "independent": 58.192125004669606
    },
    "edge_variant": {
-    "t_peak": 932.1225359798991,
-    "amplitude": 2.118586237926771e-09
+    "t_peak": 932.0498196392267,
+    "amplitude": 2.115637525710193e-09
    },
    "isolation_windows": {
     "start-": {
      "window": [
       862.6800000000001,
-      969.9200000000001
+      984.9700000000001
      ],
-     "t_peak": 932.0771603180355,
-     "amplitude": 2.112486275009154e-09,
-     "fwhm": 58.16021261365802
+     "t_peak": 931.7139075704747,
+     "amplitude": 2.1037159537957252e-09,
+     "fwhm": 58.82992940036331
     },
     "start+": {
      "window": [
       872.7600000000001,
-      969.9200000000001
+      984.9700000000001
      ],
-     "t_peak": 931.9022304017955,
-     "amplitude": 2.106209297157956e-09,
-     "fwhm": 58.47780437164499
+     "t_peak": 931.5443006629904,
+     "amplitude": 2.0982844437992834e-09,
+     "fwhm": 59.09050109995985
     },
     "end-": {
      "window": [
       867.72,
-      964.8800000000001
+      979.9300000000001
      ],
-     "t_peak": 932.6330647619252,
-     "amplitude": 2.1263685390172748e-09,
-     "fwhm": 56.99729523754468
+     "t_peak": 931.6185114229887,
+     "amplitude": 2.100705076999212e-09,
+     "fwhm": 58.97876017361659
     },
     "valleys_crest_0.5": {
      "window": [
       863.0300000000001,
-      969.9200000000001
+      984.9700000000001
      ],
-     "t_peak": 932.0739507487203,
-     "amplitude": 2.112371241120593e-09,
-     "fwhm": 58.166355086702424
+     "t_peak": 931.710666320064,
+     "amplitude": 2.1036072941318094e-09,
+     "fwhm": 58.83506000738055
     },
     "valleys_crest_1.5": {
      "window": [
       870.3800000000001,
-      969.9200000000001
+      984.9700000000001
      ],
-     "t_peak": 931.9341861379825,
-     "amplitude": 2.1073142714979886e-09,
-     "fwhm": 58.41994260661659
+     "t_peak": 931.5689607069389,
+     "amplitude": 2.0990576612075707e-09,
+     "fwhm": 59.05296954365508
     },
     "valleys_analytic": {
      "window": [
       864.71,
-      969.9200000000001
+      984.9700000000001
      ],
-     "t_peak": 932.0522049745166,
-     "amplitude": 2.1115824190906947e-09,
-     "fwhm": 58.20685390001506
+     "t_peak": 931.688027903597,
+     "amplitude": 2.1028581320383187e-09,
+     "fwhm": 58.870587130158356
     }
    },
    "local_refinement_state": "CONVERGED",
@@ -2467,61 +2484,61 @@
    "present_in_all_constructions": true,
    "supported": true,
    "reason": "",
-   "edge_energy_fraction": 0.08406684276516797,
+   "edge_energy_fraction": 0.008681853705451714,
    "amplitude_ratio_to_previous": {
-    "value": 0.14316866898339894,
-    "relative_uncertainty": 0.007923717937255884,
+    "value": 0.14328671075403654,
+    "relative_uncertainty": 0.011874987303956358,
     "refinement_mode": "ESTIMATE",
     "value_levels": [
-     0.1431686638978988,
-     0.14316866855569804,
-     0.14316866898339894
+     0.14328670557609033,
+     0.14328671031901377,
+     0.14328671075403654
     ],
     "truncated_window": false
    },
    "energy_ratio_to_previous": {
-    "value": 0.02415003136981039,
-    "relative_uncertainty": 0.1589512339964648,
+    "value": 0.02416900362091116,
+    "relative_uncertainty": 0.10002044483268338,
     "refinement_mode": "ESTIMATE",
     "value_levels": [
-     0.02415002579707102,
-     0.024150031036940932,
-     0.02415003136981039
+     0.02416899805074774,
+     0.02416900328822701,
+     0.02416900362091116
     ],
     "truncated_window": true
    },
    "spacing_t_peak": {
-    "value": 148.63497183969707,
-    "uncertainty": 0.8652487377174793,
+    "value": 148.69915952733027,
+    "uncertainty": 0.8773066326439221,
     "refinement_mode": "LEVELS",
     "value_levels": [
-     148.63496710329616,
-     148.63497155571258,
-     148.63497183969707
+     148.6991542423425,
+     148.69915920511335,
+     148.69915952733027
     ],
     "truncated_window": false
    },
    "spacing_t_centroid": {
-    "value": 147.00525187547396,
-    "uncertainty": 4.0810169103743705,
+    "value": 147.0397350278571,
+    "uncertainty": 2.7783795016201562,
     "refinement_mode": "ESTIMATE",
     "value_levels": [
-     147.0052495533389,
-     147.00525173085794,
-     147.00525187547396
+     147.0397327175475,
+     147.03973488400845,
+     147.0397350278571
     ],
     "truncated_window": true
    },
    "identity_check": {
     "max_mismatch_levels": [
-     5.8633279381234055e-05,
-     5.863364663583366e-05,
-     5.8633734399447165e-05
+     0.00010544313301613885,
+     0.00010544353051117127,
+     0.00010544407457339003
     ],
     "l2_mismatch_levels": [
-     0.00012220989651202209,
-     0.00012220994297806523,
-     0.00012220988180740457
+     0.0002359145274744097,
+     0.0002359146146756942,
+     0.00023591459540848263
     ],
     "status": "PASS",
     "note": "construction identity, not a prediction: L applied to the complete record (uses the packet itself).  c - L*c is, by the construction c = c_1 + L*c, the direct term c_1: the mismatch is its share of the window"
@@ -2529,90 +2546,90 @@
    "forward_prediction": {
     "uses_data_before_M": 867.72,
     "max_mismatch_levels": [
-     0.0004696466394166085,
-     0.00046964633041906596,
-     0.00046964624626391903
+     0.000509580726038203,
+     0.0005095805120825396,
+     0.0005095799800374524
     ],
-    "max_mismatch_controls": 1.9700248078199087e-05,
+    "max_mismatch_controls": 2.1469368646444406e-05,
     "max_mismatch_terms": {
-     "construction": 5.16417540900177e-07,
-     "start": 8.243964548299747e-07,
-     "independent": 1.835862058946773e-05,
-     "interpolation": 8.13493001205947e-10
+     "construction": 5.2624244287799e-07,
+     "start": 7.928857198209478e-07,
+     "independent": 2.0149823205257663e-05,
+     "interpolation": 4.1727848780481747e-10
     },
-    "max_mismatch_method": 1.97548888753612e-06,
+    "max_mismatch_method": 1.3042507478332253e-05,
     "max_mismatch_method_levels": [
-     1.97548888753612e-06,
-     1.9752434985804914e-06,
-     1.9754723762042134e-06
+     1.304216197834415e-05,
+     1.304243697764721e-05,
+     1.3042507478332253e-05
     ],
     "max_mismatch_edge_variants": [
      {
-      "start-": 0.0004696466394166085,
-      "start+": 0.0004696466394166085,
-      "end-": 0.0004676711505290724
+      "start-": 0.000509580726038203,
+      "start+": 0.000509580726038203,
+      "end-": 0.0004965385640598589
      },
      {
-      "start-": 0.00046964633041906596,
-      "start+": 0.00046964633041906596,
-      "end-": 0.0004676710869204855
+      "start-": 0.0005095805120825396,
+      "start+": 0.0005095805120825396,
+      "end-": 0.0004965380751048924
      },
      {
-      "start-": 0.00046964624626391903,
-      "start+": 0.00046964624626391903,
-      "end-": 0.0004676707738877148
+      "start-": 0.0005095799800374524,
+      "start+": 0.0005095799800374524,
+      "end-": 0.0004965374725591201
      }
     ],
     "comparison_window_M": [
      867.72,
-     969.9200000000001
+     984.9700000000001
     ],
     "max_mismatch_construction_by_variant": {
-     "jost_step": 1.6889011565136836e-10,
-     "plane50": 8.200909606351919e-10,
-     "fftgrid2": 5.14616761619277e-07,
-     "lowfreq": 1.3618852221121544e-07,
-     "cutoff2": 1.95723168412449e-10,
-     "half_dt": 2.285963336483808e-10,
+     "jost_step": 1.1282387058029336e-10,
+     "plane50": 1.6539012839388717e-09,
+     "fftgrid2": 5.240109924269229e-07,
+     "lowfreq": 1.2322254819253312e-07,
+     "cutoff2": 2.355426859416629e-10,
+     "half_dt": 2.864651581268099e-10,
      "right_dom": 0.0,
-     "left_dom": 1.6723065423759897e-10,
-     "source_rec": 5.832018709650034e-10
+     "left_dom": 9.668317741459015e-11,
+     "source_rec": 1.7826013842120458e-10
     },
     "max_mismatch_start_by_variant": {
-     "series1300": 8.243964548299747e-07,
-     "radius1200": 5.145137099420052e-07
+     "series1300": 7.928857198209478e-07,
+     "radius1200": 5.240702335032685e-07
     },
     "l2_mismatch_levels": [
-     0.0009723576566988885,
-     0.0009723577271958925,
-     0.0009723577955114883
+     0.0010470680072886423,
+     0.001047068135570918,
+     0.00104706816583431
     ],
-    "identity_part": 5.8633734399447165e-05,
-    "post_cut_part": 0.0005282799806633661,
-    "dt": -0.003871806276379175,
+    "identity_part": 0.00010544407457339003,
+    "post_cut_part": 0.0006150240546108424,
+    "dt": -0.003573428381400845,
     "dt_levels": {
      "state": "NON_ASYMPTOTIC",
-     "sigma_num": 9.600857908993926e-08,
+     "sigma_num": 3.223885869374499e-08,
      "levels": [
-      -0.003871660800996324,
-      -0.003871752420309349,
-      -0.003871806276379175
+      -0.003573410032686297,
+      -0.003573396142542151,
+      -0.003573428381400845
      ],
-     "p_obs": 0.7665427930817745,
-     "reason": "observed order 0.77 below 4-0.5: max(d_cm, 1.25 d_mf/(2^p - 1)), descriptive level spread",
+     "p_obs": null,
+     "reason": "differences do not decrease; descriptive level spread",
      "sigma_kind": "DESCRIPTIVE_SPREAD"
     },
-    "sigma_method_dt": 0.018508786308188974,
-    "uncertainty_dt": 0.018508882316768064,
+    "sigma_method_dt": 0.02171733320471958,
+    "uncertainty_dt": 0.021717365443578274,
     "refinement_mode_dt": "LEVELS",
-    "amplitude_ratio": 1.000591847423866,
+    "amplitude_ratio": 1.0005552081014661,
     "amplitude_ratio_levels": {
      "state": "NON_ASYMPTOTIC",
-     "sigma_num": 9.263669831227617e-10,
+     "sigma_num": 9.417462365490792e-10,
      "levels": [
-      1.0005918487916952,
-      1.000591848350233,
-      1.000591847423866
+      1.0005552095129335,
+      1.0005552090432124,
+      1.0005552081014661
      ],
      "p_obs": null,
      "reason": "differences do not decrease; descriptive level spread",

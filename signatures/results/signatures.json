@@ -1,8 +1,8 @@
 {
  "version": "0.5.0",
  "rules_version": "signature-rules/5",
- "code_sha256": "cfcd734e107740f342d8f0dbcb5f30a154c19061102b1046faddccdba26f0a38",
- "generated_utc": "2026-12-04T08:24:01Z",
+ "code_sha256": "3dec5af5bfa864b27bbc13584e26cbb09a5a41fb56ddf13e71db65a37d1e0a37",
+ "generated_utc": "2026-12-04T10:56:45Z",
  "library": {
   "catalogue_sha256": "c62d01fd0b2cbadb68d443173ecf3e7b8eb640cb22794202538a71eaa92c3995",
   "entries_index_sha256": "280f7038a547e6dd54e02f62c7085ae2216ddea64dc10698b2578c6ed06c3310",
@@ -40128,7 +40128,7 @@
    "ringing": {
     "status": "NOT_APPLIED",
     "stable_components": [],
-    "note": "no complex-frequency mode spectrum is computed or defined by this QH implementation (the prescription is given on the real axis); its late signal is analysed as delayed packets"
+    "note": "no mode spectrum is computed for QH: this implementation gives the reflectivity on the real axis (through |omega|) and has no validated continuation of it to complex frequency; its late signal is analysed as delayed packets"
    },
    "spectral": {
     "L": {
@@ -42770,7 +42770,7 @@
    "ringing": {
     "status": "NOT_APPLIED",
     "stable_components": [],
-    "note": "no complex-frequency mode spectrum is computed or defined by this QH implementation (the prescription is given on the real axis); its late signal is analysed as delayed packets"
+    "note": "no mode spectrum is computed for QH: this implementation gives the reflectivity on the real axis (through |omega|) and has no validated continuation of it to complex frequency; its late signal is analysed as delayed packets"
    },
    "spectral": {
     "L": {
@@ -44090,13 +44090,13 @@
          ]
         ]
        },
-       "note": "first-order Q < 10 in the band: outside the validity domain of the expansion, and the QH prescription has no complex-frequency continuation"
+       "note": "first-order Q < 10 in the band: outside the validity domain of the expansion, and this QH implementation has no validated complex-frequency continuation"
       },
       {
        "criterion": "(b) >= 2 late spectral lines associated with verified modes (supporting only)",
        "status": "NOT_APPLICABLE",
        "value": null,
-       "note": "no complex-frequency mode spectrum is computed or defined by this QH implementation",
+       "note": "no mode spectrum is computed: this QH implementation has no validated complex-frequency continuation of its reflectivity",
        "role": "supporting"
       },
       {
@@ -45737,7 +45737,7 @@
    "ringing": {
     "status": "NOT_APPLIED",
     "stable_components": [],
-    "note": "no complex-frequency mode spectrum is computed or defined by this QH implementation (the prescription is given on the real axis); its late signal is analysed as delayed packets"
+    "note": "no mode spectrum is computed for QH: this implementation gives the reflectivity on the real axis (through |omega|) and has no validated continuation of it to complex frequency; its late signal is analysed as delayed packets"
    },
    "spectral": {
     "L": {
@@ -46738,13 +46738,13 @@
          ]
         ]
        },
-       "note": "first-order Q < 10 in the band: outside the validity domain of the expansion, and the QH prescription has no complex-frequency continuation"
+       "note": "first-order Q < 10 in the band: outside the validity domain of the expansion, and this QH implementation has no validated complex-frequency continuation"
       },
       {
        "criterion": "(b) >= 2 late spectral lines associated with verified modes (supporting only)",
        "status": "NOT_APPLICABLE",
        "value": null,
-       "note": "no complex-frequency mode spectrum is computed or defined by this QH implementation",
+       "note": "no mode spectrum is computed: this QH implementation has no validated complex-frequency continuation of its reflectivity",
        "role": "supporting"
       },
       {
@@ -48369,7 +48369,7 @@
    "ringing": {
     "status": "NOT_APPLIED",
     "stable_components": [],
-    "note": "no complex-frequency mode spectrum is computed or defined by this QH implementation (the prescription is given on the real axis); its late signal is analysed as delayed packets"
+    "note": "no mode spectrum is computed for QH: this implementation gives the reflectivity on the real axis (through |omega|) and has no validated continuation of it to complex frequency; its late signal is analysed as delayed packets"
    },
    "spectral": {
     "L": {
@@ -49385,13 +49385,13 @@
          ]
         ]
        },
-       "note": "first-order Q < 10 in the band: outside the validity domain of the expansion, and the QH prescription has no complex-frequency continuation"
+       "note": "first-order Q < 10 in the band: outside the validity domain of the expansion, and this QH implementation has no validated complex-frequency continuation"
       },
       {
        "criterion": "(b) >= 2 late spectral lines associated with verified modes (supporting only)",
        "status": "NOT_APPLICABLE",
        "value": null,
-       "note": "no complex-frequency mode spectrum is computed or defined by this QH implementation",
+       "note": "no mode spectrum is computed: this QH implementation has no validated complex-frequency continuation of its reflectivity",
        "role": "supporting"
       },
       {

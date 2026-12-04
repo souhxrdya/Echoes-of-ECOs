@@ -1254,6 +1254,10 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
                                "threshold_bracketed": rec.get("threshold_bracketed"),
                                "bh_reference_amplitude": bh.get("bh_reference_amplitude"),
                                "bh_own_abs_a190_over_A_ref": a_bh}
+    qh_pre = sorted({str(((s.get("warnings") or {}).get("PRE_ONSET") or {}).get("state") or "not recorded")
+                     for s in qh})
+    qh_tc8 = sorted({((s.get("onset") or {}).get("t_c") or {}).get("8") for s in qh} - {None})
+    qh_c6 = [((((s.get("onset") or {}).get("measured") or {}).get("1e-06")) or {}).get("value") for s in qh]
     add("BHQ-1", "GS, WH and BS: no Schwarzschild n = 0 ringing of their own recovered after 190 M",
         "In every accepted GS, WH and BS entry the late residual contains the Schwarzschild l = 2, n = 0 mode with "
         "the complex amplitude (sign and phase) of minus the BH reference's own ringing, and the total ECO signal has "
@@ -1266,8 +1270,17 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
         "window, not absence; the residual-vs-reference comparison decides only with its controls term and a "
         "COMPLETE floor; where an a(190) ladder is NON_ASYMPTOTIC (a descriptive level spread, never an uncertainty) it "
         "is made on each refinement level with the method and control terms alone, and one that changes with "
-        "resolution (LEVEL_DEPENDENT) decides nothing; QH differs by construction (record = BH signal + stored "
-        "correction)")
+        "resolution (LEVEL_DEPENDENT) decides nothing; QH is not part of this claim: no mode extraction is made on "
+        "the QH total, so nothing is said about a BH mode in its late total signal; from "
+        f"{rules.PRE_ONSET_T0:g} M to the correction's causal onset t_c(8) "
+        + (f"= {_rng(qh_tc8)} M" if qh_tc8 else "(not recorded)") + " the QH total is the BH "
+        "waveform within the correction's numerical floor (pre-onset test "
+        f"{'/'.join(qh_pre) or 'not run'} at the accepted QH points), and it stays within 1e-6 A_ref of the BH "
+        "waveform until the correction first reaches 1e-6 A_ref ("
+        + (f"{_rng(qh_c6, 4)} M, a crossing measured on every refinement level with its threshold above the floor"
+           if any(_finite(x) for x in qh_c6) else "crossing not measured")
+        + "): a statement about that finite window of the total; the way the QH record is stored (BH signal + "
+        "correction) is no evidence about the content of its total after it")
 
     # ---------------- BS-1: stellar response
     cl, nums, tps, crit = [bs_pop], {}, {}, []
@@ -1466,7 +1479,7 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
         "interpolation and method terms (REFINEMENT_ONLY), and one with an other term unknown (method, interpolation, or "
         "lost in a control) is not decided.  This is not parameter "
         "estimation, and no statement about unique identification or observability is made; the QH implementation "
-        "has no complex-frequency mode spectrum (none is computed or defined)",
+        "computes no mode spectrum (it has no validated complex-frequency continuation of its reflectivity)",
         extra_inputs=_derived("controls", hashes.get("controls")) if qsh else None)
 
     # ---------------- QH-2: computed classes; recurrence where a second packet is found
@@ -1566,7 +1579,8 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
         "change when the comparison window's edges move by +-1/8 carrier period (a method term; no refinement sigma "
         "enters), and its dt and amplitude-ratio uncertainties are descriptive (no decision uses them; their refinement "
         "modes are listed: with LEVELS they hold a descriptive level spread); the "
-        "QH implementation has no complex-frequency mode spectrum (none is computed or defined)")
+        "QH implementation computes no mode spectrum (it has no validated complex-frequency continuation of its "
+        "reflectivity)")
 
     # ---------------- NEG-1: no clean echo train in E0 (the per-entry reading of classify's packet evidence)
     cl, nums, k_ = [gs_pop, wh_pop, bs_pop, qh_pop], {}, rules.TRAIN_MIN_PULSES
@@ -2344,9 +2358,13 @@ def targeted_claims(sig: dict, targeted: dict = None, stale: dict = None, hashes
         rt = [(p.get("amplitude_ratio_to_previous") or {}) for p in pairs]
         trunc = lambda x: " (truncated window)" if x.get("truncated_window") else ""
         ad = lng.get("aliasing_demonstration") or {}
+        open_ = [f"{c['clause'].split(' (')[0]} ({c['status']})" for c in cl if c["status"] != PASS]
+        ends = rec.get("endpoints") or {}
+        srch = ends.get("packet_search_M") or [None, None]
         add("QH-3", title,
-            f"Recorded to {_g(st_.get('t_end'))} M (x_R = {_g(st_.get('scattering_x_right'))}; packets analysed to "
-            f"{_g((rec.get('coverage_M') or [None, None])[1])} M), the E_Pl M = {_g(prm.get('EplM'))} correction has "
+            f"Recorded to {_g(st_.get('t_end'))} M (x_R = {_g(st_.get('scattering_x_right'))}; packets searched from "
+            f"{_g(srch[0])} to {_g(srch[1])} M, the record's last {_g(ends.get('record_edge_M'))} M being its edge "
+            f"zone), the E_Pl M = {_g(prm.get('EplM'))} correction has "
             f"{len(pk)} envelope packets, of which {len(sup)} ({', '.join(str(p.get('index')) for p in sup) or 'none'}) "
             "are supported by the complete assessed local uncertainty at the packet peak (refinement, or each level "
             "against the other terms where the local ladder is NON_ASYMPTOTIC; construction controls; start condition; "
@@ -2375,7 +2393,7 @@ def targeted_claims(sig: dict, targeted: dict = None, stale: dict = None, hashes
                                                 "spacing_t_peak", "forward_prediction")}
                          | {"t_peak": tpk(p), "construction_identity (descriptive)": p.get("identity_check")} for p in pk],
              "n_packets_found": len(pk), "supported": [p.get("index") for p in sup],
-             "record": {"settings": st_, "levels_dx": rec.get("levels_dx"), "coverage_M": rec.get("coverage_M")},
+             "record": {"settings": st_, "levels_dx": rec.get("levels_dx"), "endpoints": rec.get("endpoints")},
              "aliasing_demonstration (descriptive)": {k: ad.get(k) for k in ("state", "file", "sha256", "x_R",
                                                                              "max_deviation_over_A_ref", "summary")},
              "x_R artefact controls (descriptive)": {
@@ -2394,9 +2412,13 @@ def targeted_claims(sig: dict, targeted: dict = None, stale: dict = None, hashes
                      "changes with resolution decides nothing), and a spacing or ratio from such a ladder is listed "
                      "on each level with the other terms only; the "
                      "default-grid record (aliasing demonstration) and the x_R = 200/300 artefact controls (which "
-                     "locate the start-plane copies inside the record) are descriptive only and enter no budget; no "
-                     "echo-train class is assigned from one parameter point; the QH implementation has no "
-                     "complex-frequency mode spectrum",
+                     "locate the start-plane copies inside the record) are descriptive only and enter no budget; the "
+                     "E0 waveform classes are not applied to this targeted record: QH-3 decides packet support and "
+                     "loop recurrence (the forward predictions) clause by clause"
+                     + (f", and the criteria it leaves open are {'; '.join(open_)}" if open_ else "")
+                     + "; it is a statement about this one record and establishes nothing about other E_Pl M, gamma "
+                     "or sources (no family-wide statement); the QH implementation computes no mode spectrum (it has "
+                     "no validated complex-frequency continuation of its reflectivity)",
             extra_inputs=_derived("qh_long", hashes.get("qh_long")) + _raw(ins),
             scope=f"E_Pl M = {_g(prm.get('EplM'))}, gamma = {_g(prm.get('gamma'))}, E0 source and observer, record to "
                   f"{_g(st_.get('t_end'))} M")

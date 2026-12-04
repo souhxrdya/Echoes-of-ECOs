@@ -68,8 +68,9 @@ TRAPPED_RESONANCE       cavity structure; late residual resolved; (a) the late r
                         by a verified cavity pole (GS 0.40, 0.44) in no class.  The lifetime of the slowest cavity pole
                         against LONG_LIVED_FACTOR x the BH decay time is a qualifier with its uncertainty (long-lived,
                         short-lived, unresolved (also when the outcome changes with resolution), unquantified).
-                        QH: no complex-frequency continuation of the prescription exists and no stable-component
-                        extraction is run, so (a) reads the first-order quality factor of the loop,
+                        QH: this implementation has no validated complex-frequency continuation of the prescription
+                        (its reflectivity is given on the real axis through |omega|) and runs no stable-component
+                        extraction, so (a) reads the first-order quality factor of the loop,
                         Q = Re w tau_loop / (2 |ln|L||), on the tabulated frequencies inside the packet band (dominant L
                         line +- half its FWHM, at least the taper FWHM): PASS when Q >= CAVITY_Q_MIN on all of them (the
                         expansion is valid and admits a long-lived pole); NOT_RUN otherwise, because below CAVITY_Q_MIN
@@ -526,7 +527,7 @@ def _qh_loop_band(sig: dict) -> tuple:
     if all(r[3] >= rules.CAVITY_Q_MIN for r in rows):
         return PASS, val, "first-order expansion valid across the band"
     return NOT_RUN, val, (f"first-order Q < {rules.CAVITY_Q_MIN:g} in the band: outside the validity domain of the "
-                          "expansion, and the QH prescription has no complex-frequency continuation")
+                          "expansion, and this QH implementation has no validated complex-frequency continuation")
 
 
 def _lifetime(slow: dict) -> dict:
@@ -730,7 +731,8 @@ def classify(entry, sig: dict) -> dict:
         a_st, a_val, a_note = _qh_loop_band(sig)
         a_rows = [_crit(f"(a) loop admits a long-lived pole on the packet band (first-order Q = Re w tau_loop / "
                         f"(2|ln|L||) >= {rules.CAVITY_Q_MIN:g}, valid only there)", a_st, a_val, a_note)]
-        b_st, b_note = NA, "no complex-frequency mode spectrum is computed or defined by this QH implementation"
+        b_st, b_note = NA, ("no mode spectrum is computed: this QH implementation has no validated complex-frequency "
+                            "continuation of its reflectivity")
     else:
         a_rows = _trapped_a(ring)
         spL = (sig.get("spectral") or {}).get("L") or {}

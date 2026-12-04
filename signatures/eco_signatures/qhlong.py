@@ -18,10 +18,24 @@ construction with its level's nfft and a passed alias guard, coverage of the ana
 record = stage + correction, and the code identity of the current scripts and library files (a record produced by
 another version of qh_long_record.py, qh_long_controls.py, quantum_horizon.py or reflection.py is stale).
 
-Packet windows.  Packets are the separated maxima of the crest envelope of the production fine correction after the
-QH causal onset t_c(8) = 198 M; window k runs between the envelope minima on either side (the last to the record
-edge t_end - RECORD_EDGE_M).  Observables per packet: peak amplitude and time of the analytic envelope (refined),
-energy-weighted centroid time, local energy, envelope FWHM, and the ratios and spacings to the previous packet.
+Endpoints (``endpoints``), one convention with four separate quantities:
+(a) record coverage [0, t_end]: the declared record length (t_end = 1000 M), validated: every record read starts at 0
+    and its last native sample lies within one native step of t_end;
+(b) envelope samples: the analysis grid (step DT) runs to the last grid time inside every record read (999.95 M), so
+    the envelopes near the end of the search interval are built from samples on both sides of it;
+(c) packet search interval [T_ONSET, t_end - RECORD_EDGE_M] = [198, 985] M: a packet is a separated envelope maximum
+    inside it, and no window edge lies beyond its end.  The record's last RECORD_EDGE_M (15 M) are its one edge zone,
+    excluded once, from the record's own end (as for the E0 records, signatures.py and pulses.py);
+(d) record-edge sensitivity: the envelope variant recomputed from the record cut at the end of (c), a method variant
+    of the amplitude, peak time and FWHM (``observables``, edge_cut).
+Before this convention the analysis grid itself ended at 985 M (a literal) and the search removed RECORD_EDGE_M a
+second time, so packets were searched only to 970 M while 985 M was stated.
+
+Packet windows.  Packets are the separated maxima of the crest envelope of the production fine correction inside the
+search interval (c), the envelope built from the samples (b); window k runs between the envelope minima on either
+side (the last to the end of the search interval, or to the valley before a separated maximum beyond it).
+Observables per packet: peak amplitude and time of the analytic envelope (refined), energy-weighted centroid time,
+local energy, envelope FWHM, and the ratios and spacings to the previous packet.
 
 Uncertainty terms of each observable, kept apart:
 * refinement    - the three production levels (evidence.scalar_uncertainty; NON_ASYMPTOTIC = descriptive);
@@ -271,13 +285,24 @@ def crest(y, width):
     return maximum_filter1d(np.abs(y), size=max(int(width) | 1, 1), mode="nearest")
 
 
-def packet_windows(t, c, width):
-    """Separated crest-envelope maxima after T_ONSET (valley <= VALLEY x the smaller peak and spacing >=
-    MIN_SPACING_PERIODS carrier periods) and their valley-to-valley windows: [(lo, hi, peak index)]."""
+def search_end_index(t, search_end) -> int:
+    """Index of the last grid time inside the packet search interval (t <= search_end)."""
+    return int(np.searchsorted(t, search_end + 1e-9, side="right")) - 1
+
+
+def packet_windows(t, c, width, search_end):
+    """Separated crest-envelope maxima inside the packet search interval [T_ONSET, search_end] (valley <= VALLEY x
+    the smaller peak and spacing >= MIN_SPACING_PERIODS carrier periods) and their valley-to-valley windows:
+    [(lo, hi, peak index)].  Endpoints (module doc): the maxima are found on the envelope of every sample from T_ONSET
+    to the end of the grid ``t`` (b), so a maximum near search_end is judged with the samples on both sides of it and
+    a crest plateau that reaches past search_end is not lost; a maximum is a packet only when it lies inside the search
+    interval (c), and no window edge lies beyond search_end: the last window ends there, or at the valley before a
+    separated maximum that lies beyond it."""
     env = crest(c, width)
-    edge = t[-1] - rules.RECORD_EDGE_M
-    m = (t >= T_ONSET) & (t <= edge)
-    idx = np.flatnonzero(m)
+    k_end = search_end_index(t, search_end)
+    if k_end <= 0 or t[k_end] < T_ONSET:
+        raise ValueError(f"packet search interval [{T_ONSET}, {search_end}] is not inside the grid [{t[0]}, {t[-1]}]")
+    idx = np.flatnonzero(t >= T_ONSET)
     pk, _ = find_peaks(env[idx], prominence=0.0, plateau_size=1)
     sep = []
     for k in (int(idx[j]) for j in pk):
@@ -290,10 +315,12 @@ def packet_windows(t, c, width):
             sep.append(k)
         elif env[k] > env[j]:
             sep[-1] = k
+    inside = [k for k in sep if k <= k_end]                   # maxima beyond search_end are not packets
     bounds = []
-    for i, k in enumerate(sep):
-        lo = idx[0] if i == 0 else sep[i - 1] + int(np.argmin(env[sep[i - 1]:k + 1]))
-        hi = idx[-1] if i == len(sep) - 1 else k + int(np.argmin(env[k:sep[i + 1] + 1]))
+    for i, k in enumerate(inside):
+        lo = idx[0] if i == 0 else inside[i - 1] + int(np.argmin(env[inside[i - 1]:k + 1]))
+        nxt = sep[i + 1] if i + 1 < len(sep) else None         # the next separated maximum, inside or beyond
+        hi = k_end if nxt is None else min(k + int(np.argmin(env[k:nxt + 1])), k_end)
         bounds.append((int(lo), int(hi), int(k)))
     return bounds
 
@@ -345,10 +372,11 @@ def _isolation(t, c, lo, hi):
 
 def isolation_windows(t, c, wins, i, width) -> list:
     """The declared other windows of packet i for its isolation variant (rules.QH_ISOLATION_EDGE_SHIFT_CARRIER):
-    each edge of the adopted window moved by +-that many carrier periods (the end of the last window, closed by the
-    record edge, inward only), and the window between the valleys, next to the same two packet peaks, of each
-    alternative envelope (crest envelope over 0.5 and 1.5 carrier periods, analytic-signal envelope; the first
-    window's start and the last window's end are kept).  [(name, lo, hi)], windows equal to the adopted one left out."""
+    each edge of the adopted window moved by +-that many carrier periods (the end of the last window inward only: no
+    window edge passes the end of the packet search interval, endpoints (c)), and the window between the valleys,
+    next to the same two packet peaks, of each alternative envelope (crest envelope over 0.5 and 1.5 carrier periods,
+    analytic-signal envelope; the first window's start and the last window's end are kept).  [(name, lo, hi)],
+    windows equal to the adopted one left out."""
     lo, hi, _ = wins[i]
     last = i == len(wins) - 1
     s = int(round(rules.QH_ISOLATION_EDGE_SHIFT_CARRIER * CARRIER / (t[1] - t[0])))
@@ -363,15 +391,16 @@ def isolation_windows(t, c, wins, i, width) -> list:
     return [(n, int(a), int(b)) for n, a, b in out if 0 <= a < b - 2 and b <= wins[-1][1] and (a, b) != (lo, hi)]
 
 
-def observables(t, c, lo, hi, width, shrink: float = 0.0, iso_windows=()) -> Dict[str, float]:
+def observables(t, c, lo, hi, width, shrink: float = 0.0, iso_windows=(), *, edge_cut: float) -> Dict[str, float]:
     """Packet observables in the window [lo, hi] (optionally shrunk by ``shrink`` of its length at each end).
 
-    amplitude, t_peak, fwhm: maximum and width of the analytic-signal envelope of the whole record (padded 2x),
-    parabolically refined.  Envelope variants for the method term: log-parabolic refinement; the analytic signal of
-    the window alone (10% Tukey taper), on [lo, hi] and on each of ``iso_windows`` ((name, lo, hi): the declared
-    window-edge variants, isolation_windows); the analytic signal of the record cut RECORD_EDGE_M earlier (edge
-    sensitivity).  amplitude_crest / t_crest: the largest |c| sample (descriptive; carrier-phase dependent).
-    t_centroid and energy: energy-weighted mean time and energy of c in the window."""
+    amplitude, t_peak, fwhm: maximum and width of the analytic-signal envelope of the whole record on the grid ``t``
+    (padded 2x), parabolically refined.  Envelope variants for the method term: log-parabolic refinement; the analytic
+    signal of the window alone (10% Tukey taper), on [lo, hi] and on each of ``iso_windows`` ((name, lo, hi): the
+    declared window-edge variants, isolation_windows); the analytic signal of the record cut at ``edge_cut`` (the
+    record-edge sensitivity, endpoints (d): the end of the packet search interval, RECORD_EDGE_M before the record
+    end).  amplitude_crest / t_crest: the largest |c| sample (descriptive; carrier-phase dependent).  t_centroid and
+    energy: energy-weighted mean time and energy of c in the window."""
     n = hi - lo
     lo, hi = lo + int(shrink * n), hi - int(shrink * n)
     seg = slice(lo, hi + 1)
@@ -391,7 +420,7 @@ def observables(t, c, lo, hi, width, shrink: float = 0.0, iso_windows=()) -> Dic
         var_w.append(fi)
         iso[name] = {"window": [float(t[a_]), float(t[b_])], "t_peak": float(ti), "amplitude": float(ai),
                      "fwhm": None if fi is None else float(fi)}
-    ke = int(np.searchsorted(t, t[-1] - rules.RECORD_EDGE_M))
+    ke = int(np.searchsorted(t, edge_cut + 1e-9, side="right"))     # the record cut at edge_cut (t <= edge_cut)
     edge = None
     if lo < ke - 2:
         ane = np.abs(hilbert(c[:ke], 2 * ke)[:ke])
@@ -457,8 +486,8 @@ def _fp_mismatch(tg, c, t_cut, t_lo, t_hi, n_fft) -> Optional[float]:
 
 def _fp_edge_variants(tg, c, t_cut, t_lo, t_hi, n_fft, t_last) -> dict:
     """Forward-prediction mismatch with each comparison-window edge moved by +-QH_FP_EDGE_SHIFT_CARRIER carrier
-    periods (cut fixed); an edge moved beyond the last analysable time ``t_last`` (the packet windows' edge) is not a
-    variant (a window closed by the record edge moves inward only).  {name: mismatch or None}."""
+    periods (cut fixed); an edge moved beyond the last analysable time ``t_last`` (the end of the packet search
+    interval, endpoints (c)) is not a variant (a window closed there moves inward only).  {name: mismatch or None}."""
     d = rules.QH_FP_EDGE_SHIFT_CARRIER * CARRIER
     out = {}
     for name, lo, hi in (("start-", t_lo - d, t_hi), ("start+", t_lo + d, t_hi), ("end-", t_lo, t_hi - d),
@@ -469,17 +498,71 @@ def _fp_edge_variants(tg, c, t_cut, t_lo, t_hi, n_fft, t_last) -> dict:
     return out
 
 
-def _start_records(t):
-    """Start-condition variants at the finest level available (each is compared with the production record of
-    that same level)."""
+def _start_paths() -> dict:
+    """{variant: (level, path)} of the start-condition variants at the finest level available."""
     out = {}
     for v in START:
         for lv in ("fine", "medium", "coarse"):
             p = CTRL_DIR / f"{v}-{lv}.npz"
             if p.exists():
-                out[v] = (lv, _load(p, t, level=lv, variant=v))
+                out[v] = (lv, p)
                 break
     return out
+
+
+def _start_records(t):
+    """Start-condition variants at the finest level available (each is compared with the production record of
+    that same level)."""
+    return {v: (lv, _load(p, t, level=lv, variant=v)) for v, (lv, p) in _start_paths().items()}
+
+
+def records_read() -> list:
+    """Every record analyse() interpolates onto the analysis grid (the present ones among the optional demonstration
+    and artefact controls; a missing required record fails here)."""
+    req = (list(PROD.values()) + [CTRL_DIR / "base-medium.npz", CTRL_DIR / "base-coarse.npz"]
+           + [CTRL_DIR / f"{v}-medium.npz" for v in CONSTRUCTION] + [p for _, p in _start_paths().values()]
+           + [CTRL_DIR / f"independent-dx{h}.npz" for h in INDEPENDENT])
+    opt = [p for p in [DEFAULT_GRID_DEMO, *ARTEFACT_CONTROLS.values()] if p.exists()]
+    return req + opt
+
+
+def native_span(p: Path) -> tuple:
+    """(first time, last time, step) of a record's native samples."""
+    tn = np.asarray(np.load(p)["t"])
+    return float(tn[0]), float(tn[-1]), float(tn[1] - tn[0])
+
+
+def endpoints(spans: dict, t_end: float) -> dict:
+    """The long record's endpoints (module doc, Endpoints) from the native spans of the records read ({name: (first,
+    last, step)}) and the declared record length t_end (the records' validated setting):
+    (a) record coverage [0, t_end], refused unless every record starts at 0 and ends within one native step of t_end;
+    (b) envelope samples: the analysis grid DT * arange(n_grid + 1), its end the last grid time inside every record;
+    (c) packet search interval [T_ONSET, t_end - RECORD_EDGE_M];
+    (d) record-edge sensitivity: the record cut at the end of (c)."""
+    if not spans:
+        raise ValueError("no records to take the coverage from")
+    short = {k: (a, b) for k, (a, b, h) in spans.items() if abs(a) > 1e-9 or b < t_end - h - 1e-9}
+    if short:
+        raise ValueError(f"records do not cover their declared length [0, {t_end}] M to within one native step: "
+                         f"{short}")
+    last = min(b for _, b, _ in spans.values())
+    n = int(np.floor(last / DT))
+    while DT * n > last:                                      # the grid's last time inside every record
+        n -= 1
+    search_end = t_end - rules.RECORD_EDGE_M
+    if not T_ONSET < search_end <= DT * n:
+        raise ValueError(f"packet search end {search_end} M is not inside ({T_ONSET}, {DT * n}] M")
+    lim = min(spans, key=lambda k: spans[k][1])
+    return {"record_coverage_M": [0.0, float(t_end)], "envelope_samples_M": [0.0, float(DT * n)], "n_grid": n,
+            "earliest_record_end": {"record": lim, "t_M": spans[lim][1]},
+            "packet_search_M": [float(T_ONSET), float(search_end)], "record_edge_M": float(rules.RECORD_EDGE_M),
+            "edge_sensitivity_cut_M": float(search_end),
+            "convention": ("(a) record coverage: the declared record length, every record read ending within one "
+                           "native step of it; (b) envelope samples: the analysis grid to the last grid time inside "
+                           "every record read; (c) packet search: separated envelope maxima from the QH causal onset "
+                           "to RECORD_EDGE_M before the record end, no window edge beyond it (the record's one edge "
+                           "zone, excluded once); (d) record-edge sensitivity: the envelope variant from the record "
+                           "cut at the end of (c), part of the method term of amplitude, peak time and FWHM")}
 
 
 def _local_refinement(c3, pt, p_decl=4):
@@ -602,7 +685,7 @@ def _aliasing_demo(t, prod, aref, wins) -> dict:
                         f"start-plane lags above pi/d_omega = {half:.0f} M fold back by 2 pi/d_omega on that grid")}
 
 
-def _artefact_controls(t, prod, aref, wins, t_first) -> dict:
+def _artefact_controls(t, prod, aref, wins, t_first, search_end) -> dict:
     """The x_R artefact controls: the coarse record with the plane-wave Jost start at x_R = 200 (the library's
     production value) and 300, built exactly as the production otherwise (FFT nodes, alias guard, code identity),
     against the x_R = 600 production at the same level.  The start plane reflects weakly, so every packet acquires
@@ -625,7 +708,7 @@ def _artefact_controls(t, prod, aref, wins, t_first) -> dict:
         top = float(np.max(env))
         copies = [{"t_M": float(t[k]), "difference_over_A_ref": float(env[k] / aref),
                    "over_production_envelope": (float(env[k] / env6[k]) if env6[k] > 0 else None)}
-                  for (_, _, k) in packet_windows(t, diff, width) if env[k] >= 1e-3 * top]
+                  for (_, _, k) in packet_windows(t, diff, width, search_end) if env[k] >= 1e-3 * top]
         rows = []
         for i, (lo, hi, _) in enumerate(wins):
             seg = slice(lo, hi + 1)
@@ -641,7 +724,12 @@ def _artefact_controls(t, prod, aref, wins, t_first) -> dict:
 
 def analyse(write: bool = True) -> dict:
     from .paths import code_sha256
-    t = DT * np.arange(int(np.floor(985.0 / DT)) + 1)          # to the record edge t_end - RECORD_EDGE_M
+    if INDEPENDENT_SETTINGS["t_end"] != EXPECTED["t_end"]:
+        raise ValueError("the independent solver's record length differs from the production's")
+    ends = endpoints({p.relative_to(paths.REPO_ROOT).as_posix(): native_span(p) for p in records_read()},
+                     EXPECTED["t_end"])                    # (a)-(d): module doc, Endpoints
+    t = DT * np.arange(ends["n_grid"] + 1)                     # (b) envelope samples
+    search_end, edge_cut = ends["packet_search_M"][1], ends["edge_sensitivity_cut_M"]       # (c), (d)
     width = int(round(CARRIER / DT))
     prod = {lv: _load(PROD[lv], t, EXPECTED, lv) for lv in LEVELS}
     aref = float(np.max(np.abs(prod["fine"]["bh"][(t >= 100) & (t < 190)])))
@@ -663,18 +751,19 @@ def analyse(write: bool = True) -> dict:
     keep = tn <= t[-1] + 1e-9
     tn, cn = tn[keep], cn[keep]
     width_n = int(round(CARRIER / (tn[1] - tn[0])))
-    wins = packet_windows(t, c_f, width)
+    wins = packet_windows(t, c_f, width, search_end)
+    k_end = search_end_index(t, search_end)
     demo = _aliasing_demo(t, prod, aref, wins)
     packets = []
     for i, (lo, hi, kpk) in enumerate(wins):
-        obs = lambda c, shrink=0.0: observables(t, c, lo, hi, width, shrink)
+        obs = lambda c, shrink=0.0: observables(t, c, lo, hi, width, shrink, edge_cut=edge_cut)
         lv = [obs(c) for c in c3[:2]] + [observables(t, c_f, lo, hi, width, iso_windows=isolation_windows(
-            t, c_f, wins, i, width))]                          # the fine level carries the method variants
+            t, c_f, wins, i, width), edge_cut=edge_cut)]       # the fine level carries the method variants
         q_f = lv[2]
         base = obs(base_m["corr"])
         alt = obs(c_f, 0.2)                                    # isolation: window shrunk by 20% at each end
         nat = observables(tn, cn, int(np.searchsorted(tn, t[lo])), min(int(np.searchsorted(tn, t[hi])), tn.size - 1),
-                          width_n)
+                          width_n, edge_cut=edge_cut)
         cons_obs = {v: obs(cons[v]["corr"]) for v in CONSTRUCTION}
         start_obs = {v: (obs(r["corr"]), obs(prod[l]["corr"])) for v, (l, r) in start.items()}
         ind_obs = {h: obs(indep[h]["corr"]) for h in INDEPENDENT}
@@ -737,10 +826,9 @@ def analyse(write: bool = True) -> dict:
             reasons.append(f"peak / local uncertainty {snr:.3g} < {rules.K_FLOOR:g} (largest term: {dom}"
                            + ("" if sup["refinement_mode"] == ESTIMATE else
                               f"; on every level, local refinement {r_state} not in the uncertainty") + ")")
-        last = i == len(wins) - 1
         u_loc, u_loc_d = sup["uncertainty"], sup["total_with_descriptive_spread"]
         packets.append({"index": i + 1, "window": [float(t[lo]), float(t[hi])],
-                        "window_closed_by_valley": not last,
+                        "window_closed_by_valley": bool(hi < k_end),   # else closed by the search end (c)
                         "amplitude_over_A_ref": q_f["amplitude"] / aref,
                         "amplitude_uncertainty_over_A_ref": (None if terms["amplitude"]["total"] is None
                                                              else terms["amplitude"]["total"] / aref),
@@ -765,7 +853,7 @@ def analyse(write: bool = True) -> dict:
                         "edge_energy_fraction": float(np.sum(c_f[max(hi - width, lo):hi + 1] ** 2) / np.sum(c_f[lo:hi + 1] ** 2))})
     # ratios and spacings with propagated uncertainty (sum of both packets' terms; relative for ratios; ESTIMATE from
     # the totals, LEVELS from the non-refinement totals with the value on each level: _ratio, _spacing).  A window
-    # not closed by a valley (the last one, cut by the record edge) gives a truncated energy and centroid.
+    # not closed by a valley (the last one, ended by the packet search interval) gives a truncated energy and centroid.
     for a, b in zip(packets, packets[1:]):
         for key in ("amplitude", "energy"):
             b[f"{key}_ratio_to_previous"] = {**_ratio(a["observables"][key], b["observables"][key]),
@@ -793,7 +881,8 @@ def analyse(write: bool = True) -> dict:
         fpm = lambda tg, c, nf=n_fft: _fp_mismatch(tg, c, float(t[cut]), float(t[lo]), float(t[hi]), nf)
         for c, Lc in zip(c3, Lc3):
             pred = _loop_conv(t, c * ramp, 1e8, n_fft)
-            po, mo = observables(t, pred, lo, hi, width), observables(t, c, lo, hi, width)
+            po = observables(t, pred, lo, hi, width, edge_cut=edge_cut)
+            mo = observables(t, c, lo, hi, width, edge_cut=edge_cut)
             mx = float(np.max(np.abs(c[seg])))
             lvp.append({"dt": po["t_peak"] - mo["t_peak"],
                         "dt_variants": [x - y for x, y in zip(po["variants"]["t_peak"], mo["variants"]["t_peak"])],
@@ -826,7 +915,7 @@ def analyse(write: bool = True) -> dict:
         u_mm = _sum(mm_terms.values())
         # method term (rules.QH_FP_EDGE_SHIFT_CARRIER): the comparison window's edges moved by +-1/8 carrier period
         # on every level (the cut fixed); the largest |change| over the variants and levels, None if any is unknown
-        t_last = float(t[-1]) - rules.RECORD_EDGE_M          # the packet windows' analysable edge (packet_windows)
+        t_last = search_end                                  # the end of the packet search interval (c)
         edge = [_fp_edge_variants(t, c, float(t[cut]), float(t[lo]), float(t[hi]), n_fft, t_last) for c in c3]
         m_lv = [None if m0 is None or not ev or any(v is None for v in ev.values()) else
                 max(abs(v - m0) for v in ev.values()) for m0, ev in zip(mism, edge)]
@@ -866,7 +955,7 @@ def analyse(write: bool = True) -> dict:
                     "is LEVELS; no decision uses it)"}
     supported = [p["index"] for p in packets if p["supported"]]
     t_first = (((packets[0].get("observables") or {}).get("t_peak") or {}).get("value") if packets else None)
-    art = _artefact_controls(t, prod, aref, wins, t_first)
+    art = _artefact_controls(t, prod, aref, wins, t_first, search_end)
     n_contig = 0
     for p in packets:
         if not p["supported"]:
@@ -885,7 +974,7 @@ def analyse(write: bool = True) -> dict:
            "record": {"params": dict(PARAMS), "experiment": "E0",
                       "settings": prod["fine"]["detail"]["settings"],
                       "levels_dx": [prod[l]["detail"]["settings"].get("dx") for l in LEVELS],
-                      "coverage_M": [0.0, float(t[-1])],
+                      "endpoints": {k: v for k, v in ends.items() if k != "n_grid"},
                       "construction": {l: prod[l]["detail"]["construction"] for l in LEVELS}},
            "start_variants": {v: l for v, (l, _) in start.items()}, "start_variants_missing": missing,
            "construction_groups": {k: list(v) for k, v in CONSTRUCTION_GROUPS.items()},

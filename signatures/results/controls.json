@@ -23,10 +23,10 @@
   }
  },
  "computed_from": {
-  "signatures_sha256": "a258c32c31a77ab98663177c05dbde1689073c54da25059f9bdd9fefc4ca9f96",
+  "signatures_sha256": "d303afb54cb86388a97242dd6e44f9a10dfab2b11af76f9a62e03c5a50750b17",
   "rules_version": "signature-rules/5",
   "version": "0.5.0",
-  "code_sha256": "cfcd734e107740f342d8f0dbcb5f30a154c19061102b1046faddccdba26f0a38",
+  "code_sha256": "3dec5af5bfa864b27bbc13584e26cbb09a5a41fb56ddf13e71db65a37d1e0a37",
   "modes_sha256": "3d4e9ef07ab58881ae13614fe88586d0e02cdda369f390220c9024d9d61a2a34",
   "modes_sha256_hash": "sha256 of the LF-normalized source (CRLF replaced by LF before hashing; line-ending independent, paths.source_sha256): on a CRLF checkout the file's raw-bytes sha256 differs"
  },
