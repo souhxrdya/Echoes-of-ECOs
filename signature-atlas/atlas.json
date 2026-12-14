@@ -1,15 +1,15 @@
 {
  "atlas_version": "0.5.0",
  "rules_version": "signature-rules/5",
- "generated_utc": "2026-12-04T16:21:37Z",
+ "generated_utc": "2026-12-11T18:22:10Z",
  "inputs": {
   "signatures_json": "signatures/results/signatures.json",
   "signatures_sha256": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4",
   "analysis_code_sha256": "a21e1a3e349691477d03df0d33a9844352293556d18fc9e644b97b3de3b2b88d",
   "atlas_py_sha256_lf": "3cce6e064046c4cdba983cef3f89089f83fec29873e79b9a5439585c72237729",
   "targeted": {
-   "controls.json": "3f831f79597b53aa87af395e0b0c19811cc321866f53ccfb00f452409a654b4c",
-   "unlisted_poles.json": "2c3d9ca209e6406694f55c32f583591b379e05b4c4713d9842f63343c0997de9",
+   "controls.json": "e66f355b043ea83ee8bc5e69355a23d67e93911b785ba49af48418d4c9323871",
+   "unlisted_poles.json": "9e36d94e1e67f44c5bca9a8d55ba93c8dd363a917be3d4766e1ec51df455853f",
    "qh_long_packets.json": "05137c1732be31b3b5032753c34454052aaddd40e126718bd3c431d86a5c9385"
   },
   "catalogue_sha256": "c62d01fd0b2cbadb68d443173ecf3e7b8eb640cb22794202538a71eaa92c3995",
@@ -8824,7 +8824,7 @@
     },
     {
      "file": "signatures/results/controls.json",
-     "sha256": "3f831f79597b53aa87af395e0b0c19811cc321866f53ccfb00f452409a654b4c",
+     "sha256": "e66f355b043ea83ee8bc5e69355a23d67e93911b785ba49af48418d4c9323871",
      "kind": "derived"
     }
    ],
@@ -11722,7 +11722,7 @@
     },
     {
      "file": "signatures/results/controls.json",
-     "sha256": "3f831f79597b53aa87af395e0b0c19811cc321866f53ccfb00f452409a654b4c",
+     "sha256": "e66f355b043ea83ee8bc5e69355a23d67e93911b785ba49af48418d4c9323871",
      "kind": "derived"
     },
     {
@@ -14422,12 +14422,12 @@
     },
     {
      "file": "signatures/results/unlisted_poles.json",
-     "sha256": "2c3d9ca209e6406694f55c32f583591b379e05b4c4713d9842f63343c0997de9",
+     "sha256": "9e36d94e1e67f44c5bca9a8d55ba93c8dd363a917be3d4766e1ec51df455853f",
      "kind": "derived"
     },
     {
      "file": "response-library/eco_library/modes.py",
-     "sha256": "3d4e9ef07ab58881ae13614fe88586d0e02cdda369f390220c9024d9d61a2a34",
+     "sha256": "cbc2abf63dfb822955d0ffc2f9c0350c64320ab583c27626800a7f90142c69b5",
      "kind": "library_code",
      "hash": "sha256 of the LF-normalized source (CRLF replaced by LF before hashing; line-ending independent, paths.source_sha256): on a CRLF checkout the file's raw-bytes sha256 differs"
     }

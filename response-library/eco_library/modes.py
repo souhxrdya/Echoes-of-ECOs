@@ -139,14 +139,36 @@ def continue_modes(residual_at, path, seeds, tol, max_halvings=4):
     return tracks, current
 
 
+def _solves_at_point(residual, w, tol, inside=in_region):
+    """solve's acceptance test applied to a given root: |residual(w)| finite and at most tol, w inside the searched
+    region.  Returns (passed, |residual(w)|)."""
+    try:
+        res = abs(residual(w))
+    except ValueError:
+        res = math.inf
+    return bool(np.isfinite(res) and res <= tol and inside(w)), float(res)
+
+
+def _not_at_point(rows, base_residual):
+    """The variation record of a root that fails _solves_at_point."""
+    return {"evidence": "NOT_CONVERGED", "sigma_num": None, "variants": rows,
+            "base_residual": base_residual if math.isfinite(base_residual) else None,
+            "reason": "the root does not solve the unvaried residual at this parameter point to the tolerance"}
+
+
 def variation(residual, w, tol, variants):
-    """Re-solve one root under numerical-setting variants; spread is sigma_num (never zero)."""
+    """Re-solve one root under numerical-setting variants; spread is sigma_num (never zero).  The root itself must
+    pass solve's test with the unvaried residual: a root of another parameter point (a continuation that stopped
+    short, say) would otherwise be labelled with its distance from the variants' roots as sigma_num."""
     rows, roots = [], []
     for v in variants:
         ww, res, ok = solve(lambda z: residual(z, **v), w, tol)
         rows.append({"setting": v, "omega": [ww.real, ww.imag], "residual": res, "converged": ok})
         if ok:
             roots.append(ww)
+    at_point, base_residual = _solves_at_point(residual, w, tol)
+    if not at_point:
+        return _not_at_point(rows, base_residual)
     if len(roots) < len(variants):
         return {"evidence": "NOT_CONVERGED", "sigma_num": None, "variants": rows}
     spread = max(abs(r-w) for r in roots)
@@ -167,6 +189,10 @@ def mode_record(model, family, index, w, method, scope, var, branch_id, track=No
 def gs_modes(target=.44, fiducial=.47, step=.005):
     seeds = {f"GS-axial-{s['index']}": s["omega"] for s in frozen_seeds("GS")}
     n = int(round(abs(fiducial-target)/step))
+    if target != fiducial:
+        # |fiducial - target| < step/2 rounds to zero steps, which would return the fiducial root under the
+        # target's label; round() is kept so that every other path is the one it was
+        n = max(n, 1)
     path = list(np.linspace(fiducial, target, n+1))
     tracks, final = continue_modes(lambda c, z: gs_residual(z, c), path, seeds, TOLERANCE["GS"])
     out = []
@@ -337,7 +363,10 @@ def bs_modes(target=.22, step=.01):
             rows.append({"setting": v, "omega_over_mu": [ww.real, ww.imag], "residual": res, "converged": ok})
             if ok:
                 roots.append(ww)
-        if len(roots) < len(BS_NUMERIC_VARIANTS):
+        at_point, base_residual = _solves_at_point(lambda z: bs_residual(bg, z), w, TOLERANCE["BS"], _bs_in_region(bg))
+        if not at_point:
+            var = _not_at_point(rows, base_residual)
+        elif len(roots) < len(BS_NUMERIC_VARIANTS):
             var = {"evidence": "NOT_CONVERGED", "sigma_num": None, "variants": rows}
         else:
             spread = max(abs(r-w) for r in roots)*float(bg.mass)

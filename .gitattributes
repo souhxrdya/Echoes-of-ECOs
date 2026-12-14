@@ -13,3 +13,7 @@ signature-atlas/atlas.json -text
 signature-atlas/atlas_entries.csv -text
 signature-atlas/CLAIMS.md -text
 signature-atlas/figures/figures_status.json -text
+
+# Stage 5: the stored noise curve and the results record raw-byte SHA-256 of their inputs and of each other.
+distinguishability/data/** -text
+distinguishability/results/** -text

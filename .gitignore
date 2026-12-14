@@ -14,3 +14,6 @@ build/
 
 # targeted additional simulations of the signature analysis (not version 1; regenerate, not tracked)
 signatures/runs/
+
+# raw runs of the stage-5 E0 record at C* and of its validation rebuild (regenerate, not tracked)
+distinguishability/runs/

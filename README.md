@@ -4,7 +4,8 @@ Which features of the late-time gravitational-wave response of an exotic compact
 Schwarzschild black hole, what produces them, and which are shared by several ECO families and which belong to one?
 This repository answers that for one controlled numerical experiment: linear axial (odd-parity) l = 2 perturbations of
 nonrotating objects, G = c = M = 1, a Gaussian pulse observed at a fixed radius, and four ECO families compared with the
-black hole computed the same way. Later stages (planned) ask whether the differences are measurable in detector noise.
+black hole computed the same way, and asks which of the sampled responses resemble the BH or one another under stated
+comparison assumptions. Later stages (planned) ask whether the differences are measurable in detector noise.
 
 ## Models
 
@@ -18,8 +19,8 @@ black hole computed the same way. Later stages (planned) ask whether the differe
 
 ## Stages
 
-Each stage reads the outputs of the stages before it and never writes into them; stages 1 and 2 are frozen. Stages 5
-to 8 have planning folders but no implementation yet.
+Each stage reads the outputs of the stages before it and never writes into them. Stages 1 to 5 are frozen at the
+scope stated below; stages 6 to 8 have planning folders but no implementation yet.
 
 | Stage | Folder | Content | Depends on | Status |
 |---|---|---|---|---|
@@ -27,32 +28,39 @@ to 8 have planning folders but no implementation yet.
 | 2 | [`response-library`](response-library) | converged, independently checked responses of each model at four parameter points | 1 | done, frozen |
 | 3 | [`signatures`](signatures) | per-entry measurements: residual floors, late ringing, cavity poles, packets, classes; targeted source/observer controls and a long QH record | 2 (exports, library code read-only) and the raw runs in `signatures/runs` | first version (E0 only) |
 | 4 | [`signature-atlas`](signature-atlas) | the atlas: 17 claims decided clause by clause, per-entry summary, figures | 3 (its results and the raw inputs they record) | first version (E0 only) |
-| 5 | [`distinguishability`](distinguishability) | degeneracies: noise-weighted mismatches between the BH and the ECOs and among ECOs | | planned |
+| 5 | [`distinguishability`](distinguishability) | which sampled responses resemble the BH or another entry, under which comparison assumptions (source clock, free time and phase, prompt anchoring, aLIGO-design weighting), and which stage-3 signatures separate them | 2 (exports, through the stage-3 adapter), 3 (signatures.json; the raw control runs for the uncertainties) | done, frozen (sampled E0 responses) |
 | 6 | [`observability`](observability) | whether the differences are measurable with real detector noise | | planned |
 | 7 | [`injection-recovery`](injection-recovery) | synthetic signals in detector noise, analysed under BH and ECO hypotheses | | planned |
 | 8 | [`extensions`](extensions) | rotation, tides and binary systems | | later |
 
-Stage 3 is the Python package `eco_signatures` (`signatures/eco_signatures`) and stage 4 the package `eco_atlas`
-(`signature-atlas/eco_atlas`); both import the frozen library's package `eco_library` read-only. The three are installed
-together from the repository root (below).
+Stage 3 is the Python package `eco_signatures` (`signatures/eco_signatures`), stage 4 the package `eco_atlas`
+(`signature-atlas/eco_atlas`) and stage 5 the package `eco_distinguish` (`distinguishability/eco_distinguish`); they
+import the frozen library's package `eco_library` read-only. The four are installed together from the repository root
+(below).
 
 **Scope.** Noise-free responses of nonrotating objects, axial l = 2, one source and observer (experiment E0) plus three
 targeted controls, at three or four parameter points per family; nothing is claimed between the sampled points.
 Numerical uncertainties are Richardson-type estimates from refinement, systematic controls, interpolation and method
-variants, not rigorous bounds. There is no detector, noise or parameter estimation in stages 1–4, and no claim that a
-family can be identified uniquely from a signal.
+variants, not rigorous bounds. There is no detector, noise or parameter estimation in stages 1–4. Stage 5 uses the
+Advanced LIGO design noise spectrum only as a frequency weighting of waveform comparisons at four assumed masses: no
+signal amplitude, detection statistic, threshold or parameter estimation. No stage claims that a family can be
+identified uniquely from a signal.
 
 ## Reading order
 
 1. [`signature-atlas/README.md`](signature-atlas/README.md): the findings, the status of the 17 claims, the open
    questions and the figures. [`signature-atlas/walkthrough.ipynb`](signature-atlas/walkthrough.ipynb) tours the
-   committed results without running anything.
+   committed results without running simulations or writing files.
 2. [`signature-atlas/NARRATIVE.md`](signature-atlas/NARRATIVE.md): the mechanisms family by family and the literature;
    [`signature-atlas/CLAIMS.md`](signature-atlas/CLAIMS.md): every claim with its evidence basis and caveats.
 3. [`signatures/README.md`](signatures/README.md): how each quantity is measured, its uncertainty terms and the
    stage-3 outputs.
 4. [`response-library/README.md`](response-library/README.md) and its walkthrough: the inputs, and
    [`baseline/README.md`](baseline/README.md): the validated equations.
+5. [`distinguishability/README.md`](distinguishability/README.md) and
+   [`distinguishability/RESULTS.md`](distinguishability/RESULTS.md): which sampled responses resemble the BH or one
+   another, under which assumptions, and which signatures separate them (stage 5; method in
+   [`distinguishability/METHOD.md`](distinguishability/METHOD.md)).
 
 How the published results were produced and checked, what a clone can check and what needs the raw runs, and what
 blocks each undetermined claim: [`signature-atlas/VALIDATION.md`](signature-atlas/VALIDATION.md). The record of the
@@ -71,7 +79,8 @@ python -m pip install -e ".[test]"
 python -m eco_library audit           # the frozen library and its exported results are unchanged
 python -m eco_signatures check        # every library export read through the stage-3 adapter
 python -m eco_atlas audit             # the committed results, claims and figures: PASS, RAW_INPUTS_NOT_VERIFIED
-python -m pytest                      # the tests of stages 3 and 4
+python -m eco_distinguish check --workers 8  # stage 5: inputs, code and stored comparisons recomputed (~10-12 min)
+python -m pytest                      # the published regression tests of stages 3 and 4
 ```
 
 In a Unix shell (bash, zsh):
@@ -85,13 +94,18 @@ python -m pip install -e ".[test]"
 python -m eco_library audit
 python -m eco_signatures check
 python -m eco_atlas audit
+python -m eco_distinguish check --workers 8
 python -m pytest
 ```
 
 The install puts the pinned NumPy 1.26.4, SciPy 1.15.3, h5py 3.13.0, Matplotlib 3.10.3 and pytest 9.2.0 and the
-three packages in editable mode into the environment (they find the repository's data relative to their own source
+four packages in editable mode into the environment (they find the repository's data relative to their own source
 files, so a non-editable install is not supported). The `python -m eco_…` commands then run from any folder;
 `python -m pytest` runs from the repository root.
+
+Stage 5 publishes its final code, method, results, eight figures and read-only walkthrough. Its public verification
+command is `python -m eco_distinguish check`; the development-only synthetic and regression test suite is retained
+locally, not shipped with this release. Raw simulations, scratch work and exploratory insight studies are not included.
 
 Optional diagnostic, separate from the successful quick-check sequence:
 
@@ -160,9 +174,12 @@ and the figures stay the same ([VALIDATION.md](signature-atlas/VALIDATION.md) §
 |---|---|---|
 | `python -m eco_library audit`, `python -m eco_signatures check` | complete | the same |
 | `python -m eco_atlas audit` | the committed outputs checked as above, figure 9 not redrawn; `RAW_INPUTS_NOT_VERIFIED` | also re-hashes the 323 recorded raw-run files and redraws figure 9; `RAW_INPUTS_VERIFIED` |
-| `python -m pytest` | every test but five, which skip and name the raw runs they lack | every test |
+| `python -m pytest` | every published test but five, which skip and name the raw runs they lack | every published test |
 | `python -m eco_signatures runs`, `python -m eco_atlas check` | report the raw runs missing (exit status 1) | each raw-run file's state; each result's identity and recorded inputs |
 | `python -m eco_signatures analyse`, `controls`, `all`, `verify`; `python -m eco_atlas atlas`, `figures`, `all`, `verify`, `compare` | refuse and write nothing | regenerate and compare (`verify`, and writing the published folders: only with the recorded runs) |
+| `python -m eco_distinguish check` | inputs, code, every stored nominal value, the derived findings and the figures; the uncertainty records and source controls are reported SKIPPED | with `--raw` also recomputes a sample of uncertainty records and every source-control value |
+| `python -m eco_distinguish run` | refuses (the uncertainties need the control runs); `--allow-incomplete --out <file>` writes a REFINEMENT_ONLY result elsewhere | recomputes `distinguishability/results` (~20 min with 7 workers) |
+| `python -m eco_distinguish cstar-record`, `cstar-pair` | `cstar-record` makes the E0 record at C* with the library's own code and its own raw runs in `distinguishability/runs/` (not tracked); `cstar-pair` refuses without those runs | `cstar-record --rebuild` validates the record's steps on GS 0.47; `cstar-pair` recomputes `distinguishability/results/cstar_pair.json` |
 
 ## References
 

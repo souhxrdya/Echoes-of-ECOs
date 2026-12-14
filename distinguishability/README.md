@@ -1,5 +1,251 @@
-# Degeneracies and distinguishability
+# Distinguishability of the sampled responses (stage 5), experiment E0
 
-Planned; not started.
+**Status: frozen for the sampled E0 responses.** This release contains the final computation, numerical evidence,
+figures and walkthrough. Detector observability is not established here and remains stage 6.
 
-Compute pairwise, noise-weighted mismatches between BH and ECO waveforms and between ECO families, separately for the prompt, ringdown, late and full windows, and map them across the model parameters. The question is which combinations of observables, such as {ω_n, τ_g, T_echo, A_late/A_prompt, φ(ω)}, break the degeneracies between models.
+**Question.** At the sampled parameters, which responses resemble the Schwarzschild black hole (BH) or another exotic
+compact object (ECO)? Under which comparison assumptions? Which available signatures separate them?
+
+**Inputs.** The study reads earlier stages and changes none of them:
+* The 14 accepted E0 entries of the version-1 response library (stage 2), read through the checked stage-3 adapter:
+  * GS: thin-shell gravastar, compactness 0.40, 0.44, 0.47, 0.49;
+  * WH: thin-shell Schwarzschild wormhole, r0/M 2.0005, 2.005, 2.02, 2.05;
+  * BS: axial perturbations on a fixed mini-boson-star background, σ_c 0.18, 0.22, 0.25;
+  * QH: a phenomenological near-horizon reflectivity prescription, E_Pl M 10^8, 10^10, 10^12.
+* Each entry's matched BH reference.
+* The stage-3 measurements (`signatures/results/signatures.json`).
+* The stage-3 source controls at the four B0 points: source width 3 M and 5 M, observer at r* = 120 M.
+
+The two INCONCLUSIVE library entries (BS σ_c 0.270963, QH E_Pl M 10^6) are excluded and listed as excluded.
+
+**Scope.**
+* The study reports similarities at sampled points of one nonrotating, axial ℓ = 2 experiment.
+* It does not report regions, contours or unique identifications.
+* It is not a detector study. The aLIGO design curve (LIGO-T1800044-v5) only weights the comparison of strain shapes at
+  30–200 M_⊙. No detection probability, Bayes factor, event rate or mismatch threshold is computed or implied:
+  observability is stage 6.
+* Missing modes, echo times and packet spacings stay missing; none is set to zero.
+
+## Reading order
+
+1. This README: findings in brief, figures, commands, what can be checked where.
+2. [RESULTS.md](RESULTS.md): the findings with their numbers, including the negative and undecided ones, and the
+   follow-up at C*: the pole, the E0 record and the pair.
+3. [METHOD.md](METHOD.md): the protocol, fixed before any cross-model comparison was computed. It covers windows,
+   statistics, time and phase handling, strain conversion and noise weighting, uncertainty propagation, method variants
+   and failure states. Its SHA-256 is recorded in the results file.
+4. [walkthrough.ipynb](walkthrough.ipynb): a read-only tour of every figure. It uses the standard library and the
+   stored results files, runs no simulation and writes nothing.
+
+## Findings in brief
+
+Details and numbers are in [RESULTS.md](RESULTS.md).
+
+1. **QH is numerically unresolved from the BH before 190 M.** In P and R the difference is at the level of numerical
+   error (UNRESOLVED). The whole difference is a late correction carrying 1.2×10^-6 of the BH's whole-record norm².
+   The BH itself keeps only 1.8×10^-4 of its whole-record norm² in the late window, so whole-record matches are
+   prompt-dominated: M_τφ(F) = 6×10^-7, against M_τφ(L) = 3.4×10^-3 for the late window alone.
+2. **The closest GS–WH pair is GS 0.44–WH 2.005 under every whole-record statistic.** The pair needs no time or phase
+   alignment: it shares the prompt.
+   * Its late windows differ: M_τφ(L) = 0.29.
+   * At equal mass, every quantified stage-3 observable separates it: the dominant late component's frequency,
+     damping and quality factor, the residual onset, and the residual amplitudes.
+3. **Frequency can be matched by the unknown mass; damping cannot.** The GS–WH pair closest in frequency (1.5 %) still
+   differs in the mass-invariant quality factor by 15 %. No GS–WH pair among the library's points is close in both;
+   C*, a GS point added for that purpose, is (finding 8).
+4. **Most late-window similarities disappear once timing and amplitude are retained.** GS 0.4's late window matches the
+   BH's after a free phase (M_τφ(L) = 0.097), but it is anti-correlated with it at the prompt-anchored alignment
+   (M_PA(L) = 1.81).
+5. **BS differs from the BH already in the prompt.** The three BS points are each other's nearest competitors under
+   every statistic.
+6. **Robustness.**
+   * Source width changes the sizes of differences by factors of 2–4 but no whole-record conclusion.
+   * The observer radius changes nothing material.
+   * Whole-record conclusions survive every method variant, except two at 30 and 200 M_⊙.
+   * Late-window conclusions change under a few variants, for single WH entries.
+7. **A fitted mass ratio lowers late-window mismatches by up to 95 %. What remains depends on the window and on how
+   well the source time is assumed to be known.** The fit reads b's whole record at the other's mass and delay about
+   the shared source time, and only then cuts both to the same fixed samples of Lu = [190, 398.9] M. Two earlier
+   versions are withdrawn (RESULTS section 7).
+   * All 26 fitted minima are numerically resolved, with uncertainties of at most 2.2×10^-5. These include a
+     comparison-grid term, from repeating every fit at two finer node spacings, which is most of the uncertainty in
+     18 fits. All 26 are stable: the same minimum is lowest in every realization, every numerical check and every
+     grid level. QH against the BH stays at μ* ≈ 1 (within 1.3×10^-5 of it, but not exactly 1): a mass change cannot
+     remove the late correction.
+   * 8 fitted locations are interior and identified, 1 is interior but not identified, and 17 hold a coordinate at its
+     bound. A bound is a constraint of the question, not a determined mass ratio or delay.
+   * 17 fits hold the delay at its ±5 M bound, and a wider delay range lowers their minima by up to 98 %. The window,
+     the gate, the clock and the reference move the minimum of 24 fits by more than 2 % in μ or 1 M in τ; only QH
+     10^8 and 10^10 against the BH stay put.
+   * A departure from the BH does not name the ECO. GS 0.4 and the three QH points depart from a rescaled BH by
+     similar amounts (1.6–3.4×10^-3) and stay 0.026 apart from each other.
+   * A fitted minimum is a nonzero mismatch under these assumptions, not a detection statement.
+8. **At C* the near-degeneracy is partial.** At C* = 0.4694 the GS dominant late pole has WH 2.005's quality factor
+   within the uncertainties. The new E0 record measures Q = 7.9020 ± 3.2×10^-4, against WH 2.005's
+   7.9018 ± 2.7×10^-5 (WITHIN). The mass ratio that aligns the two dominant frequencies, μ_f = 1.047156, therefore
+   also aligns their damping rates within those uncertainties (they differ by 2.6×10^-5, relative). This is an
+   agreement within uncertainty, not an exact equality of the complex poles.
+   * At equal mass the pair separates in all 87 decided statistics.
+   * On Lu with |τ| ≤ 5 M the mismatch is 0.13208 at μ = 1, 0.11156 at μ_f and 0.09327 at the free fit, μ* = 1.028447,
+     with the delay held at its +5 M bound. These are minima of one statistic on the same samples. The change at μ_f
+     (−0.0205) is not a decomposition of the mismatch into a frequency part and a remainder.
+   * The fit's numerical precision is u(M_fit) = 1.5×10^-6, comparison-grid term included. Separately, the question
+     variants, which change what is compared, give minima from 0.038 to 0.166. That range is descriptive, not an
+     uncertainty.
+   * The two residual amplitude ratios are windowed in t/M, so they move with the mass. Under the dilation alone at
+     μ_f, GS C*'s are 2.58 and 1.85 times WH 2.005's (descriptive).
+
+   This is one sampled pair, at E0 only. Whether the remaining mismatch separates the pair in detector data is
+   stage 6's question.
+
+## Figures
+
+All figures are drawn from `results/distinguishability.json` and the library records (`python -m eco_distinguish
+figures`). Family colours and markers are those of the signature atlas. `figures/manifest.json` records the SHA-256 of
+the results file and of each image.
+
+| Figure | Shows |
+|---|---|
+| `fig1_eco_vs_bh.png` | each entry against its matched BH in the windows P, R, L and F: D_SC (source clock, amplitude kept), M_τφ (shape only) and M_τφ with the aLIGO-design weighting at 60 M_⊙. Hollow markers with an arrow mark UNRESOLVED values, drawn at 3 × their uncertainty: a plotting position, not an upper limit, since u is a numerical-error estimate and 3u is not a rigorous bound; a hollow marker alone has no uncertainty (UNQUANTIFIED) |
+| `fig2_pair_maps.png` | six 15 × 15 maps of the 14 entries and the BH: D_SC, M_SC and M_τφ on the whole record F, and D_SC, M_PA and M_τφ on the late window L. A dot in each row marks that entry's nearest competitor, filled when the ordering is decided |
+| `fig3_nearest_competitors.png` | each entry's nearest competitor under twelve statistics, with whether the ordering against the runner-up is decided |
+| `fig4_gs_wh.png` | GS against WH: the closest pair overlaid with its fitted nuisances, whole record and late window. Also the stable late components of every GS and WH entry in the complex plane, and the one-observable comparison table for two pairs |
+| `fig5_qh.png` | QH: the stored corrections against the BH record (where the difference lies, and the hierarchy delay), M_SC against the BH by window (the prompt dilution), what free time shifts of ±5, 20 and 50 M remove, and two corrections overlaid at their own times and with the fitted shift |
+| `fig6_source_dependence.png` | S3, S5 and O120 against E0 at the four B0 points: values and nearest competitors |
+| `fig7_method_and_mass.png` | which method variants change which conclusions; and the unknown-mass fit, one row per pair on Lu = [190, 398.9] M: the minimum at equal mass M_1 (open), the minimum over the mass ratio M_fit (filled), its range over the question variants of the fit, a ring where the winner is neither STABLE nor SINGLE, and μ* with its location class and any active bound named |
+| `fig8_cstar_mass.png` | the pair at C* with the mass fitted: the objective of GS C*–WH 2.005 over the mass ratio and the delay, with its labelled minima, μ = 1, the frequency-aligning ratio and its stage-3 band; and for the three C* ECO–ECO pairs the profile min over τ of M against μ, with M_1, the value at the frequency-aligning ratio and M_fit marked |
+
+## Files
+
+| Path | Content |
+|---|---|
+| `results/distinguishability.json` | Stored outputs (4.3 MB). Contains: the protocol constants, the production settings and the SHA-256 of the code, METHOD.md and every input; per pair, every statistic (white and at four masses, five windows), each with value, uncertainty basis, uncertainty and decision; the 91 residual pairs; the method-variant tables; the source-control comparisons; the unknown-mass fits with their uncertainty records, labelled local minima, stability, location classes, numerical checks and comparison-grid levels, their question variants, and the support table of their windows; the derived analysis (`analysis`), which `python -m eco_distinguish analyse` recomputes from the records |
+| `results/cstar.json` | C*, the GS compactness at which the dominant GS pole has WH 2.005's quality factor (RESULTS.md section 14): the finer pole track, the solution and its interval, the branch-identity checks, the mass ratio, and the SHA-256 of its inputs and code |
+| `results/cstar-record/` | The E0 record at C* (RESULTS.md section 14, step 3), made by the response library's own code: a one-entry catalogue in the library's format (`catalogue.json`, version 1.1), its export (`entries/gs-compactness-0.469425-E0.h5`, about 1 MB) and index. `build.json` records every step's outcome and the deviations from the library's pipeline. `rebuild-gs-0.47.json` is the validation of the same steps on the published GS 0.47 entry. `signature.json` is stage 3's signature record of the new entry |
+| `results/cstar_pair.json` | Step 4: the pair (GS C*, WH 2.005) and its neighbours by the main study's computation, with the mass fitted. For the three ECO–ECO pairs it also holds the fit's profile on its own grid (for GS C*–WH 2.005 also the map over μ and τ), the values at the mass ratio that aligns the dominant frequencies and at the two ends of its stage-3 band (with their uncertainty), and the residual amplitude ratios at equal mass, under the dilation alone and at the fitted alignment. Every one of the six comparisons has the question variants of the fit. It also holds the comparison with the main results where they overlap and the derived findings |
+| `figures/` | the eight figures and their manifest |
+| `data/aLIGODesign_T1800044-v5.txt` | the aLIGO design ASD, with its URL, retrieval date and SHA-256 in the `.json` beside it |
+| `eco_distinguish/` | the package: see the module list below |
+
+**Modules of `eco_distinguish`:**
+* `conventions` (constants);
+* `core` (frames, gating, time shift and phase, optimizers);
+* `noise` (strain conversion, finite-radius factor, noise curve);
+* `inputs` (library records through the stage-3 adapter, exclusions, controls);
+* `evaluate` (all equal-mass statistics of a pair);
+* `massfit` (the unknown-mass fit: objective, search, labelled minima and their tracking);
+* `uncertainty` (refinement ladders, controls, interpolation, decisions);
+* `features` (stage-3 observables, one at a time);
+* `analysis` (derived findings);
+* `study` (the run);
+* `check` (verification);
+* `figures`;
+* `cstar` (the follow-up: C* from the frozen library's GS pole);
+* `cstar_record` (the E0 record at C*, made with the library's own code, and its validation on GS 0.47);
+* `cstar_pair` (the pair at C* with the mass fitted).
+
+## Commands
+
+Run these from the repository root after `python -m pip install -e .`, which installs the four stage packages in
+editable mode.
+
+```
+python -m eco_distinguish check --workers 8  # verify the stored results (fresh clone; 10-12 minutes)
+python -m eco_distinguish check --raw      # also uncertainty records and source controls (needs signatures/runs; ~15 min)
+python -m eco_distinguish run --workers 7  # recompute everything (needs signatures/runs; 25-30 minutes)
+python -m eco_distinguish analyse          # recompute the derived findings from the stored records
+python -m eco_distinguish figures          # redraw the figures from the stored results
+python -m eco_distinguish cstar            # locate C* again and rewrite results/cstar.json (about a minute)
+python -m eco_distinguish cstar-record     # make the E0 record at C* (11 runs, 12 CPU-minutes; ~13 min with 4 workers)
+python -m eco_distinguish cstar-record --rebuild --workers 7   # validate them on GS 0.47 (B1's 44 jobs, ~20 min)
+python -m eco_distinguish cstar-pair --workers 7   # the pair at C* (needs the record's raw runs and signatures/runs; ~4-5 min)
+```
+
+**What a fresh clone can check, and what needs the raw runs.** The stage-3 raw control runs (`signatures/runs/`) are
+not tracked; `python -m eco_signatures runs make` regenerates them (root README).
+
+| Command | Fresh clone | With `signatures/runs` |
+|---|---|---|
+| `check` | Checks the protocol, settings and code hashes; the library fingerprints with the library's own audit, `signatures.json` and the noise curve; the pair sets and exclusions. Recomputes every stored nominal value of the 105 pairs, a fixed sample of method-variant values, the 26 unknown-mass fits (labelled minima, values, the seven numerical checks and the three comparison-grid levels read from the native records) with a sample of their variants, the rules every stored unknown-mass record must obey, and the derived findings. Checks the figure manifest and redraws the figures. Recomputes C* from the library's GS pole. Loads the record at C* through the stage-3 adapter with the library's audit, checks that it and its validation were made by the current driver, and recomputes the C* pairs' nominal values, their agreement with the main results, the mass fits with their marks, the profiles, every variant of the fits, the rescaled amplitude ratios and the findings. The uncertainty records and source controls are reported SKIPPED, never passed | `--raw` also recomputes a sample of full uncertainty records, the uncertainty records of one unknown-mass fit, every source-control value, the record's stage-3 signature, and the uncertainty records of two C* pairs and of the C*–WH 2.005 mass fit |
+| `cstar` | Runs: it needs only tracked files (the library code and catalogue, the baseline seed and notebook, `signatures.json`) | the same |
+| `cstar-record` | Runs: it needs only tracked files and makes its own raw runs (`distinguishability/runs/`, not tracked) | `--rebuild` validates the steps on GS 0.47 against the published entry |
+| `cstar-pair` | Refuses: the uncertainties need the record's control runs (made by `cstar-record`) and `signatures/runs` | Recomputes `results/cstar_pair.json` |
+| `run` | Refuses, because the uncertainties need the control runs. `--allow-incomplete --out <file>` writes a result labelled REFINEMENT_ONLY to another file | Recomputes `results/distinguishability.json` |
+
+The synthetic and regression tests used during development are retained locally rather than included in this public
+stage folder. Historical test-file references in METHOD.md describe that validation, not additional files or commands
+required by this release. The supported public verification path is `check`, with `--raw` when the raw runs are available.
+
+**A missing control never silently downgrades a COMPLETE result.** Three guards enforce this:
+* `run` stops when any control set is missing.
+* An incomplete or `--quick` result is never written over the stored file.
+* `check` fails on any REFINEMENT_ONLY record and on any record whose evidence tally does not match.
+
+Records the stage-3 refinement rule leaves UNQUANTIFIED (112 of 11760) carry no uncertainty and no decision. They are
+counted and listed in the results.
+
+**Reproducibility notes.**
+* `check` compares recomputed values at a relative 10^-8, and τ and φ at 10^-6. A recomputed numerical or
+  comparison-grid term (u_num, u_grid) must agree to 10^-6 of itself or within 16 resolutions of its statistic. The
+  resolution is the finest change the method resolves: the larger of the statistic's optimizer floor and 10^-12 of
+  its scale, which for a delay or a phase is at least the extent of its domain (5 M, π). Rules that combine stored
+  values (sums of uncertainty terms, grid differences, regraded grid terms) allow for the storage rounding to 10
+  significant digits, and nothing looser.
+* The recorded SHA-256 of the computing modules and of METHOD.md is compared with either line ending, as in stage 3:
+  git may check these files out with CRLF (core.autocrlf), and any edit is still detected. The noise curve, the
+  results file and the figure images are stored byte for byte (`.gitattributes`).
+* BLAS threading moves roundoff-level digits. OpenBLAS splits a dot product longer than 10,000 elements between
+  threads, and the finest comparison grid has 11,936 nodes. Where the objective is flat (the QH–BH valleys, the τ of
+  the C* marks), the located minimum moves with that rounding, by of order 10^-12 M in τ at that level.
+  * The stored results were computed with single-threaded BLAS in the worker processes. The command line sets
+    OMP_NUM_THREADS, OPENBLAS_NUM_THREADS and MKL_NUM_THREADS to 1 for its workers unless they are already set, so
+    the recomputation in `check` reproduces the stored digits on the machine that made them.
+  * Stage 2's library also sets these variables to 1 when the raw-run audit imports it. Without the command line's
+    setting, a fresh clone (no raw runs) recomputed with every core, and 11 grid terms differed by more than 10^-6 of
+    themselves.
+  * Recomputed with 2, 4 and 8 threads, no term moved by more than 0.31 of a resolution (the allowance is 16).
+    Another CPU changes the rounding in the same way; that was not tested here. With `--workers 1` the jobs run in
+    the command's own process, with its default threads.
+* The figures redraw byte-identically only with the matplotlib version recorded in the manifest (3.10.3).
+
+## Limitations
+
+* **Sampled points of one experiment.** Nonrotating, axial ℓ = 2, one Gaussian source and one observer, with the B0
+  controls at four points. Nothing is claimed between parameter points.
+* **Equal mass, except the unknown-mass fit.** Every comparison is at equal mass except the unknown-mass fit (RESULTS
+  section 7 and the C* pair). That fit rests on a declared scaling assumption: each record's whole experiment scales
+  with its own mass, and the two share the source time to within |τ| ≤ 5 M. It uses one window, Lu = [190, 398.9] M,
+  the longest the records support from 190 M, which cuts QH 10^12's late correction. In 17 of the 26 fits the delay
+  bound is active. The minima change with the delay range by up to 98 %, and with the window start by up to 655 %.
+* **The residual amplitude ratios are equal-mass diagnostics.** Their windows are fixed in t/M from the source time,
+  so a mass rescaling moves them across the residual.
+* **Noise weighting is a weighting, not a detection statement.** The noise-weighted values depend on the
+  low-frequency treatment at the 10–40 % level; their orderings are the robust part.
+* **Late-window conclusions are METHOD_DEPENDENT** for single WH entries (RESULTS section 9).
+* **Inherited from stage 3.** Packet times carry refinement levels only (NOT_DECISIVE). BS and QH have no
+  dominant-mode identification. Some late residual peak times are UNQUANTIFIED.
+
+## Follow-up
+
+The smallest useful next calculation (RESULTS section 14) started from one observation: the GS quality factor passes
+WH 2.005's value of 7.90 between the sampled GS 0.44 and GS 0.47. It has been carried out, and no published library
+result has changed:
+1. The GS axial-0 pole, continued from GS 0.47, has WH 2.005's quality factor at C* = 0.46942545 (`cstar`).
+2. One E0 record at C* was made with the response library's own code, after the same steps were validated on
+   GS 0.47 (`cstar-record`). It is ACCEPTED_V1.
+3. This comparison was rerun with the mass fitted (`cstar-pair`). The pair separates at equal mass. With the mass
+   fitted, a mismatch remains whose size depends on the window and the delay range, and the lowest mismatch is not at
+   the pole-aligning mass ratio (finding 8).
+
+The single entry leaves four things open:
+* other GS–WH pairs;
+* other source widths and observers at C*;
+* what carries the mismatch that remains at C* with the mass fitted. It is not decomposed here, and the window's
+  start weighs heavily;
+* anything about noise or detection, which is stage 6.
+
+On the way, the library's `gs_modes` was found to skip its continuation for targets within 0.0025 of 0.47. It was
+reported first and then fixed in the library: such a target now takes one step, every published path is unchanged,
+and the results that record the solver's hash were regenerated (RESULTS section 14, step 3). The library's
+variation rule, which had labelled that root verified, now also checks that the root it is given solves the target
+point; no published row changes.

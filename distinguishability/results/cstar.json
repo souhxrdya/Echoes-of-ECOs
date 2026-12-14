@@ -1,0 +1,244 @@
+{
+ "what": "C*: the GS compactness M/a at which the GS-axial-0 pole has the quality factor of WH 2.005's dominant late component (RESULTS.md section 14, steps 1 and 2; pole only, no time evolution)",
+ "version": "0.5.0",
+ "computed_utc": "2026-12-11T18:04:29Z",
+ "inputs": {
+  "signatures_json_sha256": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4",
+  "library_catalogue_sha256": "c62d01fd0b2cbadb68d443173ecf3e7b8eb640cb22794202538a71eaa92c3995",
+  "baseline_seeds_csv_sha256": "a16d65c754b077e1de41892123c0798c462e73b9ba4666f01d1be12b8f3dd05b",
+  "baseline_notebook_sha256": "64e873da4b7afbb0f2abec91e4aa077a0493e998854582374af0a7a46c6513b9",
+  "library_modes_py_sha256_lf": "cbc2abf63dfb822955d0ffc2f9c0350c64320ab583c27626800a7f90142c69b5",
+  "cstar_py_sha256_lf": "151951786a6bb51944695dffb233f4c5037ea6e1409b5a95beaef9b3c84046ac"
+ },
+ "method": {
+  "library": "eco_library.modes (read-only): gs_residual, solve, TOLERANCE['GS'], REGION, frozen_seeds('GS'), continue_modes, variation with CONTOUR_VARIANTS",
+  "branch": "GS-axial-0",
+  "start": 0.47,
+  "step": 0.0005,
+  "n_steps": 10,
+  "library_path_step": 0.005,
+  "residual_tolerance": 2e-08,
+  "c_solver": "brentq on the bracketing step, xtol 1e-14",
+  "dQ_dC": "central difference, h = 1e-05",
+  "winding_radii": [
+   0.02
+  ],
+  "winding_rule": "argument principle from 32 points, refined until no phase step exceeds 0.7854 rad and confirmed by halving every interval once"
+ },
+ "target": {
+  "entry": "wh-r0_over_M-2.005-E0",
+  "component": "WH-even-2@r0=2.0005->2.005 (log(r0/M-2) path)",
+  "omega": [
+   0.4253690258358381,
+   -0.026915926857858194
+  ],
+  "Q": 7.901808993652585,
+  "u_Q": 2.6505639789628504e-05,
+  "basis": "COMPLETE",
+  "refinement_state": "CONVERGED",
+  "library_pole": {
+   "branch_id": "WH-even-2@r0=2.0005->2.005 (log(r0/M-2) path)",
+   "omega": [
+    0.4253690250639806,
+    -0.02691592636199688
+   ],
+   "Q": 7.901809124886138
+  }
+ },
+ "seed_check": {
+  "compactness": 0.47,
+  "catalogue_root": [
+   0.4050957171576265,
+   -0.024981162961334763
+  ],
+  "difference": 0.0
+ },
+ "track": [
+  {
+   "compactness": 0.47,
+   "omega": [
+    0.4050957171576265,
+    -0.024981162961334763
+   ],
+   "Q": 8.108023589306546,
+   "residual": 8.25071242161071e-14,
+   "step_displacement": null
+  },
+  {
+   "compactness": 0.4695,
+   "omega": [
+    0.40607106181976693,
+    -0.0256099934731002
+   ],
+   "Q": 7.9279805800475724,
+   "residual": 2.127898707018806e-14,
+   "step_displacement": 0.0011604848221726273
+  },
+  {
+   "compactness": 0.469,
+   "omega": [
+    0.40702682322168365,
+    -0.026240592296211673
+   ],
+   "Q": 7.755671416007742,
+   "residual": 2.3259776518593e-14,
+   "step_displacement": 0.0011450479173831082
+  },
+  {
+   "compactness": 0.4685,
+   "omega": [
+    0.40796354662773615,
+    -0.026872851469648875
+   ],
+   "Q": 7.590626307158067,
+   "residual": 2.1872645403861028e-15,
+   "step_displacement": 0.0011301337982035958
+  },
+  {
+   "compactness": 0.468,
+   "omega": [
+    0.40888175266993887,
+    -0.027506667727724855
+   ],
+   "Q": 7.432411601384449,
+   "residual": 2.4494068521143288e-14,
+   "step_displacement": 0.0011157174305974685
+  },
+  {
+   "compactness": 0.4675,
+   "omega": [
+    0.40978193883272535,
+    -0.028141942261995234
+   ],
+   "Q": 7.280626458148242,
+   "residual": 3.717837127466437e-15,
+   "step_displacement": 0.0011017753226337426
+  },
+  {
+   "compactness": 0.467,
+   "omega": [
+    0.4106645808273428,
+    -0.028778580496482402
+   ],
+   "Q": 7.134899875925747,
+   "residual": 3.832544665363441e-15,
+   "step_displacement": 0.0010882854093817616
+  },
+  {
+   "compactness": 0.4665,
+   "omega": [
+    0.41153013386595183,
+    -0.029416491875509657
+   ],
+   "Q": 6.9948880309648045,
+   "residual": 1.9663721052429056e-14,
+   "step_displacement": 0.0010752269482010618
+  },
+  {
+   "compactness": 0.466,
+   "omega": [
+    0.41237903384354996,
+    -0.0300555896634965
+   ],
+   "Q": 6.860271890529531,
+   "residual": 2.22765767949335e-14,
+   "step_displacement": 0.0010625804226390484
+  },
+  {
+   "compactness": 0.4655,
+   "omega": [
+    0.4132116984357654,
+    -0.030695790755948367
+   ],
+   "Q": 6.730755068684643,
+   "residual": 5.249076016919743e-15,
+   "step_displacement": 0.0010503274546092016
+  },
+  {
+   "compactness": 0.465,
+   "omega": [
+    0.4140285281198799,
+    -0.03133701550089155
+   ],
+   "Q": 6.606061896802211,
+   "residual": 1.5427643311737657e-15,
+   "step_displacement": 0.0010384507240972286
+  }
+ ],
+ "library_path_check": {
+  "compactness": 0.465,
+  "library_root": [
+   0.4140285281198821,
+   -0.0313370155008904
+  ],
+  "difference": 2.501430350083666e-15
+ },
+ "c_star": {
+  "value": 0.46942544559677474,
+  "interval": [
+   0.46942536984332084,
+   0.46942552134972815
+  ],
+  "half_width": 7.575320365438287e-08,
+  "from_library_wh_pole": 0.46942544597184116,
+  "omega": [
+   0.4062148030420495,
+   -0.02570391181110221
+  ],
+  "Q": 7.9018089936527565,
+  "residual": 1.0412269447274227e-14,
+  "sigma_num": 3.543352446447975e-13,
+  "evidence": "VERIFIED_BY_VARIATION",
+  "dQ_dC": 349.8947024456633,
+  "shell_radius_over_M": 2.1302637285218156,
+  "mass_ratio_M_WH_over_M_GS": 1.047152941375713,
+  "damping_ratio_check": 1.0471529413757357,
+  "bracket": [
+   0.469,
+   0.4695
+  ]
+ },
+ "branch_identity": {
+  "winding": [
+   {
+    "compactness": 0.47,
+    "radius": 0.02,
+    "count": 1,
+    "raw": 1.0000000000000002,
+    "points": 64,
+    "max_phase_step": 0.11563922215841257,
+    "min_abs": 0.260421163540405
+   },
+   {
+    "compactness": 0.46942544559677474,
+    "radius": 0.02,
+    "count": 1,
+    "raw": 1.0000000000000002,
+    "points": 64,
+    "max_phase_step": 0.11550490320396693,
+    "min_abs": 0.25951230000200676
+   },
+   {
+    "compactness": 0.465,
+    "radius": 0.02,
+    "count": 1,
+    "raw": 0.9999999999999997,
+    "points": 64,
+    "max_phase_step": 0.11455110655039161,
+    "min_abs": 0.2525640345238683
+   }
+  ],
+  "max_step_displacement": 0.0011604848221726273,
+  "displacement_start_to_c_star": 0.0013321858415983004
+ },
+ "for_the_e0_record": {
+  "compactness": 0.46942545,
+  "Q": 7.901810534317936,
+  "Q_minus_target": 1.5406653508520662e-06,
+  "note": "C* rounded to 8 decimals; every compactness in the interval matches the target within its stage-3 uncertainty"
+ },
+ "not_done": [
+  "the E0 record at C* (an entry of the frozen response library, with its BHGS reference, three refinement levels and the library's controls)",
+  "stage 5 on the pair (GS C*, WH 2.005) with the mass fitted"
+ ]
+}

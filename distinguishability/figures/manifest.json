@@ -1,0 +1,39 @@
+{
+ "results_sha256": "03a8279e5e53317cb0cf266ac97764bb51076e96301d79c3bbe68b3e04ad7d1b",
+ "cstar_pair_sha256": "c5842c388c88fac2b0df6f7180d3e7ff7f0f1b3cf2223eb58c600349cd3780fe",
+ "matplotlib": "3.10.3",
+ "figures": {
+  "fig1_eco_vs_bh.png": {
+   "sha256": "0598c960fe0ad5e0e460b00a809fd7dee893222e80e6d77fcaed4813c9be2ed9",
+   "shows": "every entry against its matched BH, by window"
+  },
+  "fig2_pair_maps.png": {
+   "sha256": "b18e47bbe7678293aed6ffd859932ca340ea9f8a3446636d78f442e7a82463be",
+   "shows": "pair maps with each entry's nearest competitor"
+  },
+  "fig3_nearest_competitors.png": {
+   "sha256": "6ddfba8acc37a496402d18f38625ef9e194afa573d955d0275ce58ca6fb92225",
+   "shows": "nearest competitor per entry and statistic"
+  },
+  "fig4_gs_wh.png": {
+   "sha256": "226a54856fe05f008b43b310ceaa469c46dcf4f30c8fb8ca802fb2c03c04c57e",
+   "shows": "GS against WH: overlays, nuisances, late components, observables"
+  },
+  "fig5_qh.png": {
+   "sha256": "aa5aae6142695012d7efa897b6f1fb78dec597ead2760cd8475d4f95528b116f",
+   "shows": "QH: where the difference lies and what free shifts remove"
+  },
+  "fig6_source_dependence.png": {
+   "sha256": "7ee1b7a9b7452906436f30528e6da87135915022cdf0d3118f9fa5460594796a",
+   "shows": "S3, S5 and O120 against E0 at the B0 points"
+  },
+  "fig7_method_and_mass.png": {
+   "sha256": "7c2bc63ff163533f0e858f5c0122664b3cfa65a7ce59af4959b6ffdae8eb7cdb",
+   "shows": "method sensitivity and the unknown-mass fit"
+  },
+  "fig8_cstar_mass.png": {
+   "sha256": "121edc49d20b74976761515ce03a1f1b2f99907091d496878504ca664730dead",
+   "shows": "the C* pair: the (mu, tau) map and the mass profiles"
+  }
+ }
+}

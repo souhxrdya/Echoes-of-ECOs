@@ -137,7 +137,10 @@ notebook's modes at its own parameter point are used only as starting values; ea
 again from the exact outgoing condition and the interior matching and continued step by step in the
 parameter to the entry's point (a step is accepted only if the residual stays below tolerance and the
 root moves less than a third of the distance to the nearest other root). The spread of the root under
-changed numerical settings gives σ_num and the label `VERIFIED_BY_VARIATION`. The lists are not
+changed numerical settings gives σ_num and the label `VERIFIED_BY_VARIATION`. The root itself must
+first solve the unchanged condition at the entry's point within the tolerance, inside the searched
+region; otherwise it is `NOT_CONVERGED`, since the spread would then measure its distance from the
+re-solved roots rather than a numerical uncertainty. The lists are not
 exhaustive, and no ECO branch is identified with a BH overtone. QH has no modes in this library: the
 prescription is defined for real frequencies only.
 

@@ -1,0 +1,16 @@
+{
+  "file": "aLIGODesign_T1800044-v5.txt",
+  "sha256": "b90556e379ddb19e8784d3e3a1a45e7899a8337a9e8f10c7fdb644b93b64ec87",
+  "document": "LIGO-T1800044-v5, The updated Advanced LIGO design curve",
+  "authors": "L. Barsotti, S. Gras, M. Evans, P. Fritschel",
+  "document_date": "2018-04-18",
+  "source_url": "https://dcc.ligo.org/public/0149/T1800044/005/aLIGODesign.txt",
+  "document_url": "https://dcc.ligo.org/LIGO-T1800044/public",
+  "retrieved": "2026-12-11",
+  "columns": ["frequency [Hz]", "amplitude spectral density [1/sqrt(Hz)]"],
+  "quantity": "ASD (the document plots the same curve as 'Strain [1/sqrt(Hz)]'); S_n = ASD^2 is the one-sided PSD",
+  "n_points": 3000,
+  "frequency_range_hz": [5.0, 5000.0],
+  "spacing": "logarithmic",
+  "use": "illustrative design-sensitivity weighting of strain-shape comparisons; no extrapolation outside the range"
+}

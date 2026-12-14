@@ -1,0 +1,1202 @@
+{
+ "b1_run": {
+  "arrays_compared": 678,
+  "jobs": 44,
+  "jobs_differing": [],
+  "jobs_in_plan": 53,
+  "jobs_with_every_array_identical_to_stage3": 44,
+  "plan_sha256": "afad776c1ebe9655e2aeb28ac3a4509e5d13df25662c0a9c81ff9a28b94cbacc"
+ },
+ "build": {
+  "export_audit": [],
+  "modes": {
+   "file": "gs-0.47.json",
+   "rows": [
+    {
+     "branch_id": "GS-axial-0@M/a=0.47->0.47",
+     "evidence": "VERIFIED_BY_VARIATION",
+     "omega": [
+      0.4050957171576265,
+      -0.024981162961334763
+     ],
+     "path": [
+      0.47
+     ],
+     "sigma_num": 3.461804068548337e-13
+    }
+   ]
+  },
+  "reflection": {
+   "R_barrier": "VERIFIED_BY_VARIATION",
+   "R_interface": "VERIFIED_BY_VARIATION"
+  },
+  "state": "ACCEPTED_V1",
+  "status_audit": [],
+  "transfer": {
+   "gate": {
+    "full": "AGREES",
+    "late": "AGREES",
+    "prompt": "AGREES",
+    "ringdown": "AGREES"
+   },
+   "state": "VALIDATED_AGAINST_TD"
+  }
+ },
+ "entry_id": "gs-compactness-0.47-E0",
+ "inputs": {
+  "b1_rerun_plan_sha256": "e613982c67519475a2eb626630e6af9871d56c056733d3d62ad745aad2415120",
+  "cstar_json_sha256": "7b2e8a7ea7f09f075ae8d60e7b6a644cca4c90971c6b70208385ce654db79c0b",
+  "cstar_record_py_sha256_lf": "b8a180ce3462133ed57ca65e7b86183887aa279371f239a473b43cc84b3580ef",
+  "library_catalogue_sha256": "c62d01fd0b2cbadb68d443173ecf3e7b8eb640cb22794202538a71eaa92c3995"
+ },
+ "mirror": {
+  "archives": 44,
+  "compared": {
+   "base 1.0 entry": {
+    "differences": [],
+    "identical": true
+   },
+   "catalogue 1.1 entry": {
+    "differences": [],
+    "identical": true
+   },
+   "catalogue 1.1 top level, blocks and supersedes excepted": {
+    "differences": [],
+    "identical": true
+   }
+  },
+  "entries_assembled_by_the_library": [
+   "bs-sigma_c-0.270963-E0",
+   "gs-compactness-0.47-E0",
+   "qh-EplM-1e+08-E0",
+   "wh-r0_over_M-2.0005-E0"
+  ],
+  "jobs_in_plan": 53,
+  "library_run": "eco_library.catalogue_base.assemble and catalogue.assemble_pair, unchanged",
+  "rule": "identical JSON (every number bit for bit), no exclusion",
+  "state": "PASS"
+ },
+ "reproduction": {
+  "classes": {
+   "ARCHIVE_CHECKSUM": {
+    "count": 6,
+    "max_relative": null,
+    "why": "TD archive bytes: the re-run here is not bit-identical (its arrays are compared below)"
+   },
+   "DELAY_STATE_OUTSIDE_PACKET_BAND": {
+    "count": 6,
+    "max_relative": 1.0,
+    "why": "group-delay states that flip where sigma_tau meets its limit; allowed only outside the packet band, where the library makes no group-delay claim (checked on the arrays: see delay_states)"
+   },
+   "FROM_ARCHIVES": {
+    "count": 158,
+    "max_relative": 8.403508916376137e-07,
+    "why": "computed from the TD archives (norms, refinement differences, budgets, the FD-TD difference, their ratios and observed orders); the archives differ at the roundoff level, amplified where a quantity is a difference of nearly equal waveforms"
+   },
+   "PRODUCER": {
+    "count": 2,
+    "max_relative": null,
+    "why": "the machine and interpreter that produced the archives"
+   },
+   "ROUNDOFF_ARRAYS": {
+    "count": 4,
+    "max_relative": 0.3883785664578984,
+    "why": "the same, as arrays: group delay and its uncertainty"
+   },
+   "ROUNDOFF_NUMERICS": {
+    "count": 29,
+    "max_relative": 0.757357171528035,
+    "why": "fresh numerics whose values sit at the roundoff level or are spreads of method variants: root-finder variation, reflection variant differences and group-delay uncertainty, the fresh BH monitor run against the archive (a 1e-9 discrepancy) and the frequency-domain variant spread"
+   }
+  },
+  "compared": [
+   "the catalogue 1.1 entry",
+   "the export header and every array",
+   "the transfer-gate review row and the record-length row (results/checks)"
+  ],
+  "delay_states": {
+   "arrays": {
+    "R_barrier": {
+     "claimability_equal": true,
+     "flipped": [
+      {
+       "codes_rebuilt_published": [
+        1,
+        0
+       ],
+       "in_packet_band": false,
+       "omega": 1.355,
+       "sigma_tau_over_limit_published": 0.9965028561070843,
+       "sigma_tau_over_limit_rebuilt": 1.0086061594943851
+      },
+      {
+       "codes_rebuilt_published": [
+        1,
+        0
+       ],
+       "in_packet_band": false,
+       "omega": 1.435,
+       "sigma_tau_over_limit_published": 0.9981923681096072,
+       "sigma_tau_over_limit_rebuilt": 1.0024097066851922
+      }
+     ],
+     "packet_band_counts_equal": true
+    },
+    "R_interface": {
+     "claimability_equal": true,
+     "flipped": [],
+     "packet_band_counts_equal": true
+    }
+   },
+   "packet_band": [
+    0.15,
+    0.9
+   ],
+   "state": "PASS"
+  },
+  "differences": [
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/independent_method/max_ratio_to_combined_budget_late_full: 0.8162354050079382 != 0.8162354051738828",
+    "relative": 2.0330481911178685e-10
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/modes/rows[0]/sigma_num: 3.461804068548337e-13 != 3.461769581562937e-13",
+    "relative": 9.962142488968528e-06
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/observable_resolution/full/budget_fraction_of_norm: 8.175986182447736e-05 != 8.175986182757968e-05",
+    "relative": 3.794432224415005e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/observable_resolution/full/refinement_budget_L2: 4.6344169085284e-05 != 4.634416908704225e-05",
+    "relative": 3.7938983431064395e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/observable_resolution/late/budget_fraction_of_norm: 9.942736181410656e-05 != 9.94273618220678e-05",
+    "relative": 8.007094019752463e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/observable_resolution/late/refinement_budget_L2: 3.873421306134721e-05 != 3.873421306444841e-05",
+    "relative": 8.006352623994054e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/observable_resolution/prompt/budget_fraction_of_norm: 6.199458131994688e-05 != 6.19945813110613e-05",
+    "relative": 1.4332831540143008e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/observable_resolution/prompt/refinement_budget_L2: 2.545960431356429e-05 != 2.5459604309915122e-05",
+    "relative": 1.4333164685619448e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/observable_resolution/ringdown/budget_fraction_of_norm: 6.199304648900522e-05 != 6.1993046479537e-05",
+    "relative": 1.527302840529178e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/observable_resolution/ringdown/refinement_budget_L2: 2.545890492885525e-05 != 2.5458904924966818e-05",
+    "relative": 1.5273372928824124e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/refinement/BHGS/full/fine_relative_error_estimate: 7.83003231668032e-09 != 7.830032700273062e-09",
+    "relative": 4.8989928480069456e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/refinement/BHGS/full/p_observed: 4.003671631969857 != 4.0036715980217075",
+    "relative": 8.4792541200415e-09
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/refinement/BHGS/late/fine_relative_error_estimate: 4.58376355281923e-08 != 4.583759700849496e-08",
+    "relative": 8.403508797461326e-07
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/refinement/BHGS/late/p_observed: 3.9996779971295306 != 3.9996785894603497",
+    "relative": 1.4809460455676592e-07
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/refinement/GS/full/fine_relative_error_estimate: 1.9152582337480377e-05 != 1.9152582337833342e-05",
+    "relative": 1.842912872836001e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/refinement/GS/full/p_observed: 2.0294357198620547 != 2.0294357198490083",
+    "relative": 6.428611007133518e-12
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/refinement/GS/late/fine_relative_error_estimate: 9.349491935352962e-05 != 9.349491936391925e-05",
+    "relative": 1.1112502033846115e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/refinement/GS/late/p_observed: 2.0194860648107644 != 2.019486064737424",
+    "relative": 3.6316390643275124e-11
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/reflection/arrays/R_barrier/max_sigma_tau_over_scale: 1.2555741982500646e-06 != 1.2562794797776888e-06",
+    "relative": 0.0005614049572385646
+   },
+   {
+    "class": "DELAY_STATE_OUTSIDE_PACKET_BAND",
+    "difference": "entry/reflection/arrays/R_barrier/tau_states/RESOLVED: 591 != 593",
+    "relative": 0.003372681281618887
+   },
+   {
+    "class": "DELAY_STATE_OUTSIDE_PACKET_BAND",
+    "difference": "entry/reflection/arrays/R_barrier/tau_states/UNRESOLVED: 6 != 4",
+    "relative": 0.3333333333333333
+   },
+   {
+    "class": "DELAY_STATE_OUTSIDE_PACKET_BAND",
+    "difference": "entry/reflection/arrays/R_barrier/unresolved_omega: lengths 6 and 4",
+    "relative": null
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/reflection/arrays/R_barrier/variant_max_abs_difference/step_half: 3.0734098910888243e-12 != 3.073636678421524e-12",
+    "relative": 7.37846910442295e-05
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/reflection/arrays/R_interface/max_sigma_tau_over_scale: 9.290188901086473e-09 != 9.279736988881994e-09",
+    "relative": 0.0011250484049099077
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/reflection/arrays/R_interface/variant_max_abs_difference/radial_ode_notebook_settings: 2.5811984016469817e-10 != 2.5811868138055286e-10",
+    "relative": 4.489326138472517e-06
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/full/allowance_relative: 0.0008177498449134692 != 0.0008177498448332172",
+    "relative": 9.81375842322116e-11
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate/full/bh_monitor_discrepancy_relative: 7.063077553226647e-10 != 7.062968641792505e-10",
+    "relative": 1.5419827025941947e-05
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/full/fd_td_relative: 6.674763758581241e-05 != 6.674763759283208e-05",
+    "relative": 1.0516727211497938e-10
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate/full/fd_variant_spread_relative: 1.4416359114222363e-08 != 1.4416358877855017e-08",
+    "relative": 1.6395772645954777e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/full/td_budget_relative: 8.175986182447736e-05 != 8.175986182757968e-05",
+    "relative": 3.794432224415005e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/late/allowance_relative: 0.0009943394403947906 != 0.0009943394409123254",
+    "relative": 5.204810132673191e-10
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate/late/bh_monitor_discrepancy_relative: 5.934128225098061e-11 != 5.938541943919639e-11",
+    "relative": 0.0007432327435351993
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/late/fd_td_relative: 8.063279686586256e-05 != 8.06327968608243e-05",
+    "relative": 6.248400881923111e-11
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate/late/fd_variant_spread_relative: 6.522884090249121e-09 != 6.5228837453065525e-09",
+    "relative": 5.288190981827028e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/late/td_budget_relative: 9.942736181410656e-05 != 9.94273618220678e-05",
+    "relative": 8.007094019752463e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/prompt/allowance_relative: 0.0006201446560409387 != 0.0006201446557752214",
+    "relative": 4.2847622990265905e-10
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate/prompt/bh_monitor_discrepancy_relative: 9.732411719459495e-10 != 9.7322372163881e-10",
+    "relative": 1.7930095481569174e-05
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/prompt/fd_td_relative: 5.135084102438013e-05 != 5.135084104886489e-05",
+    "relative": 4.768132474137822e-10
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate/prompt/fd_variant_spread_relative: 1.891104297503505e-08 != 1.8911042739203155e-08",
+    "relative": 1.2470591715985084e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/prompt/td_budget_relative: 6.199458131994688e-05 != 6.19945813110613e-05",
+    "relative": 1.4332831540143008e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/ringdown/allowance_relative: 0.0006201289718436503 != 0.000620128971565085",
+    "relative": 4.4920553282832396e-10
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate/ringdown/bh_monitor_discrepancy_relative: 9.397400190253947e-10 != 9.397218665951327e-10",
+    "relative": 1.9316438477141466e-05
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/ringdown/fd_td_relative: 5.135081205818569e-05 != 5.1350812082630974e-05",
+    "relative": 4.760447162353841e-10
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate/ringdown/fd_variant_spread_relative: 1.89109553407741e-08 != 1.8910955104904126e-08",
+    "relative": 1.2472662982525555e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate/ringdown/td_budget_relative: 6.199304648900522e-05 != 6.1993046479537e-05",
+    "relative": 1.527302840529178e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/full/fd_td_relative: 6.674763758581241e-05 != 6.674763759283208e-05",
+    "relative": 1.0516727211497938e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/full/ratio: 0.8163863795306638 != 0.8163863795855438",
+    "relative": 6.722305860813043e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/full/residual_budget_relative: 8.175986182447736e-05 != 8.175986182757968e-05",
+    "relative": 3.794432224415005e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/late/fd_td_relative: 8.063279686586256e-05 != 8.06327968608243e-05",
+    "relative": 6.248400881923111e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/late/ratio: 0.810971903454674 != 0.8109719033390659",
+    "relative": 1.4255497406660934e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/late/residual_budget_relative: 9.942736181410656e-05 != 9.94273618220678e-05",
+    "relative": 8.007094019752463e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/prompt/fd_td_relative: 5.135084102438013e-05 != 5.135084104886489e-05",
+    "relative": 4.768132474137822e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/prompt/ratio: 0.8283117642066872 != 0.8283117647203577",
+    "relative": 6.201415607234798e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/prompt/residual_budget_relative: 6.199458131994688e-05 != 6.19945813110613e-05",
+    "relative": 1.4332831540143008e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/ringdown/fd_td_relative: 5.135081205818569e-05 != 5.1350812082630974e-05",
+    "relative": 4.760447162353841e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/ringdown/ratio: 0.8283318043950787 != 0.8283318049159131",
+    "relative": 6.287750543163926e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/all_windows/ringdown/residual_budget_relative: 6.199304648900522e-05 != 6.1993046479537e-05",
+    "relative": 1.527302840529178e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/windows/full/allowance_relative: 0.0008177498449134692 != 0.0008177498448332172",
+    "relative": 9.81375842322116e-11
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate_review/windows/full/bh_monitor_discrepancy_relative: 7.063077553226647e-10 != 7.062968641792505e-10",
+    "relative": 1.5419827025941947e-05
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/windows/full/fd_td_relative: 6.674763758581241e-05 != 6.674763759283208e-05",
+    "relative": 1.0516727211497938e-10
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate_review/windows/full/fd_variant_spread_relative: 1.4416359114222363e-08 != 1.4416358877855017e-08",
+    "relative": 1.6395772645954777e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/windows/full/ratio_to_combined_budget: 0.8162354050079382 != 0.8162354051738828",
+    "relative": 2.0330481911178685e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/windows/full/td_budget_relative: 8.175986182447736e-05 != 8.175986182757968e-05",
+    "relative": 3.794432224415005e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/windows/late/allowance_relative: 0.0009943394403947906 != 0.0009943394409123254",
+    "relative": 5.204810132673191e-10
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate_review/windows/late/bh_monitor_discrepancy_relative: 5.934128225098061e-11 != 5.938541943919639e-11",
+    "relative": 0.0007432327435351993
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/windows/late/fd_td_relative: 8.063279686586256e-05 != 8.06327968608243e-05",
+    "relative": 6.248400881923111e-11
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "entry/transfer/gate_review/windows/late/fd_variant_spread_relative: 6.522884090249121e-09 != 6.5228837453065525e-09",
+    "relative": 5.288190981827028e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/windows/late/ratio_to_combined_budget: 0.8109182195754829 != 0.810918219102746",
+    "relative": 5.829650256665326e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "entry/transfer/gate_review/windows/late/td_budget_relative: 9.942736181410656e-05 != 9.94273618220678e-05",
+    "relative": 8.007094019752463e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/independent_method/max_ratio_to_combined_budget_late_full: 0.8162354050079382 != 0.8162354051738828",
+    "relative": 2.0330481911178685e-10
+   },
+   {
+    "class": "ARCHIVE_CHECKSUM",
+    "difference": "header/levels/records[0]/psi_sha256: 'd09b40ee8db64f4d247b51c26a23e08cd6254622d073059874ddab8c0b84145d' != 'be08275c3f156a4a7f3ba142a4c8a24b7990c9c0dcef95b6206b0425fe338df6'",
+    "relative": null
+   },
+   {
+    "class": "ARCHIVE_CHECKSUM",
+    "difference": "header/levels/records[1]/psi_sha256: 'd4a5f0c5fb22981b77364fc886000be08f7f87235fed5ac68d869499078bcb99' != 'ae134ee1ec125ce68942dce29700dfd33b924014fd7b975d4f08f5f79d0d2044'",
+    "relative": null
+   },
+   {
+    "class": "ARCHIVE_CHECKSUM",
+    "difference": "header/levels/records[2]/psi_sha256: 'ad97eb54b15b2d7eb707c55fb0c9a1b238e63fb6ff2a636f393ec4ae7c206d51' != '4977d5223ffb7a61ad00a9aefb21204247667f9e420dacca7e091e4b511b6689'",
+    "relative": null
+   },
+   {
+    "class": "ARCHIVE_CHECKSUM",
+    "difference": "header/levels/records[3]/psi_sha256: 'bd029f4ca90e4e57b6853adecd558d9923b111a48d674ba099c03fd955687f90' != 'b6a9b01b9602067a0eb8550d0dcbdaaf23adccc3993ad985a674b1157160532c'",
+    "relative": null
+   },
+   {
+    "class": "ARCHIVE_CHECKSUM",
+    "difference": "header/levels/records[4]/psi_sha256: '575405537d588316408d5c53b1f18ec3a953aed1de08e2ca6effe433bd13e97d' != '367f9d5fe585bb6fcd38543104127a15b5888045dbe617e7f83af14c5afbf0a8'",
+    "relative": null
+   },
+   {
+    "class": "ARCHIVE_CHECKSUM",
+    "difference": "header/levels/records[5]/psi_sha256: '59c08f31f6809e0302d02ad5dc09569a1a4533efa2cb868dcf8eeae17a96b6cd' != 'e256113f92f415cbb2b9451375c84d9606739ebfc96bb398c3032d0010b03eb5'",
+    "relative": null
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/full/bh_relative_estimate: 7.83003231668032e-09 != 7.830032700273062e-09",
+    "relative": 4.8989928480069456e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/full/eco_relative_estimate: 1.9152582337480377e-05 != 1.9152582337833342e-05",
+    "relative": 1.842912872836001e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/full/residual_relative_budget: 8.175986182447736e-05 != 8.175986182757968e-05",
+    "relative": 3.794432224415005e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/late/bh_relative_estimate: 4.58376355281923e-08 != 4.583759700849496e-08",
+    "relative": 8.403508797461326e-07
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/late/eco_relative_estimate: 9.349491935352962e-05 != 9.349491936391925e-05",
+    "relative": 1.1112502033846115e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/late/residual_relative_budget: 9.942736181410656e-05 != 9.94273618220678e-05",
+    "relative": 8.007094019752463e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/prompt/bh_relative_estimate: 7.806693753062247e-09 != 7.806694178446719e-09",
+    "relative": 5.4489706234151385e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/prompt/eco_relative_estimate: 1.0677101326557812e-05 != 1.0677101324605442e-05",
+    "relative": 1.8285583569235623e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/prompt/residual_relative_budget: 6.199458131994688e-05 != 6.19945813110613e-05",
+    "relative": 1.4332831540143008e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/ringdown/bh_relative_estimate: 1.1800557292587274e-08 != 1.180055779841864e-08",
+    "relative": 4.2865038588711323e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/ringdown/eco_relative_estimate: 1.6848114948232914e-05 != 1.6848114945165313e-05",
+    "relative": 1.820738390421985e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/decision/windows/ringdown/residual_relative_budget: 6.199304648900522e-05 != 6.1993046479537e-05",
+    "relative": 1.527302840529178e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/observable_resolution/full/budget_fraction_of_norm: 8.175986182447736e-05 != 8.175986182757968e-05",
+    "relative": 3.794432224415005e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/observable_resolution/full/refinement_budget_L2: 4.6344169085284e-05 != 4.634416908704225e-05",
+    "relative": 3.7938983431064395e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/observable_resolution/late/budget_fraction_of_norm: 9.942736181410656e-05 != 9.94273618220678e-05",
+    "relative": 8.007094019752463e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/observable_resolution/late/refinement_budget_L2: 3.873421306134721e-05 != 3.873421306444841e-05",
+    "relative": 8.006352623994054e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/observable_resolution/prompt/budget_fraction_of_norm: 6.199458131994688e-05 != 6.19945813110613e-05",
+    "relative": 1.4332831540143008e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/observable_resolution/prompt/refinement_budget_L2: 2.545960431356429e-05 != 2.5459604309915122e-05",
+    "relative": 1.4333164685619448e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/observable_resolution/ringdown/budget_fraction_of_norm: 6.199304648900522e-05 != 6.1993046479537e-05",
+    "relative": 1.527302840529178e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/observable_resolution/ringdown/refinement_budget_L2: 2.545890492885525e-05 != 2.5458904924966818e-05",
+    "relative": 1.5273372928824124e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/paired_budget/full/error_estimate_L2: 4.6344169085284e-05 != 4.634416908704225e-05",
+    "relative": 3.7938983431064395e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/paired_budget/full/relative_error_estimate: 8.175986182447736e-05 != 8.175986182757968e-05",
+    "relative": 3.794432224415005e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/paired_budget/late/error_estimate_L2: 3.873421306134721e-05 != 3.873421306444841e-05",
+    "relative": 8.006352623994054e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/paired_budget/late/relative_error_estimate: 9.942736181410656e-05 != 9.94273618220678e-05",
+    "relative": 8.007094019752463e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/paired_budget/prompt/error_estimate_L2: 2.545960431356429e-05 != 2.5459604309915122e-05",
+    "relative": 1.4333164685619448e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/paired_budget/prompt/relative_error_estimate: 6.199458131994688e-05 != 6.19945813110613e-05",
+    "relative": 1.4332831540143008e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/paired_budget/ringdown/error_estimate_L2: 2.545890492885525e-05 != 2.5458904924966818e-05",
+    "relative": 1.5273372928824124e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/paired_budget/ringdown/relative_error_estimate: 6.199304648900522e-05 != 6.1993046479537e-05",
+    "relative": 1.527302840529178e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/full/d_coarse_medium_L2: 0.00046691084194059554 != 0.00046691084193990014",
+    "relative": 1.4893791511499713e-12
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/full/d_medium_fine_L2: 0.00011427228371632798 != 0.00011427228371465007",
+    "relative": 1.4683449280700912e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/full/fine_error_estimate_L2: 4.6287319272104244e-05 != 4.628731927061596e-05",
+    "relative": 3.215317597940456e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/full/fine_relative_error_estimate: 8.165956802350812e-05 != 8.165956802088295e-05",
+    "relative": 3.2147839913669596e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/full/p_observed: 2.0306715630939234 != 2.0306715631129584",
+    "relative": 9.373744207371062e-12
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/late/d_coarse_medium_L2: 0.0003836141657441008 != 0.00038361416573929295",
+    "relative": 1.2533010386758065e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/late/d_medium_fine_L2: 9.463736807547596e-05 != 9.46373680823487e-05",
+    "relative": 7.262174134376809e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/late/fine_error_estimate_L2: 3.8741135570871146e-05 != 3.874113557806398e-05",
+    "relative": 1.856640047889251e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/late/fine_relative_error_estimate: 9.94451312950047e-05 != 9.944513131346881e-05",
+    "relative": 1.8567135294964496e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/late/p_observed: 2.0191741387341087 != 2.0191741386112563",
+    "relative": 6.084289243162156e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/prompt/d_coarse_medium_L2: 0.0002661670223748515 != 0.0002661670223805552",
+    "relative": 2.1428884456766474e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/prompt/d_medium_fine_L2: 6.404574013213062e-05 != 6.404574011899101e-05",
+    "relative": 2.0515976131386436e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/prompt/fine_error_estimate_L2: 2.53675465514971e-05 != 2.5367546538723356e-05",
+    "relative": 5.035467150771271e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/prompt/fine_relative_error_estimate: 6.177041906092992e-05 != 6.177041902982583e-05",
+    "relative": 5.035435057853188e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/prompt/p_observed: 2.0551573139077184 != 2.0551573142346165",
+    "relative": 1.590623072546947e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/ringdown/d_coarse_medium_L2: 0.0002661663980175574 != 0.00026616639802324704",
+    "relative": 2.1376184194985698e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/ringdown/d_medium_fine_L2: 6.404554605979695e-05 != 6.40455460466986e-05",
+    "relative": 2.0451624932333591e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/ringdown/fine_error_estimate_L2: 2.5367446816884947e-05 != 2.5367446804150837e-05",
+    "relative": 5.019862843046755e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/ringdown/fine_relative_error_estimate: 6.17703437842732e-05 != 6.177034375326553e-05",
+    "relative": 5.019830753305292e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/residual/residual_refinement/ringdown/p_observed: 2.0551583014056596 != 2.055158301731553",
+    "relative": 1.5857344619451482e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/full/d_coarse_medium_L2: 3.5631059288064352e-06 != 3.563105930100982e-06",
+    "relative": 3.6331973752838254e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/full/d_medium_fine_L2: 2.2212808874300962e-07 != 2.2212809405062339e-07",
+    "relative": 2.3894383074024246e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/full/fine_error_estimate_L2: 1.846049651128696e-08 != 1.846049741566546e-08",
+    "relative": 4.898993114117813e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/full/fine_relative_error_estimate: 7.83003231668032e-09 != 7.830032700273062e-09",
+    "relative": 4.8989928480069456e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/full/p_observed: 4.003671631969857 != 4.0036715980217075",
+    "relative": 8.4792541200415e-09
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/late/d_coarse_medium_L2: 2.7466960147037094e-07 != 2.7466960371487103e-07",
+    "relative": 8.171636251444885e-09
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/late/d_medium_fine_L2: 1.717068208118396e-08 != 1.7170675171689136e-08",
+    "relative": 4.024007194540304e-07
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/late/fine_error_estimate_L2: 1.431230875805535e-09 != 1.4312296730693924e-09",
+    "relative": 8.403508916376137e-07
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/late/fine_relative_error_estimate: 4.58376355281923e-08 != 4.583759700849496e-08",
+    "relative": 8.403508797461326e-07
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/late/p_observed: 3.9996779971295306 != 3.9996785894603497",
+    "relative": 1.4809460455676592e-07
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/prompt/d_coarse_medium_L2: 3.552299478475035e-06 != 3.552299479595059e-06",
+    "relative": 3.152955006444198e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/prompt/d_medium_fine_L2: 2.214504044010302e-07 != 2.2145041027633774e-07",
+    "relative": 2.653103025026923e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/prompt/fine_error_estimate_L2: 1.8403821562754724e-08 != 1.8403822565573663e-08",
+    "relative": 5.448970916933336e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/prompt/fine_relative_error_estimate: 7.806693753062247e-09 != 7.806694178446719e-09",
+    "relative": 5.4489706234151385e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/prompt/p_observed: 4.003697677067354 != 4.003697639246043",
+    "relative": 9.446595239367966e-09
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/ringdown/d_coarse_medium_L2: 3.3429583172457542e-06 != 3.3429583187198757e-06",
+    "relative": 4.409631731037478e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/ringdown/d_medium_fine_L2: 2.0858640354704415e-07 != 2.0858640792108402e-07",
+    "relative": 2.0969917972674253e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/ringdown/fine_error_estimate_L2: 1.735127839908621e-08 != 1.735127914284939e-08",
+    "relative": 4.286503455409452e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/ringdown/fine_relative_error_estimate: 1.1800557292587274e-08 != 1.180055779841864e-08",
+    "relative": 4.2865038588711323e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/BHGS/ringdown/p_observed: 4.002408340658723 != 4.002408311041702",
+    "relative": 7.399800121123787e-09
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/full/d_coarse_medium_L2: 0.00046636862473282194 != 0.00046636862473161517",
+    "relative": 2.587590940055923e-12
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/full/d_medium_fine_L2: 0.00011423739714849384 != 0.00011423739714923128",
+    "relative": 6.455273654211879e-12
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/full/fine_error_estimate_L2: 4.632570858877271e-05 != 4.6325708589626585e-05",
+    "relative": 1.8432032654527344e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/full/fine_relative_error_estimate: 1.9152582337480377e-05 != 1.9152582337833342e-05",
+    "relative": 1.842912872836001e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/full/p_observed: 2.0294357198620547 != 2.0294357198490083",
+    "relative": 6.428611007133518e-12
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/late/d_coarse_medium_L2: 0.00038372449574002065 != 0.00038372449573725913",
+    "relative": 7.196614170027277e-12
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/late/d_medium_fine_L2: 9.464412113237244e-05 != 9.464412113650265e-05",
+    "relative": 4.363941379959574e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/late/fine_error_estimate_L2: 3.8732781830471404e-05 != 3.873278183477534e-05",
+    "relative": 1.1111871730991399e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/late/fine_relative_error_estimate: 9.349491935352962e-05 != 9.349491936391925e-05",
+    "relative": 1.1112502033846115e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/late/p_observed: 2.0194860648107644 != 2.019486064737424",
+    "relative": 3.6316390643275124e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/prompt/d_coarse_medium_L2: 0.00026505519303595147 != 0.000265055193037822",
+    "relative": 7.057095454884007e-12
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/prompt/d_medium_fine_L2: 6.39734934726143e-05 != 6.397349346782485e-05",
+    "relative": 7.48661560350432e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/prompt/fine_error_estimate_L2: 2.5441200492001533e-05 != 2.5441200487349547e-05",
+    "relative": 1.8285246653144742e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/prompt/fine_relative_error_estimate: 1.0677101326557812e-05 != 1.0677101324605442e-05",
+    "relative": 1.8285583569235623e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/prompt/p_observed: 2.050746633174585 != 2.050746633292775",
+    "relative": 5.7632620427480316e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/ringdown/d_coarse_medium_L2: 0.00026504943313261566 != 0.0002650494331344604",
+    "relative": 6.959893347289793e-12
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/ringdown/d_medium_fine_L2: 6.397308604292907e-05 != 6.397308603815768e-05",
+    "relative": 7.458424035580663e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/ringdown/fine_error_estimate_L2: 2.5441553650456165e-05 != 2.544155364582397e-05",
+    "relative": 1.8207206396850096e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/ringdown/fine_relative_error_estimate: 1.6848114948232914e-05 != 1.6848114945165313e-05",
+    "relative": 1.820738390421985e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "header/library_window_entries/sequences/GS/ringdown/p_observed: 2.050724469847666 != 2.050724469965309",
+    "relative": 5.73666673486177e-11
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "header/modes/rows[0]/analysis_mode_arguments/sigma_num: 3.461804068548337e-13 != 3.461769581562937e-13",
+    "relative": 9.962142488968528e-06
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "header/modes/rows[0]/library_row/sigma_num: 3.461804068548337e-13 != 3.461769581562937e-13",
+    "relative": 9.962142488968528e-06
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "header/modes/rows[0]/library_row/variation[0]/residual: 6.93840977660889e-15 != 6.8531982446205584e-15",
+    "relative": 0.012281132814553635
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "header/modes/rows[0]/library_row/variation[1]/residual: 5.648239223951739e-15 != 5.727475571847804e-15",
+    "relative": 0.013834427908437367
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "header/modes/rows[0]/library_row/variation[2]/residual: 3.907662656815283e-14 != 3.9066442300535975e-14",
+    "relative": 0.00026062299925233996
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "header/modes/rows[0]/library_row/variation[3]/residual: 1.8317796635878925e-15 != 7.54928416851824e-15",
+    "relative": 0.757357171528035
+   },
+   {
+    "class": "PRODUCER",
+    "difference": "header/producer_provenance/platform: 'Windows-10-10.0.26300-SP0' != 'Linux-6.8.0-149-generic-x86_64-with-glibc2.35'",
+    "relative": null
+   },
+   {
+    "class": "PRODUCER",
+    "difference": "header/producer_provenance/python: '3.11.9' != '3.10.12'",
+    "relative": null
+   },
+   {
+    "class": "DELAY_STATE_OUTSIDE_PACKET_BAND",
+    "difference": "header/reflectivity/arrays/R_barrier/tau_states/RESOLVED: 591 != 593",
+    "relative": 0.003372681281618887
+   },
+   {
+    "class": "DELAY_STATE_OUTSIDE_PACKET_BAND",
+    "difference": "header/reflectivity/arrays/R_barrier/tau_states/UNRESOLVED: 6 != 4",
+    "relative": 0.3333333333333333
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "header/reflectivity/arrays/R_barrier/variant_max_abs_difference/step_half: 3.0734098910888243e-12 != 3.073636678421524e-12",
+    "relative": 7.37846910442295e-05
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "header/reflectivity/arrays/R_interface/variant_max_abs_difference/radial_ode_notebook_settings: 2.5811984016469817e-10 != 2.5811868138055286e-10",
+    "relative": 4.489326138472517e-06
+   },
+   {
+    "class": "ROUNDOFF_ARRAYS",
+    "difference": "arrays/reflectivity/R_barrier/sigma_tau: max difference 5.581e-07 at scale 1.437e-06",
+    "relative": 0.3883785664578984
+   },
+   {
+    "class": "ROUNDOFF_ARRAYS",
+    "difference": "arrays/reflectivity/R_barrier/tau: max difference 2.771e-07 at scale 1.556e+02",
+    "relative": 1.7808483290488433e-09
+   },
+   {
+    "class": "DELAY_STATE_OUTSIDE_PACKET_BAND",
+    "difference": "arrays/reflectivity/R_barrier/tau_state_code: max difference 1.000e+00 at scale 1.000e+00",
+    "relative": 1.0
+   },
+   {
+    "class": "ROUNDOFF_ARRAYS",
+    "difference": "arrays/reflectivity/R_interface/sigma_tau: max difference 7.116e-09 at scale 4.280e-08",
+    "relative": 0.16626168224299065
+   },
+   {
+    "class": "ROUNDOFF_ARRAYS",
+    "difference": "arrays/reflectivity/R_interface/tau: max difference 5.494e-11 at scale 8.016e+00",
+    "relative": 6.853792415169661e-12
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/gate_late_full/full/allowance_relative: 0.0008177498449134692 != 0.0008177498448332172",
+    "relative": 9.81375842322116e-11
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "studies/transfer_review/gate_late_full/full/bh_monitor_discrepancy_relative: 7.063077553226647e-10 != 7.062968641792505e-10",
+    "relative": 1.5419827025941947e-05
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/gate_late_full/full/fd_td_relative: 6.674763758581241e-05 != 6.674763759283208e-05",
+    "relative": 1.0516727211497938e-10
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "studies/transfer_review/gate_late_full/full/fd_variant_spread_relative: 1.4416359114222363e-08 != 1.4416358877855017e-08",
+    "relative": 1.6395772645954777e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/gate_late_full/full/ratio_to_combined_budget: 0.8162354050079382 != 0.8162354051738828",
+    "relative": 2.0330481911178685e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/gate_late_full/full/td_budget_relative: 8.175986182447736e-05 != 8.175986182757968e-05",
+    "relative": 3.794432224415005e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/gate_late_full/late/allowance_relative: 0.0009943394403947906 != 0.0009943394409123254",
+    "relative": 5.204810132673191e-10
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "studies/transfer_review/gate_late_full/late/bh_monitor_discrepancy_relative: 5.934128225098061e-11 != 5.938541943919639e-11",
+    "relative": 0.0007432327435351993
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/gate_late_full/late/fd_td_relative: 8.063279686586256e-05 != 8.06327968608243e-05",
+    "relative": 6.248400881923111e-11
+   },
+   {
+    "class": "ROUNDOFF_NUMERICS",
+    "difference": "studies/transfer_review/gate_late_full/late/fd_variant_spread_relative: 6.522884090249121e-09 != 6.5228837453065525e-09",
+    "relative": 5.288190981827028e-08
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/gate_late_full/late/ratio_to_combined_budget: 0.8109182195754829 != 0.810918219102746",
+    "relative": 5.829650256665326e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/gate_late_full/late/td_budget_relative: 9.942736181410656e-05 != 9.94273618220678e-05",
+    "relative": 8.007094019752463e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/full/fd_td_relative: 6.674763758581241e-05 != 6.674763759283208e-05",
+    "relative": 1.0516727211497938e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/full/ratio: 0.8163863795306638 != 0.8163863795855438",
+    "relative": 6.722305860813043e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/full/residual_budget_relative: 8.175986182447736e-05 != 8.175986182757968e-05",
+    "relative": 3.794432224415005e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/late/fd_td_relative: 8.063279686586256e-05 != 8.06327968608243e-05",
+    "relative": 6.248400881923111e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/late/ratio: 0.810971903454674 != 0.8109719033390659",
+    "relative": 1.4255497406660934e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/late/residual_budget_relative: 9.942736181410656e-05 != 9.94273618220678e-05",
+    "relative": 8.007094019752463e-11
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/prompt/fd_td_relative: 5.135084102438013e-05 != 5.135084104886489e-05",
+    "relative": 4.768132474137822e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/prompt/ratio: 0.8283117642066872 != 0.8283117647203577",
+    "relative": 6.201415607234798e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/prompt/residual_budget_relative: 6.199458131994688e-05 != 6.19945813110613e-05",
+    "relative": 1.4332831540143008e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/ringdown/fd_td_relative: 5.135081205818569e-05 != 5.1350812082630974e-05",
+    "relative": 4.760447162353841e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/ringdown/ratio: 0.8283318043950787 != 0.8283318049159131",
+    "relative": 6.287750543163926e-10
+   },
+   {
+    "class": "FROM_ARCHIVES",
+    "difference": "studies/transfer_review/windows/ringdown/residual_budget_relative: 6.199304648900522e-05 != 6.1993046479537e-05",
+    "relative": 1.527302840529178e-10
+   }
+  ],
+  "question": "does the record's chain of library steps, run here on the fresh B1 archives, reproduce the published entry?",
+  "rule": "eco_library.pipeline compare (every number and array within 1e-12 relative; provenance keys archive, archive_sha256, checked, file, file_in_1_0, file_sha256, git_commit, git_dirty, matched, plan_sha256, root, sha256, study_sha256 excluded); every difference beyond it must fall in a class of REPRODUCTION_CLASSES: strings, states, keys and list lengths may not differ, and a number only in a field computed from the archives or by fresh numerics",
+  "state": "PASS",
+  "td_records_max_relative_difference": {
+   "common/bh": 1.8962165171449493e-14,
+   "common/eco": 1.764814610451322e-14,
+   "native/bh_coarse/psi": 4.462537299755661e-15,
+   "native/bh_fine/psi": 1.908583508162946e-14,
+   "native/bh_medium/psi": 6.981039627925927e-15,
+   "native/eco_coarse/psi": 5.25687726646337e-15,
+   "native/eco_fine/psi": 1.7641706863209594e-14,
+   "native/eco_medium/psi": 6.927651726786162e-15
+  },
+  "unexpected": []
+ },
+ "source": "block B1's 44 jobs that stage 3 re-ran (signatures/runs/E0-B1/labels.txt), run afresh here on its plan (plan sha256 afad776c1ebe9655e2aeb28ac3a4509e5d13df25662c0a9c81ff9a28b94cbacc, the library's B1 plan); the 11 GS archives copied",
+ "state": "PASS",
+ "version": "cstar-record-rebuild/3"
+}

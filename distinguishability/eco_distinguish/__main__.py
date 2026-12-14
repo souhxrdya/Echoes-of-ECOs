@@ -1,0 +1,113 @@
+"""python -m eco_distinguish {run, analyse, figures, check, cstar, cstar-record, cstar-pair}
+
+  run      compute every comparison with its uncertainty, the method variants, the source controls and the
+           unknown-mass fit with its uncertainty (needs the stage-3 raw control runs in signatures/runs for a
+           COMPLETE result; 25-30 minutes with --workers 7)
+  analyse  recompute the derived findings of a stored results file from its own records
+  figures  draw the figures from the stored results and the library (no raw runs needed)
+  check    verify the stored results against the inputs, the code and a recomputation (fresh clone: nominal values;
+           --raw also recomputes uncertainty records, which needs signatures/runs)
+  cstar    locate C*, the GS compactness at which the dominant GS pole has WH 2.005's quality factor (pole
+           only, from the frozen library's solver; writes results/cstar.json in about a minute)
+  cstar-record  make the E0 record at C* with the library's own code: 11 time-domain runs (about 13 CPU-minutes),
+           transfer validation, modes, reflection, catalogue entry and export (results/cstar-record/; raw runs
+           in distinguishability/runs/, not tracked).  --rebuild instead runs afresh block B1's 44 jobs that stage 3
+           re-ran (about 65 CPU-minutes), runs the same steps on their GS archives and compares them with the
+           published GS 0.47 entry (results/cstar-record/rebuild-gs-0.47.json)
+  cstar-pair  the pair (GS C*, WH 2.005) and its neighbours by the main study's computation, with the mass fitted,
+           its profile, its variants and the rescaled amplitude ratios (results/cstar_pair.json; needs the
+           record's raw block root and signatures/runs; about 5 minutes with --workers 7)
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+
+WORKER_THREADS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")
+
+
+def pin_worker_threads() -> dict:
+    """Run the worker processes with single-threaded BLAS, as the stored results were computed, and return the
+    setting they inherit.  OpenBLAS splits a dot product longer than 10,000 elements between threads, which changes
+    its rounding.  The finest comparison grid has 11,936 nodes, and where the objective is flat (the QH-BH valleys,
+    the tau of the C* marks) the located minimum moves with that rounding, by up to about 1e-12 M in tau.  Before,
+    this setting came only from stage 2's library, which sets these variables when the raw-run audit imports it, so a
+    fresh clone recomputed with every core.  numpy is imported first, so this process keeps its own threads and the
+    variables bind only the workers it spawns.  A value already set is kept: check then allows for the difference
+    (check._close_term)."""
+    import numpy  # noqa: F401
+    for key in WORKER_THREADS:
+        os.environ.setdefault(key, "1")
+    return {k: os.environ[k] for k in WORKER_THREADS}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m eco_distinguish", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    r.add_argument("--quick", action="store_true", help="a few pairs only (smoke test; needs --out)")
+    r.add_argument("--allow-incomplete", action="store_true",
+                   help="write a REFINEMENT_ONLY result when the raw control runs are missing (needs --out)")
+    r.add_argument("--out", type=Path, default=None)
+    an = sub.add_parser("analyse", help="recompute the derived findings of a stored results file in place")
+    an.add_argument("--results", type=Path, default=None)
+    f = sub.add_parser("figures")
+    f.add_argument("--results", type=Path, default=None)
+    f.add_argument("--out", type=Path, default=None)
+    c = sub.add_parser("check")
+    c.add_argument("--results", type=Path, default=None)
+    c.add_argument("--raw", action="store_true", help="also recompute uncertainty records (needs signatures/runs)")
+    c.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    cs = sub.add_parser("cstar", help="locate C* (RESULTS.md section 14) and write results/cstar.json")
+    cs.add_argument("--out", type=Path, default=None)
+    cr = sub.add_parser("cstar-record", help="make the E0 record at C* (results/cstar-record/)")
+    cr.add_argument("--workers", type=int, default=4)
+    cr.add_argument("--rebuild", action="store_true",
+                    help="validate the steps on GS 0.47 instead (stage 3's B1 re-run against the published entry)")
+    cp = sub.add_parser("cstar-pair", help="the pair (GS C*, WH 2.005) with the mass fitted (results/cstar_pair.json)")
+    cp.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    cp.add_argument("--out", type=Path, default=None)
+    a = ap.parse_args(argv)
+
+    import warnings
+    warnings.filterwarnings("ignore", category=RuntimeWarning)
+    pin_worker_threads()
+    if a.cmd == "run":
+        from . import study
+        study.run(workers=a.workers, out_file=a.out or study.RESULTS_FILE, quick=a.quick,
+                  allow_incomplete=a.allow_incomplete)
+        return 0
+    if a.cmd == "analyse":
+        from . import study
+        study.reanalyse(a.results or study.RESULTS_FILE)
+        return 0
+    if a.cmd == "figures":
+        from . import figures, study
+        figures.make_all(a.results or study.RESULTS_FILE, a.out or figures.FIG_DIR)
+        return 0
+    if a.cmd == "check":
+        from . import check, study
+        ok = check.run(a.results or study.RESULTS_FILE, raw=a.raw, workers=a.workers)
+        return 0 if ok else 1
+    if a.cmd == "cstar":
+        from . import cstar
+        cstar.write(a.out or cstar.OUT_FILE)
+        return 0
+    if a.cmd == "cstar-record":
+        from . import cstar_record
+        doc = cstar_record.rebuild(workers=a.workers) if a.rebuild else cstar_record.write(workers=a.workers)
+        return 0 if doc.get("state") in ("PASS", "ACCEPTED_V1") else 1
+    if a.cmd == "cstar-pair":
+        from . import cstar_pair
+        cstar_pair.write(workers=a.workers, out_file=a.out or cstar_pair.PAIR_FILE)
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
