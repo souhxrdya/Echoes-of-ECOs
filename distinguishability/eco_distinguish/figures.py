@@ -894,6 +894,110 @@ def fig8(pair, out, manifest):
         _save(fig, out, CSTAR_FIGURES[t.key], manifest, f"the {n} pair: the (mu, tau) map and the mass profiles")
 
 
+PARITY_COL = {"even": RAMP["WH"][1], "odd": RAMP["WH"][3]}
+PARITY_MRK = {"even": "o", "odd": "s"}
+
+
+def _pole_rank(name):
+    tail = name.rsplit("-", 1)[-1]
+    return int(tail) if tail.isdigit() else 99
+
+
+def _spread_log(ys, ratio):
+    """Label heights for points at ys on a log axis, moved apart to at least the given ratio, order kept."""
+    order = sorted(range(len(ys)), key=lambda i: ys[i])
+    out = list(ys)
+    for a, b in zip(order, order[1:]):
+        out[b] = max(out[b], out[a] * ratio)
+    return out
+
+
+def fig12(par, out, manifest):
+    """The parity test at pole level (RESULTS.md section 14): for every WH pole matched to the GS-axial-0 pole with
+    its Q, their distance at equal mass |delta| = |mu - 1|, against the pole's Q (left) and along each pole against
+    r0/M - 2 (right), with the threshold of the declared rules and the four targets' dominant poles."""
+    tau = 100.0 * par["rule"]["tau"]
+    matched = [p for p in par["poles"] if p.get("match")]
+    names = sorted({p["name"] for p in matched}, key=lambda n: (_pole_rank(n), n))
+    dom = []
+    for d in par["dominant_poles"]:
+        r0 = float(d["target"][3:])                                 # "WH 2.0005" -> 2.0005
+        hit = [p for p in matched if p["name"] == d.get("pole") and abs(p["r0_over_M"] - r0) < 1e-12]
+        if hit:
+            dom.append((d["target"], hit[0]))
+    lo, hi = par["gs_Q_range"]
+    s = par["summary"]
+    with plt.rc_context(STYLE):
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 6.6), gridspec_kw={"wspace": 0.2})
+        fig.subplots_adjust(top=0.80, bottom=0.14, left=0.055, right=0.93)
+        ends, x0 = [], min(p["x"] for p in par["poles"])
+        for n in names:
+            pts = sorted((p for p in matched if p["name"] == n), key=lambda p: p["x"])
+            c = PARITY_COL[pts[0]["parity"]]
+            lw, z, ms = (2.0, 4, 5.0) if n == "WH-odd-1" else (0.9, 2, 3.4)
+            d = [100.0 * abs(p["match"]["delta"]) for p in pts]
+            for ax, xx in ((ax1, [p["Q"] for p in pts]), (ax2, [p["x"] for p in pts])):
+                ax.plot(xx, d, color=c, lw=lw, zorder=z, alpha=1.0 if n == "WH-odd-1" else 0.75)
+                for xv, p, dv in zip(xx, pts, d):
+                    ax.plot(xv, dv, marker=PARITY_MRK[p["parity"]], ms=ms, mec=c, mew=0.9, ls="none", zorder=z + 1,
+                            mfc=c if p["match"]["delta"] > 0 else "white")
+            # a line that starts at the grid's first throat is named at its left end, any other at its right end
+            ends.append((pts[0]["x"], d[0], n, "right") if pts[0]["x"] == x0 else (pts[-1]["x"], d[-1], n, "left"))
+        for side in ("right", "left"):
+            group = sorted((e for e in ends if e[3] == side), key=lambda e: e[1])
+            ys = _spread_log([e[1] for e in group], 1.22)
+            for (xe, ye, n, ha), yl in zip(group, ys):
+                xt = xe / 1.15 if ha == "right" else xe * 1.15
+                ax2.annotate(n, (xe, ye), xytext=(xt, yl), textcoords="data", fontsize=7, color=INK,
+                             va="center", ha=ha,
+                             arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.5, shrinkA=0, shrinkB=2)
+                             if abs(yl / ye - 1.0) > 0.05 else None)
+        ax2.set_xlim(x0 / 9.0, max(p["x"] for p in par["poles"]) * 4.5)
+        for t, p in dom:
+            v = 100.0 * abs(p["match"]["delta"])
+            ax1.plot(p["Q"], v, marker="o", ms=12, mfc="none", mec=INK, mew=1.1, ls="none", zorder=6)
+            ax1.annotate(t, (p["Q"], v), xytext=(8, 7), textcoords="offset points", fontsize=7.5, color=INK,
+                         bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85), zorder=7)
+        for ax in (ax1, ax2):
+            ax.set_xscale("log")
+            ax.set_yscale("log")
+            ax.axhline(tau, color=INK, ls="--", lw=0.9, zorder=1)
+            ax.set_ylabel("|delta| = |Re omega_WH / Re omega_GS - 1| at equal mass (%)")
+        ax1.text(0.99, tau * 1.12, f"tau = {tau:g} %", transform=ax1.get_yaxis_transform(), ha="right", va="bottom",
+                 fontsize=7.5, color=INK)
+        ax1.set_xlabel("quality factor Q of the WH pole (= Q of its matched GS-axial-0 pole)")
+        ax2.set_xlabel("r0/M - 2 of the WH throat")
+        for r in par["rule"]["census_radii"]:
+            ax2.axvline(r - 2.0, color=MUTED, ls=":", lw=0.9, zorder=0)
+            ax2.text(r - 2.0, 1.01, f"{r:g}", transform=ax2.get_xaxis_transform(), ha="center", va="bottom",
+                     fontsize=7.5, color=MUTED)
+        hand = [Line2D([], [], marker="o", color=PARITY_COL["even"], ls="-", lw=0.9, ms=5, label="even WH pole"),
+                Line2D([], [], marker="s", color=PARITY_COL["odd"], ls="-", lw=0.9, ms=5,
+                       label="odd WH pole (WH-odd-1: thick)"),
+                Line2D([], [], marker="o", color=MUTED, mfc="white", ls="none", ms=5,
+                       label="open: delta < 0; filled: delta > 0"),
+                Line2D([], [], marker="o", color=INK, mfc="none", ls="none", ms=10,
+                       label="the four targets' dominant poles"),
+                Line2D([], [], color=INK, ls="--", lw=0.9, label="tau of the declared rules")]
+        ax1.legend(handles=hand, fontsize=7.5, loc="upper right")
+        ax1.set_title(f"|delta| against Q; a line joins one WH pole across the throats. Matched: Q from {lo:.3g} "
+                      f"to {hi:.4g},\nthe range of the GS-axial-0 track from M/a = 0.325 to 0.499", fontsize=8.5,
+                      pad=11)
+        ax2.set_title("|delta| along each WH pole against the throat. Dotted: the four sampled throats, where the "
+                      "census\nmakes the set complete; elsewhere the census poles are continued", fontsize=8.5,
+                      pad=18)
+        r1, r2 = s["rules"]["R1"], s["rules"]["R2"]
+        fig.suptitle("The parity pattern tested at pole level (RESULTS.md section 14): each WH pole against the "
+                     "GS-axial-0 pole with the same Q, at equal mass", x=0.01, y=0.985, ha="left", fontsize=11.5,
+                     color=INK)
+        fig.text(0.01, 0.905, f"R1 (odd poles near, even poles not): {r1['state'].replace('_', ' ')}, "
+                 f"{r1['counts']['INCONSISTENT']} of {s['matched']} matched poles inconsistent.   R2 (WH-odd-1 near, "
+                 f"every other pole not): {r2['state'].replace('_', ' ')}, {r2['counts']['INCONSISTENT']} "
+                 "inconsistent.   Pole level only: which pole dominates a response is not shown.", fontsize=8,
+                 color=MUTED)
+        _save(fig, out, "fig12_parity_poles.png", manifest, "the parity test at pole level: |delta| against Q and r0")
+
+
 def make_all(results: Path, out: Path = FIG_DIR) -> dict:
     import warnings
     warnings.filterwarnings("ignore")
@@ -918,6 +1022,11 @@ def make_all(results: Path, out: Path = FIG_DIR) -> dict:
         if pair_file.exists():
             fig8(json.loads(pair_file.read_text(encoding="utf8")), out, manifest)
             pair_sha[f"cstar_pair{t.slug}_sha256"] = hashlib.sha256(pair_file.read_bytes()).hexdigest()
+    parity_file = Path(results).parent / "parity.json"     # fig12, from the parity test's file
+    pair_sha["parity_sha256"] = None
+    if parity_file.exists():
+        fig12(json.loads(parity_file.read_text(encoding="utf8")), out, manifest)
+        pair_sha["parity_sha256"] = hashlib.sha256(parity_file.read_bytes()).hexdigest()
     man = {"results_sha256": hashlib.sha256(Path(results).read_bytes()).hexdigest(),
            **pair_sha, "matplotlib": matplotlib.__version__, "figures": manifest}
     (out / "manifest.json").write_text(json.dumps(man, indent=1) + "\n", encoding="utf8")

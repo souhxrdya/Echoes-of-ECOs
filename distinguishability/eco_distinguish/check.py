@@ -19,7 +19,9 @@ Fresh clone (no raw runs needed):
   * the figures are those of this results file (manifest) and, with the same matplotlib, redraw identically;
   * the located C* (results/cstar.json) and the other matched points, C*(2.05), C*(2.0005) and C*(2.02)
     (results/cstar-wh<r0>.json), are recomputed from the frozen library's GS pole and compared, and their E0 records
-    and pairs are checked (cstar_rows).
+    and pairs are checked (cstar_rows);
+  * the parity test at pole level (results/parity.json) is recomputed from the library's WH pole census and its
+    GS and WH solvers, and compared; its own checks must all have passed.
 Recomputed values are compared at 10^-8 relative (tau and phi at 10^-6), and recomputed numerical and grid terms to
 10^-6 of themselves or within 16 resolutions of their statistic (_close_term).  The command line runs its workers
 with single-threaded BLAS, the setting of the stored results, so on the machine that made them the recomputation
@@ -873,6 +875,10 @@ def run(results: Path, raw: bool = False, workers: int = 1) -> bool:
             psha = hashlib.sha256(pf.read_bytes()).hexdigest() if pf.exists() else None
             rep.add(f"the {t.name} figure drawn from the stored {t.name} pair file",
                     "PASS" if man.get(f"cstar_pair{t.slug}_sha256") == psha and psha is not None else "FAIL")
+        from . import parity
+        psha = hashlib.sha256(parity.OUT_FILE.read_bytes()).hexdigest() if parity.OUT_FILE.exists() else None
+        rep.add("the parity figure drawn from the stored parity file",
+                "PASS" if man.get("parity_sha256") == psha and psha is not None else "FAIL")
         stale = [n for n, m in man["figures"].items()
                  if not (figures.FIG_DIR / n).exists() or
                  hashlib.sha256((figures.FIG_DIR / n).read_bytes()).hexdigest() != m["sha256"]]
@@ -899,6 +905,17 @@ def run(results: Path, raw: bool = False, workers: int = 1) -> bool:
             bad = cstar.compare(json.loads(f.read_text(encoding="utf8")), cstar.compute(verbose=False, t=t))
             rep.add(what, "FAIL" if bad else "PASS", "; ".join(bad[:4]))
         cstar_rows(rep, raw, workers, curve, t)
+
+    # the parity pattern at pole level (tracked inputs, so a fresh clone runs it)
+    from . import parity
+    what = "the parity test at pole level recomputed from the library's poles (results/parity.json)"
+    if not parity.OUT_FILE.exists():
+        rep.add(what, "FAIL", "file missing")
+    else:
+        stored = json.loads(parity.OUT_FILE.read_text(encoding="utf8"))
+        bad = [f"stored check {k}: {v}" for k, v in stored["checks"].items() if v != "PASS"]
+        bad += parity.compare(stored, parity.compute(verbose=False, workers=workers))
+        rep.add(what, "FAIL" if bad else "PASS", "; ".join(bad[:4]))
 
     # raw checks
     missing = sorted({r.rid for r in e0.runs.values() if r.controls_state != "ASSESSED"})

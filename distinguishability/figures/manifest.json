@@ -4,6 +4,7 @@
  "cstar_pair-wh2.05_sha256": "0ad5f4ef9316c5faf1d8958cb35352d10925d3ec58232c13c4ad1682c76ee0c0",
  "cstar_pair-wh2.0005_sha256": "325b016d4a197c193e7edea820e25f656ced552501c0e901650e7be2773bc60a",
  "cstar_pair-wh2.02_sha256": "9507e93e85960bc0b6705f3b513eac894f8a5a338ef5144d21f59fb1ca7d3db5",
+ "parity_sha256": "153ebde57131290669bb07920559da5869ff5f74a43b9adeb483a4c568300104",
  "matplotlib": "3.10.3",
  "figures": {
   "fig1_eco_vs_bh.png": {
@@ -49,6 +50,10 @@
   "fig11_cstar_wh2.02_mass.png": {
    "sha256": "340bb1f247fd1d793e5d7cc332d86fb5c73e97322ea68f162e0001e4f51683ac",
    "shows": "the C*(2.02) pair: the (mu, tau) map and the mass profiles"
+  },
+  "fig12_parity_poles.png": {
+   "sha256": "b6eb21a69fda6c7e693bd9f0743735fa36c0d1d4aee4f7d79fac7e7ae70ffb6a",
+   "shows": "the parity test at pole level: |delta| against Q and r0"
   }
  }
 }

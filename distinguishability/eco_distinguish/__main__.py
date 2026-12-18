@@ -1,4 +1,4 @@
-"""python -m eco_distinguish {run, analyse, figures, check, cstar, cstar-record, cstar-pair}
+"""python -m eco_distinguish {run, analyse, figures, check, cstar, cstar-record, cstar-pair, parity}
 
   run      compute every comparison with its uncertainty, the method variants, the source controls and the
            unknown-mass fit with its uncertainty (needs the stage-3 raw control runs in signatures/runs for a
@@ -20,6 +20,9 @@
   --target 2.05, 2.0005 or 2.02  (cstar, cstar-record, cstar-pair) the same for that WH entry and its matched point
            C*(2.05), C*(2.0005) or C*(2.02): results/cstar-wh<r0>.json, results/cstar-record-wh<r0>/ (raw runs in
            distinguishability/runs/cstar-wh<r0>) and results/cstar_pair-wh<r0>.json
+  parity   test the parity pattern of the four matched points at pole level, between and beyond the sampled WH
+           throats, from the library's WH pole census and solver (results/parity.json; pole only; about
+           20 minutes with --workers 8)
 """
 from __future__ import annotations
 
@@ -75,6 +78,9 @@ def main(argv=None) -> int:
     cp = sub.add_parser("cstar-pair", help="the pair (GS C*, WH 2.005) with the mass fitted (results/cstar_pair.json)")
     cp.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     cp.add_argument("--out", type=Path, default=None)
+    pa = sub.add_parser("parity", help="the parity pattern at pole level (results/parity.json)")
+    pa.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    pa.add_argument("--out", type=Path, default=None)
     for p in (cs, cr, cp):
         p.add_argument("--target", choices=("2.005", "2.05", "2.0005", "2.02"), default="2.005",
                        help="the WH entry whose dominant late Q is matched: 2.005 (C*, default), 2.05, 2.0005 or "
@@ -117,6 +123,10 @@ def main(argv=None) -> int:
         from . import cstar_pair
         cstar_pair.write(workers=a.workers, out_file=a.out, t=t)
         return 0
+    if a.cmd == "parity":
+        from . import parity
+        doc = parity.write(a.out, workers=a.workers)
+        return 0 if all(v == "PASS" for v in doc["checks"].values()) else 1
     return 2
 
 

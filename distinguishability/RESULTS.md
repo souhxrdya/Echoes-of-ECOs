@@ -20,6 +20,12 @@ the closest GS–WH pairs (finding 12, fig9), and C*(2.0005) = 0.46441492 and C*
 2.02 (finding 13, fig10, fig11). For WH 2.0005, whose dominant late component is not a catalogued pole, a rule is
 declared there.
 
+*(Addition, 2026-12-19.)* Section 14 now also tests at pole level, between r0/M = 2.00005 and 2.5, the pattern that
+the four matched points show in the dominant frequencies at equal mass (`results/parity.json`, fig12). It follows one
+WH pole, not the parity: WH-odd-1 lies 0.102–0.433 % from the GS-axial-0 pole with its Q at every throat where it can
+be matched, and every other WH pole, the odd ones included, 2.53 % or more. The test makes no record and changes no
+published result.
+
 **Scope.**
 * These are similarities between responses at the sampled parameter points of one controlled experiment. E0 is
   nonrotating, axial ℓ = 2, with a Gaussian source and an observer at r* = 95 M.
@@ -164,8 +170,11 @@ declared there.
       0.103 at C*(2.02), where the lowest needs a delay of −41.7 M (descriptive).
     * For the two odd WH poles (WH 2.02, WH 2.05) the matched GS pole has the WH frequency to 0.11 % and 0.12 % at
       equal mass; for the two even ones (WH 2.005, WH 2.0005) it is 2.7 % and 9.4 % away. This is an observation at
-      four points. With the mass fitted, the matched point comes closer to its WH point than GS 0.47 does for WH 2.02
-      (0.0423 against 0.0658) and WH 2.0005 (0.279 against 0.324), but not for WH 2.005 and WH 2.05.
+      four points. At pole level, between r0/M = 2.00005 and 2.5, it follows one pole, not the parity (section 14,
+      fig12): WH-odd-1 lies 0.102–0.433 % from the GS pole with its Q at all 33 throats where it can be matched, and
+      every other WH pole, the odd ones included, 2.53 % or more.
+    * With the mass fitted, the matched point comes closer to its WH point than GS 0.47 does for WH 2.02 (0.0423
+      against 0.0658) and WH 2.0005 (0.279 against 0.324), but not for WH 2.005 and WH 2.05.
     * These are four sampled pairs at E0. They say nothing about a region, and nothing about detection.
 
 ## 2. Each ECO against its matched BH, by window (fig1)
@@ -939,7 +948,7 @@ P, 55 in R, and all 91 in L and F.
   * Points between the sampled parameters; the fixed physical Planck energy for QH across masses (METHOD section 6).
   * Any detector-level question.
 
-## 14. Targeted follow-up: matching the dominant GS and WH poles (fig8–fig11)
+## 14. Targeted follow-up: matching the dominant GS and WH poles (fig8–fig12)
 
 The data answer the question at the sampled points.
 * The QH points are the BH plus a late correction.
@@ -954,7 +963,8 @@ member of the closest GS–WH pair and of the pair closest in Q *(earlier WH rec
 2.005's dominant late component is still the WH-even-2 pole, now with Q = 11.96, between GS 0.47 (8.11) and GS 0.49
 (48.0). The closest GS–WH pairs now involve WH 2.05 (sections 4 and 5), whose dominant Q of 6.95 lies between GS 0.44
 and GS 0.47. The same four steps were then carried out for the other three sampled WH points: for WH 2.05 at C*(2.05),
-and for WH 2.0005 and WH 2.02 at C*(2.0005) and C*(2.02) (the last subsections).
+and for WH 2.0005 and WH 2.02 at C*(2.0005) and C*(2.02) (the subsections below). The last subsection tests, at
+pole level, the pattern that the four matched points show in the dominant frequencies (fig12).
 
 **The four-part follow-up performed here:**
 1. Continue the GS axial-0 pole from GS 0.47 along the library's existing compactness path, towards the target's
@@ -1987,7 +1997,8 @@ of a WH pole is the library's reflection parity at the throat (`../response-libr
   2.05, the GS pole with the same Q differs in frequency from the WH pole by 0.11 % and 0.12 % at equal mass; for the
   two even poles, at 2.005 and 2.0005, by 2.7 % and 9.4 %. This is an observation at four points. In the library the
   odd WH solutions vanish at the throat, Ψ(0) = 0, and the even ones obey Ψ′(0+) = (Λ/2) Ψ(0); whether this explains
-  the pattern was not tested.
+  the pattern was not tested. At pole level it follows WH-odd-1, not the parity (next subsection), so the parity
+  of the throat condition alone does not explain it.
 * **Aligning the dominant frequencies lowers the mismatch substantially only at WH 2.0005.** At μ_f the mismatch
   changes by −20.6 %, −0.028 %, +3.42 % and −0.40 % of its μ = 1 value (WH 2.0005, 2.005, 2.02 and 2.05). At the three
   targets whose μ_f lies within 3 % of 1, the fit lies 0.66 %, 0.87 % and 0.70 % from μ_f (WH 2.005, 2.02 and 2.05);
@@ -2005,7 +2016,7 @@ of a WH pole is the library's reflection parity at the throat (`../response-libr
 **What the four matched points do not establish.**
 * **Four pairs.** C*, C*(2.05), C*(2.0005) and C*(2.02) are four matched points, one for each sampled WH point. They
   say nothing about WH points between the sampled ones, other families or any region of parameters, and the parity
-  pattern above is an observation at these four points.
+  pattern above is an observation at these four points. The next subsection tests that pattern at pole level.
 * **E0 only.** At each matched point the source width and the observer were not varied (each record's coverage says
   NOT_MEASURED (E0 only)).
 * **One window and one scaling assumption.** The fits use Lu, |τ| ≤ 5 M and the source-time clock. Section 7 shows how
@@ -2013,3 +2024,130 @@ of a WH pole is the library's reflection parity at the throat (`../response-libr
 * **The residual observables need the matched BH waveform**, and their windows, fixed in t/M, also need the mass
   (section 11).
 * **No noise or detection statement** is made; that is stage 6.
+
+### The parity pattern at pole level (fig12)
+
+The numbers in this subsection are read from `results/parity.json`, which `python -m eco_distinguish parity` writes
+(`eco_distinguish/parity.py`). It is a pole calculation with the frozen library's own WH and GS conditions, solver and
+continuation and its WH pole census (`../response-library/results/checks/wh-pole-census.json`), used without change.
+No record was made, and no library file or published result changed.
+
+**The question.** At the four matched points the dominant frequencies nearly coincide at equal mass only where the WH
+pole is odd: they are 0.112 % and 0.120 % apart for WH-odd-1 at r0/M = 2.02 and 2.05, against 2.66 % and 9.42 % for
+the even poles at 2.005 and 2.0005 (previous subsection). Does this hold between and beyond the sampled throats? The
+test asks it of poles, not of responses. For each WH pole whose Q lies in the range of the GS-axial-0 branch, the GS
+compactness C_m with the same Q is found as C* was (steps 1 and 2), and δ = Re ω_WH / Re ω_GS(C_m) − 1 is the two
+poles' relative distance in frequency at equal mass. Equal Q is equal arg Mω, so 1 + δ is the mass ratio that aligns
+both the frequency and the damping: for a target's dominant pole it is μ_f of step 2. A negative δ means that the WH
+frequency lies below the GS one.
+
+**The rule**, declared on 2026-12-19 before any pole other than the four targets' dominant poles was matched. The
+module's docstring states it in full, and the results file records the module's SHA-256.
+* **WH poles.** The axial ℓ = 2 poles of the library's production throat, of both parities, in the library's search
+  region (0.05 ≤ Re Mω ≤ 1, −0.6 ≤ Im Mω < 0). At the four sampled radii they are all the roots of the census, which
+  is complete in the region there, each solved again with the library's solver. Each is continued in ln(r0/M − 2) to
+  the neighbouring sampled radii, and from the outer two to one decade beyond the sampled throats: 42 throats in all,
+  r0/M − 2 = 5×10^-5 · 10^(k/10) for k = 0 … 40, and 0.02. A step is accepted when every root passes the library's
+  residual test and moves less than a third of its distance to the nearest other root of its parity; otherwise it is
+  halved, at most six times. A pole that leaves the region ends its track there.
+* **Names.** A pole is named by its parity and its rank j in Re Mω among all the census roots at r0/M = 2.0005, as the
+  catalogue names its four (WH-even-0, WH-odd-1, WH-even-2 and WH-odd-3). The poles with j ≥ 4 are not in the
+  catalogue; WH 2.0005's dominant late component is WH-even-4.
+* **GS branch.** GS-axial-0, continued from the frozen seed at M/a = 0.47 down to 0.325 and up to 0.499, in C*'s steps
+  of 0.0005 and, above 0.49, in steps of 5 % of 1/2 − M/a. A WH pole is matched only if its Q lies in the branch's
+  range.
+* **Near.** The frequencies nearly coincide if |δ| < τ = 0.5 %, a threshold between the larger odd offset (0.120 %)
+  and the smaller even one (2.66 %) at the four matched points. Two rules are tested at every matched pole. R1
+  (parity) holds at an odd pole that is near and at an even pole that is not. R2 (one branch) holds at WH-odd-1 if it
+  is near, and at any other pole if it is not. R2 was added because the census already shows an odd pole far from the
+  GS branch: WH-odd-3 at 2.0005 has Q = 18.46, close to WH 2.02's dominant 18.52, at a frequency 4.95 % higher. A rule
+  holds on the tested set if it holds at every matched pole. Whether δ increases with j at each throat is reported
+  without a threshold.
+* **Uncertainty.** Each matched WH pole and its GS pole are solved again under the library's numerical variants, and
+  u_δ propagates their spreads to first order: an estimate, not a bound. A pole whose |δ| lies within 3 u_δ of τ, or
+  that has no usable spread, is UNDECIDED under both rules.
+* **Checks**, required to pass before the result is read: the census roots are solved again within 10^-6; each root
+  that arrives at a sampled radius is one census root there; a pole reached from two sides is the same root from both,
+  within 10^-6; a track ends only where its pole leaves the region; Q rises strictly along the GS track; the track
+  agrees with the library's own continuation at its steps of 0.005 from 0.47; the argument principle counts one GS
+  root around the track's root; and the four targets' dominant poles are census poles whose matched compactness is the
+  stored C*, C*(2.05), C*(2.0005) or C*(2.02) within 10^-10.
+
+**Changes to the method, made before the production result was read.**
+1. In a trial on a reduced grid (the four sampled radii and r0/M − 2 = 5×10^-5), the library's solver often failed to
+   reach WH-even-0 below r0/M = 2.02, where that pole lies very close to the real axis (Q above 10^3). Its trial
+   points crossed the axis, where the exterior solution is not defined, and the tracks advanced only by halving their
+   steps. A root that the solver does not reach is now solved again for (Re, ln|Im|) Mω, which keeps every trial point
+   below the axis. Before this change only the trial's checks and the four dominant poles were read; its other values
+   were read afterwards to design the figure, with the rule fixed.
+2. The first full run failed one check: four tracks above r0/M = 2.05 ended with rejected steps at Q = 0.658, where
+   −arg Mω reaches the exterior solution's default contour angle of 0.65 rad. Only its checks and track diagnostics
+   were read, and its output was set aside. Every root is now solved with the census's contour angle, min(1.56,
+   max(0.65, 0.35 − arg Mω)) rad (`../response-library/scripts/studies/wh_pole_census.py`): the default wherever
+   −arg Mω ≤ 0.30 (Q ≥ 1.6164), and rotated past the root below. A first repeat, which used that angle only where the
+   default failed, stopped on an overflow in the (Re, ln|Im|) solve before writing anything. A trial point where the
+   residual overflows now counts as one where it cannot be evaluated, as in the library's solver. The production run
+   then repeated the whole calculation.
+
+**Checks.** All eight pass.
+* The 34 census roots are solved again within 2.5×10^-13 of the census, and the 46 roots that arrive at a sampled
+  radius each match one census root there within 3.5×10^-13. The 179 values of a pole at a throat reached by two or
+  three tracks agree within 4.3×10^-13.
+* Seven poles leave the region as r0 grows, three through Re Mω = 1 and four through Im Mω = −0.6; no other track
+  ends. The 367 accepted steps took 1593 solves by the library's solver and 37 for (Re, ln|Im|); seven trial solves
+  failed and were retried with a halved step. 442 solves, at Q < 1.6164, used a rotated contour. The 42 matched poles
+  there are among them; the library's variation check solves them again with the default angle and its variants.
+* The GS track's 376 points have Q rising strictly, from 1.1597 at M/a = 0.325 to 3537.5 at 0.499. The track agrees
+  with the library's continuation at its 33 steps within 5.6×10^-14, and the argument principle counts one root around
+  it at 43 points.
+* The four targets' dominant poles are census poles. Their matched compactness equals the stored C*, C*(2.05),
+  C*(2.0005) and C*(2.02) within 4.7×10^-14, and their δ equals μ_f − 1 of step 2, which comes from stage 3's measured
+  component, within 1.2×10^-8.
+* Every matched WH pole and its GS pole are VERIFIED_BY_VARIATION. u_δ is at most 1.3×10^-9, and every |δ| lies at
+  least 3.0×10^6 u_δ from τ, so no pole is UNDECIDED.
+
+**Result.** The table lists the 11 poles that are matched somewhere, with their matched throats, the Q range there and
+δ, the ranges rounded outward. WH-even-10 is the highest census root at 2.0005. Of the 354 values of a pole at a
+throat (190 even, 164 odd), 270 are matched (140 even, 130 odd). Of the 84 not matched, 33 have Q above the GS range
+(WH-even-0 below r0/M = 2.01256 and WH-odd-1 below 2.0004) and 51 below it.
+
+| Pole | Parity | Matched at | Q | δ at equal mass |
+|---|---|---|---|---|
+| WH-even-0 | even | 18 throats, r0/M = 2.01256–2.5 | 6.59–2466 | −11.35 % to −5.90 % |
+| WH-odd-1 | odd | 33 throats, r0/M = 2.0004–2.5 | 1.23–3130 | −0.433 % to −0.102 % |
+| WH-even-2 | even | 36 throats, r0/M = 2.00005–2.12559 | 1.27–1246 | +2.53 % to +14.27 % |
+| WH-odd-3 | odd | 32 throats, r0/M = 2.00005–2.05 | 1.22–128.1 | +4.66 % to +31.96 % |
+| WH-even-4 | even | 29 throats, r0/M = 2.00005–2.02506 | 1.17–26.23 | +6.54 % to +49.18 % |
+| WH-odd-5 | odd | 25 throats, r0/M = 2.00005–2.01256 | 1.21–9.796 | +10.20 % to +63.67 % |
+| WH-even-6 | even | 23 throats, r0/M = 2.00005–2.00792 | 1.19–5.520 | +17.54 % to +81.26 % |
+| WH-odd-7 | odd | 21 throats, r0/M = 2.00005–2.005 | 1.21–3.957 | +28.15 % to +96.65 % |
+| WH-even-8 | even | 20 throats, r0/M = 2.00005–2.00397 | 1.18–3.212 | +40.72 % to +117.41 % |
+| WH-odd-9 | odd | 19 throats, r0/M = 2.00005–2.00315 | 1.17–2.789 | +54.45 % to +136.96 % |
+| WH-even-10 | even | 14 throats, r0/M = 2.00005–2.001 | 1.43–2.519 | +68.92 % to +124.81 % |
+
+* **The pattern follows one pole, not the parity.** WH-odd-1 lies 0.102–0.433 % below the GS frequency at all
+  33 throats where it can be matched. Every other pole lies 2.53 % or more away wherever it is matched (237 values),
+  the odd ones included (WH-odd-3 at 4.66 % or more). R2 holds at all 270 matched poles. R1 does not hold: it fails at
+  97, every matched throat of WH-odd-3 (32), WH-odd-5 (25), WH-odd-7 (21) and WH-odd-9 (19).
+* **How much the verdicts depend on τ.** R2 would hold for any τ between 0.433 % and 2.53 %; the declared 0.5 % lies
+  near the lower end, which WH-odd-1 sets at r0/M = 2.5. No τ makes R1 hold, since the odd poles other than WH-odd-1
+  reach 137.0 %, beyond the even poles' smallest offset of 2.53 % (at WH-even-2, r0/M = 2.00199).
+* **WH-odd-1 is nearly constant across the sampled throats and drifts above them.** From r0/M = 2.0004 to 2.05 its δ
+  lies between −0.121 % and −0.102 %. Above 2.05 its offset grows as its Q falls: δ = −0.432 % at r0/M = 2.5, where
+  Q = 1.23, near the bottom of the GS range.
+* **δ is ordered by j.** At each of the 42 throats δ increases with j over the matched poles. WH-even-0 lies below the
+  GS frequency (−11.35 % to −5.90 %), WH-odd-1 just below it, and every pole from WH-even-2 up lies above it, further
+  for higher j.
+
+**What the test does not establish.**
+* **Poles, not responses.** δ compares two poles. Which pole dominates a response's late window was measured only at
+  the four sampled throats (WH-even-4, WH-even-2, WH-odd-1 and WH-odd-1 at 2.0005, 2.005, 2.02 and 2.05); between and
+  beyond them it is not known. So the test does not say where a WH response's dominant frequency nearly coincides with
+  a GS one. It says only that, among the tested poles and against GS-axial-0, this needs WH-odd-1 to dominate.
+* **The tested set.** It is complete only at the four sampled radii. Between them it is the census poles continued, so
+  a pole that enters and leaves the region between two of them is missed; below 2.0005 and above 2.05 a pole that
+  enters the region is not tested. Only GS-axial-0 is compared, at Q = 1.1597 to 3537.5, in the axial ℓ = 2 sector.
+* **Equal mass only.** δ is the offset at equal mass. With the mass free, one pole pair can always be aligned, at
+  μ = 1 + δ, as at the four matched points.
+* **The cause is not examined.** Why WH-odd-1 stays this close to the GS branch, and why δ grows with j, was not
+  tested.
