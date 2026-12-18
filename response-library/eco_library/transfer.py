@@ -17,8 +17,12 @@ Conventions, stated in every output:
   loop = R_barrier R_interface, K = T_det (R_interface I_seam - O_seam)/(1 - loop);
 * group delay tau(omega) = + d arg K / d omega on the real axis.
 
-Seam scattering, the GS shell reflectivity and the WH throat algebra are the frozen
-notebook's reviewed declarations (cells 26-27), loaded by hash.  The inverse transform is
+Seam scattering and the GS shell reflectivity are the frozen notebook's reviewed declarations
+(cells 26-27), loaded by hash.  The WH throat algebra is eco_library.throat: the perfect-fluid-shell
+junction Lambda = -2(r0-2M)/r0^2 (docs/JUNCTION.md), in a form without the factor 1/(2iz - Lambda),
+which for Lambda < 0 has a pole at z = i|Lambda|/2 that cancels in every physical combination; the
+frozen wh_seam_transfer (yxm-printed coefficient, which it requires to be >= 0) is no longer used for
+WH outputs.  The inverse transform is
 evaluated on z = omega + i eps (eps = ln(1e8)/T_fft) and multiplied by e^{eps t}, so
 long-lived GS trapped modes do not wrap around the FFT period.  No output is fitted,
 aligned or normalised.  Transfer outputs carry their variants; a variant spread is a
@@ -37,6 +41,7 @@ from scipy.integrate import trapezoid
 
 from .adapter_archive import _read_tree, _write_tree
 from .convergence import WINDOWS, common_series
+from . import throat
 from .frozen_declarations import load_declarations
 from .schema import canonical_json
 
@@ -75,8 +80,11 @@ def seam_of(model, params):
 
 
 def chain(model, params, z, observer, *, monitor=DEFAULTS["monitor"], step=DEFAULTS["step"],
-          outer_X=DEFAULTS["outer_X"]):
-    """Seam scattering and the model's return chain at complex frequencies z (Re z>=0, Im z>=0)."""
+          outer_X=DEFAULTS["outer_X"], throat_prescription=throat.PRODUCTION):
+    """Seam scattering and the model's return chain at complex frequencies z (Re z>=0, Im z>=0).
+
+    WH: ``throat_prescription`` names the throat coefficient (eco_library.throat; the production perfect-fluid
+    shell by default, "yxm-printed" for the historical comparison)."""
     rt = runtime()
     seam = seam_of(model, params)
     sc = rt["make_seam_scattering"](np.asarray(z, complex), seam, float(observer)-seam, float(monitor),
@@ -87,8 +95,8 @@ def chain(model, params, z, observer, *, monitor=DEFAULTS["monitor"], step=DEFAU
         out["R_interface"] = R_i
     else:
         r0 = float(params["r0_over_M"])
-        lam = 2*(r0-1.)/r0**2
-        out = rt["wh_seam_transfer"](sc, sc, lam)
+        lam = throat.throat_lambda(r0, throat_prescription)
+        out = throat.seam_transfer(sc, lam, rt["_scattering_return"])
         out["R_interface"] = out["R_eff"]
         out["throat_Lambda"] = lam
     out.update(R_barrier=sc.Rbar, T_inf=sc.Tinf, T_det=sc.Tdet, incoming_BH_at_seam=sc.incoming_BH,
@@ -127,7 +135,8 @@ def monitor_run(experiment, *, dx, t_end, cfl=.35, monitors=MONITORS,
 
 def reconstruct(model, params, source, *, observer, monitor=DEFAULTS["monitor"], step=DEFAULTS["step"],
                 outer_X=DEFAULTS["outer_X"], omega_max=DEFAULTS["omega_max"],
-                wrap_suppression=DEFAULTS["wrap_suppression"], fft_factor=DEFAULTS["fft_factor"]):
+                wrap_suppression=DEFAULTS["wrap_suppression"], fft_factor=DEFAULTS["fft_factor"],
+                throat_prescription=throat.PRODUCTION):
     """Correction at the detector from the measured monitor characteristic (damped Laplace inversion)."""
     t = np.asarray(source["t"], float)
     dt = float(np.mean(np.diff(t)))
@@ -144,7 +153,8 @@ def reconstruct(model, params, source, *, observer, monitor=DEFAULTS["monitor"],
     qx = np.fft.rfft(np.asarray(record["derivative"], float)*damp, nfft)
     ingoing_np = .5*(q+qx/(1j*np.conj(z)))       # numpy convention of the physical I(z)
     keep = omega <= omega_max
-    out, planes = chain(model, params, z[keep], observer, monitor=monitor, step=step, outer_X=outer_X)
+    out, planes = chain(model, params, z[keep], observer, monitor=monitor, step=step, outer_X=outer_X,
+                        throat_prescription=throat_prescription)
     K = np.zeros(len(omega), complex)
     K[keep] = out["K"]
     correction = np.fft.irfft(np.conj(K)*ingoing_np, nfft)[:len(t)]*np.exp(eps*t)
@@ -255,6 +265,14 @@ def validate(root, point, output_dir):
     windows = off._windows(plan["sequences"][seq])
     eco = off.load_job(root, plan["jobs"][f"{seq}_fine"], None, mode="historical")
     bh = off.load_job(root, plan["jobs"][f"{bh_seq}_fine"], None, mode="historical")
+    if model == "WH":       # the reconstruction uses the production throat: the record must have used it as well
+        meta = eco["metadata"]
+        prescription = meta.get("throat_prescription", "yxm-printed")   # records before docs/JUNCTION.md carry none
+        lam = throat.throat_lambda(params["r0_over_M"])
+        if prescription != throat.PRODUCTION or abs(meta["throat_Lambda"]-lam) > 1e-15:
+            raise ValueError(f"WH record {plan['jobs'][f'{seq}_fine']['identity']}: throat prescription "
+                             f"{prescription!r}, Lambda {meta['throat_Lambda']!r}; the reconstruction uses "
+                             f"{throat.PRODUCTION!r}, Lambda {lam!r}")
     spec = off.RunSpec.from_dict(plan["jobs"][f"{bh_seq}_fine"]["spec"])
     t_end = float(bh["t"][-1])+1.
     source = monitor_run(experiment, dx=spec.dx, t_end=t_end, cfl=spec.cfl, sample_every=spec.sample_every)
@@ -308,6 +326,8 @@ def validate(root, point, output_dir):
               "eco_record": plan["jobs"][f"{seq}_fine"]["identity"], "bh_record": plan["jobs"][f"{bh_seq}_fine"]["identity"],
               "planes": planes, "settings": DEFAULTS, "variants": VARIANTS,
               "conventions": __doc__.split("Seam scattering")[0].strip()}
+    if model == "WH":
+        header["throat"] = {**throat.describe(), "Lambda": throat.throat_lambda(params["r0_over_M"])}
     arrays = {"real_axis": {k: np.asarray(v) for k, v in products.items()},
               "real_axis_monitor_minus_80": {"K": moved["K"]},
               "comparison": {"t": t, "td_residual": residual, "fd_prediction": y_pred},
@@ -324,12 +344,15 @@ def validate(root, point, output_dir):
                "variant_spreads": spreads, "gate": gate,
                "state": "VALIDATED_AGAINST_TD" if passed else "NOT_VALIDATED",
                "monitor_run": source["metadata"], "is_error_bound": False}
+    if model == "WH":
+        summary["throat"] = header["throat"]
     output_dir = Path(output_dir)
     stamp = hashlib.sha256(canonical_json(header).encode()).hexdigest()[:16]
     archive = write_archive(output_dir/f"transfer-{model.lower()}-{stamp}.h5", header, arrays)
     summary["archive"] = archive.name
     summary["archive_sha256"] = hashlib.sha256(archive.read_bytes()).hexdigest()
-    (output_dir/f"transfer-{model.lower()}-{stamp}.json").write_text(canonical_json(summary)+"\n", encoding="utf8")
+    (output_dir/f"transfer-{model.lower()}-{stamp}.json").write_text(canonical_json(summary)+"\n", encoding="utf8",
+                                                                     newline="\n")
     return summary
 
 

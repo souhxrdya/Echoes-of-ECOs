@@ -149,6 +149,12 @@ def _w(w):
     return "unknown" if w is None else f"{w.real:.4f}{w.imag:+.4f}i"
 
 
+def _wl(w):
+    """A stored [Re, Im] pair as a complex number whose damping may be tiny (Im to three significant digits)."""
+    re, im = (_num(x) for x in (list(w or ()) + [None, None])[:2])
+    return "unknown" if re is None or im is None else f"{re:.4f}{im:+.3g}i"
+
+
 def _ramp(model, i):
     r = RAMP.get(model) or [COL.get(model, INK)]
     return r[i % len(r)]
@@ -533,15 +539,24 @@ def _bh_level_dependent_index(ring: dict):
     return hit[0] if hit else (bh[0] if len(bh) == 1 else None)
 
 
-def _pad_limits(ax, pts):
+LABEL_ROOM = 0.14   # fraction of the log-|Im| axis kept free above a labelled point (two lines of 9.5 pt; display)
+
+
+def _pad_limits(ax, pts, labelled=()):
     """Axis limits around the drawn points (log |Im|): a span of at least 0.1 in Re and a decade in |Im|, so that a
-    single point or coincident points never produce a degenerate axis."""
+    single point or coincident points never produce a degenerate axis.  Above each point of ``labelled`` (a pole whose
+    label is drawn above it) LABEL_ROOM of the axis height is kept inside the axes, so the label never reaches the
+    panel title."""
     xs = [p[0] for p in pts] + [BH_QNM.real]
     ys = [p[1] for p in pts if p[1] > 0] + [abs(BH_QNM.imag)]
     x0, x1 = min(xs), max(xs)
     pad = max(0.05, 0.08 * (x1 - x0))
     ax.set_xlim(x0 - pad, x1 + pad)
-    ax.set_ylim(min(ys) / 3, max(ys) * 3)
+    lo, hi = min(ys) / 3, max(ys) * 3
+    for _, y in labelled:
+        if y > 0:   # log10(hi) - log10(y) >= LABEL_ROOM * (log10(hi) - log10(lo))
+            hi = max(hi, 10 ** ((np.log10(y) - LABEL_ROOM * np.log10(lo)) / (1 - LABEL_ROOM)))
+    ax.set_ylim(lo, hi)
 
 
 FAMILY = {"GS": "Gravastar (GS)", "WH": "Thin-shell wormhole (WH)", "BS": "Mini boson star (BS)",
@@ -556,7 +571,7 @@ def fig_modes(lib, sig):
     ax_leg = fig.add_subplot(gs[1, :])
     notes, used, n_ns, lvd, n_na = [], set(), 0, [], 0
     for ax, model in zip(axes, ("GS", "WH", "BS")):
-        ents, n_lib, kinds, pts = _entries(sig, model), 0, Counter(), []
+        ents, n_lib, kinds, pts, labelled = _entries(sig, model), 0, Counter(), [], []
         for i, s in enumerate(ents):
             ring = s.get("ringing") or {}
             searched, est, efl = _extraction(ring)
@@ -643,6 +658,7 @@ def fig_modes(lib, sig):
                     ax.annotate(_fill(f"n{n_ns}: {not_seen_label(rec, efl)}", 30), (w.real, abs(w.imag)),
                                 xytext=(-8, 6), textcoords="offset points", ha="right", va="bottom", fontsize=9.5,
                                 color=c, gid=f"notseen:{eid}:{r.get('branch_id')}")
+                    labelled.append((w.real, abs(w.imag)))
                 notes.append(f"n{n_ns} {lab} {r.get('branch_id')} at {_w(w)}: no stable component assigned "
                              f"({r.get('not_seen_reason') or 'reason not recorded'}); {recoverability_text(rec, efl)}")
             ax.plot([], [], "o", color=c, label=f"{lab}" + ("" if _usable(s) else " (display only)")
@@ -650,7 +666,7 @@ def fig_modes(lib, sig):
         ax.plot(BH_QNM.real, abs(BH_QNM.imag), "*", color="#a9a8a0", ms=15, ls="none", zorder=1.5,
                 label="Schwarzschild l = 2, n = 0")
         ax.set_yscale("log")
-        _pad_limits(ax, pts)
+        _pad_limits(ax, pts, labelled)
         ax.set_xlabel("Re Mω")
         ax.set_ylabel("|Im Mω|  (damping rate × M)")
         head = FAMILY.get(model, model)
@@ -1238,6 +1254,24 @@ def fig_trends(lib, sig):
             v, tq = _num(s.get("value")), (s.get("class") or {}).get("trapping")
             y = _num((tq or {}).get("slowest_decay_time"))
             x = None if v is None else (v - 2.0 if model == "WH" else v)
+            if isinstance(tq, dict) and tq.get("slowest_state") == "UNDETERMINED":
+                # classify._trapping: a component whose cavity-pole status is unknown decays more slowly than every
+                # confirmed pole, so the slowest confirmed pole's decay time is a lower limit (no bar)
+                yc = _num(tq.get("slowest_confirmed_decay_time"))
+                drawn = yc is not None and x is not None and not (model == "WH" and x <= 0)
+                if drawn:
+                    ax.plot(x, yc, "^", color=COL[model], fillstyle="none", ms=7, ls="none",
+                            gid=f"trend_lower:{s.get('entry_id')}")
+                    ax.annotate("", xy=(x, yc * 4), xytext=(x, yc),
+                                arrowprops=dict(arrowstyle="->", color=COL[model], lw=0.8))
+                    ax.annotate("lower limit", (x, yc), textcoords="offset points", xytext=(5, -10), fontsize=6.5,
+                                color=INK)
+                notes.append(f"{s.get('label')}: slowest cavity pole UNDETERMINED: a component whose cavity-pole status "
+                             f"is unknown ({', '.join(_wl(c) for c in tq.get('slowest_undecided_components') or [])}) "
+                             "decays more slowly than every confirmed pole; "
+                             + (f"open triangle and arrow: the slowest confirmed pole's decay time {_g(yc)} M, a lower "
+                                "limit (no bar)" if drawn else "not drawn"))
+                continue
             why = ("no trapping summary (class.trapping not computed)" if not isinstance(tq, dict) else
                    "no pole with cavity_pole True (slowest decay time not computed)" if y is None else
                    "parameter value unknown or outside the axis" if x is None or (model == "WH" and x <= 0) else None)

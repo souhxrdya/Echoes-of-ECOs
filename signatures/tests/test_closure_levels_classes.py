@@ -430,6 +430,60 @@ class Lifetime(unittest.TestCase):
         self.assertIsNone(tq["slowest_over_bh_decay_time_levels"])
 
 
+class UndecidedComponentsInTheTrappingRecord(unittest.TestCase):
+    """signature-rules/6: a component whose cavity-pole status is unknown (here a match to a library pole whose spread
+    is unknown, SEEN_UNQUANTIFIED) that decays more slowly, or starts larger, than every confirmed pole leaves the
+    slowest, or dominant, cavity pole UNDETERMINED; it is never skipped as 'not a pole'."""
+
+    @staticmethod
+    def undecided(amp, omega):
+        return comp(amp, None, omega=omega, matched_mode={"branch_id": "m1", "state": "SEEN_UNQUANTIFIED",
+                                                          "mode_sigma_num": None})
+
+    def record(self, *extra, confirmed=None):
+        s = trapped_sig(cavity=confirmed)
+        s["ringing"]["stable_components"] += list(extra)
+        return run(s, modes=("m0", "m1"))["trapping"]
+
+    def test_slower_undecided_component(self):
+        slow = (0.12, -1e-5)
+        tq = self.record(self.undecided(0.001, slow),
+                         confirmed=comp(0.1157, True, omega=(0.4404, -0.02),
+                                        matched_mode={"branch_id": "m0", "state": "CONSISTENT"}))
+        self.assertEqual((tq["slowest_state"], tq["slowest_pole"], tq["slowest_decay_time"], tq["slowest_sigma"]),
+                         (classify.UNDETERMINED, None, None, None))
+        self.assertEqual((tq["slowest_confirmed_pole"], tq["slowest_undecided_components"]), ([0.4404, -0.02], [list(slow)]))
+        self.assertAlmostEqual(tq["slowest_confirmed_decay_time"], 50.0)
+        # the slowest confirmed pole is long-lived, so the slowest cavity pole is too (a lower bound)
+        self.assertEqual(tq["lifetime_state"], LONG)
+        self.assertIn("slowest confirmed cavity pole", tq["qualifier"])
+        self.assertTrue(tq["lifetime_of"].startswith("slowest confirmed cavity pole"))
+        # the larger confirmed pole stays the dominant one
+        self.assertEqual((tq["dominant_state"], tq["dominant_pole"]), ("DETERMINED", [0.4404, -0.02]))
+
+    def test_short_lived_confirmed_pole_leaves_the_lifetime_unquantified(self):
+        tq = self.record(self.undecided(0.001, (0.12, -1e-5)),
+                         confirmed=comp(0.1157, True, omega=(0.4404, -0.18),
+                                        matched_mode={"branch_id": "m0", "state": "CONSISTENT"}))
+        self.assertEqual(tq["slowest_state"], classify.UNDETERMINED)
+        self.assertEqual(tq["lifetime_state"], UNQ)
+        self.assertIn("SHORT_LIVED", tq["qualifier"])
+
+    def test_larger_undecided_component(self):
+        tq = self.record(self.undecided(0.5, (0.45, -0.1)))
+        self.assertEqual((tq["dominant_state"], tq["dominant_pole"], tq["dominant_sigma"]),
+                         (classify.UNDETERMINED, None, None))
+        self.assertEqual(tq["dominant_confirmed_pole"], [0.4404, -0.0636])
+        self.assertEqual(tq["slowest_state"], "DETERMINED")       # it decays faster than the confirmed pole
+
+    def test_decided_components_change_nothing(self):
+        base = run(trapped_sig())["trapping"]
+        tq = self.record(comp(0.5, False, omega=(0.12, -1e-5)))   # decided: not a cavity pole
+        for k in ("dominant_pole", "slowest_pole", "lifetime_state", "qualifier"):
+            self.assertEqual(tq[k], base[k], k)
+        self.assertEqual((tq["dominant_state"], tq["slowest_state"]), ("DETERMINED", "DETERMINED"))
+
+
 # ------------------------------------------------------------------ WEAK_DELAYED_CORRECTION: late amplitude terms
 def weak_row(s):
     return row(run(s), "WEAK_DELAYED_CORRECTION", "peak + 3 sigma")

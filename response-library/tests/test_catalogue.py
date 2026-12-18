@@ -31,6 +31,23 @@ class StoredCatalogue(unittest.TestCase):
     def test_stored_catalogue_passes_the_audit(self):
         self.assertEqual(cat.status_audit(STORED), [])
 
+    def test_record_hashes_block_integrity_and_observer_coverage(self):
+        """Every record is pinned by its SHA-256, every block passes its integrity check, and the observer
+        coverage follows the edge study for every entry, independent of the order of the entries."""
+        edge = json.loads((REPO/"results"/"checks"/cat.INPUTS["edge_robustness"]).read_text(encoding="utf8"))
+        edge_keys = {next(iter(p["params"].items())) for p in edge["points"].values()}
+        self.assertEqual(len(edge_keys), 2)
+        for name, block in STORED["blocks"].items():
+            self.assertEqual(block["integrity"]["state"], "PASS", name)
+        for e in STORED["entries"]:
+            for rows in e["records"].values():
+                for r in rows:
+                    self.assertRegex(r["sha256"] or "", "^[0-9a-f]{64}$", (e["entry_id"], r["label"]))
+            key = next(iter(e["params"].items()))
+            want = (cat.COVERAGE_OBSERVER_B0 if e["block"] == "B0" else
+                    cat.COVERAGE_OBSERVER_EDGE if key in edge_keys else "NOT_MEASURED (E0 only)")
+            self.assertEqual(e["coverage"]["observer"], want, e["entry_id"])
+
     def test_request_vectors_and_unique_analysis_hashes(self):
         self.assertTrue(entry(STORED, "gs-compactness-0.47-E0")["identity"]["analysis_param_hash"].startswith("472ff4ed1a335f13"))
         self.assertTrue(entry(STORED, "wh-r0_over_M-2.0005-E0")["identity"]["analysis_param_hash"].startswith("8440259ed72a2d08"))
@@ -104,6 +121,25 @@ class AuditRejects(unittest.TestCase):
         def k(d):
             entry(d, "gs-compactness-0.4-E0")["modes"]["rows"][0]["sigma_num"] = None
         self.assertRejected(k, "without a finite positive sigma_num")
+
+        def u(d):       # an unknown spread is never zero
+            row = next(r for r in entry(d, "wh-r0_over_M-2.0005-E0")["modes"]["rows"]
+                       if r["export_evidence"] == "UNQUANTIFIED")
+            row["sigma_num"] = 0.
+        self.assertRejected(u, "UNQUANTIFIED with a sigma_num")
+
+    def test_qh_gate_states(self):
+        def m(d):       # like-for-like PASS needs every level of both methods
+            entry(d, "qh-EplM-1e+08-E0")["like_for_like_validation"]["complete"] = False
+        self.assertRejected(m, "like-for-like state contradicts its gate numbers")
+
+        def n(d):
+            entry(d, "qh-EplM-1e+10-E0")["independent_method"]["pde_late_state"] = "UNQUANTIFIED"
+        self.assertRejected(n, "independent PDE state contradicts its gate numbers")
+
+        def k(d):
+            entry(d, "qh-EplM-1e+06-E0")["validation_assessment"]["classification"] = "BOTH_TESTS_PASS"
+        self.assertRejected(k, "assessment does not recompute")
 
     def test_reflection(self):
         def m(d):

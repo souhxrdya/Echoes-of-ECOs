@@ -31,7 +31,8 @@ class AuditOnStoredExports(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.files = {k: ie.read_export(EXPORTS/f"{k}.h5") for k in
-                     ("gs-compactness-0.47-E0", "wh-r0_over_M-2.0005-E0", "qh-EplM-1e+10-E0", "bs-sigma_c-0.22-E0")}
+                     ("gs-compactness-0.47-E0", "wh-r0_over_M-2.0005-E0", "wh-r0_over_M-2.005-E0", "qh-EplM-1e+10-E0",
+                      "bs-sigma_c-0.22-E0")}
 
     def audit(self, entry_id, mutate=None):
         header, arrays = copy.deepcopy(self.files[entry_id])
@@ -75,11 +76,14 @@ class AuditOnStoredExports(unittest.TestCase):
             a["reflectivity"]["R_barrier"]["variants"][v] = a["reflectivity"]["R_barrier"]["R"]+2e-6
         self.assertRejected("wh-r0_over_M-2.0005-E0", m, "evidence contradicts")
 
-        def n(h, a, e):
-            codes = a["reflectivity"]["R_interface"]["tau_state_code"]
-            k = int(np.flatnonzero(codes == 1)[0])  # an UNRESOLVED frequency relabelled RESOLVED
-            codes[k] = 0
-        self.assertRejected("wh-r0_over_M-2.0005-E0", n, "do not recompute")
+        def relabel(state_code):
+            def n(h, a, e):
+                codes = a["reflectivity"]["R_interface"]["tau_state_code"]
+                k = int(np.flatnonzero(codes == state_code)[0])  # a frequency of that state relabelled RESOLVED
+                codes[k] = 0
+            return n
+        self.assertRejected("wh-r0_over_M-2.005-E0", relabel(1), "do not recompute")   # UNRESOLVED
+        self.assertRejected("wh-r0_over_M-2.0005-E0", relabel(2), "do not recompute")  # PHASE_ILL_CONDITIONED
 
         def k(h, a, e):
             a["reflectivity"]["R_interface"]["sigma_tau"][300] = 1.

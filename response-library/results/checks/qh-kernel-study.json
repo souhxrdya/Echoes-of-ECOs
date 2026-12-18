@@ -1,0 +1,1157 @@
+{
+ "causal_laplace": {
+  "EplM": 1000000.0,
+  "dt_M": 0.05,
+  "growing_term_at_lag_M": {
+   "0": 0.00014185743232127593,
+   "20": 0.0017281773125348457,
+   "40": 0.021053509672980517,
+   "60": 0.2564842544426973
+  },
+  "growth_e_folding_M": 8.0,
+  "lag_where_growing_term_reaches_kernel_peak_M": 41.10878621123126,
+  "lags_M": [
+   -60.0,
+   60.0
+  ],
+  "line_Im_omega": 0.2,
+  "max_abs_bromwich_at_negative_lags": 2.4957697806701567e-09,
+  "max_abs_bromwich_minus_prediction": 1.9323733027817335e-08,
+  "max_abs_kernel": 0.024183378369516197,
+  "nfft": 524288,
+  "statement": "Laplace inversion above the pole is causal (zero at negative lags) but equals the Fourier kernel minus the leading edge continued to t > 0, which grows as exp(kappa t/2): unstable; the production (Fourier) inversion is stable but keeps the leading edge at negative lags",
+  "surface": -40.0
+ },
+ "closed_form": {
+  "formula": "R = (-i g w/4 k E')^(-2 i w/k) 2^(4s) G(1/2+s) G(1-s)/[G(1/2-s) G(1+s)], s = i w/k, E' = E_Pl M e^(-1/2), principal logarithm",
+  "grid": "omega = +-geomspace(1e-4, 8, 4000)",
+  "max_relative_difference": {
+   "1e+06": 3.4134727626730325e-13,
+   "1e+08": 4.550096069305642e-13,
+   "1e+10": 4.556856607699063e-13,
+   "1e+12": 4.557058638487366e-13
+  }
+ },
+ "conventions": {
+  "causality": "K(t) = 0 for t < 0 iff R is analytic and suitably bounded for Im omega > 0",
+  "library_kernel": "k = irfft(conj(R_local), N) on rfftfreq(N, h), R_local = R exp(2 i omega x_s); k[j] ~ h K(j h); indices N/2+1..N-1 are the negative lags; no window",
+  "production_prescription": "frequency domain on the real axis: the response uses R on the real axis (equivalently the full periodic kernel, all lags)",
+  "time_dependence": "exp(-i omega t) (eco_library.quantum_horizon metadata fft_action)",
+  "transform": "K(t) = (1/2 pi) int R(omega) exp(-i omega t) d omega; R(-omega) = conj R(omega) (real K)",
+  "wall_prescription": "independent PDE: a causal wall at x_s that convolves the incoming wave with k at lags >= 0 only (k[0:nt]); the kernel at negative lags is omitted"
+ },
+ "gamma": 1.0,
+ "is_error_bound": false,
+ "kappa": 0.25,
+ "kernel_fractions": {
+  "dt_M": 0.05,
+  "historical_values": {
+   "1e+06": {
+    "neg_h0.0125": {
+     "label": "MEASURED",
+     "period_M": 26214.4,
+     "recomputed_value": 0.0025141047740678125,
+     "residue_value": 0.002521056740251363,
+     "stored_value": 0.0025200092196121754,
+     "wrap_around_floor_estimate": 2.678971951002675e-05
+    },
+    "neg_h0.05": {
+     "label": "MEASURED",
+     "period_M": 26214.4,
+     "recomputed_value": 0.0025141047740678125,
+     "residue_value": 0.002521056740251363,
+     "stored_value": 0.0025141047740677895,
+     "wrap_around_floor_estimate": 2.678971951002675e-05
+    },
+    "neg_nfft_x4": {
+     "label": "MEASURED",
+     "period_M": 104857.6,
+     "recomputed_value": 0.002513228445685629,
+     "residue_value": 0.002521056740251363,
+     "stored_value": 0.00251913345714453,
+     "wrap_around_floor_estimate": 3.3210407752005734e-06
+    }
+   },
+   "1e+07": {
+    "neg_h0.0125": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 26214.4,
+     "recomputed_value": 0.0002544056559293461,
+     "residue_value": 0.00025210241915876475,
+     "stored_value": 0.0002549905731907044,
+     "wrap_around_floor_estimate": 2.6848732754955045e-05
+    },
+    "neg_h0.05": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 26214.4,
+     "recomputed_value": 0.0002544056559293461,
+     "residue_value": 0.00025210241915876475,
+     "stored_value": 0.00025440565592932683,
+     "wrap_around_floor_estimate": 2.6848732754955045e-05
+    },
+    "neg_nfft_x4": {
+     "label": "MEASURED",
+     "period_M": 104857.6,
+     "recomputed_value": 0.00025139486147686646,
+     "residue_value": 0.00025210241915876475,
+     "stored_value": 0.0002519852533529048,
+     "wrap_around_floor_estimate": 3.3228586659690344e-06
+    }
+   },
+   "1e+08": {
+    "neg_h0.0125": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 26214.4,
+     "recomputed_value": 4.3464056747763385e-05,
+     "residue_value": 2.5210238661320352e-05,
+     "stored_value": 4.3499220607835336e-05,
+     "wrap_around_floor_estimate": 2.690795692572375e-05
+    },
+    "neg_h0.05": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 26214.4,
+     "recomputed_value": 4.3464056747763385e-05,
+     "residue_value": 2.5210238661320352e-05,
+     "stored_value": 4.346405674776622e-05,
+     "wrap_around_floor_estimate": 2.690795692572375e-05
+    },
+    "neg_nfft_x4": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 104857.6,
+     "recomputed_value": 2.5543732222462048e-05,
+     "residue_value": 2.5210238661320352e-05,
+     "stored_value": 2.5601928029462238e-05,
+     "wrap_around_floor_estimate": 3.324678169872376e-06
+    }
+   },
+   "1e+10": {
+    "neg_h0.0125": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 26214.4,
+     "recomputed_value": 3.510486252933717e-05,
+     "residue_value": 2.5210238628449366e-07,
+     "stored_value": 3.5104958945980966e-05,
+     "wrap_around_floor_estimate": 2.7027042236886623e-05
+    },
+    "neg_h0.05": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 26214.4,
+     "recomputed_value": 3.510486252933717e-05,
+     "residue_value": 2.5210238628449366e-07,
+     "stored_value": 3.510486252933441e-05,
+     "wrap_around_floor_estimate": 2.7027042236886623e-05
+    },
+    "neg_nfft_x4": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 104857.6,
+     "recomputed_value": 4.343457160356375e-06,
+     "residue_value": 2.5210238628449366e-07,
+     "stored_value": 4.343499628615272e-06,
+     "wrap_around_floor_estimate": 3.328322025018541e-06
+    }
+   },
+   "1e+12": {
+    "neg_h0.0125": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 26214.4,
+     "recomputed_value": 3.522698236108517e-05,
+     "residue_value": 2.5210238628446082e-09,
+     "stored_value": 3.522706357030641e-05,
+     "wrap_around_floor_estimate": 2.7146983894865677e-05
+    },
+    "neg_h0.05": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 26214.4,
+     "recomputed_value": 3.522698236108517e-05,
+     "residue_value": 2.5210238628446082e-09,
+     "stored_value": 3.5226982361086667e-05,
+     "wrap_around_floor_estimate": 2.7146983894865677e-05
+    },
+    "neg_nfft_x4": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 104857.6,
+     "recomputed_value": 4.337630822866056e-06,
+     "residue_value": 2.5210238628446082e-09,
+     "stored_value": 4.337633361712079e-06,
+     "wrap_around_floor_estimate": 3.3319723565413003e-06
+    }
+   },
+   "3e+06": {
+    "neg_h0.0125": {
+     "label": "MEASURED",
+     "period_M": 26214.4,
+     "recomputed_value": 0.0008391264853309307,
+     "residue_value": 0.000840342505193418,
+     "stored_value": 0.0008410930597634477,
+     "wrap_around_floor_estimate": 2.6817849738956022e-05
+    },
+    "neg_h0.05": {
+     "label": "MEASURED",
+     "period_M": 26214.4,
+     "recomputed_value": 0.0008391264853309307,
+     "residue_value": 0.000840342505193418,
+     "stored_value": 0.0008391264853309344,
+     "wrap_around_floor_estimate": 2.6817849738956022e-05
+    },
+    "neg_nfft_x4": {
+     "label": "MEASURED",
+     "period_M": 104857.6,
+     "recomputed_value": 0.0008377715093459827,
+     "residue_value": 0.000840342505193418,
+     "stored_value": 0.0008397397548749291,
+     "wrap_around_floor_estimate": 3.321907928430568e-06
+    }
+   },
+   "3e+07": {
+    "neg_h0.0125": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 26214.4,
+     "recomputed_value": 9.139645688087587e-05,
+     "residue_value": 8.403412997905272e-05,
+     "stored_value": 9.157839922800837e-05,
+     "wrap_around_floor_estimate": 2.687696349097656e-05
+    },
+    "neg_h0.05": {
+     "label": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "period_M": 26214.4,
+     "recomputed_value": 9.139645688087587e-05,
+     "residue_value": 8.403412997905272e-05,
+     "stored_value": 9.139645688087018e-05,
+     "wrap_around_floor_estimate": 2.687696349097656e-05
+    },
+    "neg_nfft_x4": {
+     "label": "MEASURED",
+     "period_M": 104857.6,
+     "recomputed_value": 8.392598092003e-05,
+     "residue_value": 8.403412997905272e-05,
+     "stored_value": 8.412254595194358e-05,
+     "wrap_around_floor_estimate": 3.323726588614355e-06
+    }
+   }
+  },
+  "period_M": 26214.4,
+  "period_scan_x_s=-40": {
+   "1e+06": {
+    "N x 1": {
+     "floor_factor": 10,
+     "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+     "residue_value": 0.002521056740251363,
+     "same_lags_at_longer_period": 0.0025132250838862395,
+     "value": 0.0025141047740678125,
+     "value_state": "MEASURED",
+     "wrap_around_floor_estimate": 2.678971951002675e-05
+    },
+    "N x 4": {
+     "floor_factor": 10,
+     "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+     "residue_value": 0.002521056740251363,
+     "same_lags_at_longer_period": 0.0025131849999094004,
+     "value": 0.002513228445685629,
+     "value_state": "MEASURED",
+     "wrap_around_floor_estimate": 3.3210407752005734e-06
+    }
+   },
+   "1e+08": {
+    "N x 1": {
+     "floor_factor": 10,
+     "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+     "residue_value": 2.5210238661320352e-05,
+     "same_lags_at_longer_period": 2.5210171389635215e-05,
+     "value": 4.3464056747763385e-05,
+     "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "wrap_around_floor_estimate": 2.690795692572375e-05
+    },
+    "N x 4": {
+     "floor_factor": 10,
+     "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+     "residue_value": 2.5210238661320352e-05,
+     "same_lags_at_longer_period": 2.5134720982327937e-05,
+     "value": 2.5543732222462048e-05,
+     "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "wrap_around_floor_estimate": 3.324678169872376e-06
+    }
+   },
+   "1e+10": {
+    "N x 1": {
+     "floor_factor": 10,
+     "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+     "residue_value": 2.5210238628449366e-07,
+     "same_lags_at_longer_period": 1.3800131753918698e-06,
+     "value": 3.510486252933717e-05,
+     "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "wrap_around_floor_estimate": 2.7027042236886623e-05
+    },
+    "N x 4": {
+     "floor_factor": 10,
+     "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+     "residue_value": 2.5210238628449366e-07,
+     "same_lags_at_longer_period": 3.0465291904052583e-07,
+     "value": 4.343457160356375e-06,
+     "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "wrap_around_floor_estimate": 3.328322025018541e-06
+    }
+   },
+   "1e+12": {
+    "N x 1": {
+     "floor_factor": 10,
+     "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+     "residue_value": 2.5210238628446082e-09,
+     "same_lags_at_longer_period": 1.3498534441552013e-06,
+     "value": 3.522698236108517e-05,
+     "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "wrap_around_floor_estimate": 2.7146983894865677e-05
+    },
+    "N x 4": {
+     "floor_factor": 10,
+     "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+     "residue_value": 2.5210238628446082e-09,
+     "same_lags_at_longer_period": 1.6835824956762688e-07,
+     "value": 4.337630822866056e-06,
+     "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+     "wrap_around_floor_estimate": 3.3319723565413003e-06
+    }
+   }
+  },
+  "residue_value": "continuum |P(t<0)|/|K| of the residue sum (m = 0, 1, 2)",
+  "rule": "MEASURED iff the FFT value >= qh_kernel_floor_factor x the wrap-around floor estimate (eco_library.offfiducial.kernel_fraction_evidence); otherwise UPPER_LIMIT_NUMERICAL_FLOOR",
+  "table": {
+   "1e+06 x_s=-35": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 0.0007222862028388241,
+    "same_lags_at_longer_period": 0.000720074042237917,
+    "value": 0.0007215575679068676,
+    "value_state": "MEASURED",
+    "wrap_around_floor_estimate": 2.6821729809211266e-05
+   },
+   "1e+06 x_s=-40": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 0.002521056740251363,
+    "same_lags_at_longer_period": 0.0025132250838862395,
+    "value": 0.0025141047740678125,
+    "value_state": "MEASURED",
+    "wrap_around_floor_estimate": 2.678971951002675e-05
+   },
+   "1e+06 x_s=-60": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 0.7479780492947985,
+    "same_lags_at_longer_period": 0.40847526504445314,
+    "value": 0.40847532053971,
+    "value_state": "MEASURED",
+    "wrap_around_floor_estimate": 2.6662295206118515e-05
+   },
+   "1e+07 x_s=-35": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 7.222854374352747e-05,
+    "same_lags_at_longer_period": 7.205816771356444e-05,
+    "value": 8.064864951495215e-05,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.6880857429610826e-05
+   },
+   "1e+07 x_s=-40": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 0.00025210241915876475,
+    "same_lags_at_longer_period": 0.0002513612194949753,
+    "value": 0.0002544056559293461,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.6848732754955045e-05
+   },
+   "1e+07 x_s=-60": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 0.03752503794344866,
+    "same_lags_at_longer_period": 0.037407307978832634,
+    "value": 0.037407911859436344,
+    "value_state": "MEASURED",
+    "wrap_around_floor_estimate": 2.6720854002811622e-05
+   },
+   "1e+08 x_s=-35": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 7.22285429781299e-06,
+    "same_lags_at_longer_period": 7.36726640304737e-06,
+    "value": 3.587729485742781e-05,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.694019654306555e-05
+   },
+   "1e+08 x_s=-40": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 2.5210238661320352e-05,
+    "same_lags_at_longer_period": 2.5210171389635215e-05,
+    "value": 4.3464056747763385e-05,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.690795692572375e-05
+   },
+   "1e+08 x_s=-60": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 0.0037416386457134456,
+    "same_lags_at_longer_period": 0.0037299939639229476,
+    "value": 0.0037307930933135683,
+    "value_state": "MEASURED",
+    "wrap_around_floor_estimate": 2.677962147593096e-05
+   },
+   "1e+10 x_s=-35": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 7.222854297039939e-08,
+    "same_lags_at_longer_period": 1.3534106123330485e-06,
+    "value": 3.513515227885293e-05,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.705951345574132e-05
+   },
+   "1e+10 x_s=-40": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 2.5210238628449366e-07,
+    "same_lags_at_longer_period": 1.3800131753918698e-06,
+    "value": 3.510486252933717e-05,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.7027042236886623e-05
+   },
+   "1e+10 x_s=-60": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 3.7415311673241476e-05,
+    "same_lags_at_longer_period": 3.736538375428816e-05,
+    "value": 5.162010362565462e-05,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.6897786586158987e-05
+   },
+   "1e+12 x_s=-35": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 7.222854297039862e-10,
+    "same_lags_at_longer_period": 1.3500005381462807e-06,
+    "value": 3.526181200348363e-05,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.7179689027859022e-05
+   },
+   "1e+12 x_s=-40": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 2.5210238628446082e-09,
+    "same_lags_at_longer_period": 1.3498534441552013e-06,
+    "value": 3.522698236108517e-05,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.7146983894865677e-05
+   },
+   "1e+12 x_s=-60": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 3.741531156578565e-07,
+    "same_lags_at_longer_period": 1.410885394845599e-06,
+    "value": 3.5097404388147005e-05,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.7016798872279682e-05
+   },
+   "3e+06 x_s=-35": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 0.00024076183853575318,
+    "same_lags_at_longer_period": 0.0002400562310491954,
+    "value": 0.00024321254747697616,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.6849914538583016e-05
+   },
+   "3e+06 x_s=-40": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 0.000840342505193418,
+    "same_lags_at_longer_period": 0.0008377614197465985,
+    "value": 0.0008391264853309307,
+    "value_state": "MEASURED",
+    "wrap_around_floor_estimate": 2.6817849738956022e-05
+   },
+   "3e+06 x_s=-60": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 0.1296423259212173,
+    "same_lags_at_longer_period": 0.12951829876100726,
+    "value": 0.1295187517910977,
+    "value_state": "MEASURED",
+    "wrap_around_floor_estimate": 2.6690208887821655e-05
+   },
+   "3e+07 x_s=-35": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 2.407618101876728e-05,
+    "same_lags_at_longer_period": 2.4081348674587767e-05,
+    "value": 4.280323516154689e-05,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.6909142936259233e-05
+   },
+   "3e+07 x_s=-40": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 8.403412997905272e-05,
+    "same_lags_at_longer_period": 8.382510975170552e-05,
+    "value": 9.139645688087587e-05,
+    "value_state": "UPPER_LIMIT_NUMERICAL_FLOOR",
+    "wrap_around_floor_estimate": 2.687696349097656e-05
+   },
+   "3e+07 x_s=-60": {
+    "fft": {
+     "dt_M": 0.05,
+     "history_M": 520.2,
+     "history_samples": 10405,
+     "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1",
+     "nfft": 524288,
+     "period_M": 26214.4,
+     "window": "none",
+     "zero_padding_factor": 50.38808265257088
+    },
+    "floor_factor": 10,
+    "floor_procedure": "L2 norm of the same kernel construction at period 4 N over the lags (N/2, N) h (the tail that the period N folds into the negative lags), relative to its whole norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at period 4 N",
+    "residue_value": 0.01247576005361041,
+    "same_lags_at_longer_period": 0.012436810309890649,
+    "value": 0.012437482943720123,
+    "value_state": "MEASURED",
+    "wrap_around_floor_estimate": 2.6748867120145302e-05
+   }
+  }
+ },
+ "original_record": {
+  "file": "results/historical/qh-1e6-study/qh-1e6-study.json",
+  "record": {
+   "FD_minus_PDE_late_relative_by_h": {
+    "0.0125": 0.052056904246717516,
+    "0.025": 0.05197166336939428,
+    "0.05": 0.051720964406831126
+   },
+   "block": "B2",
+   "gate": 0.01,
+   "negative_lag_L2_fraction_by_h": {
+    "0.0125": 0.0025200092196121754,
+    "0.025": 0.0025180405549195153,
+    "0.05": 0.0025141047740677895
+   },
+   "root": "library-v1-b2",
+   "screen": 0.001,
+   "state": "INCONCLUSIVE (preserved)"
+  },
+  "sha256": "9793495a4645eb5123701ded17a62cf66f0e93a5f428ebee2acedf2798149f97",
+  "status": "retained: the INCONCLUSIVE label of E_Pl M = 1e6 is the record of the original test, which compared different kernels"
+ },
+ "plane_scan": {
+  "admissible_planes": "V(x_s) < 1e-8 (eco_library.quantum_horizon.independent_td)",
+  "edge_over_residue_fraction": [
+   20.58254014369464,
+   20.599413530021774,
+   20.7094385555148,
+   20.63661890057428,
+   20.071107234555726,
+   20.101110093208028,
+   20.58897343996707,
+   20.636972355343804,
+   21.583743501124953,
+   20.88415485234623,
+   49.388702611240525,
+   2954.4619945115505
+  ],
+  "gate": 0.01,
+  "late_window_M": [
+   190.0,
+   500.0
+  ],
+  "like_for_like_passes": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "original_passes": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "rows": [
+   {
+    "EplM": 1000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 0.000722683941378533,
+    "leading_edge_relative_to_pde": 0.014866484765166867,
+    "leading_edge_relative_to_production": 0.01489062826131007,
+    "library_raw_late_relative_L2": 0.014897390783250714,
+    "like_for_like_relative": 0.00039285837614577024,
+    "original_relative": 0.014897390783250714,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 0.0007222862028388241,
+    "same_kernel_in_both": true,
+    "seconds": 353.78382650000276,
+    "surface": -35.0,
+    "wall_V": 6.928086956743249e-09
+   },
+   {
+    "EplM": 1000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 0.0009273251777013385,
+    "leading_edge_relative_to_pde": 0.01910460651102199,
+    "leading_edge_relative_to_production": 0.019117947811966535,
+    "library_raw_late_relative_L2": 0.019145303307533886,
+    "like_for_like_relative": 0.00039263947082022717,
+    "original_relative": 0.019145303307533886,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 0.0009274344865779193,
+    "same_kernel_in_both": true,
+    "seconds": 424.1737129999965,
+    "surface": -36.0,
+    "wall_V": 4.202097313214974e-09
+   },
+   {
+    "EplM": 1000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 0.0015277772705459436,
+    "leading_edge_relative_to_pde": 0.031666504324498135,
+    "leading_edge_relative_to_production": 0.031515711153164434,
+    "library_raw_late_relative_L2": 0.03166847899939515,
+    "like_for_like_relative": 0.00039227287812340276,
+    "original_relative": 0.03166847899939515,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 0.001529085602181404,
+    "same_kernel_in_both": true,
+    "seconds": 512.9715465000045,
+    "surface": -38.0,
+    "wall_V": 1.5458652659395463e-09
+   },
+   {
+    "EplM": 1000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 0.0025180405549195387,
+    "leading_edge_relative_to_pde": 0.05202608717529147,
+    "leading_edge_relative_to_production": 0.051956754167744305,
+    "library_raw_late_relative_L2": 0.05197166359656146,
+    "like_for_like_relative": 0.0003935444859804085,
+    "original_relative": 0.05197166359656146,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 0.002521056740251363,
+    "same_kernel_in_both": true,
+    "seconds": 501.2567391000048,
+    "surface": -40.0,
+    "wall_V": 5.686920929854864e-10
+   },
+   {
+    "EplM": 1000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 0.0041509440427055,
+    "leading_edge_relative_to_pde": 0.08342782599948671,
+    "leading_edge_relative_to_production": 0.08566044989941646,
+    "library_raw_late_relative_L2": 0.08343433993960947,
+    "like_for_like_relative": 0.0003948089540220836,
+    "original_relative": 0.08343433993960947,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 0.0041566130370651365,
+    "same_kernel_in_both": true,
+    "seconds": 532.3036897999991,
+    "surface": -42.0,
+    "wall_V": 2.0921014914624982e-10
+   },
+   {
+    "EplM": 1000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 0.0068435689232829965,
+    "leading_edge_relative_to_pde": 0.1377632418126706,
+    "leading_edge_relative_to_production": 0.14123718567836457,
+    "library_raw_late_relative_L2": 0.13786938223290973,
+    "like_for_like_relative": 0.00039060136334208615,
+    "original_relative": 0.13786938223290973,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 0.006853514118069504,
+    "same_kernel_in_both": true,
+    "seconds": 326.0601800000004,
+    "surface": -44.0,
+    "wall_V": 7.696410175049423e-11
+   },
+   {
+    "EplM": 3000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 0.0008404373621754514,
+    "leading_edge_relative_to_pde": 0.017301789519902674,
+    "leading_edge_relative_to_production": 0.01732321656598212,
+    "library_raw_late_relative_L2": 0.01733955977010224,
+    "like_for_like_relative": 0.00035303653141110326,
+    "original_relative": 0.01733955977010224,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 0.000840342505193418,
+    "same_kernel_in_both": true,
+    "seconds": 417.78489380000974,
+    "surface": -40.0,
+    "wall_V": 5.686920929854864e-10
+   },
+   {
+    "EplM": 10000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 0.0002547955466982564,
+    "leading_edge_relative_to_pde": 0.005202630654894724,
+    "leading_edge_relative_to_production": 0.005201912622481928,
+    "library_raw_late_relative_L2": 0.005200454636208258,
+    "like_for_like_relative": 0.00033143893806668735,
+    "original_relative": 0.005200454636208258,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 0.00025210241915876475,
+    "same_kernel_in_both": true,
+    "seconds": 386.7360670000053,
+    "surface": -40.0,
+    "wall_V": 5.686920929854864e-10
+   },
+   {
+    "EplM": 100000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 3.587982751108336e-05,
+    "leading_edge_relative_to_pde": 0.00015589623450999358,
+    "leading_edge_relative_to_production": 0.00015591658594377584,
+    "library_raw_late_relative_L2": 0.0003633029313946735,
+    "like_for_like_relative": 0.00032850716881069114,
+    "original_relative": 0.0003633029313946735,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 7.22285429781299e-06,
+    "same_kernel_in_both": true,
+    "seconds": 436.6140042000043,
+    "surface": -35.0,
+    "wall_V": 6.928086956743249e-09
+   },
+   {
+    "EplM": 100000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 4.3487490425301246e-05,
+    "leading_edge_relative_to_pde": 0.00052649452806762,
+    "leading_edge_relative_to_production": 0.0005265579589855978,
+    "library_raw_late_relative_L2": 0.0006199041507258233,
+    "like_for_like_relative": 0.00032851112240573857,
+    "original_relative": 0.0006199041507258233,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 2.5210238661320352e-05,
+    "same_kernel_in_both": true,
+    "seconds": 378.08131429999776,
+    "surface": -40.0,
+    "wall_V": 5.686920929854864e-10
+   },
+   {
+    "EplM": 10000000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 3.5104926803623946e-05,
+    "leading_edge_relative_to_pde": 1.245100978378894e-05,
+    "leading_edge_relative_to_production": 1.2452622296003544e-05,
+    "library_raw_late_relative_L2": 0.0003287434094072267,
+    "like_for_like_relative": 0.0003285265370220435,
+    "original_relative": 0.0003287434094072267,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 2.5210238628449366e-07,
+    "same_kernel_in_both": true,
+    "seconds": 351.1889811000001,
+    "surface": -40.0,
+    "wall_V": 5.686920929854864e-10
+   },
+   {
+    "EplM": 1000000000000.0,
+    "analytic_reconstruction_equals_production": true,
+    "kernel_negative_lag_fraction": 3.5227036500539556e-05,
+    "leading_edge_relative_to_pde": 7.448269190031095e-06,
+    "leading_edge_relative_to_production": 7.449233824363716e-06,
+    "library_raw_late_relative_L2": 0.00032859484323394066,
+    "like_for_like_relative": 0.00032851756954394083,
+    "original_relative": 0.00032859484323394066,
+    "pde_dx": 0.025,
+    "production_dx": 0.05,
+    "residue_fraction": 2.5210238628446082e-09,
+    "same_kernel_in_both": true,
+    "seconds": 493.6217418000015,
+    "surface": -40.0,
+    "wall_V": 5.686920929854864e-10
+   }
+  ]
+ },
+ "poles": {
+  "poles": [
+   {
+    "EplM": 1000000.0,
+    "m": 0,
+    "pole": [
+     0.0,
+     0.125
+    ],
+    "relative_difference": 5.894514364083985e-16,
+    "residue_contour": [
+     -1.8611563782443123e-24,
+     -6.4403174636723786e-09
+    ],
+    "residue_formula": [
+     0.0,
+     -6.440317463672375e-09
+    ]
+   },
+   {
+    "EplM": 1000000.0,
+    "m": 1,
+    "pole": [
+     0.0,
+     0.375
+    ],
+    "relative_difference": 1.6239782265734751e-15,
+    "residue_contour": [
+     2.204051907791789e-37,
+     -3.461998126005008e-22
+    ],
+    "residue_formula": [
+     -0.0,
+     -3.461998126005013e-22
+    ]
+   },
+   {
+    "EplM": 1000000.0,
+    "m": 2,
+    "pole": [
+     0.0,
+     0.625
+    ],
+    "relative_difference": 2.156125141242612e-16,
+    "residue_contour": [
+     -2.25514522414029e-51,
+     -9.971922340476456e-35
+    ],
+    "residue_formula": [
+     0.0,
+     -9.971922340476454e-35
+    ]
+   },
+   {
+    "EplM": 100000000.0,
+    "m": 0,
+    "pole": [
+     0.0,
+     0.125
+    ],
+    "relative_difference": 4.990033684677751e-15,
+    "residue_contour": [
+     2.9423880676019564e-25,
+     -6.440317463672362e-11
+    ],
+    "residue_formula": [
+     0.0,
+     -6.440317463672375e-11
+    ]
+   },
+   {
+    "EplM": 100000000.0,
+    "m": 1,
+    "pole": [
+     0.0,
+     0.375
+    ],
+    "relative_difference": 2.499028155370437e-15,
+    "residue_contour": [
+     7.398855891635034e-43,
+     -3.4619981260050086e-28
+    ],
+    "residue_formula": [
+     -0.0,
+     -3.461998126005013e-28
+    ]
+   },
+   {
+    "EplM": 100000000.0,
+    "m": 2,
+    "pole": [
+     0.0,
+     0.625
+    ],
+    "relative_difference": 4.77828065250961e-15,
+    "residue_contour": [
+     5.795182977508188e-60,
+     -9.971922340476503e-45
+    ],
+    "residue_formula": [
+     0.0,
+     -9.971922340476455e-45
+    ]
+   }
+  ],
+  "winding_rectangle": {
+   "contains": "the pole i kappa/2 only (zeros of R at i kappa (m+1))",
+   "expected": -1,
+   "im": [
+    0.01,
+    0.2
+   ],
+   "re": [
+    -1.0,
+    1.0
+   ],
+   "zeros_minus_poles": {
+    "1e+06": -1.0000000000000013,
+    "1e+08": -1.000000000000001
+   }
+  }
+ },
+ "precursor": {
+  "EplM": 1000000.0,
+  "comparison": {
+   "N x 1": {
+    "kernel_at_minus_1M": 0.00012521054754049903,
+    "lags_M": [
+     -60.0,
+     -1.0
+    ],
+    "max_relative_difference": 0.00015435365664590093,
+    "nfft": 524288,
+    "precursor_at_minus_1M": 0.0001251912876424266
+   },
+   "N x 4": {
+    "kernel_at_minus_1M": 0.0001251924863929264,
+    "lags_M": [
+     -60.0,
+     -1.0
+    ],
+    "max_relative_difference": 9.583240498137242e-06,
+    "nfft": 2097152,
+    "precursor_at_minus_1M": 0.0001251912876424266
+   }
+  },
+  "dt_M": 0.05,
+  "statement": "the FFT kernel at negative lags is the upper-half-plane residue sum; its sign and growth towards t = 0 fix the exp(-i omega t) convention",
+  "surface": -40.0
+ },
+ "producer": {
+  "offfiducial_sha256": "7277caf8d31bd5f1038b011b0bfbefe23d6f9874320a79daae8cccdbfde08c9d",
+  "quantum_horizon_sha256": "cdeaad1bd055de43e779505d44ae359d5c61bee9e3f87963d36aed27e31f6acc",
+  "script": "scripts/studies/qh_kernel_study.py",
+  "sha256": "a6bf7072e7b69124b122f6912ec9628371014fa6053f682e90beab3f7eb6a370"
+ },
+ "study": "qh-kernel-study",
+ "units": "M = 1",
+ "version": 1,
+ "wall_seconds": 1421.559640499996
+}

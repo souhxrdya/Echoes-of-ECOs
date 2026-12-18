@@ -1,17 +1,17 @@
 {
  "note": "outcome of each atlas figure (figures.py): DRAWN; DRAWN_FROM_STALE_SIGNATURES (stamped STALE INPUT); NOT_DRAWN_* (a placeholder with the reasons replaces the figure).  level_dependent lists the drawn comparisons that were decided on the refinement levels of a NON_ASYMPTOTIC ladder and change with resolution (not decisive; each is noted on its figure, with its own marker on fig2 and fig8; on fig9 a long-QH packet support test, drawn as not supported)",
- "signatures_sha256": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4",
- "version": "0.5.0",
- "rules_version": "signature-rules/5",
- "code_sha256": "a21e1a3e349691477d03df0d33a9844352293556d18fc9e644b97b3de3b2b88d",
- "figures_py_sha256_lf": "3a55f886f121ad57d0d97206ccd91f288b593fb811405ae7758289a0064eb0de",
- "atlas_py_sha256_lf": "3cce6e064046c4cdba983cef3f89089f83fec29873e79b9a5439585c72237729",
+ "signatures_sha256": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8",
+ "version": "0.6.0",
+ "rules_version": "signature-rules/6",
+ "code_sha256": "92558ec214e224beca5a665c8ee85c8f2d18975c65f54398f949bc0b0c86e3b8",
+ "figures_py_sha256_lf": "64549e6c71da26bbef257c24c963b12f26add2914044c307f8b18a683b89eac3",
+ "atlas_py_sha256_lf": "4eda5a255843cc358d4c48429f25ddc410a38c091780050cb253d048390c704c",
  "figures": {
   "fig1_residuals.png": {
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4"
+    "signatures.json": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8"
    },
    "level_dependent": [],
    "notes": []
@@ -20,13 +20,16 @@
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4"
+    "signatures.json": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8"
    },
-   "level_dependent": [],
+   "level_dependent": [
+    "WH r0/M=2.02 component 4: SEEN_LEVEL_DEPENDENT (WH-even-0@r0=2.0005->2.02 (log(r0/M-2) path))"
+   ],
    "notes": [
     "GS: stable components by kind: bh_like 4, consistent 4, unlisted_confirmed 2",
-    "n1 WH r0/M=2.05 WH-odd-3@r0=2.0005->2.05 (log(r0/M-2) path) at 0.5610-0.2298i: no stable component assigned (CANDIDATE_REJECTED); not recovered at any tested amplitude (up to 0.01 A_ref): no limit",
-    "WH: stable components by kind: bh_like 4, consistent 15, unlisted_confirmed 4",
+    "WH r0/M=2.02 component 4 at 0.2333-0.0001i: matched WH-even-0@r0=2.0005->2.02 (log(r0/M-2) path), compared on each refinement level with the other terms only (a NON_ASYMPTOTIC ladder: its spread is descriptive; levels not recorded): the comparison changes with resolution (SEEN_LEVEL_DEPENDENT): decides nothing",
+    "n1 WH r0/M=2.05 WH-odd-3@r0=2.0005->2.05 (log(r0/M-2) path) at 0.5610-0.2298i: no stable component assigned (CANDIDATE_REJECTED); not recovered above A_thr = 0.0032 A_ref (threshold bracketed)",
+    "WH: stable components by kind: bh_like 4, consistent 13, matched_level_dependent 1, matched_unquantified 1, unlisted_confirmed 4",
     "BS: no verified library pole (library: NOT_VALIDATED_MATCHING_ILL_CONDITIONED)",
     "BS: stable components by kind: bh_like 4"
    ]
@@ -35,7 +38,7 @@
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4"
+    "signatures.json": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8"
    },
    "level_dependent": [],
    "notes": []
@@ -44,7 +47,7 @@
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4"
+    "signatures.json": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8"
    },
    "level_dependent": [],
    "notes": []
@@ -53,7 +56,7 @@
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4"
+    "signatures.json": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8"
    },
    "level_dependent": [],
    "notes": []
@@ -62,7 +65,7 @@
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4"
+    "signatures.json": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8"
    },
    "level_dependent": [],
    "notes": []
@@ -71,7 +74,7 @@
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4"
+    "signatures.json": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8"
    },
    "level_dependent": [],
    "notes": []
@@ -80,28 +83,33 @@
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4",
-    "controls.json": "e66f355b043ea83ee8bc5e69355a23d67e93911b785ba49af48418d4c9323871"
+    "signatures.json": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8",
+    "controls.json": "ce8be51dc9aa4f62b3ba6457b8aefd39c8b3641f03ae61177c834ae1eb512e6c"
    },
    "level_dependent": [],
    "notes": [
     "Every control record carries its own systematic controls (COMPLETE L floors).",
-    "GS@O120 subtracted_bh_mode: UNCHANGED at 0.3737-0.0890i: decided on each refinement level (a NON_ASYMPTOTIC ladder: its spread is descriptive, never a sigma); z per level 0.15/0.02/0.00096, drawn at the worst level with the span dotted",
+    "GS@O120 subtracted_bh_mode: UNCHANGED at 0.3737-0.0890i: decided on each refinement level (a NON_ASYMPTOTIC ladder: its spread is descriptive, never a sigma); z per level 0.15/0.02/0.00095, drawn at the worst level with the span dotted",
     "GS@S3 subtracted_bh_mode: UNQUANTIFIED at 0.3737-0.0890i: difference or uncertainty unknown (top edge, not on the scale)",
     "GS@S5 subtracted_bh_mode: UNCHANGED at 0.3737-0.0890i: decided on each refinement level (a NON_ASYMPTOTIC ladder: its spread is descriptive, never a sigma); z per level 0.022/0.027/0.03, drawn at the worst level with the span dotted",
     "QH@O120: first QH packet shifted by 0.0584 M (sigma_num 7.3e-07), amplitude ratio 0.9833",
     "QH@S3: first QH packet shifted by -0.732 M (sigma_num 8.4e-07), amplitude ratio 1.434",
     "QH@S5: first QH packet shifted by 0.305 M (sigma_num 8.9e-07), amplitude ratio 0.6428",
-    "WH@S3 object_pole: NEW_UNCALIBRATED at 0.6438-0.1950i; no expected range (the excitation ratio varies with frequency; Re(omega^2) = 0.3765 lies outside the matched object poles' span [0.06261, 0.3173]: the ratio there is not bracketed); bracket: all phases from A_thr = 0.01, first failed 0.0032, no phase at or below A_none = 0.001 A_ref (CALIBRATED, floor COMPLETE); limit usable False (the excitation ratio varies with frequency; Re(omega^2) = 0.3765 lies outside the matched object poles' span [0.06261, 0.3173]: the ratio there is not bracketed): no usable E0 limit (no bracket, no expected range, or a range reaching amplitudes recovered at some phases only or untested): not decisive",
-    "WH@S5 object_pole: UNCHANGED at 0.5796-0.1366i: decided on each refinement level (a NON_ASYMPTOTIC ladder: its spread is descriptive, never a sigma); z per level 0.0088/0.0088/0.0088, drawn at the worst level with the span dotted"
+    "WH@O120 object_pole: UNCHANGED at 0.1781-0.0000i: decided on each refinement level (a NON_ASYMPTOTIC ladder: its spread is descriptive, never a sigma); z per level 0.00012/0.00012/0.00012, drawn at the worst level with the span dotted",
+    "WH@S3 object_pole: UNCHANGED at 0.1781-0.0000i: decided on each refinement level (a NON_ASYMPTOTIC ladder: its spread is descriptive, never a sigma); z per level 0.00087/0.00087/0.00087, drawn at the worst level with the span dotted",
+    "WH@S3 object_pole: NEW_UNCALIBRATED at 0.6439-0.1948i; no expected range (the excitation ratio varies with frequency; Re(omega^2) = 0.3767 lies outside the matched object poles' span [0.03171, 0.2918]: the ratio there is not bracketed); bracket: all phases from A_thr = 0.01, first failed 0.0032, no phase at or below A_none = 0.00032 A_ref (CALIBRATED, floor COMPLETE); limit usable False (the excitation ratio varies with frequency; Re(omega^2) = 0.3767 lies outside the matched object poles' span [0.03171, 0.2918]: the ratio there is not bracketed): no usable E0 limit (no bracket, no expected range, or a range reaching amplitudes recovered at some phases only or untested): not decisive",
+    "WH@S3: class TRAPPED_RESONANCE in E0, INCONCLUSIVE in the control",
+    "WH@S5 object_pole: UNCHANGED at 0.1781-0.0000i: decided on each refinement level (a NON_ASYMPTOTIC ladder: its spread is descriptive, never a sigma); z per level 0.001/0.001/0.001, drawn at the worst level with the span dotted",
+    "WH@S5: ratio uncertainty unknown (hatched, no bar)",
+    "WH@S5: a side's amplitude ladder is NON_ASYMPTOTIC (a descriptive spread, no estimate): the ratio on each refinement level 0.6214/0.6214/0.6214 is drawn as ticks (a descriptive record: it decides nothing)"
    ]
   },
   "fig9_qh_long.png": {
    "state": "DRAWN",
    "reasons": [],
    "inputs": {
-    "signatures.json": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4",
-    "qh_long_packets.json": "05137c1732be31b3b5032753c34454052aaddd40e126718bd3c431d86a5c9385"
+    "signatures.json": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8",
+    "qh_long_packets.json": "03f68f4caafed9027788667a1d0c3470964f001516b0d10bee798633889ea211"
    },
    "level_dependent": [],
    "notes": [

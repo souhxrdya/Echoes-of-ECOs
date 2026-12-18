@@ -177,6 +177,20 @@ class Baselines(unittest.TestCase):
         out = classify.classify(entry(usable=False), gs_sig())
         self.assertEqual(out["label"], "INCONCLUSIVE")
         self.assertTrue(out["reason"].startswith("LIBRARY_GATE"))
+        self.assertEqual(out["reason"], "LIBRARY_GATE: r")
+
+    def test_library_gate_names_a_test_failed_by_design(self):
+        """A QH entry whose original independent-PDE test fails by design (library validation_assessment) stays
+        INCONCLUSIVE, and its reason says that a validation test failed, not the model."""
+        e = entry("QH", (), usable=False)
+        for cls, said in (("ORIGINAL_TEST_FAILED_BY_DESIGN", True), ("LIKE_FOR_LIKE_FAILED", False),
+                          ("UNEXPLAINED", False)):
+            e.validation_assessment = {"classification": cls}
+            out = classify.classify(e, gs_sig())
+            self.assertEqual(out["label"], "INCONCLUSIVE")
+            self.assertTrue(out["reason"].startswith("LIBRARY_GATE: "))
+            self.assertEqual("a validation test failed, not the model" in out["reason"], said, cls)
+            self.assertTrue(out["reason"].endswith("r"))
 
 
 class Stellar(unittest.TestCase):                              # R3 #1, #7

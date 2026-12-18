@@ -12,7 +12,10 @@ root of 1 - L next to a frequency.  The continuation of each frequency starts at
 CAVITY_EXACT_SCALE/|Im w|), so that start errors grow inward by at most e^{2 scale}; its numerical uncertainty (the
 spread) is the largest complex distance of a variant's root from the base root (variants: start radius x1.5, half
 integration step) plus the iteration uncertainty, taken for Re and Im alike (a start error has an arbitrary
-direction, so one component of a difference can be accidentally small).  A frequency is a loop root (LOOP_ROOT) when
+direction, so one component of a difference can be accidentally small).  Each variant's Newton iteration has
+converged when a step falls below tol, or when, after rules.CAVITY_NEWTON_ITERATIONS steps, each of its last
+rules.CAVITY_STALL_WINDOW steps lies below rules.CAVITY_NEWTON_STALL (``newton_stall``, signature-rules/6); otherwise
+the frequency is NOT_CONVERGED and its loop condition untested.  A frequency is a loop root (LOOP_ROOT) when
 the Newton root lies within K_SIG x (its own uncertainty + that spread) of it, in Re and Im separately.  |1 - L| at
 the frequency is recorded per variant, with the continuation uncertainty of L there (the largest |L_v - L_base|):
 a value at or below that uncertainty is start error of the continuation, not a loop residual.
@@ -138,13 +141,36 @@ def loop_complex(entry, z, x_out: float, step: Optional[float] = None):
     return Rb * Ri, err, unconv
 
 
-def exact_roots(entry, omegas: Sequence[complex], h: float = 1e-6, tol: float = 1e-12, iters: int = 12) -> List[dict]:
+def newton_stall(steps: Sequence[float], tol: float) -> dict:
+    """Convergence of one Newton iteration from its step sizes |dz|, in order (signature-rules/6; rules.py): CONVERGED
+    at the first step below tol, with that step as the iteration uncertainty; otherwise, after
+    rules.CAVITY_NEWTON_ITERATIONS steps, CONVERGED only when each of the last rules.CAVITY_STALL_WINDOW steps is below
+    rules.CAVITY_NEWTON_STALL, with the largest of them as the iteration uncertainty.  Fewer steps (the iteration left
+    the decaying half plane) or a non-finite step: NOT_CONVERGED.  The stall level (the window's median) and its
+    largest step are recorded whenever the window exists, also for a NOT_CONVERGED iteration."""
+    s = np.asarray(steps, float)
+    below = np.flatnonzero(s < tol)
+    if below.size:
+        return {"state": "CONVERGED", "rule": "TOL", "iteration_uncertainty": float(s[below[0]]),
+                "stall_level": None, "largest_window_step": None}
+    if s.size < rules.CAVITY_NEWTON_ITERATIONS or not np.all(np.isfinite(s)):
+        return {"state": "NOT_CONVERGED", "rule": "INCOMPLETE", "iteration_uncertainty": None,
+                "stall_level": None, "largest_window_step": None}
+    w = s[-rules.CAVITY_STALL_WINDOW:]
+    ok = bool(np.all(w < rules.CAVITY_NEWTON_STALL))
+    return {"state": "CONVERGED" if ok else "NOT_CONVERGED", "rule": "STALL",
+            "iteration_uncertainty": float(w.max()) if ok else None,
+            "stall_level": float(np.median(w)), "largest_window_step": float(w.max())}
+
+
+def exact_roots(entry, omegas: Sequence[complex], h: float = 1e-6, tol: float = 1e-12) -> List[dict]:
     """Newton roots of 1 - L next to each decaying frequency, by analytic continuation.  Each frequency starts at its
     own X_out = min(band radius, CAVITY_EXACT_SCALE/|Im w|) (band: the library's start band of Re(w)); frequencies
-    with the same band and X_out are computed together.  Variants 1.5 X_out and half step.  Per frequency: root (base
-    variant), offset root - omega, spread (the largest |z_variant - z_base| plus the iteration uncertainty, the same
-    for Re and Im), |1 - L| at omega itself (base, and per variant), the continuation uncertainty of L(omega) (the
-    largest |L_variant(omega) - L_base(omega)|), series error, iterations."""
+    with the same band and X_out are computed together.  Variants 1.5 X_out and half step; each variant's convergence
+    is decided by newton_stall on its steps.  Per frequency: root (base variant), offset root - omega, spread (the
+    largest |z_variant - z_base| plus the iteration uncertainty, the same for Re and Im), |1 - L| at omega itself
+    (base, and per variant), the continuation uncertainty of L(omega) (the largest |L_variant(omega) - L_base(omega)|),
+    series error, iterations, and per variant the Newton steps and newton_stall's decision."""
     refl = _library()
     seam = entry.reflectivity.plane
     ws = [complex(w) for w in omegas]
@@ -164,9 +190,10 @@ def exact_roots(entry, omegas: Sequence[complex], h: float = 1e-6, tol: float = 
         for name, (xv, st) in variants.items():
             z, n = z0.copy(), z0.size
             done, bad = np.zeros(n, bool), np.zeros(n, bool)
-            its, last, prev = np.zeros(n, int), np.full(n, np.nan), np.full(n, np.inf)
+            its = np.zeros(n, int)
+            hist: List[List[float]] = [[] for _ in range(n)]
             first = None
-            for _ in range(iters):
+            for _ in range(rules.CAVITY_NEWTON_ITERATIONS):
                 L, err, unc = loop_complex(entry, np.concatenate([z, z + h, z - h]), xv, st)
                 if first is None:                      # at the frequencies themselves (z = z0)
                     first = (np.abs(1 - L[:n]), np.max(err.reshape(3, n), axis=0), np.any(unc.reshape(3, n), axis=0),
@@ -176,17 +203,19 @@ def exact_roots(entry, omegas: Sequence[complex], h: float = 1e-6, tol: float = 
                 ad = np.abs(d)
                 z = np.where(act, z - d, z)
                 its += act
+                for k in np.flatnonzero(act):
+                    hist[k].append(float(ad[k]))
                 bad |= act & (~np.isfinite(z) | (z.real <= 0) | (z.imag >= 0))
-                # converged: the step is below tol, or it has stalled at the continuation's noise level (no longer
-                # halving while below rules.CAVITY_NEWTON_STALL); the last step then counts as the root's iteration
-                # uncertainty
-                fin = act & ~bad & ((ad < tol) | ((ad < rules.CAVITY_NEWTON_STALL) & (ad > 0.5 * prev)))
-                last = np.where(fin, ad, last)
-                done |= fin
-                prev = np.where(act, ad, prev)
+                done |= act & ~bad & (ad < tol)        # a stalled iteration runs on; newton_stall decides afterwards
                 if np.all(done | bad):
                     break
-            res[name] = {"z": z, "done": done & ~bad, "last": last, "first": first, "its": its, "x": xv, "step": st}
+            dec = [newton_stall(hist[k], tol) if not bad[k] else
+                   {"state": "NOT_CONVERGED", "rule": "LEFT_DECAYING_HALF_PLANE", "iteration_uncertainty": None,
+                    "stall_level": None, "largest_window_step": None} for k in range(n)]
+            res[name] = {"z": z, "done": np.array([d_["state"] == "CONVERGED" for d_ in dec]),
+                         "last": np.array([d_["iteration_uncertainty"] if d_["iteration_uncertainty"] is not None
+                                           else np.nan for d_ in dec]),
+                         "decision": dec, "steps": hist, "first": first, "its": its, "x": xv, "step": st}
         b = res["base"]
         for k, i in enumerate(idx):
             if b["first"][2][k]:
@@ -201,7 +230,8 @@ def exact_roots(entry, omegas: Sequence[complex], h: float = 1e-6, tol: float = 
                                                               for r in res.values()),
                    "series_error": float(b["first"][1][k]),
                    "x_out": {nm: float(r["x"]) for nm, r in res.items()},
-                   "iterations": {nm: int(r["its"][k]) for nm, r in res.items()}}
+                   "iterations": {nm: int(r["its"][k]) for nm, r in res.items()},
+                   "newton_by_variant": {nm: {**r["decision"][k], "steps": r["steps"][k]} for nm, r in res.items()}}
             if conv:
                 it_unc = max(float(r["last"][k]) for r in res.values())
                 d = max(abs(complex(r["z"][k]) - root) for r in res.values()) + it_unc

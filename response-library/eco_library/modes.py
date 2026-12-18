@@ -3,6 +3,8 @@
 Search region (predeclared, docs/METHOD.md): 0.05 <= Re(M omega) <= 1.0,
 -0.6 <= Im(M omega) < 0, ell=2 axial.  Seeds are the frozen baseline's selected modes at
 the fiducial parameters (baseline/eco_outputs_final/selected_complex_modes_all_models.csv),
+except the even WH family of the corrected throat (docs/JUNCTION.md), whose fiducial seeds are
+the two lowest-frequency even roots of the pole census (results/checks/wh-pole-census.json); seeds are
 used only as starting points: every root is solved anew from the exact outgoing
 condition (complex-contour exterior shooting) and the model's interior matching, then
 continued in the model parameter to the target point.  A step is accepted only if the
@@ -27,6 +29,7 @@ from scipy.integrate import solve_ivp
 from scipy.interpolate import CubicSpline
 from scipy.optimize import root
 
+from . import throat
 from .frozen_declarations import load_declarations
 
 REGION = {"re_min": .05, "re_max": 1., "im_min": -.6, "im_max": 0.}
@@ -80,8 +83,41 @@ def gs_residual(w, compactness, **numeric):
     return (q*P-p*u)/(abs(q)*abs(P)+abs(p)*abs(u)+1e-300)
 
 
-def wh_residual(w, r0, parity, **numeric):
-    return runtime()["wh_pole_residual"](complex(w), r0, parity, 2, 1., **numeric)
+def wh_residual(w, r0, parity, prescription=None, **numeric):
+    """Normalised WH mode condition of one reflection parity: even Psi'(0+) - (Lambda/2) Psi(0), odd Psi(0), with
+    the frozen outgoing exterior data (wh_outgoing_cauchy) and the throat coefficient of the named prescription
+    (eco_library.throat; production perfect-fluid shell by default).  With "yxm-printed" it is the frozen
+    wh_pole_residual exactly (tests/test_throat.py)."""
+    if parity not in ("even", "odd"):
+        raise ValueError("reflection parity must be even or odd")
+    u, p = runtime()["wh_outgoing_cauchy"](complex(w), r0, 2, 1., **numeric)
+    value = throat.even_residual(u, p, throat.throat_lambda(r0, prescription or throat.PRODUCTION)) \
+        if parity == "even" else u
+    return value/(abs(u)+abs(p)+1e-300)
+
+
+# Fiducial (r0/M = 2.0005) starting points of the production even family: the two lowest-Re even roots in the
+# predeclared region of the pole census (scripts/studies/wh_pole_census.py, results/checks/wh-pole-census.json),
+# rounded; tests/test_throat.py checks them against the census.  The odd family does not contain Lambda, so the
+# frozen odd seeds are roots of the same condition under either prescription.
+WH_FIDUCIAL = 2.0005
+WH_PRODUCTION_EVEN_SEEDS = {"WH-even-0": complex(.1218676524, -2.458228634e-07),
+                            "WH-even-2": complex(.3166864187, -1.324749234e-03)}
+
+
+def wh_seeds(prescription=None):
+    """Fiducial starting points {branch: omega} of the named prescription, in the frozen selection order."""
+    prescription = prescription or throat.PRODUCTION
+    seeds = {f"WH-{s['family']}-{s['index']}": s["omega"] for s in frozen_seeds("WH")}
+    if prescription == "yxm-printed":
+        return seeds
+    if prescription != throat.PRODUCTION:
+        raise ValueError(f"no WH seeds for prescription {prescription!r}")
+    if set(WH_PRODUCTION_EVEN_SEEDS) != {k for k in seeds if k.startswith("WH-even-")}:
+        raise ValueError("production even seeds do not match the frozen selection labels")
+    if any(v is None for v in WH_PRODUCTION_EVEN_SEEDS.values()):
+        raise ValueError("production even seeds are not set (run scripts/studies/wh_pole_census.py)")
+    return {k: (WH_PRODUCTION_EVEN_SEEDS[k] if k in WH_PRODUCTION_EVEN_SEEDS else w) for k, w in seeds.items()}
 
 
 def solve(residual, guess, tol):
@@ -205,45 +241,55 @@ def gs_modes(target=.44, fiducial=.47, step=.005):
     return out
 
 
-def wh_modes(target=2.005, fiducial=2.0005, max_log_step=.2):
-    seeds = {f"WH-{s['family']}-{s['index']}": s["omega"] for s in frozen_seeds("WH")}
+def wh_modes(target=2.005, fiducial=WH_FIDUCIAL, max_log_step=.2, prescription=None):
+    prescription = prescription or throat.PRODUCTION
+    seeds = wh_seeds(prescription)
     parity = {k: k.split("-")[1] for k in seeds}
     a, b = math.log(fiducial-2.), math.log(target-2.)
     n = max(1, int(math.ceil(abs(b-a)/max_log_step)))
     path = list(np.linspace(a, b, n+1))
     out, tracks_all, finals = [], {}, {}
     for k, w0 in seeds.items():  # parities never mix, so each family is tracked against its own parity
-        tr, fin = continue_modes(lambda s, z, k=k: wh_residual(z, 2.+math.exp(s), parity[k]), path,
+        tr, fin = continue_modes(lambda s, z, k=k: wh_residual(z, 2.+math.exp(s), parity[k], prescription), path,
                                  {k: w0, **{j: v for j, v in seeds.items() if j != k and parity[j] == parity[k]}},
                                  TOLERANCE["WH"])
         tracks_all[k], finals[k] = tr[k], fin[k]
     for i, (k, w) in enumerate(finals.items()):
         accepted = all(s.get("accepted") for s in tracks_all[k] if "step_displacement" in s)
-        var = variation(lambda z, **v: wh_residual(z, target, parity[k], **v), w, TOLERANCE["WH"], CONTOUR_VARIANTS)
+        var = variation(lambda z, **v: wh_residual(z, target, parity[k], prescription, **v), w, TOLERANCE["WH"],
+                        CONTOUR_VARIANTS)
         out.append(mode_record("WH", parity[k], i, w, "outgoing complex-contour exterior / exact delta-throat "
-                               "matching; spatial-reflection parity", "thin-shell Schwarzschild wormhole, axial",
+                               "matching; spatial-reflection parity",
+                               "thin-shell Schwarzschild wormhole, axial; throat junction "
+                               + throat.PRESCRIPTIONS[prescription]["formula"],
                                var, f"{k}@r0={fiducial}->{target} (log(r0/M-2) path)", tracks_all[k],
                                continuation_accepted=accepted,
-                               continuation_parameter="log(r0/M-2)"))
+                               continuation_parameter="log(r0/M-2)", throat_prescription=prescription,
+                               throat_Lambda=throat.throat_lambda(target, prescription)))
     return out
 
 
 def wh_literature_check():
-    """Yang-Xia-Miao EPJC 85, 742 Table 6 (Prony estimates, 2M omega) versus fresh complex poles."""
+    """Solver check: Yang-Xia-Miao EPJC 85, 742 Table 6 (Prony estimates, 2M omega) versus fresh complex poles of
+    the same (historical, yxm-printed) throat coefficient.  It tests the exterior solver and the matching code
+    against an independent calculation of that paper's model; it is not a benchmark of the production
+    perfect-fluid-shell model, for which no published poles exist (docs/JUNCTION.md)."""
     rows = []
     for abar, published in ((1.06, .782781-.039926j), (1.1, .825691-.072068j)):
         r0 = 2.*abar
         target = published/2.
         best = None
         for parity in ("even", "odd"):
-            w, res, ok = solve(lambda z: wh_residual(z, r0, parity), target, TOLERANCE["WH"])
+            w, res, ok = solve(lambda z: wh_residual(z, r0, parity, "yxm-printed"), target, TOLERANCE["WH"])
             if ok and (best is None or abs(w-target) < abs(best[0]-target)):
                 best = (w, res, parity)
         rows.append({"a_bar": abar, "r0_over_M": r0, "published_2M_omega": [published.real, published.imag],
                      "computed_M_omega": None if best is None else [best[0].real, best[0].imag],
                      "parity": None if best is None else best[2],
                      "relative_difference": None if best is None else abs(best[0]-target)/abs(target),
-                     "scope": "published values are Prony fits to time-domain data, not exact poles"})
+                     "throat_prescription": "yxm-printed",
+                     "scope": "solver check with the paper's own (historical) throat coefficient; published values "
+                              "are Prony fits to time-domain data, not exact poles"})
     return rows
 
 
@@ -398,7 +444,7 @@ def compute_all(output):
     import time
     started = time.perf_counter()
     result = {"version": "modes/0.1", "region": REGION, "tolerance": TOLERANCE,
-              "seed_source": str(SEEDS_CSV.relative_to(SEEDS_CSV.parents[2])),
+              "seed_source": SEEDS_CSV.relative_to(SEEDS_CSV.parents[2]).as_posix(),
               "GS": {"M/a=0.44": gs_modes()},
               "WH": {"r0/M=2.005": wh_modes()},
               "BS": {"sigma_c=0.22": bs_modes()},
@@ -410,7 +456,8 @@ def compute_all(output):
                                "branch, which the library states but does not adopt as a model output"},
               "bh_counterpart": None, "exhaustive": False}
     result["wall_seconds"] = time.perf_counter()-started
-    Path(output).write_text(json.dumps(result, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8")
+    Path(output).write_text(json.dumps(result, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8",
+                            newline="\n")
     return result
 
 
@@ -428,7 +475,8 @@ def compute_point(model, value, output):
         raise ValueError("modes are computed for GS, WH and BS; QH is PRESCRIPTION_DEPENDENT_NOT_COMPUTED")
     result = {"version": "modes/0.1", "model": model, "value": float(value), "region": REGION,
               "tolerance": TOLERANCE, "modes": rows, "wall_seconds": time.perf_counter()-started}
-    Path(output).write_text(json.dumps(result, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8")
+    Path(output).write_text(json.dumps(result, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8",
+                            newline="\n")
     return result
 
 

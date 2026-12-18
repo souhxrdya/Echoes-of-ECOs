@@ -2,11 +2,11 @@
  "note": "Targeted addition (not version 1): are the stable late components that are missing from the library's",
  "solver": "eco_library.modes (read-only)",
  "computed_from": {
-  "signatures_sha256": "833a67a435038c9e5dc8401b03ad38c4b5deba9b7c1fdb09defc6b158b118dc4",
-  "rules_version": "signature-rules/5",
-  "version": "0.5.0",
-  "code_sha256": "a21e1a3e349691477d03df0d33a9844352293556d18fc9e644b97b3de3b2b88d",
-  "modes_sha256": "cbc2abf63dfb822955d0ffc2f9c0350c64320ab583c27626800a7f90142c69b5",
+  "signatures_sha256": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8",
+  "rules_version": "signature-rules/6",
+  "version": "0.6.0",
+  "code_sha256": "92558ec214e224beca5a665c8ee85c8f2d18975c65f54398f949bc0b0c86e3b8",
+  "modes_sha256": "0bf0df77158c166f918e729e3e99cd0b696fd4fd65034254fee38a370a9a28d3",
   "modes_sha256_hash": "sha256 of the LF-normalized source (CRLF replaced by LF before hashing; line-ending independent, paths.source_sha256): on a CRLF checkout the file's raw-bytes sha256 differs"
  },
  "rows": [
@@ -16,12 +16,12 @@
    "value": 0.47,
    "supports_claims": true,
    "component": [
-    0.5631475018624633,
-    -0.20914865056085757
+    0.5631475020733804,
+    -0.20914865034118715
    ],
    "component_sigma": [
-    0.0002553979423769448,
-    0.00024465782538510386
+    0.0002553960630051755,
+    0.00024468736987515584
    ],
    "component_controls_state": "ASSESSED",
    "refinement_mode": [
@@ -32,45 +32,45 @@
     {
      "family": "single",
      "root": [
-      0.5631573784710413,
-      -0.20915017791090057
+      0.5631573784710414,
+      -0.20915017791090046
      ],
-     "residual": 1.746819181377493e-15,
+     "residual": 3.7198105289938465e-15,
      "converged": true,
-     "distance_to_component": 9.994007962603243e-06,
+     "distance_to_component": 9.993833097861177e-06,
      "evidence": "VERIFIED_BY_VARIATION",
-     "sigma_num": 1.098831322028794e-12
+     "sigma_num": 1.0994161525194308e-12
     }
    ],
    "family": "single",
    "root": [
-    0.5631573784710413,
-    -0.20915017791090057
+    0.5631573784710414,
+    -0.20915017791090046
    ],
    "root_evidence": "VERIFIED_BY_VARIATION",
-   "root_sigma_num": 1.098831322028794e-12,
+   "root_sigma_num": 1.0994161525194308e-12,
    "difference": [
-    9.876608577985557e-06,
-    -1.5273500429957565e-06
+    9.876397661034986e-06,
+    -1.5275697133054766e-06
    ],
-   "quality": 1.3462990662885075,
+   "quality": 1.3462990662885084,
    "component_levels": {
     "re": [
-     0.563130627809026,
-     0.5631453298502455,
-     0.5631475018624633
+     0.5631306278315676,
+     0.5631453297626249,
+     0.5631475020733804
     ],
     "im": [
-     -0.2091064520995043,
-     -0.20914202271083393,
-     -0.20914865056085757
+     -0.20910645196786845,
+     -0.20914202271483825,
+     -0.20914865034118715
     ]
    },
    "level_differences": {
     "re": [
-     2.6750662015295745e-05,
-     1.2048620795845899e-05,
-     9.876608577985557e-06
+     2.6750639473771542e-05,
+     1.2048708416534382e-05,
+     9.876397661034986e-06
     ],
     "im": null
    },
@@ -88,12 +88,12 @@
    "value": 0.49,
    "supports_claims": true,
    "component": [
-    0.5004347262096932,
-    -0.08685047552412582
+    0.5004347262098243,
+    -0.0868504755244741
    ],
    "component_sigma": [
-    8.317078716159349e-06,
-    1.3428963442872718e-05
+    8.317076194373024e-06,
+    1.3428964604183329e-05
    ],
    "component_controls_state": "ASSESSED",
    "refinement_mode": [
@@ -104,28 +104,28 @@
     {
      "family": "single",
      "root": [
-      0.5004355397495418,
-      -0.08685113940989775
+      0.5004355397495406,
+      -0.08685113940989496
      ],
-     "residual": 3.590711074390341e-14,
+     "residual": 1.3476534410743425e-14,
      "converged": true,
-     "distance_to_component": 1.0500435245377776e-06,
+     "distance_to_component": 1.0500432000458178e-06,
      "evidence": "VERIFIED_BY_VARIATION",
-     "sigma_num": 7.913550254392399e-13
+     "sigma_num": 7.891171845410074e-13
     }
    ],
    "family": "single",
    "root": [
-    0.5004355397495418,
-    -0.08685113940989775
+    0.5004355397495406,
+    -0.08685113940989496
    ],
    "root_evidence": "VERIFIED_BY_VARIATION",
-   "root_sigma_num": 7.913550254392399e-13,
+   "root_sigma_num": 7.891171845410074e-13,
    "difference": [
-    8.135398485986656e-07,
-    -6.638857719259983e-07
+    8.13539716260081e-07,
+    -6.638854208596001e-07
    ],
-   "quality": 2.8809958231389134,
+   "quality": 2.880995823138999,
    "axis_states": [
     "WITHIN",
     "WITHIN"
@@ -140,12 +140,12 @@
    "value": 2.0005,
    "supports_claims": true,
    "component": [
-    0.4754162434227307,
-    -0.043813779992023086
+    0.4540560655425519,
+    -0.0351114202203691
    ],
    "component_sigma": [
-    1.0876092146077893e-06,
-    2.104902963583049e-06
+    3.171080928679549e-07,
+    5.187140651688055e-07
    ],
    "component_controls_state": "ASSESSED",
    "refinement_mode": [
@@ -156,38 +156,50 @@
     {
      "family": "even",
      "root": [
-      0.47541626097877954,
-      -0.04381377263541912
+      0.45405606620439787,
+      -0.035111424249734804
      ],
-     "residual": 1.7398908796594204e-12,
+     "residual": 5.336797132335658e-13,
      "converged": true,
-     "distance_to_component": 1.9035085307405014e-08,
+     "distance_to_component": 4.083359896709211e-09,
      "evidence": "VERIFIED_BY_VARIATION",
-     "sigma_num": 8.910122227245884e-13
+     "sigma_num": 8.640735705447431e-13
     },
     {
      "family": "odd",
      "root": [
-      0.6062719193748248,
-      -0.002156118243731601
+      0.5232681601392806,
+      -0.07151537988108098
      ],
-     "residual": 0.6230679621585397,
-     "converged": false,
-     "distance_to_component": 0.1373265040376931
+     "residual": 2.7318882070507863e-12,
+     "converged": true,
+     "distance_to_component": 0.07820206082607577,
+     "evidence": "VERIFIED_BY_VARIATION",
+     "sigma_num": 1.0354225459275692e-12
+    }
+   ],
+   "other_family_roots": [
+    {
+     "family": "odd",
+     "root": [
+      0.5232681601392806,
+      -0.07151537988108098
+     ],
+     "distance_to_component": 0.07820206082607577
     }
    ],
    "family": "even",
    "root": [
-    0.47541626097877954,
-    -0.04381377263541912
+    0.45405606620439787,
+    -0.035111424249734804
    ],
    "root_evidence": "VERIFIED_BY_VARIATION",
-   "root_sigma_num": 8.910122227245884e-13,
+   "root_sigma_num": 8.640735705447431e-13,
    "difference": [
-    1.7556048836908644e-08,
-    7.356603964892017e-09
+    6.618459669205379e-10,
+    -4.029365702207244e-09
    ],
-   "quality": 5.425420277486586,
+   "quality": 6.465930618121071,
    "axis_states": [
     "WITHIN",
     "WITHIN"
@@ -202,12 +214,12 @@
    "value": 2.0005,
    "supports_claims": true,
    "component": [
-    0.5232677546105813,
-    -0.07151578832397419
+    0.523268387821595,
+    -0.07151564685994372
    ],
    "component_sigma": [
-    3.047633537797826e-05,
-    3.5844979172553726e-05
+    7.369063968364736e-06,
+    3.289949814235752e-05
    ],
    "component_controls_state": "ASSESSED",
    "refinement_mode": [
@@ -218,38 +230,38 @@
     {
      "family": "even",
      "root": [
-      0.49280786569479684,
-      -0.18869202485657152
+      0.4366526714554181,
+      -0.23661829853251445
      ],
-     "residual": 0.4364865383157789,
+     "residual": 0.3321464361372163,
      "converged": false,
-     "distance_to_component": 0.121070538285353
+     "distance_to_component": 0.18644347108692286
     },
     {
      "family": "odd",
      "root": [
-      0.5232681601391135,
-      -0.07151537988107415
+      0.5232681601392898,
+      -0.07151537988111664
      ],
-     "residual": 4.475953492909711e-12,
+     "residual": 2.721197425317786e-12,
      "converged": true,
-     "distance_to_component": 5.755684086391555e-07,
+     "distance_to_component": 3.5088021634347506e-07,
      "evidence": "VERIFIED_BY_VARIATION",
-     "sigma_num": 1.0148407020799042e-12
+     "sigma_num": 1.034462344534967e-12
     }
    ],
    "family": "odd",
    "root": [
-    0.5232681601391135,
-    -0.07151537988107415
+    0.5232681601392898,
+    -0.07151537988111664
    ],
    "root_evidence": "VERIFIED_BY_VARIATION",
-   "root_sigma_num": 1.0148407020799042e-12,
+   "root_sigma_num": 1.034462344534967e-12,
    "difference": [
-    4.0552853219910645e-07,
-    4.08442900043382e-07
+    -2.2768230523162458e-07,
+    2.669788270737161e-07
    ],
-   "quality": 3.6584309627472966,
+   "quality": 3.6584309627463556,
    "axis_states": [
     "WITHIN",
     "WITHIN"
@@ -264,74 +276,54 @@
    "value": 2.0005,
    "supports_claims": true,
    "component": [
-    0.6183467130770526,
-    -0.11859391175313631
+    0.5982125567055695,
+    -0.1119898962578508
    ],
    "component_sigma": [
-    0.0028806318103616864,
-    0.0020831759077223067
+    0.0013588303353442726,
+    0.0004998768946953754
    ],
    "component_controls_state": "ASSESSED",
    "refinement_mode": [
     "ESTIMATE",
-    "LEVELS"
+    "ESTIMATE"
    ],
    "trials": [
     {
      "family": "even",
      "root": [
-      0.6183581193443665,
-      -0.11865177463087168
+      0.5982056482640401,
+      -0.11201128183333597
      ],
-     "residual": 4.1008020161074277e-13,
+     "residual": 1.5276456549957963e-12,
      "converged": true,
-     "distance_to_component": 5.897639827806791e-05,
+     "distance_to_component": 2.2473749202059817e-05,
      "evidence": "VERIFIED_BY_VARIATION",
-     "sigma_num": 8.878305464562503e-13
+     "sigma_num": 1.1052284429464837e-12
     },
     {
      "family": "odd",
      "root": [
-      3.001449290938023,
-      -1.1316087844589555
+      3.582381304014621,
+      -2.193037585036549
      ],
-     "residual": 0.21699171119689695,
+     "residual": 0.1922954852763917,
      "converged": false,
-     "distance_to_component": 2.5894742765532137
+     "distance_to_component": 3.638134493856327
     }
    ],
    "family": "even",
    "root": [
-    0.6183581193443665,
-    -0.11865177463087168
+    0.5982056482640401,
+    -0.11201128183333597
    ],
    "root_evidence": "VERIFIED_BY_VARIATION",
-   "root_sigma_num": 8.878305464562503e-13,
+   "root_sigma_num": 1.1052284429464837e-12,
    "difference": [
-    1.1406267313884833e-05,
-    -5.786287773536236e-05
+    -6.908441529396292e-06,
+    -2.138557548517217e-05
    ],
-   "quality": 2.605768524188081,
-   "component_levels": {
-    "re": [
-     0.6183470597443931,
-     0.6183467342511169,
-     0.6183467130770526
-    ],
-    "im": [
-     -0.11859385719930865,
-     -0.11859391249812624,
-     -0.11859391175313631
-    ]
-   },
-   "level_differences": {
-    "re": null,
-    "im": [
-     -5.791743156302598e-05,
-     -5.7862132745431505e-05,
-     -5.786287773536236e-05
-    ]
-   },
+   "quality": 2.670291949493638,
    "axis_states": [
     "WITHIN",
     "WITHIN"
@@ -346,12 +338,12 @@
    "value": 2.005,
    "supports_claims": true,
    "component": [
-    0.5796246067218409,
-    -0.13659570370733004
+    0.5542591961337442,
+    -0.12401289246731745
    ],
    "component_sigma": [
-    0.0024437360025035514,
-    0.0003277760479373071
+    6.901924813711487e-05,
+    0.000685161249564767
    ],
    "component_controls_state": "ASSESSED",
    "refinement_mode": [
@@ -362,50 +354,50 @@
     {
      "family": "even",
      "root": [
-      0.5796162093061956,
-      -0.13660044590238762
+      0.5542566746609339,
+      -0.12401106995787517
      ],
-     "residual": 1.9164304778761648e-14,
+     "residual": 8.17349789471695e-14,
      "converged": true,
-     "distance_to_component": 9.643910176060123e-06,
+     "distance_to_component": 3.1111679158151796e-06,
      "evidence": "VERIFIED_BY_VARIATION",
-     "sigma_num": 9.770550827954917e-13
+     "sigma_num": 9.973937252799188e-13
     },
     {
      "family": "odd",
      "root": [
-      0.8358527940519861,
-      -0.3426825001713568
+      0.47365156112860024,
+      -0.060358750880914754
      ],
-     "residual": 3.9720891910331636e-14,
+     "residual": 6.175877870835114e-14,
      "converged": true,
-     "distance_to_component": 0.3288231312716567,
+     "distance_to_component": 0.10271046958428488,
      "evidence": "VERIFIED_BY_VARIATION",
-     "sigma_num": 2.7748392564589864e-12
+     "sigma_num": 9.621549214124962e-13
     }
    ],
    "other_family_roots": [
     {
      "family": "odd",
      "root": [
-      0.8358527940519861,
-      -0.3426825001713568
+      0.47365156112860024,
+      -0.060358750880914754
      ],
-     "distance_to_component": 0.3288231312716567
+     "distance_to_component": 0.10271046958428488
     }
    ],
    "family": "even",
    "root": [
-    0.5796162093061956,
-    -0.13660044590238762
+    0.5542566746609339,
+    -0.12401106995787517
    ],
    "root_evidence": "VERIFIED_BY_VARIATION",
-   "root_sigma_num": 9.770550827954917e-13,
+   "root_sigma_num": 9.973937252799188e-13,
    "difference": [
-    -8.397415645289286e-06,
-    -4.7421950575832206e-06
+    -2.521472810323999e-06,
+    1.8225094422785748e-06
    ],
-   "quality": 2.121575099836715,
+   "quality": 2.2347064453568826,
    "axis_states": [
     "WITHIN",
     "WITHIN"

@@ -69,4 +69,5 @@ prev = {}
 try: prev = json.load(open(OUT/"waveform-audit.json"))
 except Exception: pass
 prev.update(out)
-json.dump(prev, open(OUT/"waveform-audit.json", "w"), indent=1)
+with open(OUT/"waveform-audit.json", "w", encoding="utf8", newline="\n") as stream:
+    json.dump(prev, stream, indent=1)

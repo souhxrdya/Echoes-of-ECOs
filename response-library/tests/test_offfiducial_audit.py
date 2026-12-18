@@ -21,6 +21,7 @@ from unittest.mock import patch
 import h5py
 import numpy as np
 
+from eco_library import throat
 from eco_library import boson_star
 from eco_library import offfiducial as off
 from eco_library import replay_policy
@@ -108,10 +109,15 @@ class ExperimentPropagationTests(unittest.TestCase):
         rstar0 = float(rt["schwarzschild_rstar"](2.005))
         x = .2*np.arange(-50, 51)
         result = {"x": x, "V": np.exp(-x**2), "metadata": {
-            "throat_Lambda": 2*(2.005-1)/2.005**2, "rstar0": rstar0,
+            "throat_Lambda": throat.throat_lambda(2.005), "throat_prescription": throat.PRODUCTION, "rstar0": rstar0,
             "source_native": 60.-rstar0, "observer_native": 120.-rstar0}}
         checks = off.td_model_checks(self.plan["jobs"]["WH_coarse"], result)
         self.assertTrue(checks["wh_coordinate_offset"]["passed"], checks["wh_coordinate_offset"])
+        self.assertTrue(checks["wh_lambda"]["passed"], checks["wh_lambda"])
+        # A record made with the historical coefficient is consistent with itself but is not a production record.
+        historical = {**result, "metadata": {**result["metadata"], "throat_Lambda": 2*(2.005-1)/2.005**2,
+                                             "throat_prescription": "yxm-printed"}}
+        self.assertFalse(off.td_model_checks(self.plan["jobs"]["WH_coarse"], historical)["wh_lambda"]["passed"])
         # The same metadata contradicts a record specified at the production experiment.
         checks = off.td_model_checks(self.default["jobs"]["WH_coarse"], result)
         self.assertFalse(checks["wh_coordinate_offset"]["passed"])
@@ -482,6 +488,17 @@ class PortableVerificationTests(unittest.TestCase):
         manifest = {str(p.relative_to(root)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest()
                     for p in sorted(root.rglob("*")) if p.is_file()}
         return plan, root, manifest
+
+    def test_manifest_keys_are_posix_and_pass_the_integrity_check(self):
+        """verify's manifest and integrity_check use one key form, POSIX paths, on every OS (str() of a Windows
+        path gave backslashes, which integrity_check never matched: every block read FAIL on Windows)."""
+        with tempfile.TemporaryDirectory() as temp:
+            _, root, manifest = self.make_root(temp)
+            files = off.archive_file_hashes(root)
+            self.assertEqual(files, manifest)
+            self.assertTrue(any("/" in k for k in files))
+            self.assertFalse(any("\\" in k for k in files))
+            self.assertEqual(off.integrity_check(root, files)["state"], "PASS")
 
     def test_resume_refuses_but_historical_analysis_reads_and_keeps_producer(self):
         with tempfile.TemporaryDirectory() as temp:

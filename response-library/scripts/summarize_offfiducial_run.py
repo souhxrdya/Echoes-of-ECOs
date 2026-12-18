@@ -63,6 +63,9 @@ def main(root, report_path, manifest_path, output):
                "residual_budgets": residuals, "controls": controls,
                "control_coverage": report["control_coverage"],
                "qh_independent_gate": report["qh_independent"]["gate"],
+               "qh_like_for_like": report["qh_independent"]["like_for_like"],
+               "qh_leading_edge": {k: report["qh_independent"]["leading_edge"].get(k) for k in ("definition", "finest",
+                                                                                              "value_state_rule")},
                "runtime_regression": report["runtime_regression"],
                "bs_background": {"turning_point": (report["bs_background"]["sequence"] or {}).get("turning_point"),
                                  "table_benchmark": {n: {q: {k: v.get(k) for k in ("passed", "table", "central")}
@@ -70,7 +73,7 @@ def main(root, report_path, manifest_path, output):
                                                      for n, c in ((report["bs_background"]["table_benchmark"] or {})
                                                                   .get("configurations", {}).items())}},
                "statements": report["statements"]}
-    Path(output).write_text(json.dumps(summary, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8")
+    Path(output).write_text(json.dumps(summary, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8", newline="\n")
     print(json.dumps({n: p["outcome"] for n, p in points.items()}), len(files), "files")
 
 

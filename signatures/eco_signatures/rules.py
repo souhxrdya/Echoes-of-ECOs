@@ -197,11 +197,23 @@ QH_SHIFT_WINDOW_VARIANTS = (80.0, 100.0)   # [CONVENTION] mismatch only: enlarge
 QH_SHIFT_TRUNCATED_WINDOW = 40.0           # [CONVENTION] descriptive only: the delay change for a +-40 M window is reported
 
 # --- cavity continuation and long-QH packet windows (closure pass, re-audit; signature-rules/5, fixed before the rerun)
-CAVITY_NEWTON_STALL = 1e-8   # [CONVENTION] (was cavity.NEWTON_STALL, value unchanged) a Newton step of the continued
-                             # loop condition below this that no longer halves has reached the continuation's noise
-                             # level: the root counts as converged and that step as its iteration uncertainty.  Decides
-                             # LOOP_ROOT vs NOT_CONVERGED in CAV-3 (GS M/a = 0.40: its 1.5 X_out variant stalls at about
-                             # 2.6e-8, so it is NOT_CONVERGED, UNTESTED; never relaxed to make it converge)
+CAVITY_NEWTON_STALL = 1e-8   # [CONVENTION] (was cavity.NEWTON_STALL, value unchanged) the noise level of the continued
+                             # loop condition's Newton iteration up to which a stalled root counts as converged (decides
+                             # LOOP_ROOT vs NOT_CONVERGED in CAV-3; never relaxed to make a root converge).  How a stall
+                             # is measured: cavity.newton_stall with the two constants below
+# --- cavity Newton stall test (signature-rules/6 amendment, declared after the first run with the corrected library) --
+# Up to /5 the first step below CAVITY_NEWTON_STALL that no longer halved was accepted, with that step as the
+# iteration uncertainty.  The start-radius x1.5 variants of the GS poles stall at noise levels of about 1e-8 (their
+# continuation starts 1.5 x 6/|Im w| out, so start errors grow by up to e^18), and one such step can fall below the
+# criterion by roundoff: GS M/a = 0.40's variant (steps from 4e-9 to 4e-8, median 1.6e-8) was NOT_CONVERGED in the /5
+# run and accepted after 6 steps in the first /6 run, whose GS 0.40 inputs differed from /5 only at roundoff (1e-14).
+# The amended test reads the whole stall: a variant that has no step below tol runs CAVITY_NEWTON_ITERATIONS steps and
+# has converged only when each of its last CAVITY_STALL_WINDOW steps is below CAVITY_NEWTON_STALL; the largest of them
+# is its iteration uncertainty and their median its recorded stall level.  The criterion's value is unchanged; a
+# variant whose noise straddles it is NOT_CONVERGED (UNTESTED), never accepted on one step.
+CAVITY_NEWTON_ITERATIONS = 16   # [CONVENTION] Newton steps of a variant that does not reach tol (was at most 12): a start
+                             # at the library pole is in the noise regime after at most 3 steps, so the window lies in it
+CAVITY_STALL_WINDOW = 6      # [CONVENTION] the last steps that must all lie below CAVITY_NEWTON_STALL
 QH_ISOLATION_EDGE_SHIFT_CARRIER = 0.25   # [CONVENTION] method term of a long-QH packet's amplitude, t_peak and fwhm:
                              # the window-local (isolation) envelope is evaluated on the adopted valley-to-valley window,
                              # on the windows with one edge moved by +-1/4 carrier period (2 pi/0.31 M; an edge at the

@@ -361,13 +361,14 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "assemble":
         catalogue = assemble(args.library, args.results)
-        args.catalogue.write_text(json.dumps(catalogue, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8")
+        args.catalogue.write_text(json.dumps(catalogue, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8",
+                                  newline="\n")
         print(json.dumps(catalogue["counts"]), {e["entry_id"]: e["state"] for e in catalogue["entries"]})
         return 0
     result = check(args.library, args.results, args.catalogue)
     text = json.dumps(result, indent=1, sort_keys=True, allow_nan=False)+"\n"
     if args.check_output:
-        args.check_output.write_text(text, encoding="utf8")
+        args.check_output.write_text(text, encoding="utf8", newline="\n")
     print(json.dumps({k: result[k] for k in ("state", "rebuild_identical", "integrity",
                                              "independent_norm_max_relative_difference")}),
           json.dumps({k: result["rebuild_policy"][k] for k in ("tier", "state", "derived_differing_count",

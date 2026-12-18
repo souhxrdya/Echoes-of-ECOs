@@ -70,7 +70,9 @@ class PolicyTests(unittest.TestCase):
             self.assertEqual((r["state"], r["byte_identical"]), ("PASS", True))
 
     def test_derived_paths_are_the_assembly_time_numbers(self):
-        self.assertEqual(len(self.derived), 495)
+        # 497 since the regeneration with the corrected throat (Windows): at BS sigma_c = 0.22 the controls
+        # BS_BVP_TOL and BS_HALF_TIMESTEP now exceed the subdominance threshold (two more derived paths)
+        self.assertEqual(len(self.derived), 497)
         self.assertFalse(ver.is_derived("/entries[0]/params/sigma_c"))
         self.assertFalse(ver.is_derived("/entries[0]/modes/rows[0]/omega[0]"))
         self.assertFalse(ver.is_derived("/entries[0]/transfer/gate/late/fd_td_relative"))

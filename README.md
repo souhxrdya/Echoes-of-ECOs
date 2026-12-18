@@ -13,7 +13,7 @@ comparison assumptions. Later stages (planned) ask whether the differences are m
 |---|---|---|
 | BH | Black hole | Schwarzschild; the reference every ECO is compared with |
 | GS | Gravastar | thin shell with a de Sitter interior and a Schwarzschild exterior |
-| WH | Wormhole | two Schwarzschild exteriors joined at a thin-shell throat |
+| WH | Wormhole | two Schwarzschild exteriors joined at a thin-shell throat of perfect fluid |
 | BS | Boson star | mini boson star (a self-gravitating scalar field); axial test-field perturbation on the star |
 | QH | Quantum horizon | Schwarzschild with a phenomenological, frequency-dependent reflection near the horizon |
 
@@ -21,6 +21,18 @@ comparison assumptions. Later stages (planned) ask whether the differences are m
 
 Each stage reads the outputs of the stages before it and never writes into them. Stages 1 to 5 are frozen at the
 scope stated below; stages 6 to 8 have planning folders but no implementation yet.
+
+**Correction (2026-12-18).** The thin-shell wormhole used the throat coefficient printed by Yang, Xia and Miao (2025),
+which is not the junction condition of its perfect-fluid shell. Stage 2 now uses the coefficient that the perturbed
+Israel conditions give ([`response-library/docs/JUNCTION.md`](response-library/docs/JUNCTION.md)), and every wormhole
+result of stages 2 to 5 was recomputed from new raw runs, including stage 5's gravastar–wormhole matched point C*. The
+independent check of the quantum-horizon entry at E_Pl M = 10^6 was explained and complemented by a like-for-like test
+([`response-library/docs/VALIDATION.md`](response-library/docs/VALIDATION.md), section 6). One stage-3 test was
+amended after a run of this pass and is declared as such: CAV-3's convergence test now reads the whole stall of a
+Newton continuation instead of one step, which leaves that claim undetermined
+([`signature-atlas/VALIDATION.md`](signature-atlas/VALIDATION.md), section 5). The earlier state of the repository is
+the tag `wh-junction-yxm-historical`; the earlier wormhole results are also kept in
+`response-library/results/historical/`.
 
 | Stage | Folder | Content | Depends on | Status |
 |---|---|---|---|---|
@@ -79,7 +91,7 @@ python -m pip install -e ".[test]"
 python -m eco_library audit           # the frozen library and its exported results are unchanged
 python -m eco_signatures check        # every library export read through the stage-3 adapter
 python -m eco_atlas audit             # the committed results, claims and figures: PASS, RAW_INPUTS_NOT_VERIFIED
-python -m eco_distinguish check --workers 8  # stage 5: inputs, code and stored comparisons recomputed (~10-12 min)
+python -m eco_distinguish check --workers 8  # stage 5: inputs, code and stored comparisons recomputed (~7-12 min)
 python -m pytest                      # the published regression tests of stages 3 and 4
 ```
 

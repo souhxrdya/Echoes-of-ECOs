@@ -126,7 +126,7 @@ def main(argv=None):
         result = pipeline.compare(args.runs)
         result["environment"] = environment()
         if args.report:
-            args.report.write_text(json.dumps(result, indent=1, sort_keys=True)+"\n", encoding="utf8")
+            args.report.write_text(json.dumps(result, indent=1, sort_keys=True)+"\n", encoding="utf8", newline="\n")
         n = sum(len(v) for v in result["entries"].values())
         print(json.dumps({"state": result["state"], "catalogue_differences": len(result["catalogue"]),
                           "entry_files_compared": len(result["entries"]), "entry_differences": n,

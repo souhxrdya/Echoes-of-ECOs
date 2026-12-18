@@ -48,9 +48,9 @@ Schwarzschild tortoise r* = r + 2M ln(r/2M - 1). "Notebook" is the frozen `../ba
 |---|---|---|---|---|---|
 | BH | Regge-Wheeler: d^2Psi/dr*^2 + [omega^2 - V]Psi = 0, V = f [l(l+1)/r^2 - 6M/r^3] | notebook `rw_potential`, `r_from_schwarzschild_rstar` (cell 6); `evolve_wave` FD4/RK4 | none | Leaver QNMs (baseline benchmark) | rotation, polar sector |
 | GS | interior de Sitter f_in = 1 - H^2 r^2 with H^2 = 2M/a^3 so that f is continuous at the shell (zero surface energy); interior axial potential f_in l(l+1)/r^2 (the -6m/r^3 and 4pi(rho - p) terms cancel for p = -rho); exterior Regge-Wheeler; junction: Psi and dPsi/dr* continuous (Pani et al. 2009 Eq. 3.29 with f and h continuous) | notebook `gravastar_grid` (cell 13: shell on a node, averaged shell potential, regular-centre stencil), `gs_regular_shell`/`gs_shell_reflectivity` (cell 27, closed-form angular-momentum ladder), `gravastar_regular_data` (cell 13, radial ODE) | compactness = M/a, 0 < M/a < 1/2; a = shell areal radius | Pani et al. arXiv:0909.0287 axial junction; FD-TD agreement (transfer gate review); independent radial ODE for R_interface | polar perturbations and shell dynamics, other gravastar classes |
-| WH | two Schwarzschild exteriors joined at the throat r0; in the throat-centred tortoise distance x, V = f l(l+1)/r^2 - 6Mf/r^3 on both sides plus Lambda delta(x), Lambda = 2(r0 - M)/r0^2, i.e. Psi'(0+) - Psi'(0-) = Lambda Psi(0); throat r = Lambda/(2 i omega - Lambda), t = 2 i omega/(2 i omega - Lambda) | notebook `wormhole_grid` (cell 18), `throat_delta_coefficients`, `wh_seam_transfer` (cell 26), `wh_outgoing_cauchy` (cell 22) | r0_over_M = r0/M > 2 | Yang-Xia-Miao EPJC 85, 742 (2025): Table 6 values within 1.1e-4 (r0/M = 2.12) and 6.2e-5 (2.2) | Damour-Solodukhin geometry (a different spacetime; Damour-Solodukhin 2007 and Qian et al. 2024 are not benchmarks for this WH) |
+| WH | two Schwarzschild exteriors joined at the throat r0 by a thin shell of perfect fluid (surface energy density sigma = -sqrt(f0)/(2 pi r0), tangential pressure p = (r0 - M)/(4 pi r0^2 sqrt(f0)), no shear stress, f0 = 1 - 2M/r0); in the throat-centred tortoise distance x, V = f l(l+1)/r^2 - 6Mf/r^3 on both sides plus Lambda delta(x), Lambda = -2(r0 - 2M)/r0^2 = 4 pi sqrt(f0) sigma from the perturbed Israel conditions, i.e. Psi continuous and Psi'(0+) - Psi'(0-) = Lambda Psi(0) with Psi = h_{x phi}/R, the normal from x < 0 to x > 0 and [Q] = Q(0+) - Q(0-) (`docs/JUNCTION.md`); throat r = Lambda/(2 i omega - Lambda), t = 2 i omega/(2 i omega - Lambda), used in forms without the factor 1/(2 i omega - Lambda) | notebook `wormhole_grid` (cell 18) and `wh_outgoing_cauchy` (cell 22); `eco_library.throat` (coefficient, throat algebra, mode condition); the notebook's own coefficient (`throat_delta_coefficients`, `wh_seam_transfer`, cell 26) is the superseded value and is used only by the historical prescription `yxm-printed` | r0_over_M = r0/M > 2 | no published poles exist for this shell model; checks in `docs/JUNCTION.md`: symbolic derivation (41 checks), pole census of both coefficients, thin limit of a smooth throat, poles extracted from the time-domain records. Solver check: with the coefficient printed by Yang-Xia-Miao EPJC 85, 742 (2025), the historical prescription reproduces their Table 6 values within 1.1e-4 (r0/M = 2.12) and 6.2e-5 (2.2) | polar perturbations and throat dynamics; elastic, anisotropic or charged shells; asymmetric wormholes; Damour-Solodukhin geometry (a different spacetime; Damour-Solodukhin 2007 and Qian et al. 2024 are not benchmarks for this WH) |
 | BS | mini boson star, no self-interaction; Einstein-Klein-Gordon with sigma = sqrt(8 pi G) phi = sqrt(2) phi_tilde: a'/a = (1-a^2)/(2r) + r/2[(omega_s^2/alpha^2 + 1) a^2 sigma^2 + sigma'^2], alpha'/alpha = (a^2-1)/(2r) + r/2[(omega_s^2/alpha^2 - 1) a^2 sigma^2 + sigma'^2], sigma'' = -(2/r + alpha'/alpha - a'/a) sigma' - a^2(omega_s^2/alpha^2 - 1) sigma; BCs sigma(0) = sigma_c, sigma'(0) = 0, a(0) = 1, sigma(r_max) = 0, a alpha = 1 at r_max; axial perturbation on the fixed background with c = alpha/a: Psi = r^{l+1} y, y'' + [2(l+1)/r + c'/c] y' + Q y = 0, Q = (4 - l^2)(a^2-1)/r^2 - (l+2) a^2 sigma^2 + omega^2/c^2 (reduces to Regge-Wheeler in vacuum) | notebook `solve_mini_boson_star` (cell 15), `BosonAxialModeProblem` (cell 24); `eco_library.boson_star` | sigma_c = central sigma; nodeless continuation from the declared anchor | Macedo et al. arXiv:1307.4812 Table I (mass, frequency; radius of mini BS II inconsistent in print), Table IV only at the shared 1.4 R99 truncation | coupled polar scalar-metric perturbations; radial stability; self-interacting stars |
-| QH | Schwarzschild exterior with the Oshita-Wang-Afshordi reflectivity, global plane x = 0: R(omega) = e^{-pi|omega|/kappa} e^{-2 i Im log A}, log A = (i q/kappa) ln[gamma q/(4 kappa E_Pl M e^{-1/2})] + ln Gamma(-2iq/kappa) - ln Gamma(-iq/kappa) - ln Gamma(1 - iq/kappa), q = |omega|, kappa = 1/(4M), R(-omega) = conj R(omega); local plane R_local = R e^{2 i omega x_s} | notebook `quantum_reflection`, `quantum_local_reflection` (cell 20); `eco_library.quantum_horizon` (measured-source reconstruction, independent causal PDE) | EplM = E_Pl M (hierarchy), gamma = OWA parameter (1 in every point) | arXiv:1905.00464v3 PDF Eqs. 2.13-2.16 (HTML 13-16); hierarchy identity R(EplM) = R(1e8) e^{8 i omega ln(EplM/1e8)} checked to 1e-12 | a quantum-object spacetime; complex-frequency continuation (no QH modes); the prescription is acausal at the 1e-3 level for E_Pl M = 1e6 |
+| QH | Schwarzschild exterior with the Oshita-Wang-Afshordi reflectivity, global plane x = 0: R(omega) = e^{-pi|omega|/kappa} e^{-2 i Im log A}, log A = (i q/kappa) ln[gamma q/(4 kappa E_Pl M e^{-1/2})] + ln Gamma(-2iq/kappa) - ln Gamma(-iq/kappa) - ln Gamma(1 - iq/kappa), q = |omega|, kappa = 1/(4M), R(-omega) = conj R(omega); local plane R_local = R e^{2 i omega x_s} | notebook `quantum_reflection`, `quantum_local_reflection` (cell 20); `eco_library.quantum_horizon` (measured-source reconstruction, independent causal PDE) | EplM = E_Pl M (hierarchy), gamma = OWA parameter (1 in every point) | arXiv:1905.00464v3 PDF Eqs. 2.13-2.16 (HTML 13-16); hierarchy identity R(EplM) = R(1e8) e^{8 i omega ln(EplM/1e8)} checked to 1e-12 | a quantum-object spacetime; complex-frequency continuation (no QH modes); causality: continued from ω > 0, R has poles at ω = iκ(m + ½) in the upper half plane, so its kernel keeps a leading edge at negative lags (2.5e-3 of the kernel's L2 norm at E_Pl M = 10^6, x_s = −40 M; section 7) |
 
 ### Experiment, coordinates and initial data
 
@@ -116,7 +116,8 @@ confirmed, the BH reference matches the ECO run level by level, and the model ga
 * BS: the star must be on the stable branch below the maximum mass (sampled mass strictly increasing
   up to the target), and the background must converge under denser profile sampling;
 * QH: an independent causal time-domain solver with the reflecting wall at a near-horizon plane must
-  agree with the production result in the late window.
+  agree with the production result in the late window (the original test; it compares the production
+  kernel with its causal part, section 7).
 
 Otherwise the entry is `INCONCLUSIVE`, with its reasons recorded. `REJECTED` would mean a failed hard
 check of a record. No threshold, window or order is adjusted after the runs.
@@ -133,14 +134,19 @@ check, its variants and the conditioning of the transforms are stored per entry.
 ## 5. Complex modes
 
 `eco_library/modes.py`: modes are searched in 0.05 ≤ Re(Mω) ≤ 1.0, −0.6 ≤ Im(Mω) < 0. The frozen
-notebook's modes at its own parameter point are used only as starting values; each root is solved
-again from the exact outgoing condition and the interior matching and continued step by step in the
-parameter to the entry's point (a step is accepted only if the residual stays below tolerance and the
+notebook's modes at its own parameter point are used only as starting values (the even WH family
+starts instead from the two lowest even roots of the pole census at r0/M = 2.0005, because the
+notebook's even modes belong to the superseded throat coefficient; `docs/JUNCTION.md`); each root is
+solved again from the exact outgoing condition and the interior matching and continued step by step in
+the parameter to the entry's point (a step is accepted only if the residual stays below tolerance and the
 root moves less than a third of the distance to the nearest other root). The spread of the root under
-changed numerical settings gives σ_num and the label `VERIFIED_BY_VARIATION`. The root itself must
-first solve the unchanged condition at the entry's point within the tolerance, inside the searched
-region; otherwise it is `NOT_CONVERGED`, since the spread would then measure its distance from the
-re-solved roots rather than a numerical uncertainty. The lists are not
+changed numerical settings gives σ_num and the label `VERIFIED_BY_VARIATION`. When every variant
+converges and they agree to roundoff (spread at most 1e-13 |ω|), the spread measures no numerical
+uncertainty: the root is `UNQUANTIFIED` and σ_num is left empty, never set to zero (one root: the
+lowest even WH root at r0/M = 2.0005, whose imaginary part, -2.5e-7, is below the resolution of the
+variations). The root itself must first solve the unchanged condition at the entry's point within the
+tolerance, inside the searched region; otherwise it is `NOT_CONVERGED`, since the spread would then
+measure its distance from the re-solved roots rather than a numerical uncertainty. The lists are not
 exhaustive, and no ECO branch is identified with a BH overtone. QH has no modes in this library: the
 prescription is defined for real frequencies only.
 
@@ -160,11 +166,62 @@ and σ_τ ≤ 1e-6 max(|τ|, 1 M)), `UNRESOLVED`, `PHASE_ILL_CONDITIONED` (|R| t
 ## 7. Quantum horizon
 
 The QH model is the Oshita–Wang–Afshordi reflection prescription applied to the Schwarzschild exterior
-(`eco_library/quantum_horizon.py`). The production result is built from the measured BH source and the
-reflection kernel; the observable is the correction it adds to the BH signal. An independent causal
-partial-differential-equation solver with a reflecting wall checks it (`scripts/qh_causal_control.py`,
-`scripts/qh_spectral_controls.py`). The validated domain is E_Pl M from 10^8 to 10^12 at γ = 1 (see
-VALIDATION.md for E_Pl M = 10^6).
+(`eco_library/quantum_horizon.py`); the observable is the correction it adds to the BH signal.
+`scripts/studies/qh_kernel_study.py` checks the conventions below and computes the numbers quoted here
+(`results/checks/qh-kernel-study.json`).
+
+**Conventions and poles.** The time dependence is e^{−iωt}, and the kernel of a reflection R is
+K(t) = (1/2π)∫R(ω)e^{−iωt}dω, which is real because R(−ω) = conj R(ω). K vanishes for t < 0 only if R is analytic
+and bounded for Im ω > 0. Continued from ω > 0, the prescription is
+R = (−iγω/4κE′)^{−2iω/κ} 2^{4s} Γ(½ + s)Γ(1 − s)/[Γ(½ − s)Γ(1 + s)], with s = iω/κ and E′ = E_Pl M e^{−1/2}. On the
+real axis it equals the library's law to 5e-13. It has simple poles at ω_m = iκ(m + ½), m = 0, 1, …, from Γ(½ + s).
+The argument principle finds one pole inside a rectangle around ω_0 (winding −1), and the contour-integral residues
+agree with the closed-form residues to 5e-15.
+
+**Fourier and Laplace inversion.** Inverting on the real axis, as the library does, gives a bounded kernel that is
+not causal. For t < 0 the contour closes in the upper half plane, and the poles leave the leading edge
+P(t) = Σ_m i Res_m e^{κ(m+½)(t+2|x_s|)} at negative lags, where x_s is the reflection plane. The library's FFT kernel
+agrees with P at negative lags to 1.5e-4 (9.6e-6 at four times the FFT period), which also confirms the sign
+convention. Inverting on a Bromwich line above the poles gives a causal kernel, K_F − P with P continued to t > 0.
+It grows as e^{κt/2} (e-folding time 8 M), so a causal reading of the prescription is unstable. The library keeps
+the stable Fourier reading. Its acausal part is quantified, not removed.
+
+**The two prescriptions.**
+* *Production.* The production correction applies R_local = R e^{2iωx_s} to the BH signal measured at the plane
+  x_s, in the frequency domain on the real axis. In time this is a convolution with the whole kernel, negative lags
+  included.
+* *Wall.* The independent solver (`eco_library.quantum_horizon.independent_td`, `scripts/qh_causal_control.py`)
+  evolves the same exterior with a reflecting wall at x_s = −40 M. The wall convolves the incoming wave with the
+  causal half of the same kernel, k at lags ≥ 0, with k = irfft(conj R_local, N) on the frequencies rfftfreq(N, h).
+  The negative lags are omitted. Its error is estimated by refinement (Δx = 0.05, 0.025, 0.0125 M; declared order 2).
+
+**Two tests.**
+* *Original* (predeclared; section 3): the production correction against the wall solver, late window, gate 1%. It
+  compares two prescriptions, and their difference contains the leading edge.
+* *Like-for-like* (redesigned): the frequency-domain correction built with the wall solver's own truncated causal
+  kernel, at the same plane and with the same source and Jost data, against the wall solver, with the same late
+  gate. It compares one prescription computed two ways, and so tests the numerics.
+* *Leading edge*: the production correction minus the like-for-like frequency-domain correction. It is the part of
+  the production correction that every causal wall omits. It is reported per window and level and is not an error
+  estimate. Its value carries the resolution label of the kernel's negative-lag fraction (below): MEASURED, or
+  UPPER_LIMIT_NUMERICAL_FLOOR.
+
+**State.** An entry's state follows the original rule, which was fixed before the runs. The like-for-like result,
+the leading edge and an assessment that separates a failed test from a failed model (`validation_assessment`) are
+stored beside it. At E_Pl M = 10^6 the original test fails because of the leading edge, while the like-for-like
+test passes (VALIDATION.md section 6). The entry keeps its INCONCLUSIVE state as the record of the original test.
+The validated domain stays E_Pl M from 10^8 to 10^12 at γ = 1, because at 10^6 the response depends on the acausal
+part of the prescription at the percent level.
+
+**Negative-lag fraction and its floor.** The FFT estimate of the kernel's negative-lag L2 fraction (indices
+N/2 + 1 … N − 1) also holds the kernel's long positive-lag tail, folded into the negative lags by the period N h.
+The tail at lags (N/2, N) h, read from the same construction at period 4N, is the floor estimate: about 2.7e-5 at
+the production period of 26214.4 M, and 3.3e-6 at four times that period. N is the next power of two
+≥ max(32 n_t, 32768) for an n_t-sample history, so the zero padding is at least 32-fold, and no window is used. A
+fraction is MEASURED only if it is at least 10 times its floor. Otherwise it is UPPER_LIMIT_NUMERICAL_FLOOR, an upper
+limit set by the floor and not a measurement. The analytic residue fraction is reported beside it: 2.52e-3 at
+E_Pl M = 10^6 and x_s = −40 M, falling as 1/(E_Pl M) to 2.52e-7 at 10^10 and 2.52e-9 at 10^12. The FFT values there
+(3.5e-5 at period N, 4.3e-6 at 4N) are floors.
 
 ## 8. Result files
 
@@ -185,6 +242,7 @@ and its catalogue entry.
 | `offfiducial.py` | plans and runs a block, analyses refinement and controls, writes its report |
 | `convergence.py` | observed order and error estimate |
 | `transfer.py`, `modes.py`, `reflection.py` | frequency-domain check, complex modes, reflection coefficients |
+| `throat.py` | wormhole throat coefficient and throat algebra (`docs/JUNCTION.md`); the historical coefficient by name |
 | `catalogue_base.py`, `catalogue.py` | assemble the catalogue; `status_audit` re-derives every state |
 | `interface_export.py` | write, index and audit the per-entry result files |
 | `pipeline.py` | `reproduce` and `compare` |

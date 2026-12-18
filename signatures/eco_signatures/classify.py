@@ -134,7 +134,9 @@ STRUCTURE = {
     "GS": {"cavity": True, "basis": "shell radius a = M/C <= 2.5 M lies inside the exterior photon-sphere barrier "
            "(r = 3M); the regular de Sitter centre reflects totally (|R_interface| = 1 on the exported grid)"},
     "WH": {"cavity": True, "basis": "throat r0 < 3M lies inside the photon-sphere barrier on each side; the "
-           "delta throat and the opposite exterior reflect (exported R_interface)"},
+           "perfect-fluid throat is nearly transparent at the cavity frequencies, so the barrier of the opposite "
+           "exterior closes the cavity (the exported R_interface = r + t^2 R_far/(1 - r R_far) contains both; "
+           "response-library/docs/JUNCTION.md)"},
     "QH": {"cavity": True, "basis": "Schwarzschild exterior (photon-sphere barrier) with the OWA reflectivity "
            "|R| = exp(-4 pi |omega|) at the near-horizon boundary"},
     "BS": {"cavity": False, "basis": "mini boson star: no photon sphere (compactness well below 1/3; library "
@@ -530,8 +532,8 @@ def _qh_loop_band(sig: dict) -> tuple:
                           "expansion, and this QH implementation has no validated complex-frequency continuation")
 
 
-def _lifetime(slow: dict) -> dict:
-    """The lifetime qualifier of the slowest cavity pole: q = its decay time / tau_BH against LONG_LIVED_FACTOR with a
+def _lifetime(slow: dict, subject: str = "slowest cavity pole") -> dict:
+    """The lifetime qualifier of the slowest cavity pole (``subject`` names it in the text): q = its decay time / tau_BH against LONG_LIVED_FACTOR with a
     K_SIG margin (LONG_LIVED q - K u >= f, SHORT_LIVED q + K u < f, else UNRESOLVED), decided on the refinement
     evidence of its Im ladder (evidence.decide; the ladder carried to q: levels (1/|Im_l|)/tau_BH, the CONVERGED
     estimate times d(1/|Im|)/dIm = 1/Im^2).  CONVERGED: u = (refinement + method + controls + interpolation) / Im^2 /
@@ -560,16 +562,16 @@ def _lifetime(slow: dict) -> dict:
             "" if mode is not None else f"its Im refinement ladder is {lad.get('state') or 'missing'}",
             "" if other is not None else "its method, control or interpolation term is unknown",
             "its Im levels are incomplete" if (mode == LEVELS and other is not None) else "") if x)
-        state, q = UNQUANTIFIED, (f"lifetime unquantified (slowest cavity pole decays {ratio:.3g}x the BH decay time; "
+        state, q = UNQUANTIFIED, (f"lifetime unquantified ({subject} decays {ratio:.3g}x the BH decay time; "
                                   f"its uncertainty is unknown: {why or 'not finite'})")
     elif st == LEVEL_DEPENDENT:
         state, q = UNRESOLVED, (f"lifetime unresolved ({ratio:.3g}x the BH decay time; against {f:g} it changes with "
                                 f"resolution, per level {d['level_states']})")
     elif st == LONG_LIVED:
-        state, q = st, (f"long-lived (slowest cavity pole decays {ratio:.3g}x slower than the BH ringdown, "
+        state, q = st, (f"long-lived ({subject} decays {ratio:.3g}x slower than the BH ringdown, "
                         f">= {f:g} beyond {k:g} sigma{on})")
     elif st == SHORT_LIVED:
-        state, q = st, (f"short-lived (slowest cavity pole decays {ratio:.3g}x the BH ringdown time, below "
+        state, q = st, (f"short-lived ({subject} decays {ratio:.3g}x the BH ringdown time, below "
                         f"{f:g} beyond {k:g} sigma{on})")
     else:
         state, q = st, f"lifetime unresolved ({ratio:.3g}x the BH decay time, within {k:g} sigma of {f:g}{on})"
@@ -580,16 +582,40 @@ def _lifetime(slow: dict) -> dict:
             "uncertainty_basis": basis, "levels": d["q_levels"], "level_states": d["level_states"]}
 
 
-def _trapping(cav_poles: list, ring: dict, status: str) -> dict:
+def _trapping(cav_poles: list, ring: dict, status: str, unknown: list = ()) -> dict:
     """Descriptive block of the cavity poles (dominant by |a(190)|, slowest by decay time) with the lifetime
     qualifier (``_lifetime``).  slowest_over_bh_decay_time_sigma is the uncertainty the qualifier was decided with
     (lifetime_refinement_mode ESTIMATE: refinement + method + controls + interpolation; LEVELS: the same without the
-    refinement, the levels and their states beside it); None when unknown."""
+    refinement, the levels and their states beside it); None when unknown.
+
+    ``unknown`` are the oscillatory components whose cavity-pole status is unknown (``_pole`` None: an undecided mode
+    comparison or root check, or an undecided BH-likeness).  One with a larger |a(190)| or a longer decay time than
+    every confirmed pole may be the dominant or the slowest cavity pole, so that pole is UNDETERMINED: its fields are
+    None and the confirmed pole and the undecided components are named beside them (an unknown is never 'not a pole').
+    The lifetime qualifier is then that of the slowest confirmed pole when it is LONG_LIVED (the slowest cavity pole
+    decays at least as slowly), and UNQUANTIFIED otherwise."""
     dom = max(cav_poles, key=lambda c: c["amplitude_at_start_over_A_ref"])
     slow = max(cav_poles, key=lambda c: c["decay_time"])
-    lt = _lifetime(slow)
-    return {"dominant_pole": dom["omega"], "dominant_decay_time": dom["decay_time"], "dominant_sigma": _pole_sigma(dom),
-            "slowest_pole": slow["omega"], "slowest_decay_time": slow["decay_time"], "slowest_sigma": _pole_sigma(slow),
+    dom_u = [c["omega"] for c in unknown if c["amplitude_at_start_over_A_ref"] > dom["amplitude_at_start_over_A_ref"]]
+    slow_u = [c["omega"] for c in unknown if c["decay_time"] > slow["decay_time"]]
+    lt = _lifetime(slow, "slowest confirmed cavity pole" if slow_u else "slowest cavity pole")
+    if slow_u and lt["state"] != LONG_LIVED:
+        lt = {**lt, "state": UNQUANTIFIED,
+              "qualifier": (f"lifetime unquantified (a component whose cavity-pole status is unknown decays more slowly "
+                            f"than every confirmed cavity pole: {slow_u}; the slowest confirmed one is "
+                            f"{lt['state'] or 'unquantified'})")}
+    return {"dominant_pole": None if dom_u else dom["omega"],
+            "dominant_decay_time": None if dom_u else dom["decay_time"],
+            "dominant_sigma": None if dom_u else _pole_sigma(dom),
+            "dominant_state": UNDETERMINED if dom_u else "DETERMINED",
+            "dominant_confirmed_pole": dom["omega"], "dominant_undecided_components": dom_u,
+            "slowest_pole": None if slow_u else slow["omega"],
+            "slowest_decay_time": None if slow_u else slow["decay_time"],
+            "slowest_sigma": None if slow_u else _pole_sigma(slow),
+            "slowest_state": UNDETERMINED if slow_u else "DETERMINED",
+            "slowest_confirmed_pole": slow["omega"], "slowest_confirmed_decay_time": slow["decay_time"],
+            "slowest_undecided_components": slow_u,
+            "lifetime_of": "slowest confirmed cavity pole (a lower bound)" if slow_u else "slowest cavity pole",
             "slowest_over_bh_decay_time": lt["ratio"], "slowest_over_bh_decay_time_sigma": lt["uncertainty"],
             "slowest_over_bh_decay_time_sigma_basis": lt["uncertainty_basis"],
             "slowest_over_bh_decay_time_levels": lt["levels"], "lifetime_refinement_mode": lt["refinement_mode"],
@@ -682,7 +708,13 @@ def classify(entry, sig: dict) -> dict:
     out = {"structure": STRUCTURE[model], "tables": {}, "class_status": {}, "weaker_satisfied": [],
            "would_upgrade_if": []}
     if not entry.usable_for_claims:
-        out.update(label="INCONCLUSIVE", reason="LIBRARY_GATE: " + "; ".join(entry.reasons))
+        # a QH entry whose original independent-PDE test fails by design (library validation_assessment): the
+        # INCONCLUSIVE state records that test, not a failed model (response-library/docs/VALIDATION.md section 6)
+        by_design = (getattr(entry, "validation_assessment", None) or {}).get("classification") == \
+            "ORIGINAL_TEST_FAILED_BY_DESIGN"
+        out.update(label="INCONCLUSIVE", reason="LIBRARY_GATE: " + (
+            "a validation test failed, not the model (library assessment ORIGINAL_TEST_FAILED_BY_DESIGN); "
+            if by_design else "") + "; ".join(entry.reasons))
         return out
 
     pk = _Packets(pu)
@@ -899,7 +931,9 @@ def classify(entry, sig: dict) -> dict:
 
     cav_poles = [c for c in comps if c.get("cavity_pole") is True]
     if cav_poles:
-        out["trapping"] = _trapping(cav_poles, ring, trapped_st)
+        unknown = [c for c in comps if not c.get("non_oscillatory") and _bh_likeness(c) is not True
+                   and _pole(c, ring.get("mode_comparison") or []) is None]
+        out["trapping"] = _trapping(cav_poles, ring, trapped_st, unknown)
 
     order = [("CLEAN_ECHO_TRAIN", clean_st), ("TRAPPED_RESONANCE", trapped_st), ("STELLAR_RESPONSE", stellar_st),
              ("WEAK_DELAYED_CORRECTION", weak_st), ("NO_RESOLVED_DEVIATION", nrd_st)]

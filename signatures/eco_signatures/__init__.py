@@ -7,7 +7,7 @@ per-entry and targeted results in ``signatures/results``.  The signature atlas (
 ``baseline/``, ``response-library/`` or ``signature-atlas/`` (see :mod:`eco_signatures.paths`).
 """
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 # Every labelling threshold lives in eco_signatures.rules.  Changing any of them must change this
 # string, which is written into every output, so that no label can change silently.
@@ -70,4 +70,27 @@ __version__ = "0.5.0"
 #     control terms; COMPLETE needs it ASSESSED; NOT_ASSESSED leaves it out (REFINEMENT_ONLY, also for the root
 #     check and the control comparisons' known terms); LOST_IN_INTERPOLATION or an assessed term without a value is
 #     unknown, never zero.
-RULES_VERSION = "signature-rules/5"
+# /6 (0.6.0, 2026-12-18): the library's corrected wormhole throat (response-library/docs/JUNCTION.md) lists one pole
+# whose numerical spread is unknown and leaves undecided components that outrank every confirmed pole.  No threshold
+# value changed; one convergence test was amended after the first run with the corrected library (the last item).
+# New against /5:
+#   - adapter._check_modes: a library pole UNQUANTIFIED by the library's rule (every variation converged, all within
+#     1e-13 |omega| of the root, sigma_num None) is accepted with its spread unknown, never zero, so every comparison
+#     with it decides nothing (SEEN_UNQUANTIFIED); a NOT_CONVERGED or inconsistent row is refused as before;
+#   - classify._trapping: a component whose cavity-pole status is unknown and that has a larger |a(190)| or a longer
+#     decay time than every confirmed pole leaves the dominant or the slowest cavity pole UNDETERMINED (its fields None,
+#     the confirmed pole and the undecided components named); the lifetime qualifier then stands only when the slowest
+#     confirmed pole is LONG_LIVED (a lower bound), else UNQUANTIFIED; signatures skips the loop evaluation at an
+#     UNDETERMINED pole.  Before, the largest or slowest confirmed pole was reported as the dominant or slowest one;
+#   - texts: the WH cavity basis (classify.STRUCTURE) describes the nearly transparent perfect-fluid throat, and a
+#     match to an UNQUANTIFIED pole names its evidence (signatures._cavity_pole; matched_mode.mode_sigma_num);
+#   - the library's assessment of a QH entry's two independent-PDE tests (catalogue validation_assessment) is checked
+#     against the catalogue by the adapter and recorded per entry; an INCONCLUSIVE QH entry whose original test fails
+#     by design says so in its LIBRARY_GATE reason (a validation test failed, not the model);
+#   - amendment, declared after the first /6 run (rules.CAVITY_NEWTON_ITERATIONS, CAVITY_STALL_WINDOW; the value of
+#     CAVITY_NEWTON_STALL is unchanged): cavity.newton_stall decides a variant's convergence from its whole stall, each
+#     of its last 6 of 16 steps below 1e-8, instead of the first non-halving step below 1e-8.  That run accepted GS
+#     M/a = 0.40's start-radius x1.5 variant on one step that fell below the criterion by roundoff (its noise level is
+#     about 1.6e-8), where the /5 run had found it NOT_CONVERGED; each variant's steps and decision are now recorded
+#     (exact.newton_by_variant).
+RULES_VERSION = "signature-rules/6"

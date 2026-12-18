@@ -10,10 +10,10 @@ the signature analysis of stage 3 reads).  Each file carries:
 4. every named record check, and the rule that makes a record unusable;
 5. the library's per-window report entries verbatim, with the library norm convention named;
 6. the initial-data audit and initial-data metadata of every record, and the parameter meanings;
-7. modes (rows of the verified modes file, with continuation paths and variant values; no BS rows,
-   withdrawn in catalogue 1.1) and, for GS and WH, the reflection 0.2 interface and barrier coefficients
-   on a stated grid with plane, variant arrays, local group delays, their uncertainties and per-frequency
-   delay states;
+7. modes (rows of the modes file, VERIFIED_BY_VARIATION or UNQUANTIFIED, with continuation paths and variant
+   values; no BS rows, withdrawn in catalogue 1.1) and, for GS and WH, the reflection 0.2 interface and
+   barrier coefficients on a stated grid with plane, variant arrays, local group delays, their uncertainties
+   and per-frequency delay states;
 8. (0.2) the catalogue 1.1 identities (model or prescription definition, BS equilibrium, QH prescription,
    entry identity, extended analysis identity proposal), coverage, independent-method status and the
    residual source (QH: the stored correction).  ``audit_export`` re-derives every status in a file from
@@ -42,7 +42,8 @@ ANALYSIS_NAMES = {"GS": {"compactness": "compactness_M_over_a"}, "WH": {"r0_over
                   "BS": {"sigma_c": "sigma_c"}, "QH": {"EplM": "EplM_hierarchy"}}
 PARAMETER_MEANING = {
     "GS": "compactness = M/a with 0 < M/a < 1/2; the shell areal radius is a = M/compactness",
-    "WH": "r0_over_M = throat areal radius r0/M > 2; axial delta-throat jump Lambda_th = 2(r0/M - 1)/(r0/M)^2 / M",
+    "WH": "r0_over_M = throat areal radius r0/M > 2; axial delta-throat jump of the perfect-fluid shell "
+          "Lambda_th = -2(r0/M - 2)/(r0/M)^2 / M (docs/JUNCTION.md)",
     "BS": "sigma_c = central value of sigma = sqrt(8 pi G) phi = sqrt(2) phi_tilde (eco_library.boson_star "
           "LITERATURE field_conversion); mini boson star, nodeless continuation from the declared anchor",
     "QH": "EplM = E_Pl M of the OWA reflectivity; gamma = OWA reflectivity parameter, 1 at every version-1 point",
@@ -100,6 +101,9 @@ REFLECTION_CONVENTION = (
     "inner solution (GS: notebook gs_shell_reflectivity; WH: delta throat with the opposite exterior, "
     "R_eff = r + t^2 R_far/(1 - r R_far)); loop = R_barrier R_interface.  The seam is not a potential-free "
     "plane, so moving R to another plane by e^{+-2 i w dx} is exact only across potential-free regions.")
+
+
+QH_VALIDATION_KEYS = ("like_for_like_validation", "leading_edge", "validation_assessment")
 
 
 def _sha(array):
@@ -410,6 +414,8 @@ def export_entry(entry, library, out_dir, reports=None):
         "producer_provenance": {k: fine["provenance"].get(k) for k in (
             "git_commit", "git_dirty", "python", "numpy", "scipy", "h5py", "platform")},
     }
+    if model == "QH":   # the original and the like-for-like independent-PDE tests (docs/VALIDATION.md section 6)
+        header.update({k: entry[k] for k in QH_VALIDATION_KEYS})
     if entry["modes"]:
         path = library/entry["modes"]["file"]
         raw = path.read_bytes()
@@ -512,8 +518,8 @@ def audit_export(header, arrays, entry):
                 "extended_analysis_identity_proposal"):
         if ids.get(key) != ident.get(key):
             p.append(f"identity {key} differs from catalogue 1.1")
-    for key in ("independent_method", "coverage", "not_covered"):
-        if header[key] != entry[key]:
+    for key in ("independent_method", "coverage", "not_covered")+(QH_VALIDATION_KEYS if model == "QH" else ()):
+        if header.get(key) != entry[key]:
             p.append(f"{key} differs from catalogue 1.1")
     recs = header["levels"]["records"]
     for r in recs:
@@ -620,7 +626,7 @@ def main(argv=None):
                  "checksums are in each file's manifest"}
         text = json.dumps(index, indent=1, sort_keys=True, allow_nan=False)+"\n"
         if args.report:
-            args.report.write_text(text, encoding="utf8")
+            args.report.write_text(text, encoding="utf8", newline="\n")
         else:
             print(text)
         return 0

@@ -11,6 +11,7 @@ from typing import Any, Mapping
 
 import numpy as np
 
+from . import throat
 from .baseline_runtime import FrozenRuntime, load_frozen_runtime
 
 SUPPORTED_TD_MODELS = ("BH", "GS", "WH")
@@ -83,8 +84,13 @@ def run_td(model: str, params: Mapping[str, float], *, dx: float,
            t_end: float = 520., cfl: float = .35, source_global: float = 55.,
            observer_global: float = 95., sigma: float = 4., x_right: float = 400.,
            x_left: float | None = None, sample_every: int = 2,
-           notebook_path: str | Path | None = None) -> dict[str, Any]:
+           notebook_path: str | Path | None = None,
+           throat_prescription: str = throat.PRODUCTION) -> dict[str, Any]:
     """Run one controlled, M=1, ell=2, unit-left-going Gaussian experiment.
+
+    WH: the throat jump is the library's (eco_library.throat, docs/JUNCTION.md), not the frozen grid's own
+    coefficient; ``throat_prescription`` names it (default the production perfect-fluid shell; "yxm-printed"
+    reproduces the historical runs).
 
     x_right and x_left are in the solver's native coordinate, explicitly saved
     alongside global source/observer positions.  BH defaults to a horizon-side
@@ -150,9 +156,20 @@ def run_td(model: str, params: Mapping[str, float], *, dx: float,
             raise ValueError("WH domain must straddle the throat")
         x, V, r, grid_meta = rt["wormhole_grid"](p["r0_over_M"], cfg=cfg, dx=dx,
                                                 x_left=left, x_right=x_right)
+        lam = throat.throat_lambda(p["r0_over_M"], throat_prescription)
+        described = throat.describe(throat_prescription)
+        grid_meta = {**grid_meta, "frozen_notebook_throat_Lambda_superseded": grid_meta["throat_Lambda"],
+                     "throat_Lambda": lam, "throat_prescription": throat_prescription,
+                     "throat_formula": described["formula"],
+                     "throat_reference": f"docs/JUNCTION.md; {described['model']}; {described['derivation']}"}
         left_bc = "outgoing"
-        interface = {"x": 0., "Lambda": grid_meta["throat_Lambda"]}
-        scope = "Yang-Xia-Miao thin-shell Schwarzschild wormhole with axial delta throat; not Damour-Solodukhin"
+        interface = {"x": 0., "Lambda": lam}
+        if throat_prescription == throat.PRODUCTION:
+            scope = ("Thin-shell Schwarzschild wormhole, perfect-fluid shell, axial junction "
+                     "Lambda = -2(r0-2M)/r0^2 (docs/JUNCTION.md); not Damour-Solodukhin")
+        else:
+            scope = (f"Thin-shell Schwarzschild wormhole, HISTORICAL throat prescription {throat_prescription!r}: "
+                     f"{described['formula']} ({described['status']}); not Damour-Solodukhin")
         x_interface = offset
     if len(x) < 12 or not np.all(np.isfinite(x)) or not np.all(np.isfinite(V)):
         raise ValueError("Invalid or underresolved spatial grid")

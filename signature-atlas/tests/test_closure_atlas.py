@@ -417,6 +417,23 @@ def test_population_clause_on_a_missing_or_rejected_entry(cat):
     assert "500 M" in c["WH-2"]["caveats"]
 
 
+def test_lim1_states_the_library_assessment_of_a_qh_test_failed_by_design(cat):
+    """An inconclusive QH entry whose original independent-PDE test fails by design: LIM-1 quotes the library's
+    assessment (a failed validation test, not a failed model); an entry whose tests both pass adds nothing."""
+    sig = make_sig()
+    q = sig["entries"]["qh-EplM-1e+08-E0"]
+    q.update(usable_for_claims=False, reasons=["model gate failed: original test"],
+             validation_assessment={"classification": "ORIGINAL_TEST_FAILED_BY_DESIGN",
+                                    "explanation": "failed validation test, not a failed physical model: X"})
+    sig["entries"]["qh-EplM-1e+10-E0"]["validation_assessment"] = {"classification": "BOTH_TESTS_PASS",
+                                                                   "explanation": "both tests pass"}
+    lim = run(sig)["LIM-1"]
+    assert lim["status"] == "LIMITATION"
+    assert ("QH E_Pl M=1e8 (model gate failed: original test; library assessment ORIGINAL_TEST_FAILED_BY_DESIGN: "
+            "failed validation test, not a failed physical model: X)") in lim["statement"]
+    assert "both tests pass" not in lim["statement"]
+
+
 def test_gs1_tension_without_controls_term_is_untested_not_failed(cat):
     sig = make_sig()
     s = sig["entries"]["gs-compactness-0.44-E0"]

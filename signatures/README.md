@@ -7,6 +7,33 @@ from. Nothing here re-computes or edits the library or the frozen baseline, and 
 (`paths.assert_writable` accepts only `results/` and the raw runs in `runs/`). The findings are stated in the atlas;
 this folder holds the measurements and how they are made.
 
+*(Correction, 2026-12-18.)* The library's thin-shell wormhole now uses the throat junction of its perfect-fluid shell,
+Λ = −2(r0 − 2M)/r0², in place of the coefficient printed by Yang, Xia and Miao
+([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md)). The four results here were
+recomputed from raw runs made with the corrected library, and the cavity tests take the corrected interface reflection
+from it. No threshold was changed. The rules are now `signature-rules/6` (`eco_signatures/__init__.py`), because the
+corrected library raised two cases the earlier rules had not met. It lists one pole, the slowest of WH r0/M = 2.0005,
+as UNQUANTIFIED (its four variants agree with it to roundoff, so its numerical spread is not known): the adapter now
+accepts such a pole with its spread unknown, never zero, so every comparison with it decides nothing
+(SEEN_UNQUANTIFIED), and a component matched to it names its evidence. And a component whose cavity-pole status is
+unknown can now be larger or slower than every confirmed pole: the dominant or slowest cavity pole is then
+UNDETERMINED (`classify._trapping`), where the earlier code would have reported the largest or slowest confirmed one.
+The WH cavity basis now describes the nearly transparent throat. In the spectral rows, `verified_mode` and
+`n_peaks_associated_with_verified_modes` associate a line by frequency with any listed library pole, the UNQUANTIFIED
+one included. The earlier results are kept at the tag `wh-junction-yxm-historical`, and the raw runs they were
+computed from in `runs/historical-yxm-printed/` (untracked, moved there unchanged).
+
+*(Amendment, 2026-12-18, declared in `eco_signatures/rules.py`.)* One convergence test was changed after the first run
+with the corrected library, without changing its criterion. The exact loop root of a cavity pole is found by Newton
+steps on three continuations (`cavity.exact_roots`). Up to /5 a continuation counted as converged at the first step
+below 1e-8 that no longer halved. In that run this accepted GS M/a = 0.40's start-radius ×1.5 continuation on one step
+that fell below 1e-8 by roundoff, although its steps scatter around 1.6e-8; the /5 run had found it NOT_CONVERGED, and
+GS 0.40's inputs differed from /5 only at roundoff. A continuation that does not reach tol now runs 16 steps and has
+converged only when each of its last six lies below 1e-8 (`cavity.newton_stall`); every continuation's steps and
+decision are recorded. Under this test the ×1.5 continuation does not converge at six poles, GS 0.40 and 0.44 and the
+three lowest-Q poles of WH 2.05 and the lowest-Q pole of WH 2.005, so their exact loop condition is untested (CAV-3 in
+the atlas).
+
 ## Methods in brief
 
 * The residual r = ECO − BH at the observer, with a pointwise numerical *floor*: refinement over three resolution
@@ -30,7 +57,8 @@ Three kinds of number are kept apart. *Assessed uncertainties* are estimates fro
 interpolation and, for fitted quantities, method variants; they are Richardson-type estimates, not rigorous bounds.
 *Descriptive finite-resolution comparisons*: where a refinement ladder is NON_ASYMPTOTIC its level spread is reported
 but never used as an uncertainty, and the quantity is decided on each refinement level. *Thresholds* are fixed in
-`eco_signatures/rules.py` (`RULES_VERSION = signature-rules/5`); none was changed after seeing a result.
+`eco_signatures/rules.py` (`RULES_VERSION = signature-rules/6`); no threshold value was changed after seeing a result,
+and the one convergence test amended after a run is declared there (above).
 
 ## Outputs (`results/`, committed)
 
@@ -141,6 +169,14 @@ runner archive stores its producer's environment and wall time, a long-QH contro
 reports it as "readable but not the recorded file" and the published folder refuses it; compute from regenerated runs
 with `all --output DIR` and `compare DIR` (above).
 
+*(2026-12-18.)* The seven runner roots behind the current results were not made by `runs make`. They are the response
+library's own runs of the same declared plans, made with the corrected throat by the block steps of its `reproduce`
+(B0 to B3) and by `offfiducial run` (the σ = 3, σ = 5 and observer experiments), and copied here: each root's
+`plan.json` equals the declared plan, every one of the 44 declared archives was read back with the library's archive
+checks, and the root's `COPIED_FROM.json` names its source and every file's SHA-256. `runs make --yes --only ROOT`
+recomputes any of them independently. The 22 long-QH records were made here by `runs make`. The raw runs of the
+earlier results are kept, unchanged, in `runs/historical-yxm-printed/`, which no current command reads.
+
 **E0 controls** (`E0-B0` to `E0-B3`; `--block B1` to `--block B3`, B0 takes no option). The library's systematic
 controls of every E0 entry, re-run together with the production sequences they are differenced against, one root per
 catalogue block; 68, 142, 113 and 84 CPU-minutes for B0 to B3 (on 6 workers). `numerics.load_controls` uses a block
@@ -181,7 +217,7 @@ of these scripts or of the library's `quantum_horizon.py` / `reflection.py`.
 | `numerics.py` | the library's systematic controls re-run into `runs/E0-B*` (and, for the control experiments, into their own roots, read at the retarded time) as actual control-difference waveforms, used only when every listed control is present and the re-run reproduces the levels to 1e-12; common-grid interpolation error (signed estimate per signal: a cubic spline through every native sample minus one through every other sample, /15; NaN where the native samples do not reach) |
 | `measures.py` | late/prompt amplitudes and flux-proxy energies over A_ref (BH prompt peak), kappa = ECO/BH late norm, residual onset vs causal onset t_c(n) |
 | `ringing.py` | matrix-pencil extraction of stable damped exponentials from the late residual: fit window ended locally (crest envelope against the pointwise floor, stopping at the first undefined floor sample), floor state graded on the realized fit window, start/end/decimation/rank variants, candidate selection once in production; each stable component's frequency, damping and complex amplitude carry a method term (the variants), a control term and an interpolation term (the refit on the fine record plus its signed interpolation estimate over the fit window, `signatures.interp_sensitivity`; packets, spacings and the BHQ-1 sum get theirs the same way): COMPLETE needs both, NOT_ASSESSED leaves one out (REFINEMENT_ONLY), a term lost in its refit is unknown; an unknown floor at the start is FLOOR_UNKNOWN, never NO_SIGNAL; one-to-one comparison with verified poles; injection recoverability (a pole "not recovered above A_thr", never "absent") |
-| `cavity.py` | loop function L = R_b R_i of the exported coefficients; exact loop condition L(ω) = 1 by analytic continuation of the library's outgoing series and seam integrator, from a per-pole start radius min(band radius, CAVITY_EXACT_SCALE/\|Im ω\|) (Newton root; its uncertainty is the largest complex distance of the start-radius ×1.5 and half-step variants' roots from the base root plus the iteration uncertainty; a Newton iteration whose steps stop halving at or above CAVITY_NEWTON_STALL is NOT_CONVERGED); first-order estimates (damping ln\|L\|/τ_loop, resonance phase) evaluated directly at Re ω with derivative spread, a second-order estimate of the neglected terms and the grid-interpolation shift; a pole with Q < 10 is below the gate (not tested by CAV-1/2) |
+| `cavity.py` | loop function L = R_b R_i of the exported coefficients; exact loop condition L(ω) = 1 by analytic continuation of the library's outgoing series and seam integrator, from a per-pole start radius min(band radius, CAVITY_EXACT_SCALE/\|Im ω\|) (Newton root; its uncertainty is the largest complex distance of the start-radius ×1.5 and half-step variants' roots from the base root plus the iteration uncertainty; a variant converges when a Newton step falls below tol or each of its last 6 of 16 steps lies below CAVITY_NEWTON_STALL, `newton_stall`, signature-rules/6, else the pole is NOT_CONVERGED); first-order estimates (damping ln\|L\|/τ_loop, resonance phase) evaluated directly at Re ω with derivative spread, a second-order estimate of the neglected terms and the grid-interpolation shift; a pole with Q < 10 is below the gate (not tested by CAV-1/2) |
 | `spectral.py` | late-window spectra with the taper's own measured width, window-limited vs resolved linewidths, taper-leakage (sidelobe) rejection, line-pole association |
 | `pulses.py` | separated packets on a local crest envelope against the pointwise floor on every level; local analytic-envelope support test; realized search limitations only: FLOOR_UNKNOWN when a crest maximum met an unknown floor, LEAKAGE_LIMITED when the support test rejected one (counted as a possible packet downstream) |
 | `delays.py`, `qh.py` | correction delay; QH: OWA reflectivity rebuilt and checked against the frozen notebook, Schwarzschild barrier from the library integrator, loop recurrence test, hierarchy-shift test (the free delay and the shape mismatch with refinement, systematic controls applied per record, interpolation and method terms) |
@@ -189,7 +225,7 @@ of these scripts or of the library's `quantum_horizon.py` / `reflection.py`.
 | `classify.py` | evidence-table classes: clean echo train, trapped resonance, stellar response, weak delayed correction, no resolved deviation, inconclusive; a criterion that was not run is never a pass or a fail |
 | `signatures.py` | the per-entry pipeline (`analyse_entry`, `analyse_library`): every measurement above, the interpolation term of each fitted or detected observable (`interp_sensitivity`), the BH comparison and the class, written to `results/signatures.json` with the code, rules and input hashes |
 | `rootcheck.py`, `controls.py`, `qhlong.py`, `../scripts/qh_long_*.py` | targeted additions (not version 1): unlisted components checked with the library's pole solver; source-width/observer controls recomputed with the library's own production code and systematic controls (an unmatched pole judged against the injection threshold over the measured excitation-ratio range, never its median alone); the 1000 M QH record, its construction and start controls and the independent causal PDE, analysed packet by packet (`results/qh_long_packets.json`) |
-| `rules.py` | every threshold, with its basis (`RULES_VERSION = signature-rules/5`) |
+| `rules.py` | every threshold, with its basis (`RULES_VERSION = signature-rules/6`) |
 | `paths.py`, `compare.py` | repository layout, write guard and source hashes (`code_sha256` over the analysis modules, `source_sha256` LF-normalized); the output comparison of `verify`, shared with stage 4 |
 
 ## Relation to the earlier signature-analysis branch

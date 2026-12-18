@@ -55,7 +55,6 @@ from . import cstar_record as cr
 PAIR_FILE = study.RESULTS_DIR / "cstar_pair.json"
 SIGNATURE_FILE = cr.RECORD_DIR / "signature.json"
 GS_047 = "gs-compactness-0.47-E0"
-GS_044 = "gs-compactness-0.44-E0"
 WH = "wh-r0_over_M-2.005-E0"
 FROZEN = (GS_047, WH)
 # statistics shown in the findings (the main study stores many more; all are in ``pairs``)
@@ -63,6 +62,18 @@ TABLE_KEYS = ("w:F:D_SC", "w:F:M_tauphi", "w:P:M_tauphi", "w:R:M_tauphi", "w:L:D
               "w:L:M_SC", "n60:F:M_tauphi", "n60:L:M_tauphi")
 CONSISTENCY_RTOL = 1e-9          # the stored results keep 10 significant digits
 REPRODUCE_RTOL = 1e-12           # the profile's refinement of the grid minimum against the stored fit (same code path)
+
+
+def _compactness(eid: str) -> float:
+    return float(eid.split("-")[2])
+
+
+def gs_bracket(cid: str, entries) -> str:
+    """The stored GS point that brackets C* with GS 0.47: the nearest one on the other side of C*."""
+    c, c47 = _compactness(cid), _compactness(GS_047)
+    side = [e for e in entries if e.startswith("gs-compactness-") and e != cid
+            and (_compactness(e) - c) * (c47 - c) < 0]
+    return min(side, key=lambda e: abs(_compactness(e) - c))
 
 
 def _sha(path) -> str:
@@ -203,9 +214,11 @@ def _diff(a, b, path: str, out: list) -> None:
 
 
 def signatures(sig_c: dict, cid: str) -> dict:
-    """Stage 3's signature records of the record (sig_c) and of the library entries the findings use."""
+    """Stage 3's signature records of the record (sig_c) and of the library entries the findings use: GS 0.47,
+    WH 2.005 and the stored GS point that brackets C* with GS 0.47."""
     stored = json.loads(study.SIGNATURES_JSON.read_text(encoding="utf8"))
-    return {"entries": {cid: sig_c, **{e: stored["entries"][e] for e in FROZEN + (GS_044,)}}}
+    keep = FROZEN + (gs_bracket(cid, stored["entries"]),)
+    return {"entries": {cid: sig_c, **{e: stored["entries"][e] for e in keep}}}
 
 
 def compute(workers: int = 1, run_library_audit: bool = True, verbose: bool = True) -> tuple:
@@ -462,14 +475,33 @@ def side_by_side(doc: dict, pid: str) -> dict:
     return out
 
 
+def pair_id(pairs: dict, x: str, y: str) -> str:
+    """The stored id of the ECO-ECO pair of the entries x and y.  The main study orders each pair by model, then by
+    parameter (inputs.Inputs.ordered), and its first member a is the fit's reference: for (GS C*, GS 0.47) that
+    member depends on where C* lies."""
+    for pid in (f"ECO_ECO|{x}|{y}", f"ECO_ECO|{y}|{x}"):
+        if pid in pairs:
+            return pid
+    raise KeyError(f"no stored pair of {x} and {y}")
+
+
+def gs_pair_label(pid: str, cid: str) -> str:
+    """The label of the pair (GS C*, GS 0.47), its reference member first."""
+    return "GS C* vs GS 0.47" if pid.split("|")[1] == cid else "GS 0.47 vs GS C*"
+
+
 def findings(doc: dict, sigs: dict) -> dict:
     """What the pair records say, read with the main study's own decisions (no new threshold)."""
     stored = json.loads(study.RESULTS_FILE.read_text(encoding="utf8"))
     cid = doc["entries"]["cstar"]
+    cg = pair_id(doc["pairs"], cid, GS_047)
+    cg_label = gs_pair_label(cg, cid)
+    gb = gs_bracket(cid, sigs["entries"])
+    gb_label = f"{analysis.short(gb)} vs WH 2.005"
     ids = {"GS C* vs WH 2.005": f"ECO_ECO|{cid}|{WH}",
            "GS 0.47 vs WH 2.005": f"ECO_ECO|{GS_047}|{WH}",
-           "GS 0.44 vs WH 2.005 (stored)": f"ECO_ECO|{GS_044}|{WH}",
-           "GS C* vs GS 0.47": f"ECO_ECO|{cid}|{GS_047}"}
+           f"{gb_label} (stored)": f"ECO_ECO|{gb}|{WH}",
+           cg_label: cg}
     table = {}
     for label, pid in ids.items():
         rec = doc["pairs"].get(pid) or stored["pairs"].get(pid)
@@ -479,7 +511,7 @@ def findings(doc: dict, sigs: dict) -> dict:
         _, ea, eb = pid.split("|")
         mass[f"{analysis.short(ea)} vs {analysis.short(eb)}"] = analysis.mass_pair(doc, pid)
     sbs = {label: side_by_side(doc, ids[label]) for label in ("GS C* vs WH 2.005", "GS 0.47 vs WH 2.005",
-                                                             "GS C* vs GS 0.47") if ids[label] in doc["mass_fit"]}
+                                                             cg_label) if ids[label] in doc["mass_fit"]}
     pid = ids["GS C* vs WH 2.005"]
     rec = doc["pairs"][pid]["stats"]
     resolved = sorted(k for k, v in rec.items() if isinstance(v, dict) and v.get("dec") == "RESOLVED")
@@ -491,12 +523,12 @@ def findings(doc: dict, sigs: dict) -> dict:
         tally.setdefault(r["state"], []).append(r["observable"])
     comps = doc["features"][pid]["components"]
     dominant = {}
-    for label, a in (("GS C* vs WH 2.005", cid), ("GS 0.47 vs WH 2.005", GS_047),
-                     ("GS 0.44 vs WH 2.005", GS_044)):
+    for label, a in (("GS C* vs WH 2.005", cid), ("GS 0.47 vs WH 2.005", GS_047), (gb_label, gb)):
         dominant[label] = _dominant(sigs["entries"][a], sigs["entries"][WH])
-    dominant["GS C* vs GS 0.47"] = _dominant(sigs["entries"][cid], sigs["entries"][GS_047])
+    _, ga, gb = cg.split("|")
+    dominant[cg_label] = _dominant(sigs["entries"][ga], sigs["entries"][gb])
     profile, amplitudes = {}, {}
-    for label in ("GS C* vs WH 2.005", "GS 0.47 vs WH 2.005", "GS C* vs GS 0.47"):
+    for label in ("GS C* vs WH 2.005", "GS 0.47 vs WH 2.005", cg_label):
         p = doc["mass_profile"]["pairs"].get(ids[label])
         if p is None:
             continue

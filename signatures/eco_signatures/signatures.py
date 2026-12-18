@@ -302,7 +302,9 @@ def _cavity_pole(c: dict, has_cavity: bool) -> tuple:
         return None, (f"matched the verified pole {m['branch_id']}, but the comparison, decided on each refinement level "
                       "(a NON_ASYMPTOTIC ladder: its spread is descriptive), changes with resolution: not decisive")
     if m is not None:
-        return None, (f"matched the verified pole {m['branch_id']} in state {m['state']}: the comparison does not "
+        pole = ("the library pole whose spread is unknown (UNQUANTIFIED: its variants agree to roundoff)"
+                if "mode_sigma_num" in m and m["mode_sigma_num"] is None else "the verified pole")
+        return None, (f"matched {pole} {m['branch_id']} in state {m['state']}: the comparison does not "
                       "decide whether it is that pole, a changed pole or another component")
     if not has_cavity:
         return False, "no reflecting surface: no cavity"
@@ -529,7 +531,8 @@ def _ringing(entry, a_ref: float) -> dict:
         w = complex(*c["omega"])
         row = by_idx.get(i)
         c["matched_mode"] = (None if row is None else
-                             {"branch_id": row["branch_id"], "state": row["state"], "basis": row.get("basis")})
+                             {"branch_id": row["branch_id"], "state": row["state"], "basis": row.get("basis"),
+                              "mode_sigma_num": row["mode_sigma_num"]})
         c["verified_mode"] = row["branch_id"] if row is not None and row["state"] == "CONSISTENT" else None
         c["unlisted"] = not (c["bh_qnm_like"] or c["non_oscillatory"]) and row is None
         g = cavity.compare(lp, w) if i in direct else None
@@ -895,6 +898,7 @@ def analyse_entry(entry) -> dict:
     cs = numerics.get_controls(entry)
     sig = {"entry_id": entry.entry_id, "model": entry.model, "params": entry.params, "value": entry.value,
            "label": entry.label, "state": entry.state, "reasons": entry.reasons,
+           "validation_assessment": entry.validation_assessment,
            "usable_for_claims": entry.usable_for_claims, "residual_source": entry.residual_source,
            "provenance": entry.provenance, "adapter_checks": entry.checks,
            "controls_provenance": {"state": cs.state, "reason": cs.reason, **cs.provenance,
@@ -949,8 +953,9 @@ def analyse_entry(entry) -> dict:
     sig["class"] = classify.classify(entry, sig)
     tq = sig["class"].get("trapping")
     if tq and sig.get("cavity"):
-        sig["cavity"]["at_dominant_pole"] = cavity.loop_at(entry, [tq["dominant_pole"][0]])[0]
-        sig["cavity"]["at_slowest_pole"] = cavity.loop_at(entry, [tq["slowest_pole"][0]])[0]
+        # None when that pole is UNDETERMINED (classify._trapping: an undecided component may be it)
+        for key, pole in (("at_dominant_pole", tq["dominant_pole"]), ("at_slowest_pole", tq["slowest_pole"])):
+            sig["cavity"][key] = None if pole is None else cavity.loop_at(entry, [pole[0]])[0]
     sig["modes"] = [{"branch_id": m.branch_id, "family": m.family, "omega": [m.omega.real, m.omega.imag],
                      "sigma_num": m.sigma_num, "evidence": m.evidence, "exhaustive": m.exhaustive,
                      "bh_counterpart": m.bh_counterpart} for m in entry.modes]

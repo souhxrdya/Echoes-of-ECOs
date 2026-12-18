@@ -115,11 +115,12 @@ def _close_term(stored, new, res: float = 0.0) -> bool:
     """A numerical or comparison-grid term (u_num, u_grid) recomputed: the same to TERM_REL of itself, or within
     TERM_RESOLUTIONS resolutions ``res`` of its statistic (_resolution).  Where the objective is flat, another
     summation order (another BLAS thread count or CPU) moves an optimum within its resolution: OpenBLAS splits the dot
-    products of the finest comparison grid (11,936 nodes) between threads, and the located minima of the QH-BH valleys
-    and the tau of the C* marks move with it.  A term adds at most three differences of optima, one of them scaled by
-    the ladder's 1.25 / (1 - 4^-p) <= 1.43, so 16 resolutions cover every optimum moving by up to two.  Recomputed
-    with 2, 4 and 8 BLAS threads against the stored single-threaded run, none of the 1,230 terms moved by more than
-    0.31 of one resolution; 11 or 12 of them moved beyond TERM_REL alone."""
+    products of the finest comparison grid (11,936 nodes) between threads, and the minima it locates in the QH-BH
+    valleys move with it.  A term adds at most three differences of optima, one of them scaled by the ladder's
+    1.25 / (1 - 4^-p) <= 1.43, so 16 resolutions cover every optimum moving by up to two.  Recomputed with 2, 4 and 8
+    BLAS threads against the stored single-threaded results (2026-12-18), the nominal fits were bit-identical and the
+    finest-grid minima moved by at most 1.2e-12 M in tau; 9, 8 and 7 of the 1,206 terms moved beyond TERM_REL, all
+    grid terms of the QH-BH fits, by at most 0.55 of one resolution.  With one thread none moved."""
     if stored is None or new is None:
         return stored is None and new is None
     return abs(stored - new) <= TERM_REL * max(abs(stored), abs(new)) + 1e-15 + TERM_RESOLUTIONS * (res or 0.0)

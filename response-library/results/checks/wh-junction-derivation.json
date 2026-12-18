@@ -1,0 +1,265 @@
+{
+ "all_passed": true,
+ "background": {
+  "p_r": "(-A(x)**2 + A(x)*Derivative(R(x), x)**2 + R(x)*Derivative(A(x), x)*Derivative(R(x), x))/(8*pi*A(x)**2*R(x)**2)",
+  "p_t": "Derivative(R(x), (x, 2))/(8*pi*A(x)*R(x)) + Derivative(A(x), (x, 2))/(16*pi*A(x)**2) - Derivative(A(x), x)**2/(16*pi*A(x)**3)",
+  "rho": "(A(x)**2 - 2*A(x)*R(x)*Derivative(R(x), (x, 2)) - A(x)*Derivative(R(x), x)**2 + R(x)*Derivative(A(x), x)*Derivative(R(x), x))/(8*pi*A(x)**2*R(x)**2)",
+  "ricci_scalar": "2/R(x)**2 - 4*Derivative(R(x), (x, 2))/(A(x)*R(x)) - 2*Derivative(R(x), x)**2/(A(x)*R(x)**2) - Derivative(A(x), (x, 2))/A(x)**2 + Derivative(A(x), x)**2/A(x)**3"
+ },
+ "checks": [
+  {
+   "detail": "",
+   "name": "A1 background is diagonal with G^phi_phi = G^theta_theta",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "A2 l=2: the axial perturbation leaves the scalar curvature unchanged (delta R = 0)",
+   "passed": true
+  },
+  {
+   "detail": "-(Derivative(h0(t, x), t) - Derivative(h1(t, x), x))/(2*A(x))",
+   "name": "A3 l=2: (theta phi) equation is (d_t h0 - d_x h1)/(2A) = 0 (no matter source)",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "A2 l=3: the axial perturbation leaves the scalar curvature unchanged (delta R = 0)",
+   "passed": true
+  },
+  {
+   "detail": "-(Derivative(h0(t, x), t) - Derivative(h1(t, x), x))/(2*A(x))",
+   "name": "A3 l=3: (theta phi) equation is (d_t h0 - d_x h1)/(2A) = 0 (no matter source)",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B1 l=2: fluid stress perturbation: dT_t.phi = [-(rho+p_t) sqrt(A) U + p_t h0] S, dT_x.phi = p_t h1 S, dT_theta.phi = 0",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B2 l=2: (x phi) equation with d_t h0 = d_x h1 and h1 = R Psi is Psi_tt - Psi_xx + V Psi = 0",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B3 l=2: fluid (P = p_t): V = A (l-1)(l+2)/R^2 + R (1/R)''",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B4 l=2: delta T_13 = 0 (P = 0): V = A (l-1)(l+2)/R^2 + R (1/R)'' + 16 pi A p_t",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B5 l=2: fluid: nabla_mu T^mu_phi = d_t[(rho + p_t) U / sqrt(A)] S for every h0, h1 (the velocity perturbation is time independent; U = 0 for omega != 0)",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B6 l=2: delta T_mu nu = 0 (Yang-Xia-Miao A.16-A.17): with d_t h0 = d_x h1, nabla_mu T^mu_phi = -(p_t' + 2 R' p_t/R) h1/A, not zero where p_t or p_t' is not; the three axial equations are then inconsistent for h1 != 0",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B7 l=2: delta T_13 = 0 with the fluid's delta T_t.phi: nabla_mu T^mu_phi = d_t[(rho + p_t) U/sqrt(A)] - d_x(R^2 p_t h1)/(A R^2); at a thin shell (p_t ~ delta(x)) the last term holds h1(0) delta'(x), which no tangential velocity (a delta(x) term) can balance",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B8 l=2: normal-tangential flux T^(x phi): fluid -p_r h1 S/(A R^2 sin^2 theta) (no shell part: p_r has no delta at a thin shell); delta T_13 = 0 gives -(p_r + p_t) h1 S/(A R^2 sin^2 theta)",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B1 l=3: fluid stress perturbation: dT_t.phi = [-(rho+p_t) sqrt(A) U + p_t h0] S, dT_x.phi = p_t h1 S, dT_theta.phi = 0",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B2 l=3: (x phi) equation with d_t h0 = d_x h1 and h1 = R Psi is Psi_tt - Psi_xx + V Psi = 0",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B3 l=3: fluid (P = p_t): V = A (l-1)(l+2)/R^2 + R (1/R)''",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B4 l=3: delta T_13 = 0 (P = 0): V = A (l-1)(l+2)/R^2 + R (1/R)'' + 16 pi A p_t",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B5 l=3: fluid: nabla_mu T^mu_phi = d_t[(rho + p_t) U / sqrt(A)] S for every h0, h1 (the velocity perturbation is time independent; U = 0 for omega != 0)",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B6 l=3: delta T_mu nu = 0 (Yang-Xia-Miao A.16-A.17): with d_t h0 = d_x h1, nabla_mu T^mu_phi = -(p_t' + 2 R' p_t/R) h1/A, not zero where p_t or p_t' is not; the three axial equations are then inconsistent for h1 != 0",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B7 l=3: delta T_13 = 0 with the fluid's delta T_t.phi: nabla_mu T^mu_phi = d_t[(rho + p_t) U/sqrt(A)] - d_x(R^2 p_t h1)/(A R^2); at a thin shell (p_t ~ delta(x)) the last term holds h1(0) delta'(x), which no tangential velocity (a delta(x) term) can balance",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "B8 l=3: normal-tangential flux T^(x phi): fluid -p_r h1 S/(A R^2 sin^2 theta) (no shell part: p_r has no delta at a thin shell); delta T_13 = 0 gives -(p_r + p_t) h1 S/(A R^2 sin^2 theta)",
+   "passed": true
+  },
+  {
+   "detail": "sigma = -sqrt(-2*M + r_0)/(2*pi*r_0**(3/2)), p = (-M + r_0)/(4*pi*r_0**(3/2)*sqrt(-2*M + r_0))",
+   "name": "C1 background Israel conditions: sigma = -sqrt(f0)/(2 pi r0), p = (r0 - M)/(4 pi r0^2 sqrt(f0))",
+   "passed": true
+  },
+  {
+   "detail": "3*sqrt(r_0)*(h1m - h1p)*sin(theta)**3/(2*sqrt(-2*M + r_0))",
+   "name": "C2 (theta phi) Israel condition, no shear stress (delta S_th.ph = 0): [h1] = 0",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "C3 vacuum (theta phi) equation on both faces with [h0] = 0: [d_x h1] = d_t [h0] = 0",
+   "passed": true
+  },
+  {
+   "detail": "4*H0t*(-2*M + r_0)/r_0**2",
+   "name": "C4 vacuum (x phi) equation on both faces: d_t [d_x h0] = (4 f0/r0) d_t h0, so [d_x h0] = 4 f0 h0/r0 for omega != 0",
+   "passed": true
+  },
+  {
+   "detail": "6*delta_u_phi*(3*M - r_0)*sin(theta)**2*cos(theta)/r_0**2",
+   "name": "C5 (t phi) Israel condition with the fluid stress delta S_t.ph = (sigma + p) u_t delta u_phi + p h0 S, [h1] = 0 and the face equations: delta u_phi = 0 (r0 != 3M, where sigma + p = 0)",
+   "passed": true
+  },
+  {
+   "detail": "2*(2*M - r_0)/r_0**2",
+   "name": "C6 Psi continuous and d_x(R Psi) continuous: Psi'(0+) - Psi'(0-) = Lambda Psi(0), Lambda = -2 (r0 - 2M)/r0^2",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "C7 Lambda = 4 pi sqrt(f0) sigma (surface energy density sigma < 0)",
+   "passed": true
+  },
+  {
+   "detail": "2*(2*M - r_0)/r_0**2",
+   "name": "D1 distributional potential, fluid shell: delta coefficient = Lambda of C6",
+   "passed": true
+  },
+  {
+   "detail": "2/r_0",
+   "name": "D2 distributional potential with delta T_13 = 0: delta coefficient = 2/r0",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "D3 the two differ by 16 pi sqrt(f0) p (the dropped tangential-pressure term)",
+   "passed": true
+  },
+  {
+   "detail": "2/r_0",
+   "name": "D4 Yang-Xia-Miao Eq. (A.21) with their Eqs. (5) and (8): regular part is Regge-Wheeler, delta coefficient = 2/a",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "D5 their Ricci scalar Eq. (8) is the scalar curvature of the metric (A = f(R), R'^2 = f^2)",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "D6 the printed coefficient 2 (a - M)/a^2 (Eqs. 19, 28, 37 s = 2, A.23) differs from 2/a by 2M/a^2 and from the fluid shell by 4 (a - 1.5M)/a^2",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "E1 -d^2/dx^2 + R(1/R)'' = D^dagger D with D = d/dx + R'/R (non-negative; no bound state)",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "E2 in vacuum (R' = f) the fluid potential is Regge-Wheeler f [l(l+1)/r^2 - 6M/r^3], l = 2",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "E3 Lambda < 0 for r0 > 2M, Lambda ~ -(r0 - 2M)/(2M^2) as r0 -> 2M, Lambda -> -2/r0 as r0 -> oo, minimum -1/(4M) at r0 = 4M",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "E4 plane wave from the left: continuity 1 + r = t and jump i w (t - 1 + r) = Lambda t give r = Lambda/(2 i w - Lambda), t = 2 i w/(2 i w - Lambda); |r|^2 + |t|^2 = 1 for real w",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "E5 reversing the orientation x -> -x leaves Psi'(0+) - Psi'(0-) unchanged",
+   "passed": true
+  },
+  {
+   "detail": "from the jump with Psi'(0-) = -Psi'(0+) (even) or Psi(0) = 0 (odd)",
+   "name": "E6 reflection parity: even Psi'(0+) = (Lambda/2) Psi(0); odd Psi(0) = 0, independent of Lambda",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "E7 scalar field (separate note): X_tt - X_xx + [A l(l+1)/R^2 + R''/R] X = 0, throat delta coefficient +2 (r0 - 2M)/r0^2",
+   "passed": true
+  }
+ ],
+ "conventions": "Axial throat junction of the thin-shell Schwarzschild wormhole: symbolic derivation and checks (docs/JUNCTION.md).\n\n    python scripts/studies/wh_junction_derivation.py [--output results/checks/wh-junction-derivation.json]\n\nNeeds sympy (``pip install -e \".[derivation]\"``); about two minutes.  Every derived expression is written as text\ntogether with a list of named checks; the exit status is 0 only when every check passes.  Nothing here is fitted or\nread from a file: the expressions are derived from the metric.\n\nConventions (docs/JUNCTION.md, section 1)\n* G = c = 1, signature (-+++), time dependence exp(-i omega t) where a frequency appears.\n* Metric  ds^2 = -A(x) dt^2 + A(x) dx^2 + R(x)^2 dOmega^2: x is the tortoise coordinate, increasing from the left\n  exterior (x < 0) through the throat (x = 0) into the right exterior (x > 0).  For the thin-shell wormhole\n  R(x) = r_S(|x| + r*_0) and A = f(R) = 1 - 2M/R, so R'(0+/-) = +/- f0, f0 = 1 - 2M/r0.\n* Axial (odd-parity) perturbation in Regge-Wheeler gauge, m = 0 without loss of generality:\n  h_{t phi} = h0(t, x) S_l(theta), h_{x phi} = h1(t, x) S_l(theta), S_l = sin(theta) dP_l(cos theta)/d theta.\n* Master variable Psi = h1 / R (in the exterior this is the Regge-Wheeler function f h_{r phi}/r).\n* Unit normal of the shell n_mu = sqrt(A) delta^x_mu on both faces, pointing from the left (-) to the right (+)\n  exterior; jumps [Q] = Q(0+) - Q(0-); extrinsic curvature K_ab = e_a^mu e_b^nu nabla_mu n_nu; Israel conditions\n  [K_ab] - h_ab [K] = -8 pi S_ab.\n* Junction form tested against the code: Psi continuous and Psi'(0+) - Psi'(0-) = Lambda Psi(0), Psi' = dPsi/dx.",
+ "distributional": {
+  "lambda_delta_T13_zero": "2/r_0",
+  "lambda_fluid": "2*(2*M - r_0)/r_0**2",
+  "lambda_yxm_A21_rebuilt": "2/r_0",
+  "lambda_yxm_printed": "(-2*M + 2*r_0)/r_0**2"
+ },
+ "israel": {
+  "delta_u_phi_fluid": "[0]",
+  "delta_u_phi_if_pressure_term_dropped": "[H0*sqrt(r_0)*(M - r_0)/(sqrt(-2*M + r_0)*(3*M - r_0))]",
+  "jump_K_mixed": {
+   "phph": "2*sqrt(-2*M + r_0)/r_0**(3/2)",
+   "thth": "2*sqrt(-2*M + r_0)/r_0**(3/2)",
+   "tt": "2*M/(r_0**(3/2)*sqrt(-2*M + r_0))"
+  },
+  "p": "(-M + r_0)/(4*pi*r_0**(3/2)*sqrt(-2*M + r_0))",
+  "sigma": "-sqrt(-2*M + r_0)/(2*pi*r_0**(3/2))",
+  "sigma_plus_p": "(3*M - r_0)/(4*pi*r_0**(3/2)*sqrt(-2*M + r_0))",
+  "t_phi_condition_after_vacuum_equations": "6*delta_u_phi*(3*M - r_0)*sin(theta)**2*cos(theta)/r_0**2",
+  "theta_phi_condition": "3*sqrt(r_0)*(h1m - h1p)*sin(theta)**3/(2*sqrt(-2*M + r_0))"
+ },
+ "junction": {
+  "Lambda": "2*(2*M - r_0)/r_0**2",
+  "Lambda_from_sigma": "4 pi sqrt(f0) sigma",
+  "conditions": "[h0] = 0, [h1] = 0, [d_x h1] = 0 (equivalently [Psi] = 0, [d_x (R Psi)] = 0)",
+  "jump_form": "Psi'(0+) - Psi'(0-) = Lambda Psi(0), Psi' = dPsi/dx"
+ },
+ "master_equation": {
+  "conservation_delta_T_zero": "-(2*A(x)**3*R(x)*Derivative(R(x), (x, 3)) + 2*A(x)**3*Derivative(R(x), x)*Derivative(R(x), (x, 2)) + A(x)**2*R(x)**2*Derivative(A(x), (x, 3)) - 2*A(x)**2*R(x)*Derivative(A(x), x)*Derivative(R(x), (x, 2)) + 2*A(x)**2*R(x)*Derivative(A(x), (x, 2))*Derivative(R(x), x) - 4*A(x)*R(x)**2*Derivative(A(x), x)*Derivative(A(x), (x, 2)) - 2*A(x)*R(x)*Derivative(A(x), x)**2*Derivative(R(x), x) + 3*R(x)**2*Derivative(A(x), x)**3)*h1(t, x)/(16*pi*A(x)**5*R(x)**2)",
+  "conservation_fluid": "nabla_mu T^mu_phi = -d_t[(rho + p_t) U/sqrt(A)] S_l",
+  "potential_delta_T13_zero": "A (l-1)(l+2)/R^2 + R (1/R)'' + 16 pi A p_t",
+  "potential_fluid": "A (l-1)(l+2)/R^2 + R (1/R)'' = A (l-1)(l+2)/R^2 - R''/R + 2 R'^2/R^2",
+  "potential_general_P": "-16*pi*A(x)*P(x) + 4*A(x)/R(x)**2 + Derivative(R(x), (x, 2))/R(x) + 2*Derivative(R(x), x)**2/R(x)**2 + Derivative(A(x), (x, 2))/A(x) - Derivative(A(x), x)**2/A(x)**2",
+  "theta_phi": "d_t h0 = d_x h1",
+  "variable": "Psi = h1/R, h_{x phi} = h1 S_l"
+ },
+ "properties": {
+  "factorisation": "-d_x^2 + R(1/R)'' = (-d_x + R'/R)(d_x + R'/R)",
+  "lambda_limits": {
+   "large_r0": "-2/r0",
+   "minimum": "-1/(4M) at r0 = 4M",
+   "near_2M": "-(r0 - 2M)/(2 M^2)"
+  },
+  "scalar_throat": "X'(0+) - X'(0-) = +2 (r0 - 2M)/r0^2 X(0)",
+  "throat_coefficients": "r = Lambda/(2 i w - Lambda), t = 2 i w/(2 i w - Lambda)"
+ },
+ "seconds": 146.9,
+ "sympy": "1.13.3",
+ "what": "axial throat junction of the thin-shell Schwarzschild wormhole, derived symbolically (docs/JUNCTION.md)"
+}

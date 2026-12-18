@@ -1,0 +1,5043 @@
+{
+ "census_input_sha256": "f4764835b49b16418c6610460bbd550386849e2c21db551bff259685a2a08460",
+ "ell": 2,
+ "is_error_bound": false,
+ "models": {
+  "drop": "V_fluid + 16 pi A p_t (the (x phi) matter stress dropped, delta T_13 = 0)",
+  "fluid": "V = A (l-1)(l+2)/R^2 + R (1/R)'' (anisotropic fluid, no shear stress)"
+ },
+ "nearest_junction_coefficient_at_smallest_converged_width": {
+  "drop r0=2.0005 n=0": "two_over_r0",
+  "drop r0=2.0005 n=1": "two_over_r0",
+  "drop r0=2.005 n=0": "two_over_r0",
+  "drop r0=2.005 n=1": "two_over_r0",
+  "drop r0=2.02 n=0": "two_over_r0",
+  "drop r0=2.02 n=1": "two_over_r0",
+  "drop r0=2.05 n=0": "two_over_r0",
+  "drop r0=2.05 n=1": "two_over_r0",
+  "fluid r0=2.0005 n=0": "fluid_shell",
+  "fluid r0=2.0005 n=1": "fluid_shell",
+  "fluid r0=2.005 n=0": "fluid_shell",
+  "fluid r0=2.005 n=1": "fluid_shell",
+  "fluid r0=2.02 n=0": "fluid_shell",
+  "fluid r0=2.02 n=1": "fluid_shell",
+  "fluid r0=2.05 n=0": "fluid_shell",
+  "fluid r0=2.05 n=1": "fluid_shell"
+ },
+ "producer": {
+  "script": "scripts/studies/wh_smooth_throat.py",
+  "sha256": "a7ad87e77aab66bd4a2195d2ef249404a87f5180fb69eab262d1ae4a1f1fdc1d",
+  "throat_sha256": "fbb763906e448c75c1762021192486648627c74b1074cafc7e249547e61356b0"
+ },
+ "regularisation": "l_w(x) = w [P(x/w) - 5/16] for |x| < w, |x| - 5w/16 outside; P(s) = (5 + 15 s^2 - 5 s^4 + s^6)/16; R = r_S(l_w + r*(r0)), A = f(R)",
+ "rows": [
+  {
+   "distance_at_smallest_width": 2.1477455683376255e-06,
+   "junction_Lambda": -0.0002498750468594633,
+   "junction_pole": [
+    0.12186765240891385,
+    -2.458228403945956e-07
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.0002498750468594633,
+     "distance_from_test_width_pole": 2.147745549644643e-06,
+     "known_poles": 6,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.1218676524089281,
+       -2.4582284177062724e-07
+      ],
+      "residual": 2.0956449117178843e-13
+     },
+     "nearest_pole": [
+      0.12186765240889516,
+      -2.4582286343537003e-07
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9997500624843788,
+     "distance_from_test_width_pole": 0.08178360718944427,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.12186606645130392,
+       -5.088318252970437e-16
+      ],
+      "residual": 0.49993882366418774
+     },
+     "nearest_pole": [
+      0.2036491105304831,
+      -1.495245341031185e-05
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.4999999687656191,
+     "distance_from_test_width_pole": 0.06505242340492641,
+     "known_poles": 6,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.12186611994636125,
+       -4.591752628196434e-16
+      ],
+      "residual": 0.2500955828584436
+     },
+     "nearest_pole": [
+      0.18691792775560728,
+      -6.623812648642107e-06
+     ]
+    }
+   },
+   "junction_residual": 7.216329937618013e-14,
+   "model": "fluid",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.999974930303196,
+    0.9999500055166448,
+    0.9998999996332555,
+    0.9998000134764496,
+    0.9996000729141793,
+    0.9992003308519025,
+    0.9984013913243567,
+    0.9968056964100871,
+    0.9936229901611386
+   ],
+   "parity": "even",
+   "r0_over_M": 2.0005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.1477455683376255e-06,
+     "omega": [
+      0.12186550466334584,
+      -2.457857870861135e-07
+     ],
+     "residual": 5.532363530912042e-11,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.295416494618726e-06,
+     "omega": [
+      0.12186335699241987,
+      -2.4574874025639197e-07
+     ],
+     "residual": 7.455328853926728e-11,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.59053529166239e-06,
+     "omega": [
+      0.12185906187362347,
+      -2.4567465062818953e-07
+     ],
+     "residual": 3.8406496540298963e-10,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.7179879719166667e-05,
+     "omega": [
+      0.12185047252919724,
+      -2.4552651910770747e-07
+     ],
+     "residual": 3.25567176676252e-10,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.435499681532282e-05,
+     "omega": [
+      0.12183329741210364,
+      -2.452305987790507e-07
+     ],
+     "residual": 2.3116645924511067e-10,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.869094928766911e-05,
+     "omega": [
+      0.12179896145963637,
+      -2.4464006925188964e-07
+     ],
+     "residual": 1.2779913753150578e-11,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0001373057704808839,
+     "omega": [
+      0.12173034663845324,
+      -2.4346365775025294e-07
+     ],
+     "residual": 2.391029187871082e-11,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00027430742037523945,
+     "omega": [
+      0.12159334498857875,
+      -2.411302643156251e-07
+     ],
+     "residual": 1.3038113501721837e-11,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0005474014840287327,
+     "omega": [
+      0.12132025092496385,
+      -2.3653908842280078e-07
+     ],
+     "residual": 4.459550949923284e-12,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.001089974392494131,
+     "omega": [
+      0.12077767801657119,
+      -2.276518080538961e-07
+     ],
+     "residual": 1.234726522236759e-11,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 3.924341354086078e-06,
+   "junction_Lambda": -0.0002498750468594633,
+   "junction_pole": [
+    0.3166864187402142,
+    -0.001324749234159404
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.0002498750468594633,
+     "distance_from_test_width_pole": 1.5697020981215035e-05,
+     "known_poles": 6,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.31668641874014264,
+       -0.0013247492341022804
+      ],
+      "residual": 3.353487469725198e-13
+     },
+     "nearest_pole": [
+      0.31668641874013487,
+      -0.0013247492341090723
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9997500624843788,
+     "distance_from_test_width_pole": 0.04526413113556478,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.3216055287781456,
+       -3.9490596647761406e-16
+      ],
+      "residual": 0.45453999933918127
+     },
+     "nearest_pole": [
+      0.3617884173914157,
+      -0.004962226849688557
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.4999999687656191,
+     "distance_from_test_width_pole": 0.030513193540318385,
+     "known_poles": 6,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.3250337104555546,
+       -3.3796393416080834e-17
+      ],
+      "residual": 0.186500036895226
+     },
+     "nearest_pole": [
+      0.34712317610536936,
+      -0.003248599661155177
+     ]
+    }
+   },
+   "junction_residual": 3.9177795360641776e-13,
+   "model": "fluid",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    null,
+    null,
+    0.9999578016607698,
+    0.9999156004669554,
+    0.9998311745436566,
+    0.9996622404004588,
+    0.999324032035565,
+    0.9986462796500035,
+    0.9972854856415361
+   ],
+   "parity": "even",
+   "r0_over_M": 2.0005,
+   "smallest_width_converged": false,
+   "test_width_M": 0.003125,
+   "track_increasing_width": [
+    {
+     "converged": false,
+     "distance_to_junction_pole": 3.924341354086078e-06,
+     "omega": [
+      0.31668249897348566,
+      -0.0013245598038099963
+     ],
+     "residual": 1.4534179428603176e-09,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": false,
+     "distance_to_junction_pole": 7.848625354140841e-06,
+     "omega": [
+      0.3166785792628633,
+      -0.0013243704006675675
+     ],
+     "residual": 1.0846731845853351e-09,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.5697021062877112e-05,
+     "omega": [
+      0.31667074001016937,
+      -0.0013239916759570035
+     ],
+     "residual": 2.7062734399620804e-10,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.13931238741297e-05,
+     "omega": [
+      0.3166550621784174,
+      -0.0013232345530513627
+     ],
+     "residual": 1.138522554482708e-10,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.27825747786841e-05,
+     "omega": [
+      0.31662370920983046,
+      -0.0013217216121729314
+     ],
+     "residual": 7.735811364240204e-11,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0001255504566716347,
+     "omega": [
+      0.3165610140539021,
+      -0.0013187009433746997
+     ],
+     "residual": 6.336425667403124e-11,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00025104213320306917,
+     "omega": [
+      0.3164356668788424,
+      -0.0013126804039872307
+     ],
+     "residual": 3.4503613246016066e-11,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0005018490722924346,
+     "omega": [
+      0.31618514517426954,
+      -0.0013007220943813723
+     ],
+     "residual": 6.223765625363018e-12,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0010027567887895045,
+     "omega": [
+      0.3156847931170436,
+      -0.0012771331814923383
+     ],
+     "residual": 3.014257491246459e-12,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0020017436353095158,
+     "omega": [
+      0.3146868604063763,
+      -0.0012312396032035482
+     ],
+     "residual": 2.6135073694308877e-12,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 8
+  },
+  {
+   "distance_at_smallest_width": 5.467583168386658e-07,
+   "junction_Lambda": 0.9997500624843788,
+   "junction_pole": [
+    0.2036491105304831,
+    -1.495245341031185e-05
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.0002498750468594633,
+     "distance_from_test_width_pole": 0.081782006202189,
+     "known_poles": 6,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.20366314029710952,
+       -4.4690151504772446e-15
+      ],
+      "residual": 0.3335142759513449
+     },
+     "nearest_pole": [
+      0.12186765240889516,
+      -2.4582286343537003e-07
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9997500624843788,
+     "distance_from_test_width_pole": 5.46758303068451e-07,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.20364911053049686,
+       -1.4952453415960912e-05
+      ],
+      "residual": 7.799452570359784e-13
+     },
+     "nearest_pole": [
+      0.20364911053049686,
+      -1.4952453415960912e-05
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.4999999687656191,
+     "distance_from_test_width_pole": 0.016731731606152354,
+     "known_poles": 6,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.20360731816235925,
+       -2.7667378506731323e-16
+      ],
+      "residual": 0.16602681754627147
+     },
+     "nearest_pole": [
+      0.18691792775560728,
+      -6.623812648642107e-06
+     ]
+    }
+   },
+   "junction_residual": 8.721008020194387e-13,
+   "model": "drop",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    1.0001593916137486,
+    1.000317921654019,
+    1.0006363050498763,
+    1.0012708405970214,
+    1.00253431015768,
+    1.0050391070493543,
+    1.0099615224352876,
+    1.0194668224384835,
+    1.0371887825220192
+   ],
+   "parity": "even",
+   "r0_over_M": 2.0005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.467583168386658e-07,
+     "omega": [
+      0.20364965728869786,
+      -1.4952787514931388e-05
+     ],
+     "residual": 8.275683689695614e-13,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.0936374540895916e-06,
+     "omega": [
+      0.203650204167733,
+      -1.4953121706840943e-05
+     ],
+     "residual": 1.6839918695182196e-12,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.1877569634035895e-06,
+     "omega": [
+      0.20365129828703799,
+      -1.4953790370130472e-05
+     ],
+     "residual": 6.254204786428196e-13,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.377444186217703e-06,
+     "omega": [
+      0.20365348797385174,
+      -1.4955128805195571e-05
+     ],
+     "residual": 9.719099275093287e-13,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.762603772469817e-06,
+     "omega": [
+      0.2036578731326182,
+      -1.4957810179827365e-05
+     ],
+     "residual": 3.910517865709211e-13,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.755602025537945e-05,
+     "omega": [
+      0.20366666654745505,
+      -1.4963190624721644e-05
+     ],
+     "residual": 5.382084192991881e-13,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.5234895782363896e-05,
+     "omega": [
+      0.20368434541966385,
+      -1.4974022234507305e-05
+     ],
+     "residual": 9.277600673822497e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 7.095805520719885e-05,
+     "omega": [
+      0.2037200685723487,
+      -1.4995966477839213e-05
+     ],
+     "residual": 7.30747015805487e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.000143844015157134,
+     "omega": [
+      0.2037929545184082,
+      -1.5040965145892206e-05
+     ],
+     "residual": 4.28864015084744e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00029520025740630804,
+     "omega": [
+      0.20394431073126745,
+      -1.5135291114080231e-05
+     ],
+     "residual": 3.30201735471883e-13,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 3.431850117483759e-07,
+   "junction_Lambda": 0.9997500624843788,
+   "junction_pole": [
+    0.3617884173914157,
+    -0.004962226849688557
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.0002498750468594633,
+     "distance_from_test_width_pole": 0.04524810372097334,
+     "known_poles": 6,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.3590820145249879,
+       -2.995326750192316e-15
+      ],
+      "residual": 0.2979761150256781
+     },
+     "nearest_pole": [
+      0.31668641874013487,
+      -0.0013247492341090723
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9997500624843788,
+     "distance_from_test_width_pole": 3.431849471538918e-07,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.3617884173913427,
+       -0.004962226849714133
+      ],
+      "residual": 1.4146396955188962e-12
+     },
+     "nearest_pole": [
+      0.3617884173913427,
+      -0.004962226849714133
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.4999999687656191,
+     "distance_from_test_width_pole": 0.014764679825053315,
+     "known_poles": 6,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.3471231761053905,
+       -0.003248599661187001
+      ],
+      "residual": 6.845724740128964e-13
+     },
+     "nearest_pole": [
+      0.3471231761053905,
+      -0.003248599661187001
+     ]
+    }
+   },
+   "junction_residual": 6.584322646640047e-13,
+   "model": "drop",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    0.9999049944499091,
+    0.9998123950067767,
+    0.9996247311040227,
+    0.9992558869086874,
+    0.9985378293773381,
+    0.9971805463336585,
+    0.9947833099486441,
+    0.991276555765093,
+    0.9895288020696402
+   ],
+   "parity": "even",
+   "r0_over_M": 2.0005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.431850117483759e-07,
+     "omega": [
+      0.361788084492007,
+      -0.004962143459425504
+     ],
+     "residual": 1.8077218784746125e-12,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.863248255770599e-07,
+     "omega": [
+      0.3617877516385671,
+      -0.004962060071660185
+     ],
+     "residual": 2.4591334224447787e-12,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.3724711663194744e-06,
+     "omega": [
+      0.3617870860671987,
+      -0.0049618933036922365
+     ],
+     "residual": 1.2313979153893643e-12,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.744228420488993e-06,
+     "omega": [
+      0.3617857554689823,
+      -0.0049615597975299795
+     ],
+     "residual": 1.0490883057493184e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.4856267352239154e-06,
+     "omega": [
+      0.3617830964254421,
+      -0.004960892899994644
+     ],
+     "residual": 1.7037128459437384e-12,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.0960139743978133e-05,
+     "omega": [
+      0.36177778677178607,
+      -0.004959559530904176
+     ],
+     "residual": 3.4001216118890885e-13,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.18774825980769e-05,
+     "omega": [
+      0.3617671997705394,
+      -0.004956894232209474
+     ],
+     "residual": 2.4665786536804503e-12,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.3597035832944504e-05,
+     "omega": [
+      0.3617461435811662,
+      -0.00495156727650728
+     ],
+     "residual": 1.4202698557958018e-12,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.666843208441133e-05,
+     "omega": [
+      0.36170441112215984,
+      -0.0049409110375838936
+     ],
+     "residual": 3.0563480290574855e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0001720833257573635,
+     "omega": [
+      0.36162173444628787,
+      -0.004919454582888387
+     ],
+     "residual": 1.3743782774228896e-12,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 3.4475353203651375e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.22812611905108837,
+    -4.7619032121454374e-05
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 1.1332978574364644e-12,
+   "model": "fluid",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    null,
+    0.9999656304656651,
+    0.9999312683946976,
+    0.9998625338695559,
+    0.9997250733454207,
+    0.9994501739743972,
+    0.9989004523701442,
+    0.997801326908289,
+    0.9956043572225138
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.0005,
+   "smallest_width_converged": false,
+   "test_width_M": 0.0015625,
+   "track_increasing_width": [
+    {
+     "converged": false,
+     "distance_to_junction_pole": 3.4475353203651375e-06,
+     "omega": [
+      0.2281226715240682,
+      -4.761146704499824e-05
+     ],
+     "residual": 1.088860888342228e-09,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.89498852901941e-06,
+     "omega": [
+      0.22811922407915702,
+      -4.7603903300315154e-05
+     ],
+     "residual": 3.643886569075235e-10,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.378964854131766e-05,
+     "omega": [
+      0.22811232943573162,
+      -4.7588779751325424e-05
+     ],
+     "residual": 2.0350115239805527e-10,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.7577983205374308e-05,
+     "omega": [
+      0.22809854113420933,
+      -4.75585483356079e-05
+     ],
+     "residual": 9.082163746693613e-11,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.515071116563883e-05,
+     "omega": [
+      0.2280709684724046,
+      -4.749814820663808e-05
+     ],
+     "residual": 1.487645773529388e-11,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00011028040478360217,
+     "omega": [
+      0.22801583891058697,
+      -4.7377598434497104e-05
+     ],
+     "residual": 3.444662826720987e-11,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00022047676757344512,
+     "omega": [
+      0.22790564280936623,
+      -4.713749737126852e-05
+     ],
+     "residual": 2.597911755550565e-11,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0004406175911781006,
+     "omega": [
+      0.22768550250086453,
+      -4.666126156908289e-05
+     ],
+     "residual": 1.1100625653579994e-11,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0008798931992189396,
+     "omega": [
+      0.22724622789159957,
+      -4.5724438448058416e-05
+     ],
+     "residual": 1.081515137897032e-11,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0017544327929220668,
+     "omega": [
+      0.22637169017521525,
+      -4.391169036731106e-05
+     ],
+     "residual": 1.354207914423306e-12,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 9
+  },
+  {
+   "distance_at_smallest_width": 4.136430437889665e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.3889678926955314,
+    -0.010535305938949354
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 3.3845794068686527e-12,
+   "model": "fluid",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    null,
+    null,
+    0.9999501365292424,
+    0.9999002859949493,
+    0.9998006443847675,
+    0.9996015868300234,
+    0.99920435577613,
+    0.9984134121778685,
+    0.9968453660875014
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.0005,
+   "smallest_width_converged": false,
+   "test_width_M": 0.003125,
+   "track_increasing_width": [
+    {
+     "converged": false,
+     "distance_to_junction_pole": 4.136430437889665e-06,
+     "omega": [
+      0.38896390557491817,
+      -0.010534204609760102
+     ],
+     "residual": 2.358099584955171e-09,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": false,
+     "distance_to_junction_pole": 8.272789372184249e-06,
+     "omega": [
+      0.3889599185003375,
+      -0.010533103382478709
+     ],
+     "residual": 1.19913175637403e-09,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.654529281104177e-05,
+     "omega": [
+      0.38895194448920495,
+      -0.010530901233604806
+     ],
+     "residual": 3.416227476128582e-10,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.308944194106458e-05,
+     "omega": [
+      0.38893599701918385,
+      -0.0105264981583944
+     ],
+     "residual": 3.550856306300374e-11,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.61743099885956e-05,
+     "omega": [
+      0.3889041042880645,
+      -0.010517696896519308
+     ],
+     "residual": 1.0144288155011094e-10,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00013233033294011182,
+     "omega": [
+      0.3888403276597825,
+      -0.010500113913284117
+     ],
+     "residual": 5.007575535464167e-11,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00026458758755561597,
+     "omega": [
+      0.3887128097252809,
+      -0.010465026000299133
+     ],
+     "residual": 1.8399385145626197e-11,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0005288834162288905,
+     "omega": [
+      0.3884579150387708,
+      -0.010395161522125405
+     ],
+     "residual": 1.1131989817447307e-11,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0010566042045615082,
+     "omega": [
+      0.38794868955427103,
+      -0.010256671048919282
+     ],
+     "residual": 3.750968350531135e-12,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0021085926618076996,
+     "omega": [
+      0.38693248757225945,
+      -0.009984589135512574
+     ],
+     "residual": 4.6101333314622025e-12,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 8
+  },
+  {
+   "distance_at_smallest_width": 3.4469198004390026e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.22812611905108837,
+    -4.7619032121454374e-05
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 1.1332978574364644e-12,
+   "model": "drop",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    null,
+    0.9994504184171065,
+    0.998900941229534,
+    0.9978022191870363,
+    0.9956057999749511,
+    0.9912170333983821,
+    0.982455701300708,
+    0.964997019781902,
+    0.9303275573646188
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.0005,
+   "smallest_width_converged": false,
+   "test_width_M": 0.0015625,
+   "track_increasing_width": [
+    {
+     "converged": false,
+     "distance_to_junction_pole": 3.4469198004390026e-06,
+     "omega": [
+      0.2281226721395866,
+      -4.7611468422075876e-05
+     ],
+     "residual": 1.5447211011326542e-09,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.8925265717702244e-06,
+     "omega": [
+      0.2281192265411083,
+      -4.760390872097563e-05
+     ],
+     "residual": 4.335750647033093e-10,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.3779802852738126e-05,
+     "omega": [
+      0.22811233928139651,
+      -4.758880134740661e-05
+     ],
+     "residual": 3.417357118683574e-10,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.753861853149291e-05,
+     "omega": [
+      0.22809858049878867,
+      -4.755863460664615e-05
+     ],
+     "residual": 1.2720378419110635e-10,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.499339707111964e-05,
+     "omega": [
+      0.22807112578612213,
+      -4.749849260914441e-05
+     ],
+     "residual": 6.26602555818913e-11,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00010965230301530644,
+     "omega": [
+      0.22801646701085715,
+      -4.73789702734621e-05
+     ],
+     "residual": 3.059331060195256e-11,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.000217973559775075,
+     "omega": [
+      0.22790814601125062,
+      -4.714293874098201e-05
+     ],
+     "residual": 9.912114784563843e-12,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0004306777666854045,
+     "omega": [
+      0.22769544230231176,
+      -4.668266663075482e-05
+     ],
+     "residual": 2.0435227147882316e-11,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0008407086212116325,
+     "omega": [
+      0.2272854123820708,
+      -4.580727911329252e-05
+     ],
+     "residual": 2.1111241566666622e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0016021456743143948,
+     "omega": [
+      0.2265239769773606,
+      -4.422236970191952e-05
+     ],
+     "residual": 1.0661520649156823e-12,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 9
+  },
+  {
+   "distance_at_smallest_width": 4.135691859511007e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.3889678926955314,
+    -0.010535305938949354
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 3.3845794068686527e-12,
+   "model": "drop",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    0.9997299166257847,
+    0.9994598558106444,
+    0.998919765681302,
+    0.9978398162245119,
+    0.9956807743540651,
+    0.991366256649895,
+    0.9827524148838724,
+    0.9655925999169025,
+    0.9315964977486094
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.0005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.135691859511007e-06,
+     "omega": [
+      0.3889639062868402,
+      -0.010534204806394425
+     ],
+     "residual": 8.788272100926092e-10,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.26983539864478e-06,
+     "omega": [
+      0.388959921347701,
+      -0.010533104168914151
+     ],
+     "residual": 8.8986974162221e-10,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.6533479513182768e-05,
+     "omega": [
+      0.3889519558763123,
+      -0.010530904378090825
+     ],
+     "residual": 5.060848024746085e-10,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.304220903182179e-05,
+     "omega": [
+      0.38893604254911673,
+      -0.01052651072712317
+     ],
+     "residual": 4.22930858467268e-11,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.59855422360845e-05,
+     "omega": [
+      0.38890428625816104,
+      -0.010517747097608278
+     ],
+     "residual": 8.742547009871775e-11,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00013157657249410592,
+     "omega": [
+      0.38884105434318067,
+      -0.010500314128446741
+     ],
+     "residual": 4.506539637955496e-11,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0002615830197284197,
+     "omega": [
+      0.3887157068875012,
+      -0.010465822167906133
+     ],
+     "residual": 3.4130663917064014e-11,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0005169487674447412,
+     "omega": [
+      0.38846942718999417,
+      -0.01039830897565398
+     ],
+     "residual": 1.5648426937414535e-11,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0010095314203644248,
+     "omega": [
+      0.38799412783641324,
+      -0.010268968394000063
+     ],
+     "residual": 3.0947295720075803e-12,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.001925565650131848,
+     "omega": [
+      0.3871093970449115,
+      -0.010031523258029718
+     ],
+     "residual": 8.515195665043271e-13,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 4.0184959990975495e-06,
+   "junction_Lambda": -0.002487546719236768,
+   "junction_pole": [
+    0.1780696372323851,
+    -7.516794172795453e-06
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.002487546719236768,
+     "distance_from_test_width_pole": 4.018495990569285e-06,
+     "known_poles": 5,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.17806963723237657,
+       -7.516794154692372e-06
+      ],
+      "residual": 1.2660661195906706e-14
+     },
+     "nearest_pole": [
+      0.17806963723237657,
+      -7.516794154692372e-06
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9975062344139651,
+     "distance_from_test_width_pole": 0.09487118099733999,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.17808859732158358,
+       -2.3110060524840997e-15
+      ],
+      "residual": 0.4993589100889859
+     },
+     "nearest_pole": [
+      0.2729362196148451,
+      -0.0003392874626807701
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.49999689056660096,
+     "distance_from_test_width_pole": 0.07216415214323933,
+     "known_poles": 5,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.17809146938473264,
+       -1.4737860120893685e-15
+      ],
+      "residual": 0.2509010959726175
+     },
+     "nearest_pole": [
+      0.2502296523356747,
+      -0.00013831762145647355
+     ]
+    }
+   },
+   "junction_residual": 3.835994281834172e-14,
+   "model": "fluid",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.999964509406711,
+    0.9999289475548041,
+    0.9998579190077219,
+    0.9997158331275904,
+    0.9994316374402871,
+    0.9988631605299472,
+    0.99772586666395,
+    0.9954499493048115,
+    0.990893028648734
+   ],
+   "parity": "even",
+   "r0_over_M": 2.005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.0184959990975495e-06,
+     "omega": [
+      0.178065618736713,
+      -7.5151729919301654e-06
+     ],
+     "residual": 9.298901463837591e-12,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.036794288978828e-06,
+     "omega": [
+      0.17806160043875,
+      -7.513552210216976e-06
+     ],
+     "residual": 3.607678058585328e-12,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.6072796976395077e-05,
+     "omega": [
+      0.17805356443671588,
+      -7.5103118535937434e-06
+     ],
+     "residual": 7.930126471111555e-12,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.214242831288399e-05,
+     "omega": [
+      0.17803749480668427,
+      -7.503835928056955e-06
+     ],
+     "residual": 3.460124802755554e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.427219571880654e-05,
+     "omega": [
+      0.17800536504188114,
+      -7.49090323759714e-06
+     ],
+     "residual": 3.2881929793742224e-12,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00012849376020378307,
+     "omega": [
+      0.1779411434825741,
+      -7.4651142360634185e-06
+     ],
+     "residual": 5.2743809899672796e-12,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0002567850947594641,
+     "omega": [
+      0.17781285215826448,
+      -7.413840295545996e-06
+     ],
+     "residual": 2.949161263687661e-12,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0005127612818622622,
+     "omega": [
+      0.17755687599122164,
+      -7.312496478702992e-06
+     ],
+     "residual": 1.9706685918503594e-12,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0010222933094296885,
+     "omega": [
+      0.1770473440020995,
+      -7.114529350185567e-06
+     ],
+     "residual": 6.943346094935867e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0020317208741123995,
+     "omega": [
+      0.17603791650801975,
+      -6.736737468491496e-06
+     ],
+     "residual": 3.6870532458770855e-13,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 5.087567286669531e-06,
+   "junction_Lambda": -0.002487546719236768,
+   "junction_pole": [
+    0.3989016637387341,
+    -0.01667147253917213
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.002487546719236768,
+     "distance_from_test_width_pole": 5.087567278363927e-06,
+     "known_poles": 5,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.39890166373872643,
+       -0.01667147253916892
+      ],
+      "residual": 3.137528597975875e-14
+     },
+     "nearest_pole": [
+      0.39890166373872643,
+      -0.01667147253916892
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9975062344139651,
+     "distance_from_test_width_pole": 0.045535124254254614,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.4406355295815545,
+       -0.03487226178475551
+      ],
+      "residual": 1.5217100452142347e-13
+     },
+     "nearest_pole": [
+      0.44063552958155194,
+      -0.03487226178475506
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.49999689056660096,
+     "distance_from_test_width_pole": 0.028385889853907022,
+     "known_poles": 5,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.42536902506398006,
+       -0.02691592636199495
+      ],
+      "residual": 1.3133087314988228e-13
+     },
+     "nearest_pole": [
+      0.42536902506397706,
+      -0.026915926361987627
+     ]
+    }
+   },
+   "junction_residual": 5.355862178069436e-14,
+   "model": "fluid",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    0.9999838267099765,
+    0.9999676366799027,
+    0.9999352832684044,
+    0.9998705939639696,
+    0.9997412920577763,
+    0.9994830008578895,
+    0.9989676735018607,
+    0.9979420853896966,
+    0.9959115374931727
+   ],
+   "parity": "even",
+   "r0_over_M": 2.005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.087567286669531e-06,
+     "omega": [
+      0.39889697197139984,
+      -0.01666950513982842
+     ],
+     "residual": 6.193940871917713e-11,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.0175020505933689e-05,
+     "omega": [
+      0.3988922802426534,
+      -0.01666753794343692
+     ],
+     "residual": 8.976267527544255e-12,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.0349584513795595e-05,
+     "omega": [
+      0.39888289690118883,
+      -0.016663604159514667
+     ],
+     "residual": 1.7140714956614924e-11,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.069734337625952e-05,
+     "omega": [
+      0.39886413068212145,
+      -0.016655739026557405
+     ],
+     "residual": 2.5860656517241746e-11,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.138738618580722e-05,
+     "omega": [
+      0.3988266001002228,
+      -0.016640018496449378
+     ],
+     "residual": 1.6173061421455534e-11,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0001627455857800629,
+     "omega": [
+      0.3987515463675375,
+      -0.0166086163496923
+     ],
+     "residual": 4.101566257215451e-12,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0003253745505810422,
+     "omega": [
+      0.3986014686751567,
+      -0.016545967471666492
+     ],
+     "residual": 3.2919846700422406e-12,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0006502836214663959,
+     "omega": [
+      0.39830143276515173,
+      -0.01642128947279908
+     ],
+     "residual": 1.9609839362780784e-12,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.001298713387292265,
+     "omega": [
+      0.3977018418120453,
+      -0.01617439728675154
+     ],
+     "residual": 6.401098781233429e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0025900763307433222,
+     "omega": [
+      0.39650460560923395,
+      -0.015690346796530506
+     ],
+     "residual": 3.6729806941525653e-13,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 3.3730471868398625e-07,
+   "junction_Lambda": 0.9975062344139651,
+   "junction_pole": [
+    0.2729362196148451,
+    -0.0003392874626807701
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.002487546719236768,
+     "distance_from_test_width_pole": 0.09486749982459278,
+     "known_poles": 5,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.2734242703169652,
+       -8.99368397545442e-16
+      ],
+      "residual": 0.3373340034332085
+     },
+     "nearest_pole": [
+      0.1780696372323827,
+      -7.516794172501802e-06
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9975062344139651,
+     "distance_from_test_width_pole": 3.3730471868398625e-07,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.2729362196148371,
+       -0.00033928746268013874
+      ],
+      "residual": 3.7522086264773265e-14
+     },
+     "nearest_pole": [
+      0.2729362196148451,
+      -0.0003392874626807701
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.49999689056660096,
+     "distance_from_test_width_pole": 0.02270779393016115,
+     "known_poles": 5,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.27167472258338005,
+       -2.2456154968202985e-16
+      ],
+      "residual": 0.15405679388279075
+     },
+     "nearest_pole": [
+      0.2502296523356747,
+      -0.00013831762145647355
+     ]
+    }
+   },
+   "junction_residual": 7.67076535533414e-14,
+   "model": "drop",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    1.0003234872195108,
+    1.0006441389533103,
+    1.001288775182751,
+    1.0025698281927935,
+    1.0051085512111264,
+    1.0100935072308692,
+    1.0197034218932612,
+    1.0375527518990528,
+    1.068263314688848
+   ],
+   "parity": "even",
+   "r0_over_M": 2.005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.3730471868398625e-07,
+     "omega": [
+      0.272936556914398,
+      -0.0003392893294588351
+     ],
+     "residual": 1.4416745825031104e-13,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.747607181256834e-07,
+     "omega": [
+      0.27293689436522384,
+      -0.00033929119806819046
+     ],
+     "residual": 1.482193638096357e-13,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.3501241092965512e-06,
+     "omega": [
+      0.27293756971824445,
+      -0.00033929494075217735
+     ],
+     "residual": 5.904288720751924e-14,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.7026614574428663e-06,
+     "omega": [
+      0.27293892223475785,
+      -0.00033930244803149535
+     ],
+     "residual": 1.708681817266888e-13,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.41495983035032e-06,
+     "omega": [
+      0.27294163449108755,
+      -0.00033931754994170513
+     ],
+     "residual": 1.245430568343386e-13,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.0868336142354572e-05,
+     "omega": [
+      0.27294708778182275,
+      -0.00033934810135740435
+     ],
+     "residual": 1.288340402737257e-13,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.1889281488751487e-05,
+     "omega": [
+      0.27295810855009334,
+      -0.00033941057966683504
+     ],
+     "residual": 6.378078087572425e-14,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.438056459101504e-05,
+     "omega": [
+      0.2729805994556863,
+      -0.0003395409194341547
+     ],
+     "residual": 8.440774776426425e-14,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 9.110187663952033e-05,
+     "omega": [
+      0.27302731992220086,
+      -0.0003398221840362175
+     ],
+     "residual": 2.7090649016032602e-14,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00019103222068423344,
+     "omega": [
+      0.2731272482400371,
+      -0.00034045951080579945
+     ],
+     "residual": 5.1173683033911916e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 1.269707146172379e-06,
+   "junction_Lambda": 0.9975062344139651,
+   "junction_pole": [
+    0.44063552958155194,
+    -0.03487226178475506
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.002487546719236768,
+     "distance_from_test_width_pole": 0.04552888455570348,
+     "known_poles": 5,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.39890166373873215,
+       -0.01667147253916935
+      ],
+      "residual": 1.8290685399344005e-14
+     },
+     "nearest_pole": [
+      0.3989016637387333,
+      -0.016671472539166707
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9975062344139651,
+     "distance_from_test_width_pole": 1.269707137205942e-06,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.4406355295815455,
+       -0.03487226178474879
+      ],
+      "residual": 8.536710364522268e-14
+     },
+     "nearest_pole": [
+      0.4406355295815455,
+      -0.03487226178474879
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.49999689056660096,
+     "distance_from_test_width_pole": 0.01721419693478117,
+     "known_poles": 5,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.4253690250639863,
+       -0.02691592636199008
+      ],
+      "residual": 7.254243328388035e-14
+     },
+     "nearest_pole": [
+      0.4253690250639863,
+      -0.02691592636199008
+     ]
+    }
+   },
+   "junction_residual": 1.5114025554130912e-13,
+   "model": "drop",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    1.0000444543556608,
+    1.000089702489615,
+    1.0001798891243099,
+    1.000363976715715,
+    1.000744807168558,
+    1.0015570609321542,
+    1.0033829729915509,
+    1.0078334407467102,
+    1.0198613780917702
+   ],
+   "parity": "even",
+   "r0_over_M": 2.005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.269707146172379e-06,
+     "omega": [
+      0.44063468591060817,
+      -0.0348713129035319
+     ],
+     "residual": 3.204834920586298e-13,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.5394925415673396e-06,
+     "omega": [
+      0.4406338422094827,
+      -0.03487036394443811
+     ],
+     "residual": 1.8389970739693018e-13,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.079300889149053e-06,
+     "omega": [
+      0.44063215471427725,
+      -0.03486846579102473
+     ],
+     "residual": 9.030387976586867e-14,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.0159868529663673e-05,
+     "omega": [
+      0.4406287793525593,
+      -0.03486466854189797
+     ],
+     "residual": 2.0739821000734914e-13,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.0324864161024508e-05,
+     "omega": [
+      0.4406220271020089,
+      -0.034857070236139036
+     ],
+     "residual": 2.496745068530335e-13,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.067071960901804e-05,
+     "omega": [
+      0.4406085161839409,
+      -0.034841858104336
+     ],
+     "residual": 1.5967943163384624e-13,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.142927617943801e-05,
+     "omega": [
+      0.4405814662040043,
+      -0.034811369435258206
+     ],
+     "residual": 1.3951748863087776e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0001632408871766126,
+     "omega": [
+      0.44052723382745557,
+      -0.03475011590111216
+     ],
+     "residual": 1.9085233129277133e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00032825930275871005,
+     "omega": [
+      0.4404180799223944,
+      -0.03462635567344446
+     ],
+     "residual": 1.6037222407765285e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0006656193043631625,
+     "omega": [
+      0.44019572694885206,
+      -0.03437263922460475
+     ],
+     "residual": 3.748660939393593e-13,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 5.112043185787267e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.3090466715115068,
+    -0.0013458901534398994
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 2.6420330858952887e-13,
+   "model": "fluid",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.9999900459023554,
+    0.9999800919874712,
+    0.9999601792499088,
+    0.99992033361359,
+    0.999840575195933,
+    0.999680781293603,
+    0.9993600777335078,
+    0.9987141518139112,
+    0.997403769034826
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.112043185787267e-06,
+     "omega": [
+      0.30904156564623964,
+      -0.0013456389057390989
+     ],
+     "residual": 8.824300358679542e-11,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.022401582915213e-05,
+     "omega": [
+      0.3090364598493397,
+      -0.0013453877039795981
+     ],
+     "residual": 8.227411138496082e-11,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.044774949412525e-05,
+     "omega": [
+      0.30902624846063853,
+      -0.001344885438252621
+     ],
+     "residual": 5.75443983025444e-11,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.0894370220961064e-05,
+     "omega": [
+      0.3090058265037667,
+      -0.0013438814577236774
+     ],
+     "residual": 1.675086071072207e-11,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.178422414893203e-05,
+     "omega": [
+      0.3089649858734026,
+      -0.0013418756986629816
+     ],
+     "residual": 1.1067205186638966e-11,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00016355037418911255,
+     "omega": [
+      0.3088833177550669,
+      -0.0013378729747356105
+     ],
+     "residual": 5.505285230683839e-12,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00032702838025901415,
+     "omega": [
+      0.30872003415997007,
+      -0.0013299025934034219
+     ],
+     "residual": 2.2275273104944198e-12,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0006537667112273709,
+     "omega": [
+      0.3083936781146358,
+      -0.0013141012190135465
+     ],
+     "residual": 1.3710678167004489e-12,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0013063685605796608,
+     "omega": [
+      0.3077418152691832,
+      -0.0012830490606726235
+     ],
+     "residual": 2.5648237505367146e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0026080395454409597,
+     "omega": [
+      0.3064415244959369,
+      -0.0012230923609052751
+     ],
+     "residual": 1.8919602256329991e-13,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 6.996747657367721e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.47365156112860507,
+    -0.060358750880913435
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 2.660483207326024e-13,
+   "model": "fluid",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    0.9999735604307728,
+    0.9999471248233072,
+    0.9998942536718197,
+    0.9997885199855628,
+    0.9995770940009351,
+    0.9991544024045407,
+    0.9983096539208608,
+    0.9966226372991603,
+    0.9932580466737454
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.996747657367721e-06,
+     "omega": [
+      0.47364654579989346,
+      -0.06035387225859813
+     ],
+     "residual": 2.8098315386393204e-10,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.399323886511345e-05,
+     "omega": [
+      0.47364153051754204,
+      -0.060348993956416526
+     ],
+     "residual": 1.9542839572702725e-11,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.7985452036787864e-05,
+     "omega": [
+      0.4736315000918758,
+      -0.060339238312372846
+     ],
+     "residual": 3.4894034529215316e-11,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.5966801681515124e-05,
+     "omega": [
+      0.4736114397968382,
+      -0.06031973086518165
+     ],
+     "residual": 4.360746338706988e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0001119171965795531,
+     "omega": [
+      0.47357132143297254,
+      -0.06028073133121578
+     ],
+     "residual": 5.666691313378749e-12,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00022376878883381744,
+     "omega": [
+      0.4734910936176227,
+      -0.06020279367917117
+     ],
+     "residual": 5.000391019754608e-12,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0004472753421950246,
+     "omega": [
+      0.4733306736974932,
+      -0.06004716383322033
+     ],
+     "residual": 1.5574143933921445e-12,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0008935031901432807,
+     "omega": [
+      0.4730099771884977,
+      -0.05973688433687645
+     ],
+     "residual": 1.4286885073496995e-12,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.001782827874361215,
+     "omega": [
+      0.4723691614210409,
+      -0.059120233129874446
+     ],
+     "residual": 1.1772541933017564e-12,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0035490317213980518,
+     "omega": [
+      0.471089870560333,
+      -0.05790245945033854
+     ],
+     "residual": 6.034329917354393e-13,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 5.111130415179645e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.3090466715115068,
+    -0.0013458901534398994
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 2.6420330858952887e-13,
+   "model": "drop",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.9997324314440882,
+    0.9994648748670243,
+    0.998929801757121,
+    0.9978598066694536,
+    0.9957204393720658,
+    0.9914442479048237,
+    0.9829024857463642,
+    0.9658647700498492,
+    0.9319956205597507
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.111130415179645e-06,
+     "omega": [
+      0.30904156655790743,
+      -0.0013456389505945381
+     ],
+     "residual": 4.8566681108007554e-11,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.0220365140785457e-05,
+     "omega": [
+      0.30903646349561803,
+      -0.0013453878833670448
+     ],
+     "residual": 9.386008102572289e-11,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.0433149802105632e-05,
+     "omega": [
+      0.30902626304270764,
+      -0.0013448861553772007
+     ],
+     "residual": 6.649639192187955e-11,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.0835996024198514e-05,
+     "omega": [
+      0.3090058848075969,
+      -0.0013438843230743538
+     ],
+     "residual": 1.49340846744474e-11,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.155092400478237e-05,
+     "omega": [
+      0.30896521889307604,
+      -0.0013418871349773868
+     ],
+     "residual": 6.0781480687811265e-12,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00016261874521762625,
+     "omega": [
+      0.3088842482700755,
+      -0.001337918520037061
+     ],
+     "residual": 3.5346172988294694e-12,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00032331441144987683,
+     "omega": [
+      0.30872374373549344,
+      -0.0013300831888274284
+     ],
+     "residual": 1.2446765604111883e-12,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0006390107942138444,
+     "omega": [
+      0.3084084169466771,
+      -0.0013148111316426475
+     ],
+     "residual": 9.491467157455788e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0012481375868804382,
+     "omega": [
+      0.3077999816191723,
+      -0.0012857923320581165
+     ],
+     "residual": 7.115229536822776e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.002381338314010346,
+     "omega": [
+      0.30666799418880886,
+      -0.001233345227937699
+     ],
+     "residual": 1.9194433759920012e-13,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 6.99549838063743e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.47365156112860507,
+    -0.060358750880913435
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 2.660483207326024e-13,
+   "model": "drop",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    0.9997159550032575,
+    0.9994319430872282,
+    0.9988640183894929,
+    0.997728564592611,
+    0.9954592698947182,
+    0.9909273179640912,
+    0.9818914518298726,
+    0.9639432526418416,
+    0.9286246604011081
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.005,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.99549838063743e-06,
+     "omega": [
+      0.4736465466953972,
+      -0.060353873129669555
+     ],
+     "residual": 4.91531663642469e-11,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.398824241518999e-05,
+     "omega": [
+      0.4736415340991835,
+      -0.06034899744014386
+     ],
+     "residual": 1.3288724077418274e-10,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.796547134048585e-05,
+     "omega": [
+      0.473631514415584,
+      -0.06033925224290085
+     ],
+     "residual": 7.300181027973049e-12,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.5886919853761974e-05,
+     "omega": [
+      0.47361149706859257,
+      -0.06031978655227742
+     ],
+     "residual": 1.3225385792146432e-11,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00011159799707277193,
+     "omega": [
+      0.4735715503351911,
+      -0.06028095379942626
+     ],
+     "residual": 1.1352550860400454e-11,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00022249461269342497,
+     "omega": [
+      0.4734920077476528,
+      -0.060203681311673356
+     ],
+     "residual": 2.5643912611466813e-12,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00044219960063283833,
+     "omega": [
+      0.4733343183813117,
+      -0.060050696460251136
+     ],
+     "residual": 2.2342970412302536e-12,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0008733676984977511,
+     "omega": [
+      0.4730244611638146,
+      -0.059750871969501775
+     ],
+     "residual": 1.6418260350621237e-12,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0017036208972987044,
+     "omega": [
+      0.4724263387099681,
+      -0.05917504729192581
+     ],
+     "residual": 1.0297274176779772e-12,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.003242775149118446,
+     "omega": [
+      0.4713125192986158,
+      -0.05811276023416075
+     ],
+     "residual": 1.7795496387681815e-13,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 5.658155734172064e-06,
+   "junction_Lambda": -0.009802960494069217,
+   "junction_pole": [
+    0.23326375120288492,
+    -0.00011278663977000284
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.009802960494069217,
+     "distance_from_test_width_pole": 5.658155732277964e-06,
+     "known_poles": 4,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.233263751202889,
+       -0.0001127866397700394
+      ],
+      "residual": 1.5216888759140542e-15
+     },
+     "nearest_pole": [
+      0.23326375120288306,
+      -0.00011278663976322519
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9900990099009901,
+     "distance_from_test_width_pole": 0.09719625927984622,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.23382778064417503,
+       -4.685951519988629e-16
+      ],
+      "residual": 0.49696334149987403
+     },
+     "nearest_pole": [
+      0.33041342360325915,
+      -0.0029331437648084553
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.4999509851975297,
+     "distance_from_test_width_pole": 0.07279417481902345,
+     "known_poles": 4,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.23391424836106414,
+       -7.632102383992781e-18
+      ],
+      "residual": 0.2526962379664093
+     },
+     "nearest_pole": [
+      0.3060421501932368,
+      -0.0013263984809049993
+     ]
+    }
+   },
+   "junction_residual": 8.497136616073844e-15,
+   "model": "fluid",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.9999533554567291,
+    0.9999067456596089,
+    0.9998134864320328,
+    0.9996269056702,
+    0.9992535542037029,
+    0.9985060753926001,
+    0.9970080515083279,
+    0.9939999632355441,
+    0.9879374084863215
+   ],
+   "parity": "even",
+   "r0_over_M": 2.02,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.658155734172064e-06,
+     "omega": [
+      0.23325809312045215,
+      -0.00011275783879654247
+     ],
+     "residual": 6.061989118287645e-13,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.1315945600553584e-05,
+     "omega": [
+      0.23325243540384852,
+      -0.00011272904634677892
+     ],
+     "residual": 1.2341538232754911e-12,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.2630428345953158e-05,
+     "omega": [
+      0.23324112106751282,
+      -0.00011267148699394722
+     ],
+     "residual": 1.1159550398740491e-12,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.525500568530145e-05,
+     "omega": [
+      0.23321849678253034,
+      -0.0001125564703807945
+     ],
+     "residual": 4.647196197084344e-13,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 9.048660766781543e-05,
+     "omega": [
+      0.23317326576341565,
+      -0.00011232684494333761
+     ],
+     "residual": 8.698644850669951e-13,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00018087960459232312,
+     "omega": [
+      0.23308287392487806,
+      -0.0001118692203986234
+     ],
+     "residual": 8.833292102957531e-13,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00036138479792663093,
+     "omega": [
+      0.23290237101919972,
+      -0.00011096043821413345
+     ],
+     "residual": 3.754652844590992e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0007212722256264522,
+     "omega": [
+      0.23254248805252417,
+      -0.00010916843692607904
+     ],
+     "residual": 3.9738886270603596e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0014365574989999332,
+     "omega": [
+      0.2318272112609886,
+      -0.000105684297237773
+     ],
+     "residual": 2.921498154601844e-14,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0028491925975753177,
+     "omega": [
+      0.23041459149273508,
+      -9.909707670780602e-05
+     ],
+     "residual": 5.937421961863072e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 6.937967947164261e-06,
+   "junction_Lambda": -0.009802960494069217,
+   "junction_pole": [
+    0.4522444339286456,
+    -0.05609526056340897
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.009802960494069217,
+     "distance_from_test_width_pole": 6.937967942921287e-06,
+     "known_poles": 4,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.45224443392864444,
+       -0.05609526056340774
+      ],
+      "residual": 5.657896937730786e-15
+     },
+     "nearest_pole": [
+      0.4522444339286426,
+      -0.05609526056340595
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9900990099009901,
+     "distance_from_test_width_pole": 0.0556731940374519,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.4958082085243456,
+       -0.09074992422796731
+      ],
+      "residual": 2.3753182761000065e-14
+     },
+     "nearest_pole": [
+      0.4958082085243456,
+      -0.09074992422796731
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.4999509851975297,
+     "distance_from_test_width_pole": 0.03343066211910405,
+     "known_poles": 4,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.4790644526868961,
+       -0.07604131038975995
+      ],
+      "residual": 1.0878994144844029e-14
+     },
+     "nearest_pole": [
+      0.4790644526868961,
+      -0.07604131038975995
+     ]
+    }
+   },
+   "junction_residual": 1.0188642480667156e-14,
+   "model": "fluid",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    0.9999657976338084,
+    0.9999316069338126,
+    0.999863227570307,
+    0.9997264955204791,
+    0.9994531563354951,
+    0.9989069781055868,
+    0.9978166638622884,
+    0.9956445274410022,
+    0.9913368111473537
+   ],
+   "parity": "even",
+   "r0_over_M": 2.02,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.937967947164261e-06,
+     "omega": [
+      0.4522399950648646,
+      -0.056089928407412594
+     ],
+     "residual": 3.101922632404535e-12,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.3875606937617862e-05,
+     "omega": [
+      0.4522355561695671,
+      -0.05608459670568151
+     ],
+     "residual": 1.011358412286019e-12,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.7749898319580674e-05,
+     "omega": [
+      0.4522266782843633,
+      -0.056073934664767476
+     ],
+     "residual": 5.14504421507049e-13,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.549453531780712e-05,
+     "omega": [
+      0.4522089221360211,
+      -0.05605261603228559
+     ],
+     "residual": 1.665370810830929e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00011096803144861381,
+     "omega": [
+      0.4521734083315098,
+      -0.05601000055780796
+     ],
+     "residual": 5.163351826343178e-13,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00022185195549529672,
+     "omega": [
+      0.4521023747213215,
+      -0.05592485671435759
+     ],
+     "residual": 4.837597185743681e-13,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0004433678771052447,
+     "omega": [
+      0.45196028373670544,
+      -0.05575491699748011
+     ],
+     "residual": 6.874797816675779e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0008853948069393123,
+     "omega": [
+      0.45167600861306384,
+      -0.05541642580828747
+     ],
+     "residual": 4.2124339695108044e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0017654516908145272,
+     "omega": [
+      0.451107100629745,
+      -0.0547449670250212
+     ],
+     "residual": 2.1221313503944945e-14,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.003509764315886296,
+     "omega": [
+      0.44996796724986504,
+      -0.053423904163848894
+     ],
+     "residual": 5.135459025764617e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 8.587361772153438e-08,
+   "junction_Lambda": 0.9900990099009901,
+   "junction_pole": [
+    0.33041342360325915,
+    -0.0029331437648084553
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.009802960494069217,
+     "distance_from_test_width_pole": 0.09719052470383181,
+     "known_poles": 4,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.3465594011003611,
+       -1.0339819666382812e-16
+      ],
+      "residual": 0.46394754489520623
+     },
+     "nearest_pole": [
+      0.23326375120288306,
+      -0.00011278663976322519
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9900990099009901,
+     "distance_from_test_width_pole": 8.587361772153438e-08,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.33041342360325954,
+       -0.002933143764808873
+      ],
+      "residual": 3.457789306364054e-14
+     },
+     "nearest_pole": [
+      0.33041342360325915,
+      -0.0029331437648084553
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.4999509851975297,
+     "distance_from_test_width_pole": 0.02442410129473393,
+     "known_poles": 4,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.30604215019323383,
+       -0.0013263984809072148
+      ],
+      "residual": 1.2885737780576536e-14
+     },
+     "nearest_pole": [
+      0.3060421501932368,
+      -0.0013263984809049993
+     ]
+    }
+   },
+   "junction_residual": 4.201865257999501e-14,
+   "model": "drop",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.9989693804808123,
+    0.997948963344853,
+    0.9958869831749478,
+    0.9917713057371438,
+    0.9835351292641543,
+    0.9670498598253394,
+    0.9340819938394251,
+    0.8686811870398126,
+    0.7453780018686119
+   ],
+   "parity": "even",
+   "r0_over_M": 2.02,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.587361772153438e-08,
+     "omega": [
+      0.33041334663539446,
+      -0.002933105682975185
+     ],
+     "residual": 4.074677052499068e-14,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.7162458800944293e-07,
+     "omega": [
+      0.33041326979964847,
+      -0.002933067610697923
+     ],
+     "residual": 2.2029442704929217e-14,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.4276153558259994e-07,
+     "omega": [
+      0.330413116521468,
+      -0.0029329914945099345
+     ],
+     "residual": 3.17081079107097e-14,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.835714788516207e-07,
+     "omega": [
+      0.3304128115433016,
+      -0.0029328393759534303
+     ],
+     "residual": 1.0007040777514018e-13,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.35936738540313e-06,
+     "omega": [
+      0.3304122078713823,
+      -0.002932535590744438
+     ],
+     "residual": 4.288595243307957e-14,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.687883378023723e-06,
+     "omega": [
+      0.33041102547545376,
+      -0.0029319298043136853
+     ],
+     "residual": 1.5792854525832874e-14,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.254379500159779e-06,
+     "omega": [
+      0.33040875895508015,
+      -0.00293072517817617
+     ],
+     "residual": 4.1068250493772005e-14,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.003940871708019e-05,
+     "omega": [
+      0.3304046068723628,
+      -0.002928342204261128
+     ],
+     "residual": 4.798682442505045e-14,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.833188943570548e-05,
+     "omega": [
+      0.33039772985040466,
+      -0.0029236693628945983
+     ],
+     "residual": 2.0924653426378754e-14,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.073182602207983e-05,
+     "omega": [
+      0.3303889162357414,
+      -0.0029146010015839103
+     ],
+     "residual": 1.5967754238245726e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 2.8380421248356985e-06,
+   "junction_Lambda": 0.9900990099009901,
+   "junction_pole": [
+    0.49580820852434737,
+    -0.09074992422797006
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.009802960494069217,
+     "distance_from_test_width_pole": 0.05566421758434213,
+     "known_poles": 4,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.45224443392864516,
+       -0.056095260563407676
+      ],
+      "residual": 2.4018413771808437e-14
+     },
+     "nearest_pole": [
+      0.45224443392864516,
+      -0.056095260563407676
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9900990099009901,
+     "distance_from_test_width_pole": 2.8380421248356985e-06,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.4958082085243477,
+       -0.09074992422797029
+      ],
+      "residual": 2.06363572644224e-14
+     },
+     "nearest_pole": [
+      0.49580820852434737,
+      -0.09074992422797006
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.4999509851975297,
+     "distance_from_test_width_pole": 0.022284423938844732,
+     "known_poles": 4,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.4790644526868966,
+       -0.07604131038975859
+      ],
+      "residual": 1.173634618878915e-14
+     },
+     "nearest_pole": [
+      0.4790644526868984,
+      -0.07604131038976047
+     ]
+    }
+   },
+   "junction_residual": 2.3338136508702416e-14,
+   "model": "drop",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    1.0000824346869754,
+    1.000165406994032,
+    1.0003314129845617,
+    1.0006664413973083,
+    1.001347392796377,
+    1.0027527153009212,
+    1.0057357734328718,
+    1.01238146429951,
+    1.028302729666781
+   ],
+   "parity": "even",
+   "r0_over_M": 2.02,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.8380421248356985e-06,
+     "omega": [
+      0.4958076288787479,
+      -0.09074714601018137
+     ],
+     "residual": 2.3584874376888447e-14,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.6764085868204785e-06,
+     "omega": [
+      0.4958070492505834,
+      -0.09074436745743451
+     ],
+     "residual": 1.5785799606110886e-14,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.1354118864546932e-05,
+     "omega": [
+      0.49580589004394154,
+      -0.09073880934318442
+     ],
+     "residual": 5.966383470638449e-14,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.27134548187068e-05,
+     "omega": [
+      0.4958035718320059,
+      -0.0907276890730587
+     ],
+     "residual": 1.6950213979388727e-14,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.544789908137412e-05,
+     "omega": [
+      0.4957989361803555,
+      -0.09070543226051742
+     ],
+     "residual": 2.408313514946673e-14,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 9.098072917658309e-05,
+     "omega": [
+      0.495789667728835,
+      -0.09066085272869408
+     ],
+     "residual": 3.4508800704153335e-14,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00018230897895655894,
+     "omega": [
+      0.4957711403217808,
+      -0.09057142349361115
+     ],
+     "residual": 4.941658237552969e-14,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00036607046784102365,
+     "omega": [
+      0.4957341080141066,
+      -0.09039143196611855
+     ],
+     "residual": 1.1417884932116413e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0007384513385981419,
+     "omega": [
+      0.49566000633356977,
+      -0.09002649732072503
+     ],
+     "residual": 3.794852114405868e-14,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0015061625619775562,
+     "omega": [
+      0.49551058175294094,
+      -0.0892734608968829
+     ],
+     "residual": 7.826756540974948e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 5.740076572726982e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.3706142956138258,
+    -0.010004391893755928
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 2.6511503482147948e-14,
+   "model": "fluid",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.9999967600856652,
+    0.999993519427835,
+    0.9999870368986201,
+    0.9999740676622457,
+    0.9999481096944114,
+    0.9998961112181339,
+    0.9997917452798583,
+    0.9995812243918528,
+    0.9991504837763777
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.02,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.740076572726982e-06,
+     "omega": [
+      0.3706087770283288,
+      -0.01000281275057913
+     ],
+     "residual": 1.580638511446106e-11,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.1480127364072644e-05,
+     "omega": [
+      0.3706032584113211,
+      -0.010001233811241968
+     ],
+     "residual": 1.9050392340082738e-11,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.2960151591134845e-05,
+     "omega": [
+      0.37059222108282897,
+      -0.009998076544014432
+     ],
+     "residual": 2.306545385707575e-11,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.591989057471623e-05,
+     "omega": [
+      0.3705701460482801,
+      -0.009991764454881851
+     ],
+     "residual": 3.794315347506208e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 9.183813035092554e-05,
+     "omega": [
+      0.37052599447159773,
+      -0.009979150054132581
+     ],
+     "residual": 9.138666415841525e-13,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00018366965442289044,
+     "omega": [
+      0.37043768530951054,
+      -0.00995396033255171
+     ],
+     "residual": 1.7812950712082536e-12,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00036731285761510747,
+     "omega": [
+      0.3702610431243234,
+      -0.009903736968244424
+     ],
+     "residual": 9.443429692678877e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0007345196788005889,
+     "omega": [
+      0.36990766471667974,
+      -0.009803912633621951
+     ],
+     "residual": 3.279957661447586e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.001468612996829238,
+     "omega": [
+      0.36920054326134116,
+      -0.009606738250116273
+     ],
+     "residual": 1.888627787386099e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0029354969472801303,
+     "omega": [
+      0.36778493804202383,
+      -0.009222165546476693
+     ],
+     "residual": 1.7582550066921812e-13,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 1.0751742252927139e-05,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.5319215986519454,
+    -0.14111069067953996
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 4.449248168271749e-14,
+   "model": "fluid",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    0.9999768849072168,
+    0.9999537693669405,
+    0.9999075339376912,
+    0.9998150476999571,
+    0.9996300145828272,
+    0.999259699390549,
+    0.9985180259950525,
+    0.9970301303471216,
+    0.9940330958967789
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.02,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.0751742252927139e-05,
+     "omega": [
+      0.5319167703431315,
+      -0.14110108404665064
+     ],
+     "residual": 6.962707666510238e-11,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.1503139976315116e-05,
+     "omega": [
+      0.5319119418694841,
+      -0.14109147788220758
+     ],
+     "residual": 2.5104978009751927e-11,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.300490185425459e-05,
+     "omega": [
+      0.5319022844278206,
+      -0.141072266958612
+     ],
+     "residual": 9.959103474366909e-12,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.600429129404518e-05,
+     "omega": [
+      0.5318829675680575,
+      -0.14103385073238592
+     ],
+     "residual": 4.0558329181957134e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0001719865326447983,
+     "omega": [
+      0.5318443259510484,
+      -0.14095704076217178
+     ],
+     "residual": 1.6388544311891537e-12,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0003438848632115329,
+     "omega": [
+      0.5317670111931047,
+      -0.14080351073762454
+     ],
+     "residual": 1.5352059906566668e-12,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0006874168966690319,
+     "omega": [
+      0.5316122561092155,
+      -0.14049681025056096
+     ],
+     "residual": 6.682688936915402e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0013734222532875092,
+     "omega": [
+      0.531302247887085,
+      -0.13988484675966592
+     ],
+     "residual": 2.57379319006684e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0027411957873014,
+     "omega": [
+      0.5306802729137444,
+      -0.13866666433843833
+     ],
+     "residual": 1.7791837025342245e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.005459763543262698,
+     "omega": [
+      0.5294287578830214,
+      -0.136253246614074
+     ],
+     "residual": 1.0204462232643184e-13,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 5.7390517571513725e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.3706142956138258,
+    -0.010004391893755928
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 2.6511503482147948e-14,
+   "model": "drop",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.9997391657302371,
+    0.9994783392773638,
+    0.9989567133601973,
+    0.9979135665122422,
+    0.9958277074873276,
+    0.9916578311791071,
+    0.9833262490801932,
+    0.9667018849033847,
+    0.9336526574509517
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.02,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.7390517571513725e-06,
+     "omega": [
+      0.3706087780136046,
+      -0.010002813032498536
+     ],
+     "residual": 1.920858024862828e-11,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.1476028500500062e-05,
+     "omega": [
+      0.37060326235208263,
+      -0.010001234938664253
+     ],
+     "residual": 9.138207789399861e-12,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.2943759320697316e-05,
+     "omega": [
+      0.37059223684313675,
+      -0.009998081051700103
+     ],
+     "residual": 9.886769035727645e-12,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.585434702304338e-05,
+     "omega": [
+      0.3705702090675326,
+      -0.009991782469627744
+     ],
+     "residual": 1.8738305442016624e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 9.157616028794956e-05,
+     "omega": [
+      0.37052624637280296,
+      -0.009979221985365456
+     ],
+     "residual": 3.336997336546788e-12,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0001826234069031717,
+     "omega": [
+      0.3704386915072687,
+      -0.009954247038494329
+     ],
+     "residual": 1.4062900207417858e-12,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00036314092296849934,
+     "omega": [
+      0.37026505664872267,
+      -0.009904875688100253
+     ],
+     "residual": 1.4512132796124962e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0007179362620520254,
+     "omega": [
+      0.3699236285414143,
+      -0.00980840344650517
+     ],
+     "residual": 1.550213974382776e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.001403111401854871,
+     "omega": [
+      0.36926367481333294,
+      -0.009624201074178234
+     ],
+     "residual": 3.217768608696586e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.002680091424894669,
+     "omega": [
+      0.3680316685554188,
+      -0.009288202307837567
+     ],
+     "residual": 7.213373479272731e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 1.0749822694595308e-05,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.5319215986519454,
+    -0.14111069067953996
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 4.449248168271749e-14,
+   "model": "drop",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    0.9997193014149318,
+    0.9994386322165196,
+    0.998877381396618,
+    0.9977552346857976,
+    0.9955123925333106,
+    0.9910327578596436,
+    0.9820996097023289,
+    0.9643526442837463,
+    0.9294467512257978
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.02,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.0749822694595308e-05,
+     "omega": [
+      0.5319167712051792,
+      -0.1411010857617535
+     ],
+     "residual": 5.750426745560861e-11,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.1495462708295592e-05,
+     "omega": [
+      0.5319119453174753,
+      -0.1410914847416391
+     ],
+     "residual": 7.903178107458189e-12,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.2974200450403616e-05,
+     "omega": [
+      0.5319022982181641,
+      -0.14107229438857058
+     ],
+     "residual": 2.8262214410105437e-12,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.588154703323012e-05,
+     "omega": [
+      0.5318830227165019,
+      -0.14103396039004829
+     ],
+     "residual": 4.2474474557921495e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00017149604661862846,
+     "omega": [
+      0.5318445464413833,
+      -0.1409574788952239
+     ],
+     "residual": 4.082427719200985e-12,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00034192684909546646,
+     "omega": [
+      0.5317678923274379,
+      -0.1408052592863618
+     ],
+     "residual": 8.345391279264752e-13,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.000679616307065804,
+     "omega": [
+      0.5316157740386777,
+      -0.14050377253781954
+     ],
+     "residual": 7.467513655055345e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00134247198730459,
+     "omega": [
+      0.5313162668516335,
+      -0.13991244010130993
+     ],
+     "residual": 9.136514318533601e-14,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.002619414966386681,
+     "omega": [
+      0.5307359278432785,
+      -0.13877498532577515
+     ],
+     "residual": 5.222447241418149e-14,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0049887949751738535,
+     "omega": [
+      0.5296480112202522,
+      -0.13667009663203164
+     ],
+     "residual": 3.812605570804972e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 6.341803877166449e-06,
+   "junction_Lambda": -0.02379535990481848,
+   "junction_pole": [
+    0.2795851411656491,
+    -0.0008053395056773771
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.02379535990481848,
+     "distance_from_test_width_pole": 6.34180387862026e-06,
+     "known_poles": 3,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.2795851411656505,
+       -0.0008053395056794572
+      ],
+      "residual": 1.5258479306487826e-15
+     },
+     "nearest_pole": [
+      0.2795851411656505,
+      -0.0008053395056794572
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9756097560975611,
+     "distance_from_test_width_pole": 0.0934580669773584,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": false,
+      "pole": [
+       0.29576555644840913,
+       -3.1145806140887954e-17
+      ],
+      "residual": 0.45035159669499014
+     },
+     "nearest_pole": [
+      0.3724903654948774,
+      -0.010897299731037835
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.49970255800118973,
+     "distance_from_test_width_pole": 0.07006546580584866,
+     "known_poles": 3,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.34945951014730864,
+       -0.005890036704784805
+      ],
+      "residual": 1.3083320332473902e-14
+     },
+     "nearest_pole": [
+      0.34945951014730864,
+      -0.005890036704784805
+     ]
+    }
+   },
+   "junction_residual": 4.766785707905354e-15,
+   "model": "fluid",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.9999422336635657,
+    0.9998845624512847,
+    0.9997690853331271,
+    0.9995380270479719,
+    0.999075471525555,
+    0.9981486253908405,
+    0.996288063400114,
+    0.9925400791879665,
+    0.9849415514589904
+   ],
+   "parity": "even",
+   "r0_over_M": 2.05,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.341803877166449e-06,
+     "omega": [
+      0.27957880262774987,
+      -0.0008051360020739746
+     ],
+     "residual": 3.1611195251865795e-13,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.2683099905575126e-05,
+     "omega": [
+      0.2795724645960131,
+      -0.0008049325591469981
+     ],
+     "residual": 3.153090396979965e-14,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.5364170210509915e-05,
+     "omega": [
+      0.27955979004923664,
+      -0.0008045258551931206
+     ],
+     "residual": 8.232854143405436e-14,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.072022160166084e-05,
+     "omega": [
+      0.27953444702470587,
+      -0.0008037131744224982
+     ],
+     "residual": 8.079609052963911e-14,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0001014079656267082,
+     "omega": [
+      0.2794837852538028,
+      -0.0008020907172332561
+     ],
+     "residual": 6.539536601969477e-14,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0002026860014831593,
+     "omega": [
+      0.27938255884329083,
+      -0.0007988573867980189
+     ],
+     "residual": 5.230300711370951e-14,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.000404852132812079,
+     "omega": [
+      0.27918049469093037,
+      -0.0007924367951015413
+     ],
+     "residual": 1.0672894247900567e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0008076236404170063,
+     "omega": [
+      0.2787779221480259,
+      -0.0007797777735795038
+     ],
+     "residual": 4.058815980687686e-14,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0016069166795118365,
+     "omega": [
+      0.2779790077931002,
+      -0.0007551717423420059
+     ],
+     "residual": 1.213606178515528e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0031804627222667262,
+     "omega": [
+      0.2764061476311415,
+      -0.0007086790934738585
+     ],
+     "residual": 7.022611347048609e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 9.311991934331434e-06,
+   "junction_Lambda": -0.02379535990481848,
+   "junction_pole": [
+    0.48154873330281733,
+    -0.10968180714645706
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.02379535990481848,
+     "distance_from_test_width_pole": 9.311991935258448e-06,
+     "known_poles": 3,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.4815487333028181,
+       -0.10968180714645784
+      ],
+      "residual": 1.1375520757281631e-14
+     },
+     "nearest_pole": [
+      0.4815487333028187,
+      -0.10968180714645757
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9756097560975611,
+     "distance_from_test_width_pole": 0.06728358291147093,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.5297077718727216,
+       -0.1566570488626672
+      ],
+      "residual": 1.3825653760741914e-14
+     },
+     "nearest_pole": [
+      0.529707771872723,
+      -0.15665704886266563
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.49970255800118973,
+     "distance_from_test_width_pole": 0.04089254498387158,
+     "known_poles": 3,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.5117230785304407,
+       -0.1372688255352917
+      ],
+      "residual": 2.0950784331679833e-14
+     },
+     "nearest_pole": [
+      0.5117230785304407,
+      -0.1372688255352917
+     ]
+    }
+   },
+   "junction_residual": 5.37508658144765e-15,
+   "model": "fluid",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    0.999955316217113,
+    0.999910655139355,
+    0.9998213132112479,
+    0.9996426392424577,
+    0.9992853307329297,
+    0.9985708865681974,
+    0.9971428027122433,
+    0.9942907638258028,
+    0.9886104667011686
+   ],
+   "parity": "even",
+   "r0_over_M": 2.05,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 9.311991934331434e-06,
+     "omega": [
+      0.4815457806995933,
+      -0.10967297565009537
+     ],
+     "residual": 2.0522343756828246e-13,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.8623407047407683e-05,
+     "omega": [
+      0.48154282791037645,
+      -0.10966414482412469
+     ],
+     "residual": 3.2328878139685645e-13,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.7244507503139134e-05,
+     "omega": [
+      0.4815369217736292,
+      -0.10964648518278869
+     ],
+     "residual": 2.6370741782540985e-13,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 7.447978964799413e-05,
+     "omega": [
+      0.4815251072684061,
+      -0.10961117394205568
+     ],
+     "residual": 1.6303989896586293e-13,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00014892268604119844,
+     "omega": [
+      0.48150146933919014,
+      -0.10954058362093821
+     ],
+     "residual": 3.865839704287905e-13,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00029769786466476934,
+     "omega": [
+      0.4814541578712209,
+      -0.10939953156061175
+     ],
+     "residual": 3.1229179743836695e-13,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0005948062307105115,
+     "omega": [
+      0.4813593930201494,
+      -0.10911794128523537
+     ],
+     "residual": 1.341670641881398e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0011872588150327545,
+     "omega": [
+      0.48116929982386714,
+      -0.108556812155835
+     ],
+     "residual": 1.8689715917340675e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0023651394228150443,
+     "omega": [
+      0.48078689247248446,
+      -0.10744272629963808
+     ],
+     "residual": 2.1347564986793953e-14,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.004693082098297636,
+     "omega": [
+      0.4800134524066083,
+      -0.10524695290408366
+     ],
+     "residual": 2.873097011949252e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 4.111228245754521e-07,
+   "junction_Lambda": 0.9756097560975611,
+   "junction_pole": [
+    0.3724903654948774,
+    -0.010897299731037835
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.02379535990481848,
+     "distance_from_test_width_pole": 0.09345138236523584,
+     "known_poles": 3,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.6425735909013122,
+       -0.36308737135095903
+      ],
+      "residual": 1.2165615695491304e-14
+     },
+     "nearest_pole": [
+      0.27958514116565114,
+      -0.0008053395056803798
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9756097560975611,
+     "distance_from_test_width_pole": 4.111228245754521e-07,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.3724903654948786,
+       -0.010897299731037861
+      ],
+      "residual": 5.599362328896764e-15
+     },
+     "nearest_pole": [
+      0.3724903654948774,
+      -0.010897299731037835
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.49970255800118973,
+     "distance_from_test_width_pole": 0.02356851869577065,
+     "known_poles": 3,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.3494595101473104,
+       -0.005890036704785756
+      ],
+      "residual": 1.1147940858281225e-14
+     },
+     "nearest_pole": [
+      0.3494595101473104,
+      -0.005890036704785756
+     ]
+    }
+   },
+   "junction_residual": 2.790561115699952e-15,
+   "model": "drop",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.9998361066033101,
+    0.9996753205152048,
+    0.9993498324091767,
+    0.9987059342368363,
+    0.997437791801598,
+    0.9949800426978158,
+    0.9903817951427447,
+    0.9824793948695931,
+    0.972019448490074
+   ],
+   "parity": "even",
+   "r0_over_M": 2.05,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.111228245754521e-07,
+     "omega": [
+      0.3724900276535878,
+      -0.010897065455046916
+     ],
+     "residual": 1.6949893641678343e-14,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 8.221522455040707e-07,
+     "omega": [
+      0.3724896899144753,
+      -0.01089683119562289
+     ],
+     "residual": 6.977654940288055e-15,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.6439344808187073e-06,
+     "omega": [
+      0.3724890147391717,
+      -0.01089636272538115
+     ],
+     "residual": 2.1197721475224177e-14,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.286387578412751e-06,
+     "omega": [
+      0.37248766560561714,
+      -0.010895425980441353
+     ],
+     "residual": 1.0900802698801719e-14,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.566882165216675e-06,
+     "omega": [
+      0.37248497217506427,
+      -0.010893553260329952
+     ],
+     "residual": 1.0576124749920074e-14,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.3110459631167452e-05,
+     "omega": [
+      0.37247960444376704,
+      -0.010889810810505435
+     ],
+     "residual": 2.2087059187829072e-14,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.6129840307608012e-05,
+     "omega": [
+      0.372468943772973,
+      -0.010882337164909259
+     ],
+     "residual": 1.6887524659441867e-14,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.191243293326073e-05,
+     "omega": [
+      0.37244790780962495,
+      -0.010867429249688296
+     ],
+     "residual": 2.268231505632128e-14,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00010257160494893034,
+     "omega": [
+      0.37240686749242974,
+      -0.010837726098203765
+     ],
+     "residual": 1.5455424889246183e-14,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00020120286540899513,
+     "omega": [
+      0.37232804054265,
+      -0.010778416582807471
+     ],
+     "residual": 4.0753288873938163e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 4.81659546162733e-06,
+   "junction_Lambda": 0.9756097560975611,
+   "junction_pole": [
+    0.529707771872723,
+    -0.15665704886266563
+   ],
+   "junction_poles_near_the_test_width_pole": {
+    "fluid_shell": {
+     "Lambda": -0.02379535990481848,
+     "distance_from_test_width_pole": 0.06727263495585116,
+     "known_poles": 3,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.48154873330281805,
+       -0.10968180714645699
+      ],
+      "residual": 7.0424321939440094e-15
+     },
+     "nearest_pole": [
+      0.4815487333028187,
+      -0.10968180714645757
+     ]
+    },
+    "two_over_r0": {
+     "Lambda": 0.9756097560975611,
+     "distance_from_test_width_pole": 4.816595461355402e-06,
+     "known_poles": 2,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.5297077718727217,
+       -0.1566570488626651
+      ],
+      "residual": 2.5383364627148003e-14
+     },
+     "nearest_pole": [
+      0.5297077718727217,
+      -0.1566570488626651
+     ]
+    },
+    "yxm_printed": {
+     "Lambda": 0.49970255800118973,
+     "distance_from_test_width_pole": 0.026442407327734698,
+     "known_poles": 3,
+     "local_newton": {
+      "converged": true,
+      "pole": [
+       0.5117230785304414,
+       -0.13726882553529365
+      ],
+      "residual": 1.3887534351480864e-14
+     },
+     "nearest_pole": [
+      0.5117230785304414,
+      -0.13726882553529365
+     ]
+    }
+   },
+   "junction_residual": 4.36240130997054e-15,
+   "model": "drop",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    1.00010580777362,
+    1.0002120097253167,
+    1.00042467753037,
+    1.00085266174794,
+    1.001718594923864,
+    1.0034901447205635,
+    1.0071908720414382,
+    1.015213781936574,
+    1.033667384869374
+   ],
+   "parity": "even",
+   "r0_over_M": 2.05,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.81659546162733e-06,
+     "omega": [
+      0.529708662456455,
+      -0.156652315317223
+     ],
+     "residual": 3.9520166645026716e-14,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 9.633897450852769e-06,
+     "omega": [
+      0.529709553343837,
+      -0.15664758110998805
+     ],
+     "residual": 9.572476836076481e-15,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.927062658820474e-05,
+     "omega": [
+      0.5297113360276494,
+      -0.1566381107041289
+     ],
+     "residual": 1.4223547728455784e-14,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 3.855260000509174e-05,
+     "omega": [
+      0.5297149050419283,
+      -0.1566191619141973
+     ],
+     "residual": 1.2241753986239109e-14,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 7.715078420142685e-05,
+     "omega": [
+      0.5297220576818861,
+      -0.15658123224733989
+     ],
+     "residual": 1.0217136955528633e-14,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00015448548800814352,
+     "omega": [
+      0.529736421632518,
+      -0.1565052432064179
+     ],
+     "residual": 1.5945916339435927e-14,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0003097193384978085,
+     "omega": [
+      0.5297653859934367,
+      -0.1563527354029996
+     ],
+     "residual": 1.45989525845538e-14,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0006225338727721796,
+     "omega": [
+      0.5298242743387154,
+      -0.15604551341956652
+     ],
+     "residual": 4.666633902764412e-14,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0012582669435938158,
+     "omega": [
+      0.5299459925326553,
+      -0.1554215381915169
+     ],
+     "residual": 8.445556761924244e-15,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0025759514629500584,
+     "omega": [
+      0.5302058908216002,
+      -0.15412971757210556
+     ],
+     "residual": 3.377018316303382e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 6.216429055121709e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.41129732330818536,
+    -0.02957759715466296
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 3.141166955778636e-14,
+   "model": "fluid",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.999995898539516,
+    0.9999917899861783,
+    0.9999835792495418,
+    0.9999671557527672,
+    0.9999342986788479,
+    0.9998685338024451,
+    0.999736717056239,
+    0.9994712560019403,
+    0.9989275231462706
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.05,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.216429055121709e-06,
+     "omega": [
+      0.4112923528177741,
+      -0.02957386376273752
+     ],
+     "residual": 8.218986367679215e-12,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.2432822764725264e-05,
+     "omega": [
+      0.4112873821324007,
+      -0.02957013068923967
+     ],
+     "residual": 3.065522294549417e-10,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.4865504025732263e-05,
+     "omega": [
+      0.4112774401770546,
+      -0.029562665497457872
+     ],
+     "residual": 2.410710829874268e-12,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.973044201650722e-05,
+     "omega": [
+      0.4112575539284842,
+      -0.02954773893466678
+     ],
+     "residual": 2.6962694742446434e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 9.94586197425109e-05,
+     "omega": [
+      0.41121777208550925,
+      -0.02951790109104214
+     ],
+     "residual": 1.9824014879712035e-12,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00019890818086384425,
+     "omega": [
+      0.41113817106179273,
+      -0.0294582865227698
+     ],
+     "residual": 2.012481331733468e-12,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0003977801121946348,
+     "omega": [
+      0.41097882003005554,
+      -0.029339301792815246
+     ],
+     "residual": 2.2791603085034684e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0007954150528036621,
+     "omega": [
+      0.4106595249985991,
+      -0.029102309428632137
+     ],
+     "residual": 9.006487282159894e-14,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.001590247177318873,
+     "omega": [
+      0.4100185873927851,
+      -0.028632229213786935
+     ],
+     "residual": 8.9008528300345e-14,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0031781309036298393,
+     "omega": [
+      0.4087275261979089,
+      -0.02770766163368319
+     ],
+     "residual": 4.78306964632661e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 1.3889858228066004e-05,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.560957137344511,
+    -0.22982864999077623
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 2.6651560393954585e-14,
+   "model": "fluid",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    0.9999831740248232,
+    0.999966345951305,
+    0.9999326836693626,
+    0.9998653338994488,
+    0.9997305324672332,
+    0.9994605080277807,
+    0.998918663374382,
+    0.9978269034800562,
+    0.9956038397262704
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.05,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.3889858228066004e-05,
+     "omega": [
+      0.5609549068321376,
+      -0.22981494039646613
+     ],
+     "residual": 1.9011781547844997e-11,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.7779392466598157e-05,
+     "omega": [
+      0.5609526757175004,
+      -0.22980123122840024
+     ],
+     "residual": 7.125762204383096e-12,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.5557488916926486e-05,
+     "omega": [
+      0.5609482116816766,
+      -0.2297738141711168
+     ],
+     "residual": 8.303629642508987e-12,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00011110979331607761,
+     "omega": [
+      0.5609392763855858,
+      -0.22971898517273046
+     ],
+     "residual": 1.82985130822086e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0002221988448622583,
+     "omega": [
+      0.5609213769095711,
+      -0.22960934764707916
+     ],
+     "residual": 5.2330684330815945e-14,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00044431469258183717,
+     "omega": [
+      0.5608854625333914,
+      -0.2293901545318544
+     ],
+     "residual": 5.101805524036513e-13,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0008882971466930276,
+     "omega": [
+      0.5608131729702484,
+      -0.2289520964671588
+     ],
+     "residual": 1.5570734787697945e-13,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0017752631896888907,
+     "omega": [
+      0.5606667576286172,
+      -0.22807729651038977
+     ],
+     "residual": 1.2815465110952286e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0035451823334921233,
+     "omega": [
+      0.5603666374168524,
+      -0.22633299159597564
+     ],
+     "residual": 5.980167477269004e-14,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.007068791891157849,
+     "omega": [
+      0.5597376689986807,
+      -0.2228658405180119
+     ],
+     "residual": 6.124797676318e-15,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 6.215319762037234e-06,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.41129732330818536,
+    -0.02957759715466296
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 3.141166955778636e-14,
+   "model": "drop",
+   "n": 0,
+   "observed_order_from_smallest_width": [
+    0.9997384313240446,
+    0.9994768757561748,
+    0.9989538066280423,
+    0.9979078350817009,
+    0.9958165747234168,
+    0.9916369047731526,
+    0.9832899030654809,
+    0.9666523971413985,
+    0.9336554920081381
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.05,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 6.215319762037234e-06,
+     "omega": [
+      0.41129235370474454,
+      -0.029573864428931625
+     ],
+     "residual": 1.1615991087531031e-11,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.2428385983934116e-05,
+     "omega": [
+      0.4112873856801707,
+      -0.029570133353512877
+     ],
+     "residual": 2.176878589671028e-12,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.4847760484175617e-05,
+     "omega": [
+      0.4112774543665441,
+      -0.02956267615070425
+     ],
+     "residual": 4.250041392175997e-12,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 4.965949653031105e-05,
+     "omega": [
+      0.4112576106736858,
+      -0.029547781516874202
+     ],
+     "residual": 1.6272775547573909e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 9.917506720490432e-05,
+     "omega": [
+      0.4112179989640657,
+      -0.02951807117390597
+     ],
+     "residual": 2.772262135677643e-12,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00019777580578775485,
+     "omega": [
+      0.41113907775484376,
+      -0.029458964890069352
+     ],
+     "residual": 8.873721450259273e-13,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0003932652890346976,
+     "omega": [
+      0.4109824401828754,
+      -0.029341999605960584
+     ],
+     "residual": 9.630541711951378e-14,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0007774730987915046,
+     "omega": [
+      0.4106739518829015,
+      -0.02911297635714734
+     ],
+     "residual": 2.6022105127597827e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0015194161489082082,
+     "omega": [
+      0.41007585359117243,
+      -0.028673917364038307
+     ],
+     "residual": 5.883529793502871e-14,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0029022515154723733,
+     "omega": [
+      0.4089529006631212,
+      -0.02786682355176515
+     ],
+     "residual": 3.27205888499947e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  },
+  {
+   "distance_at_smallest_width": 1.3887379637141547e-05,
+   "junction_Lambda": null,
+   "junction_pole": [
+    0.560957137344511,
+    -0.22982864999077623
+   ],
+   "junction_poles_near_the_test_width_pole": {},
+   "junction_residual": 2.6651560393954585e-14,
+   "model": "drop",
+   "n": 1,
+   "observed_order_from_smallest_width": [
+    0.9997257168160072,
+    0.9994514591815951,
+    0.9989030206417104,
+    0.9978064545566298,
+    0.9956145958860674,
+    0.9912362042898775,
+    0.9825025602856947,
+    0.9651422018854235,
+    0.9309592863041962
+   ],
+   "parity": "odd",
+   "r0_over_M": 2.05,
+   "smallest_width_converged": true,
+   "test_width_M": 0.00078125,
+   "track_increasing_width": [
+    {
+     "converged": true,
+     "distance_to_junction_pole": 1.3887379637141547e-05,
+     "omega": [
+      0.5609549072302231,
+      -0.22981494284288
+     ],
+     "residual": 6.2677701677591616e-12,
+     "width_M": 0.00078125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 2.7769479277428337e-05,
+     "omega": [
+      0.560952677310116,
+      -0.2298012410128213
+     ],
+     "residual": 2.3416048003812834e-12,
+     "width_M": 0.0015625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 5.5517845572637615e-05,
+     "omega": [
+      0.5609482180543739,
+      -0.22977385329890093
+     ],
+     "residual": 3.431908091326027e-12,
+     "width_M": 0.003125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00011095129523233767,
+     "omega": [
+      0.5609393018942299,
+      -0.2297191416046727
+     ],
+     "residual": 1.2771365679464455e-12,
+     "width_M": 0.00625
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00022156545507029455,
+     "omega": [
+      0.5609214790873362,
+      -0.22960997274098613
+     ],
+     "residual": 1.3791276969239906e-12,
+     "width_M": 0.0125
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.00044178595678226777,
+     "omega": [
+      0.5608858723954013,
+      -0.22939264983178725
+     ],
+     "residual": 5.056242864852732e-13,
+     "width_M": 0.025
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0008782208366459798,
+     "omega": [
+      0.5608148217096074,
+      -0.22896203698719209
+     ],
+     "residual": 6.767692079605674e-14,
+     "width_M": 0.05
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0017352676818013033,
+     "omega": [
+      0.5606734281324183,
+      -0.22811673205744012
+     ],
+     "residual": 1.822461549542496e-13,
+     "width_M": 0.1
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0033876866388705355,
+     "omega": [
+      0.5603939395713979,
+      -0.22648810676675676
+     ],
+     "residual": 1.0429794629264338e-13,
+     "width_M": 0.2
+    },
+    {
+     "converged": true,
+     "distance_to_junction_pole": 0.0064587712165907725,
+     "omega": [
+      0.5598519886747163,
+      -0.22346513114929298
+     ],
+     "residual": 1.9699108842087247e-14,
+     "width_M": 0.4
+    }
+   ],
+   "widths_converged": 10
+  }
+ ],
+ "study": "wh-smooth-throat-limit",
+ "units": "M = 1",
+ "version": 1,
+ "wall_seconds": 806.7926851999946,
+ "widths_M": [
+  0.4,
+  0.2,
+  0.1,
+  0.05,
+  0.025,
+  0.0125,
+  0.00625,
+  0.003125,
+  0.0015625,
+  0.00078125
+ ]
+}

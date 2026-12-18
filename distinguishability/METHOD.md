@@ -9,6 +9,19 @@ the production run, following an independent review, are marked *(correction, da
 value it defines was computed; RESULTS.md says which earlier values it withdraws. Amendments made while piloting a
 correction on a few pairs, before its production run, say so and what was seen.
 
+*(Correction, 2026-12-18.)* The response library's thin-shell wormhole was recomputed with the throat junction of its
+perfect-fluid shell, Λ = −2(r0 − 2M)/r0² (`../response-library/docs/JUNCTION.md`), which replaces the coefficient
+printed by Yang, Xia and Miao. Every stage-3 input of the four WH entries changed, and with them C* (RESULTS.md
+section 14). No rule, constant or threshold of this protocol was changed for it, and the protocol was rerun as it
+stands. The C* locator (`eco_distinguish/cstar.py`, outside this protocol) was generalized: it tracked the GS pole
+only from M/a = 0.47 to 0.465, which bracketed the earlier target; it now tracks it from 0.47 towards the target's
+quality factor, in either direction (RESULTS.md section 14). Its branch check now counts the roots inside a circle of
+radius 0.02 or 0.8 |Im ω|, whichever is smaller: the fixed radius 0.02 crossed the real axis, where the library's
+exterior solution is not defined, at the less damped roots towards the new target. Statements below that quote values
+seen in earlier pilot or production runs that involve a WH entry or C* describe the records of that time and are
+marked *(earlier WH records)*: they record why a rule was adopted and are not results. The earlier results are kept at
+the tag `wh-junction-yxm-historical`.
+
 ## 1. Question and inputs
 
 *At the sampled parameters, which responses resemble the BH or another ECO, under which comparison assumptions, and
@@ -119,8 +132,8 @@ signal, so it is a segment statistic and not a delay of the source. For a(t) = f
 two damped tones, that fit returned 0.00715 at μ = 1.0781, τ = −1.60 M. Applying the delay before the cut gives 0
 at μ = 1.08, τ = −2.3 M. Its phase was the frame's, with the zero-frequency bin left unrotated, so its values moved
 with the padding:
-* C*–WH 2.005 moved by 1.1×10⁻⁵ from padding 8 to 32, more than its stated uncertainty;
-* in WH 2.05–BH the lowest minimum moved from μ = 0.8555 to 0.8272 at padding 16.
+* C*–WH 2.005 moved by 1.1×10⁻⁵ from padding 8 to 32, more than its stated uncertainty *(earlier WH records)*;
+* in WH 2.05–BH the lowest minimum moved from μ = 0.8555 to 0.8272 at padding 16 *(earlier WH records)*.
 
 Its gap between the two lowest minima was sorted afresh in every realization, so it could not change sign. The
 definition below replaces both earlier versions *(second correction, 2026-12-12, made after inspecting the first
@@ -211,12 +224,12 @@ of its values on a library pair was computed. RESULTS.md section 7 lists the wit
   * **Refinement.** Each candidate is refined inside the domain by bounded L-BFGS-B with the analytic gradient, in the
     coordinates (ln μ/h_μ, τ/dt), where h_μ is the grid step.
   * **Stationarity** *(amendment during piloting, after the four pilot pairs' values were seen and before the
-    production run: in WH 2.05–BH, L-BFGS-B stopped in a long, badly scaled valley; three refinements ended with
-    gradients up to 5×10⁻⁴ per step, and one of them was carried as a spurious minimum that every check then reported
-    as MOVED. Restarted, each reaches an existing minimum).* A refined point is a minimum only when the gradient
-    projected on the domain is at most 10⁻⁷ per grid step in the scaled coordinates. A refinement that stops above
-    that is restarted from where it stopped (fresh memory or simplex), at most four times. A point that never passes is
-    not a minimum and is counted. A refinement never returns a point above its start.
+    production run, earlier WH records: in WH 2.05–BH, L-BFGS-B stopped in a long, badly scaled valley; three
+    refinements ended with gradients up to 5×10⁻⁴ per step, and one of them was carried as a spurious minimum that
+    every check then reported as MOVED. Restarted, each reaches an existing minimum).* A refined point is a minimum
+    only when the gradient projected on the domain is at most 10⁻⁷ per grid step in the scaled coordinates. A
+    refinement that stops above that is restarted from where it stopped (fresh memory or simplex), at most four times.
+    A point that never passes is not a minimum and is counted. A refinement never returns a point above its start.
   * **Polish** *(amendment after this review's first comparison-grid production run, whose values were seen, and
     before the final run: in that run the location ladders of the QH–BH fits were set by where the optimizer stopped,
     not by the grid).* A converged point is polished by Newton's method on the analytic gradient.
@@ -305,12 +318,12 @@ of its values on a library pair was computed. RESULTS.md section 7 lists the wit
       native splines.
     * That difference is the interpolation error that u_num's interpolation part,
       max(|S_quintic − S|, |S_stride2 − S|/15), already holds. For M_fit in six of the seven pilot fits
-      |S_production − S(h)| was below that part (3.9×10⁻¹¹ against 4.2×10⁻¹¹ in BS 0.22–BH, 5.0 against
-      5.5×10⁻¹¹ in C*–WH 2.005, and 2.0 against 2.1×10⁻¹⁰ in GS 0.47–WH 2.0005). In C*–GS 0.47 it exceeded that
-      part by 1.3×10⁻¹³ (1.565 against 1.434×10⁻¹²).
+      *(earlier WH records)* |S_production − S(h)| was below that part (3.9×10⁻¹¹ against 4.2×10⁻¹¹ in BS 0.22–BH,
+      5.0 against 5.5×10⁻¹¹ in C*–WH 2.005, and 2.0 against 2.1×10⁻¹⁰ in GS 0.47–WH 2.0005). In C*–GS 0.47 it
+      exceeded that part by 1.3×10⁻¹³ (1.565 against 1.434×10⁻¹²).
     * It is counted once: u_grid adds max(0, |S_production − S(h)| − that part), for every statistic.
-  * The native spline's own error enters every level. In the seven pilot fits every level was refitted with a
-    quintic spline through the same native samples (the whole tracked fit, after the polish).
+  * The native spline's own error enters every level. In the seven pilot fits *(earlier WH records)* every level was
+    refitted with a quintic spline through the same native samples (the whole tracked fit, after the polish).
     * Every value (M_fit, M_1, M_f, their changes and the margin) moved by at most 2×10⁻¹¹, and by at most 1.2 % of
       its finest level difference |d₂|.
     * Every location, phase and amplitude moved by at most 2.3 % of its |d₂|, except τ at μ_f of C*–GS 0.47:
@@ -346,7 +359,7 @@ of its values on a library pair was computed. RESULTS.md section 7 lists the wit
      identification of either model.
   2. **Winning-basin stability** *(amendment during piloting, before any production value: the first rule required
      every per-label gap to be resolved, and a competitor 0.006 above the winner that dissolves under a numerical
-     check, in WH 2.05–BH, left that rule undecidable for a reason unrelated to the winner)*.
+     check, in WH 2.05–BH, left that rule undecidable for a reason unrelated to the winner; earlier WH records)*.
      * The rows are every realization, every check and every comparison-grid level. *(Amendment with the comparison
        grid: the grid levels join the rows, and the precedence below is stated explicitly.)*
      * SWITCHES: m < −ε in some row, or a DEEPER minimum in some row. Another minimum lies below the fixed winner
@@ -455,8 +468,9 @@ of its values on a library pair was computed. RESULTS.md section 7 lists the wit
   (0, 2.5 and 10 M are variants).
 * **Masses.** 30, 60, 100, 200 M_⊙ (T_M = 4.925490947×10^-6 s × M/M_⊙), chosen after checking coverage: B spans
   Mω ≥ 0.0686 at every mass (f_lo = 73.9, 36.9, 22.2, 11.1 Hz, above the 10 Hz cut) up to Mω = 4.6–31, which contains
-  every listed mode (lowest: WH 2.0005, Mω = 0.187, 30–201 Hz) and the BH fundamental (Mω = 0.374: 402, 201, 121,
-  60 Hz). Under the 20 Hz variant the 200 M_⊙ band starts at Mω = 0.124.
+  every listed mode (lowest: WH 2.0005, Mω = 0.122, 20–131 Hz; Mω = 0.187, 30–201 Hz in the earlier WH records) and
+  the BH fundamental (Mω = 0.374: 402, 201, 121, 60 Hz). Under the 20 Hz variant the 200 M_⊙ band starts at
+  Mω = 0.124, so that lowest WH mode (19.7 Hz at 200 M_⊙) lies just below it.
 * **QH and mass.** The QH label E_Pl M is held fixed when M changes, so each mass implies a different physical Planck
   energy; holding the physical E_Pl fixed instead would move the delayed packets by 8 ln(M_2/M_1) M (15.2 M from 30 to
   200 M_⊙), a record that was not computed and is not interpolated. Stellar-mass values of E_Pl M are ~10^39, far

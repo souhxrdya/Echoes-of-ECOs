@@ -4,8 +4,9 @@ The outgoing Jost solution starts from the optimally truncated outgoing asymptot
 Regge-Wheeler equation at band-wise radii instead of a plane wave at r* = 400, and is carried to the seam
 by the frozen fourth-order seam integrator.  In the seam basis U = A e^{i w X} + B e^{-i w X},
 R_barrier = B/A and T_inf = 1/A.  GS R_interface is the frozen closed form; WH R_interface is the
-throat-plus-opposite-exterior coefficient of the frozen ``wh_seam_transfer`` with the version-0.2
-barrier coefficient.  Variants (step 0.00625; start radii x1.5) and an independent adaptive solve in
+throat-plus-opposite-exterior coefficient (eco_library.throat: perfect-fluid-shell junction, docs/JUNCTION.md;
+the frozen ``wh_seam_transfer`` formula r + t^2 R_far/(1 - r R_far) with the corrected coefficient) with the
+version-0.2 barrier coefficient.  Variants (step 0.00625; start radii x1.5) and an independent adaptive solve in
 areal r decide the evidence label by the unchanged 1e-6 rule; group delays carry grid and variant
 uncertainties and are RESOLVED only where the declared rule holds.
 """
@@ -105,20 +106,22 @@ def barrier(z, seam, *, step=STEP, radii=None, band_z=None, M=1., ell=2):
                   "start": radii_used, "step": step}
 
 
-def throat_coefficients(z, r0_over_M, M=1.):
-    """Delta-throat r, t of the frozen wh_seam_transfer: Lambda = 2(r0 - M)/r0^2 (chain() in transfer.py)."""
-    r0 = r0_over_M*M
-    lam = 2*(r0-M)/r0**2
-    z = np.asarray(z, complex)
-    return lam/(2j*z-lam), 2j*z/(2j*z-lam), lam
+def throat_coefficients(z, r0_over_M, M=1., prescription=None):
+    """Isolated-throat r, t and Lambda (eco_library.throat; the production perfect-fluid shell,
+    Lambda = -2(r0 - 2M)/r0^2, unless a prescription is named; chain() in transfer.py)."""
+    from . import throat
+    lam = throat.throat_lambda(r0_over_M, prescription or throat.PRODUCTION, M)
+    rd, td = throat.throat_coefficients(z, lam)
+    return rd, td, lam
 
 
-def interface(model, params, z, R_far):
-    """GS: closed form (R_far unused); WH: throat with the opposite exterior."""
+def interface(model, params, z, R_far, prescription=None):
+    """GS: closed form (R_far unused); WH: throat with the opposite exterior (eco_library.throat)."""
     if model == "GS":
         return _rt()["gs_shell_reflectivity"](np.asarray(z, float), float(params["compactness"]))
-    rd, td, _ = throat_coefficients(z, float(params["r0_over_M"]))
-    return rd + td**2*R_far/(1-rd*R_far)
+    from . import throat
+    lam = throat.throat_lambda(float(params["r0_over_M"]), prescription or throat.PRODUCTION)
+    return throat.interface_reflection(z, lam, R_far)
 
 
 def independent_barrier(z, seam, M=1.):
@@ -219,10 +222,13 @@ def compute(model, params, seam):
         Ri = [interface(model, params, GRID+s, rb) for s, rb in zip(shifts, Rb)]
         var_i = {name: [interface(model, params, GRID+s, rb) for s, rb in zip(shifts[:3], v)] for name, v in var_b.items()}
         indep_i = interface(model, params, GRID[sample], indep_b)
-        fam["R_interface"] = (Ri, var_i, indep_i, "frozen wh_seam_transfer formula r + t^2 R_far/(1 - r R_far), "
+        fam["R_interface"] = (Ri, var_i, indep_i, "throat with the opposite exterior, r + t^2 R_far/(1 - r R_far) "
+                                                  "= (Lambda + (2iw + Lambda) R_far)/(2iw - Lambda - Lambda R_far), "
+                                                  "perfect-fluid-shell Lambda (docs/JUNCTION.md), "
                                                   "R_far = version-0.2 R_barrier")
         rd, td, lam = throat_coefficients(GRID, params["r0_over_M"])
         meta["throat_Lambda"] = lam
+        meta["throat_prescription"] = "perfect-fluid-shell"
         meta["min_abs_one_minus_r_Rfar"] = float(np.min(np.abs(1-rd*Rb[0])))
     out = {"omega": GRID}
     meta["arrays"] = {}
@@ -352,7 +358,7 @@ def main(argv=None):
         meta.update(entry_id=entry["entry_id"], wall_seconds=time.time()-t0)
         write(args.output/f"{entry['entry_id']}.h5", arrays, meta)
         (args.output/f"{entry['entry_id']}.json").write_text(json.dumps(meta, indent=1, sort_keys=True)+"\n",
-                                                            encoding="utf8")
+                                                            encoding="utf8", newline="\n")
         print(entry["entry_id"], {k: (v["evidence"], "%.1e" % max(v["variant_max_abs_difference"].values()), "%.1e" % v["max_sigma_tau_over_scale"],
                                       v["independent_max_abs_difference"], v["tau_states_packet_band"])
                                   for k, v in meta["arrays"].items()}, "%.0fs" % meta["wall_seconds"], flush=True)

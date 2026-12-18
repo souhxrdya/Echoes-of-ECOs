@@ -15,9 +15,12 @@ committed results.
 
 Each completed step is recorded in ``runs/progress.json``; an interrupted reproduction continues where
 it stopped when the same command is run again.  ``compare`` then checks the reproduction against
-``results/``: every number and array must agree (exactly on the computer that produced the committed
-results, within 1e-12 relative elsewhere); only provenance fields, which name files, checksums, times
-and the producing environment, are excluded, and they are listed in ``PROVENANCE_KEYS``.
+``results/``: every number and array must agree to 1e-12 relative; only provenance fields, which name
+files, checksums, times and the producing environment, are excluded, and they are listed in
+``PROVENANCE_KEYS``.  A reproduction on the computer that produced the committed results agrees with
+them exactly.  On another computer the quantities at the floating-point floor (differences between
+nearly equal runs, delay uncertainties) can differ by more than 1e-12, and ``compare`` lists them; in the
+one comparison between two computers made so far no entry state changed (docs/VALIDATION.md, section 8).
 """
 from __future__ import annotations
 
@@ -36,7 +39,7 @@ from .paths import LIBRARY_ROOT, RESULTS, RUNS
 BLOCK_IDS = ("B0", "B1", "B2", "B3")
 RTOL = 1e-12
 STUDY_INPUTS = ("robustness-report-summary.json", "transfer-gate-review.json", "bs-mode-matching-study.json",
-                "qh-1e6-study.json", "waveform-audit.json", "edge-robustness-o120.json",
+                "qh-kernel-study.json", "waveform-audit.json", "edge-robustness-o120.json",
                 "record-length-requirements.json")
 # Keys whose values say where, when or by what a number was produced, not the number itself: file names,
 # checksums of files that also contain such provenance, the producing commit, the root folder of a block
@@ -51,7 +54,7 @@ _DOC = re.compile(r"docs/[A-Za-z0-9_.]+\.md(?: \([^)]*\))?")
 def _write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix+".tmp")
-    tmp.write_text(json.dumps(data, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8")
+    tmp.write_text(json.dumps(data, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8", newline="\n")
     tmp.replace(path)
 
 

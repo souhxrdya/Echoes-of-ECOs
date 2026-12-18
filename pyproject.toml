@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest==9.2.0"]
+derivation = ["sympy==1.13.3"]     # response-library/scripts/studies/wh_junction_derivation.py (docs/JUNCTION.md)
 
 # Four import packages from their stage folders.  Install in editable mode only (python -m pip install -e .): the
 # packages locate the repository's data (library exports, results, raw runs) relative to their own source files.
@@ -27,7 +28,7 @@ test = ["pytest==9.2.0"]
 packages = ["eco_library", "eco_signatures", "eco_atlas", "eco_distinguish"]
 
 [tool.setuptools.package-dir]
-eco_library = "response-library/eco_library"         # stage 2, frozen: imported read-only, never modified
+eco_library = "response-library/eco_library"         # stage 2: imported read-only by the later stages
 eco_signatures = "signatures/eco_signatures"         # stage 3: signature analysis
 eco_atlas = "signature-atlas/eco_atlas"              # stage 4: signature atlas
 eco_distinguish = "distinguishability/eco_distinguish"  # stage 5: degeneracies and distinguishability

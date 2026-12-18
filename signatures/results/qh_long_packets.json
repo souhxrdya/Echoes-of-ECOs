@@ -1,10 +1,10 @@
 {
  "note": "Packet-local validation of the long QH record (targeted addition, not version 1).",
- "code_sha256": "a21e1a3e349691477d03df0d33a9844352293556d18fc9e644b97b3de3b2b88d",
+ "code_sha256": "92558ec214e224beca5a665c8ee85c8f2d18975c65f54398f949bc0b0c86e3b8",
  "computed_from": {
-  "rules_version": "signature-rules/5",
-  "version": "0.5.0",
-  "code_sha256": "a21e1a3e349691477d03df0d33a9844352293556d18fc9e644b97b3de3b2b88d"
+  "rules_version": "signature-rules/6",
+  "version": "0.6.0",
+  "code_sha256": "92558ec214e224beca5a665c8ee85c8f2d18975c65f54398f949bc0b0c86e3b8"
  },
  "record": {
   "params": {
@@ -128,7 +128,7 @@
  "aliasing_demonstration": {
   "state": "REPORTED",
   "file": "signatures/runs/qh-long/qh-EplM-1e+08-T1000-medium-xR600.npz",
-  "sha256": "8a6483e87be15f8455f606469ade149dae3f56786400bc7b03c420d87795f3c9",
+  "sha256": "9c781a05f897dfd5d0a6d334bba6ac1d44cbb3c7081eb11b82fc4fede9714d65",
   "x_R": 600.0,
   "default_grid": {
    "d_omega": 0.0035560859188544,
@@ -195,7 +195,7 @@
   "x_R = 200": {
    "state": "REPORTED",
    "file": "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-fftgrid.npz",
-   "sha256": "3b384584f0601d6e496da2688ef210e8a1449070541422e26c951566e5313319",
+   "sha256": "d96e5992715ef4da462640fd53b4d65f76f9d9c80c05362ab92230f2d0097c3f",
    "x_R": 200.0,
    "level": "coarse",
    "predicted_copies_of_packet_1": {
@@ -266,7 +266,7 @@
   "x_R = 300": {
    "state": "REPORTED",
    "file": "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-xR300-fftgrid.npz",
-   "sha256": "63706bd217890218db9fd24f0ea93379fd762dc63c7725f80fa98555548a96f9",
+   "sha256": "112797fef37613e38539b98a9b0dd681ce5f758b76c32b4c9d3cbfc4face8f75",
    "x_R": 300.0,
    "level": "coarse",
    "predicted_copies_of_packet_1": {
@@ -334,7 +334,7 @@
   "record_script_sha256": "d0863c3ea26ee07ef7c4bfd8fc69d804fb39bf69a9633f3ed3bf07e46bfed79b",
   "controls_script_sha256": "e0afda21afa5bb60fac2b5b4dc8395a17e59b90ee822a6a3cb23af32a7f18e9a",
   "quantum_horizon_sha256": "cd8fdc24f9032cad22eb3ae629a1ea59d19ec6dcec0c8a4497559862093e6a99",
-  "reflection_sha256": "771a014449c1734461e1b81f021955f131840799ca3a22adf0e54dd6a4f15440"
+  "reflection_sha256": "854ae1c44b2e825e41dee495ba6797371fb3795f18c6af52e1fdff98d3c343b7"
  },
  "construction_code_hash": "sha256 of the LF-normalized source (CRLF replaced by LF before hashing; line-ending independent, paths.source_sha256): on a CRLF checkout the file's raw-bytes sha256 differs",
  "production_identity": {
@@ -2654,27 +2654,27 @@
  "n_packets_supported_contiguous": 5,
  "independent_negative_lag_fraction": 2.818044197835304e-05,
  "inputs": {
-  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-xR600-fftgrid.npz": "aaeb1f357760f74ac16693b4c606a0ad242b6976ab6af89c32a2974453bce2d5",
-  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-medium-xR600-fftgrid.npz": "aeb4727a633d80664f1bb780d4eaeaa18cd3a53ea5b400dd745cb00ea58776ce",
-  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-fine-xR600-fftgrid.npz": "ed109d8a35e61fa23f07adcacc6de5c751649ccf14eab9803a47e3454f564c63",
-  "signatures/runs/qh-long-controls/base-medium.npz": "985133721b9e2c801d3ca864fb2a425fba0b41e8ed73130f27c9999beee6cbad",
-  "signatures/runs/qh-long-controls/base-coarse.npz": "ffb9d90fee9357559192cba04ee2b07ae2b531ce6dac6df2389adf624787c9f0",
-  "signatures/runs/qh-long-controls/jost_step-medium.npz": "10a8a87cd1f71559a0ae14b485993ad3012f441665831ca5078ba66d04b60e78",
-  "signatures/runs/qh-long-controls/plane50-medium.npz": "8aaf6c50c7042610f9856242a1cdb8fa346043fe82f2ef92bc44fcbc4e2ce484",
-  "signatures/runs/qh-long-controls/fftgrid2-medium.npz": "c2244d30f3d279eab6289d93195b428397532f06a4a1d8f02f004a9e2f762a7e",
-  "signatures/runs/qh-long-controls/lowfreq-medium.npz": "46eb8f06e8075c3b85a0d732ddd2f6b345f1d3472429397d3173d350b5eb94d0",
-  "signatures/runs/qh-long-controls/cutoff2-medium.npz": "0d8a94b1c5c84fce6f90f9baeaff7114612f6c6153049c50d245e0f71726b449",
-  "signatures/runs/qh-long-controls/half_dt-medium.npz": "af52b2a0ca5b59c9a6f7932b125191a65672cc64a2cb346e409ab40f12e0bf9c",
-  "signatures/runs/qh-long-controls/right_dom-medium.npz": "de4a7a16940715c1b221d8ce3d2be09c9fbb40443f55acc74dcb31318fa489b5",
-  "signatures/runs/qh-long-controls/left_dom-medium.npz": "5bf6561b208bba13d23389aafbe9904e24b99b6e5e48ec6aeb56af6ee2e0fb02",
-  "signatures/runs/qh-long-controls/source_rec-medium.npz": "266591613d5b6445ea09fdcc1aab42f3c039d2d0436f56abbf75e1384d8513eb",
-  "signatures/runs/qh-long-controls/series1300-fine.npz": "7aa5c6707994a3e420329f379bdc65b3cc1e77d132d47379eee562a282c149f3",
-  "signatures/runs/qh-long-controls/radius1200-medium.npz": "8b88768651db1d90bac71886c202a387e7cf2ce5df1beeaafb9eada0e39e166b",
-  "signatures/runs/qh-long-controls/independent-dx0.05.npz": "16e8b2ee10fdd48baa0fe3913f71852e280a8a24582413bdedd2ef6d89af1bbd",
-  "signatures/runs/qh-long-controls/independent-dx0.025.npz": "220c65c8b65f21ff82c1a159f7a2c22b5327b43ebb03fe102069d63ee7e8c200",
-  "signatures/runs/qh-long-controls/independent-dx0.0125.npz": "1aed7fa9f0ede8e01554da75aa8593b73f60c642a12ed94598f904e690b9550b",
-  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-medium-xR600.npz": "8a6483e87be15f8455f606469ade149dae3f56786400bc7b03c420d87795f3c9",
-  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-fftgrid.npz": "3b384584f0601d6e496da2688ef210e8a1449070541422e26c951566e5313319",
-  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-xR300-fftgrid.npz": "63706bd217890218db9fd24f0ea93379fd762dc63c7725f80fa98555548a96f9"
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-xR600-fftgrid.npz": "3f5f8c69c7bac2ef0d16a374e2c84f275c9152e4afac11aaf51dc4f7a52f56c9",
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-medium-xR600-fftgrid.npz": "9e274f12226c27bd7d0982316e8b68b440aa99e902dc04ca8d40901307cc5292",
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-fine-xR600-fftgrid.npz": "7fa572035e7f2b52e8814ea3004be8784433917e3f869e98ed593477f929e6c6",
+  "signatures/runs/qh-long-controls/base-medium.npz": "d031a67deaaf9ff5a34ac900b19e81898b38903826a261b171c19f4a24b05238",
+  "signatures/runs/qh-long-controls/base-coarse.npz": "7f29f855f4bbb678ed975f3e3d77246bed66e6214ccc9453a3fcb8f247ea641f",
+  "signatures/runs/qh-long-controls/jost_step-medium.npz": "4c94417f8d316b47a3b5ff03ff07b409c0228f99d0f91de58b7497e8b128fc9e",
+  "signatures/runs/qh-long-controls/plane50-medium.npz": "eed344d3b1b78b7780af7a879774a24b85efda5dc8bad0a55b26aa2b33cfeb51",
+  "signatures/runs/qh-long-controls/fftgrid2-medium.npz": "bfd5d40be1cbe7d54c0a0ad5f1a337fc6ca5d58f6a9e6b5c49983e3c978921d1",
+  "signatures/runs/qh-long-controls/lowfreq-medium.npz": "fddaed6140b0f03774c383cb33dcb20203a399dbb1fecb7da2ad7b6c75af15e4",
+  "signatures/runs/qh-long-controls/cutoff2-medium.npz": "36c5da45d49d76b50c6814133bb90080ddc353cf11cb17a261b4f2b64208b8d2",
+  "signatures/runs/qh-long-controls/half_dt-medium.npz": "b2714a4664e10757450b733a346c67e7561e6ae54685a043205fc16fd215d37f",
+  "signatures/runs/qh-long-controls/right_dom-medium.npz": "8d22254af94ec28f8a0e8caba87dc78e5a777f2a88541a7d7ca23d816dc3e7d8",
+  "signatures/runs/qh-long-controls/left_dom-medium.npz": "36d5b60c3c5a9e40601f48533a71bce4ea8e07a88db53276eef8d11c8adaf1e2",
+  "signatures/runs/qh-long-controls/source_rec-medium.npz": "e30081614b2e4f1f1a85c8ae43a4c83323265a64a3c8056558eb75c7cc04fe8b",
+  "signatures/runs/qh-long-controls/series1300-fine.npz": "1fad654ea504e18f53c3307c3030d7cc85736bd23a180e138d1ea044e9082443",
+  "signatures/runs/qh-long-controls/radius1200-medium.npz": "89098405c2adb44ea9d916c7e9dd2aaedfc254bbe568128b77f62d390c160bcf",
+  "signatures/runs/qh-long-controls/independent-dx0.05.npz": "239119b0eeeb58b057b9b1ad52d87931b57a3b3cc7ea0852c13f0509c33557c6",
+  "signatures/runs/qh-long-controls/independent-dx0.025.npz": "e4da07d11bc1b94c05252c3bf8521f9d0ff77d26643b9e627b6fc96f046f085c",
+  "signatures/runs/qh-long-controls/independent-dx0.0125.npz": "387c705c5c862d27f19d15cd5ac1c054915f63d751510b1d24c63eb268fe6b23",
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-medium-xR600.npz": "9c781a05f897dfd5d0a6d334bba6ac1d44cbb3c7081eb11b82fc4fede9714d65",
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-fftgrid.npz": "d96e5992715ef4da462640fd53b4d65f76f9d9c80c05362ab92230f2d0097c3f",
+  "signatures/runs/qh-long/qh-EplM-1e+08-T1000-coarse-xR300-fftgrid.npz": "112797fef37613e38539b98a9b0dd681ce5f758b76c32b4c9d3cbfc4face8f75"
  }
 }

@@ -31,7 +31,7 @@ def main(report_path, supplement_root, output):
            "producer_provenance": report["producer_provenance"], "experiment_dependence": dependence,
            "comparison_grid": grid, "supplement": report.get("supplement"),
            "supplement_archive_sha256": dict(sorted(files.items())), "policy": report["policy"]}
-    Path(output).write_text(json.dumps(out, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8")
+    Path(output).write_text(json.dumps(out, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8", newline="\n")
     print("written", output, len(files), "supplement files")
 
 

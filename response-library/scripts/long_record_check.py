@@ -56,7 +56,7 @@ def main(root, command, arg):
     report["residual_refinement"] = assess(t, [a-d, b-e, c-f], [off.spacing(payloads[k], "actual_dx") for k in
                                                                 ("WH_coarse", "WH_medium", "WH_fine")],
                                            expected_order=4, windows=EXTENDED)
-    Path(arg).write_text(json.dumps(report, indent=1, sort_keys=True, allow_nan=False)+"\n")
+    Path(arg).write_text(json.dumps(report, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8", newline="\n")
     for name, seq in report["sequences"].items():
         print(name, {w: (r["state"], r.get("fine_relative_error_estimate")) for w, r in seq["refinement"].items()})
     print("residual", {w: (r["state"], r.get("fine_relative_error_estimate")) for w, r in report["residual_refinement"].items()})

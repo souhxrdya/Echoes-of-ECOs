@@ -9,40 +9,40 @@
    "model": "Zero-surface-energy thin-shell gravastar, axial sector (Pani et al. arXiv:0909.0287)",
    "outcome": "ACCEPTED_PILOT_SCOPE",
    "params": {
-    "compactness": 0.46942545
+    "compactness": 0.47716923
    },
    "reasons": [],
    "windows": {
     "full": {
-     "bh_relative_estimate": 7.735230382842592e-09,
+     "bh_relative_estimate": 7.866943522547672e-09,
      "correction_relative_estimate": null,
-     "eco_relative_estimate": 1.8808509455619157e-05,
+     "eco_relative_estimate": 2.29407595181145e-05,
      "non_subdominant_controls_relative_difference": {},
-     "residual_relative_budget": 8.087255050127962e-05,
+     "residual_relative_budget": 9.007951481062003e-05,
      "state": "QUANTIFIED_TD_DOMINANT"
     },
     "late": {
-     "bh_relative_estimate": 4.53823349816979e-08,
+     "bh_relative_estimate": 4.5719926809388e-08,
      "correction_relative_estimate": null,
-     "eco_relative_estimate": 9.280447974970187e-05,
+     "eco_relative_estimate": 0.00010281556876119843,
      "non_subdominant_controls_relative_difference": {},
-     "residual_relative_budget": 9.879298441864836e-05,
+     "residual_relative_budget": 0.00010668301346021591,
      "state": "QUANTIFIED_TD_DOMINANT"
     },
     "prompt": {
-     "bh_relative_estimate": 7.712065316117417e-09,
+     "bh_relative_estimate": 7.843869547588427e-09,
      "correction_relative_estimate": null,
-     "eco_relative_estimate": 1.066015530629073e-05,
+     "eco_relative_estimate": 9.514111953306071e-06,
      "non_subdominant_controls_relative_difference": {},
-     "residual_relative_budget": 6.1721391243892e-05,
+     "residual_relative_budget": 5.7578566082909094e-05,
      "state": "QUANTIFIED_TD_DOMINANT"
     },
     "ringdown": {
-     "bh_relative_estimate": 1.1664311655883332e-08,
+     "bh_relative_estimate": 1.1826548171015024e-08,
      "correction_relative_estimate": null,
-     "eco_relative_estimate": 1.6808147175631138e-05,
+     "eco_relative_estimate": 1.515335233992973e-05,
      "non_subdominant_controls_relative_difference": {},
-     "residual_relative_budget": 6.171987862466256e-05,
+     "residual_relative_budget": 5.757677973359104e-05,
      "state": "QUANTIFIED_TD_DOMINANT"
     }
    }
@@ -61,7 +61,7 @@
    "GS_medium": "VERIFIED/PASSED"
   }
  },
- "compactness": 0.46942545,
+ "compactness": 0.47716923,
  "deviations_from_the_library_pipeline": [
   "plan: eco_library.offfiducial.ensure_plan with the undeclared block name (the command line accepts only B1-B3); block B1's points with GS replaced",
   "jobs: only the 11 GS jobs run (offfiducial run --only); the plan's WH, BS and QH points are block B1's, are not run and get no entry",
@@ -71,13 +71,13 @@
   "studies: the transfer-gate review and the record-length rows of this catalogue are computed with the library's study code; the other study inputs are copied from response-library/results/checks",
   "export: interface_export.export_entry with the block added to catalogue_base.BLOCK_ROOTS in memory"
  ],
- "entry_id": "gs-compactness-0.469425-E0",
- "export": "gs-compactness-0.469425-E0.h5",
+ "entry_id": "gs-compactness-0.477169-E0",
+ "export": "gs-compactness-0.477169-E0.h5",
  "export_audit": [],
  "inputs": {
-  "cstar_json_sha256": "7b2e8a7ea7f09f075ae8d60e7b6a644cca4c90971c6b70208385ce654db79c0b",
-  "cstar_record_py_sha256_lf": "b8a180ce3462133ed57ca65e7b86183887aa279371f239a473b43cc84b3580ef",
-  "library_catalogue_sha256": "c62d01fd0b2cbadb68d443173ecf3e7b8eb640cb22794202538a71eaa92c3995"
+  "cstar_json_sha256": "b3d8c1f73c9e20f4ab2bfdf05680507a9bdcce5209f1cdbee82642717156118d",
+  "cstar_record_py_sha256_lf": "9fa388c9ae424b10455c26ee5276db55ecc7d984584ea85ca7438295f2888c7c",
+  "library_catalogue_sha256": "c1a589de98957e9a731684c3d8ea21538b1b1277db98b676885c1a474fa2099e"
  },
  "jobs_in_plan": 53,
  "jobs_run": [
@@ -94,24 +94,24 @@
   "BHGS_LEFT_DOMAIN"
  ],
  "modes": {
-  "file": "gs-0.46942545.json",
+  "file": "gs-0.47716923.json",
   "rows": [
    {
-    "branch_id": "GS-axial-0@M/a=0.47->0.46942545",
+    "branch_id": "GS-axial-0@M/a=0.47->0.47716923",
     "evidence": "VERIFIED_BY_VARIATION",
     "omega": [
-     0.40621479456542997,
-     -0.025703906263079106
+     0.3885481112821715,
+     -0.016238758615778937
     ],
     "path": [
      0.47,
-     0.46942545
+     0.47716923
     ],
-    "sigma_num": 3.5492434212933997e-13
+    "sigma_num": 3.0911983501872747e-13
    }
   ]
  },
- "plan_sha256": "4cf815579e1e19300af1077d1ebaa4c1851da2586d2a7b1e65b9a409fb0ec01f",
+ "plan_sha256": "e05c2cd5878f651729117ba479d7869de450c55a41cb5aa8d9aa4ad28fe520eb",
  "reasons": [],
  "reflection": {
   "R_barrier": "VERIFIED_BY_VARIATION",
@@ -127,58 +127,58 @@
  "studies": {
   "record_length": {
    "basis": "slowest verified pole (catalogue v1.0 modes; not exhaustive)",
-   "decay_times_in_520M": 9.633279908012293,
+   "decay_times_in_520M": 6.085942949813164,
    "echo_arrivals_M": null,
    "model": "GS",
    "params": {
-    "compactness": 0.46942545
+    "compactness": 0.47716923
    },
-   "record_needed_M_declared_rule": 339.74413302823547,
+   "record_needed_M_declared_rule": 453.126479954079,
    "round_trip_M": null,
-   "slowest_decay_time_M": 38.90459254577941,
+   "slowest_decay_time_M": 61.58106193094812,
    "state_v1_0": "ACCEPTED_V1"
   },
   "transfer_review": {
    "gate_late_full": {
     "full": {
-     "allowance_relative": 0.0008088851065332534,
-     "bh_monitor_discrepancy_relative": 1.5201697722965784e-09,
-     "fd_td_relative": 6.603956282464763e-05,
-     "fd_variant_spread_relative": 1.4439982273424426e-08,
-     "ratio_to_combined_budget": 0.8164269843919141,
+     "allowance_relative": 0.0009009272103649837,
+     "bh_monitor_discrepancy_relative": 2.0849582663568723e-10,
+     "fd_td_relative": 7.319018659436974e-05,
+     "fd_variant_spread_relative": 1.2997730051710663e-08,
+     "ratio_to_combined_budget": 0.8123873466394573,
      "state": "AGREES",
-     "td_budget_relative": 8.087255050127962e-05
+     "td_budget_relative": 9.007951481062003e-05
     },
     "late": {
-     "allowance_relative": 0.0009879965111017704,
-     "bh_monitor_discrepancy_relative": 1.2961447054118376e-10,
-     "fd_td_relative": 8.012967560250083e-05,
-     "fd_variant_spread_relative": 6.5370770581329546e-09,
-     "ratio_to_combined_budget": 0.8110319692641802,
+     "allowance_relative": 0.0010668799559499992,
+     "bh_monitor_discrepancy_relative": 1.5709744528909075e-11,
+     "fd_td_relative": 8.627342909002673e-05,
+     "fd_variant_spread_relative": 4.966425039498915e-09,
+     "ratio_to_combined_budget": 0.8086517007736345,
      "state": "AGREES",
-     "td_budget_relative": 9.879298441864836e-05
+     "td_budget_relative": 0.00010668301346021591
     }
    },
    "windows": {
     "full": {
-     "fd_td_relative": 6.603956282464763e-05,
-     "ratio": 0.8165881057949657,
-     "residual_budget_relative": 8.087255050127962e-05
+     "fd_td_relative": 7.319018659436974e-05,
+     "ratio": 0.8125064477560985,
+     "residual_budget_relative": 9.007951481062003e-05
     },
     "late": {
-     "fd_td_relative": 8.012967560250083e-05,
-     "ratio": 0.811086698858501,
-     "residual_budget_relative": 9.879298441864836e-05
+     "fd_td_relative": 8.627342909002673e-05,
+     "ratio": 0.8086894650965188,
+     "residual_budget_relative": 0.00010668301346021591
     },
     "prompt": {
-     "fd_td_relative": 5.1113313066616884e-05,
-     "ratio": 0.8281296327985008,
-     "residual_budget_relative": 6.1721391243892e-05
+     "fd_td_relative": 4.783074241433423e-05,
+     "ratio": 0.8307039523259631,
+     "residual_budget_relative": 5.7578566082909094e-05
     },
     "ringdown": {
-     "fd_td_relative": 5.111328884724695e-05,
-     "ratio": 0.8281495360365576,
-     "residual_budget_relative": 6.171987862466256e-05
+     "fd_td_relative": 4.783070609835981e-05,
+     "ratio": 0.8307290946050384,
+     "residual_budget_relative": 5.757677973359104e-05
     }
    }
   }

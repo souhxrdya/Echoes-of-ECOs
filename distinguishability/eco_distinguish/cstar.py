@@ -8,19 +8,29 @@ Method
 * The pole is the frozen library's own.  eco_library.modes, imported read-only, supplies the GS residual (the regular
   de Sitter interior against the outgoing complex-contour exterior, at the shell), its root solver, tolerance and
   search region, its continuation routine, and the GS-axial-0 seed of the frozen baseline at M/a = 0.47.  The library
-  continues this seed to M/a = 0.44 in steps of 0.005; that path labels GS 0.44's dominant late component.
-* The seed is continued from 0.47 to 0.465 in steps of 0.0005, ten times finer than the library's path.  Each root is
-  re-solved from the previous one and kept only if the library's solver accepts it (residual tolerance, search
-  region).  The finer track must meet the root of the library's own first step, 0.47 -> 0.465.
-* Branch identity.  Around the tracked root at 0.47, at C* and at 0.465, the zeros of the Wronskian inside a circle of
-  radius 0.02 are counted with the argument principle.  The library's residual is the Wronskian times a positive
-  normalisation, so it has the Wronskian's phase.  A count of 1 means that no other root comes within 0.02, more than
-  ten times the largest step of the track.
+  continues this seed in steps of 0.005 to its other GS points (down to 0.44 and 0.40, up to 0.49); those paths label
+  their dominant late components.
+* The seed is continued from 0.47 towards the target's Q in steps of 0.0005, ten times finer than the library's path:
+  downwards if Q_T is below the Q of the root at 0.47, upwards otherwise.  The track is extended by ten steps (one
+  library step) at a time until one of its steps brackets Q_T, and never beyond 29 library steps (M/a 0.325 or
+  0.499; the gravastar needs M/a < 1/2).  Each root is re-solved from the previous one and kept only if the library's
+  solver accepts it (residual tolerance, search region).  At every library step it passes, the finer track must meet
+  the root of the library's own path from 0.47 (for example 0.47 -> 0.465, or 0.47 -> 0.475 -> 0.48).
+  (Correction, 2026-12-18: the first version tracked 0.47 -> 0.465 only, which bracketed the target of the
+  historical wormhole records; the corrected wormhole throat, response-library/docs/JUNCTION.md, moved the target.)
+* Branch identity.  Around the tracked root at 0.47, at C* and at the end of the track, the zeros of the Wronskian
+  inside a circle are counted with the argument principle.  The library's residual is the Wronskian times a positive
+  normalisation, so it has the Wronskian's phase.  The radius is 0.02, or 0.8 |Im omega| where that is smaller: the
+  library's exterior solution is defined only for Im omega < 0, so the circle stays at least 0.2 |Im omega| below the
+  real axis, as the radius 0.02 did at 0.47 (the root there has |Im omega| = 0.025).  (Correction, 2026-12-18: the
+  fixed radius 0.02 crossed the real axis at the less damped roots towards the corrected target.)  A count of 1 means
+  that no other root comes within that radius; the file records each radius and the smallest one's ratio to the
+  largest step of the track.
 * The target Q_T is the stage-3 quality factor of WH 2.005's dominant late component, with its stage-3 uncertainty
   u_T (signatures.json, read as stage 5 reads it).  C* solves Q_GS(C) = Q_T on the bracketing step of the track with
   Brent's method.  Each Q there comes from a root re-solved from the linear prediction between the bracket's roots.
-  C*(Q_T - u_T) and C*(Q_T + u_T) give the interval; C* for the library's own WH-even-2 pole at r0 = 2.005 is a
-  cross-check.
+  C*(Q_T - u_T) and C*(Q_T + u_T) give the interval; C* for the library's own pole of the same branch at r0 = 2.005
+  is a cross-check.
 * At C* the file records the root, its residual, its spread under the library's numerical-setting variants
   (sigma_num), dQ/dC, the shell radius a/M = 1/C*, and the mass ratio that matches the frequency.  Q does not change
   with the mass, so at C* the single ratio M_WH/M_GS = Re(M omega)_WH / Re(M omega)_GS matches both the frequency and
@@ -45,9 +55,12 @@ from .study import RESULTS_DIR, SIGNATURES_JSON
 OUT_FILE = RESULTS_DIR / "cstar.json"
 TARGET_ENTRY = "wh-r0_over_M-2.005-E0"
 BRANCH = "GS-axial-0"
-START, STEP, N_STEPS = 0.47, 0.0005, 10          # 0.47 -> 0.465, ten times finer than the library's 0.005
+START, STEP = 0.47, 0.0005                       # ten times finer than the library's 0.005
 LIBRARY_STEP = 0.005
+BLOCK_STEPS = 10                                 # the track grows by one library step at a time
+MAX_LIBRARY_STEPS = 29                           # 0.47 -> 0.325 or 0.499 at most (M/a < 1/2)
 WINDING_RADII = (0.02,)
+WINDING_IM_FRACTION = 0.8                        # radius at most 0.8 |Im omega|: the circle stays below the real axis
 WINDING_POINTS = 32                              # initial points on a circle; refined, then halved once to confirm
 MAX_PHASE_STEP = math.pi / 4
 C_XTOL = 1e-14
@@ -145,28 +158,51 @@ def compute(verbose: bool = True) -> dict:
     gs_lib = complex(*rows[f"{BRANCH}@M/a={START}->{START}"]["omega"])
     tgt["library_pole"] = {"branch_id": tgt["component"], "omega": [wh_lib.real, wh_lib.imag], "Q": quality(wh_lib)}
 
-    # the track, ten times finer than the library's path
+    # the track, ten times finer than the library's path, towards the target's Q
     seed = next(s["omega"] for s in modes.frozen_seeds("GS") if f"GS-{s['family']}-{s['index']}" == BRANCH)
-    cs = [round(START - STEP * k, 10) for k in range(N_STEPS + 1)]
-    track, w_prev = [], seed
-    for c in cs:
-        w, res = pole(c, w_prev)
-        track.append({"compactness": c, "omega": [w.real, w.imag], "Q": quality(w), "residual": res,
-                      "step_displacement": None if not track else abs(w - w_prev)})
-        w_prev = w
+    w0, r0 = pole(START, seed)
+    direction = 1 if tgt["Q"] > quality(w0) else -1
+    track = [{"compactness": START, "omega": [w0.real, w0.imag], "Q": quality(w0), "residual": r0,
+              "step_displacement": None}]
+
+    def brackets(i):
+        return (track[i]["Q"] - tgt["Q"]) * (track[i + 1]["Q"] - tgt["Q"]) < 0
+
+    w_prev = w0
+    while not any(brackets(i) for i in range(len(track) - 1)):
+        if len(track) - 1 >= MAX_LIBRARY_STEPS * BLOCK_STEPS:
+            raise RuntimeError(f"Q_T = {tgt['Q']} is not reached within {MAX_LIBRARY_STEPS} library steps of {START}")
+        for _ in range(BLOCK_STEPS):
+            c = round(START + direction * STEP * len(track), 10)
+            w, res = pole(c, w_prev)
+            track.append({"compactness": c, "omega": [w.real, w.imag], "Q": quality(w), "residual": res,
+                          "step_displacement": abs(w - w_prev)})
+            w_prev = w
+    cs = [s["compactness"] for s in track]
+    n_library = (len(track) - 1) // BLOCK_STEPS
     say(f"  track {cs[0]} -> {cs[-1]}: Q {track[0]['Q']:.6f} -> {track[-1]['Q']:.6f}")
-    lib_tracks, _ = modes.continue_modes(lambda c, z: modes.gs_residual(z, c), [START, START - LIBRARY_STEP],
-                                         {BRANCH: seed}, modes.TOLERANCE["GS"])
-    lib_465 = lib_tracks[BRANCH][-1]
-    if not lib_465["accepted"] or abs(lib_465["parameter"] - cs[-1]) > 1e-12:
-        raise RuntimeError(f"the library's first step to {cs[-1]} is not accepted: {lib_465}")
-    w_465_lib = complex(*lib_465["omega"])
-    w_465 = complex(*track[-1]["omega"])
+    lib_path = [round(START + direction * LIBRARY_STEP * j, 10) for j in range(n_library + 1)]
+    lib_tracks, _ = modes.continue_modes(lambda c, z: modes.gs_residual(z, c), lib_path, {BRANCH: seed},
+                                         modes.TOLERANCE["GS"])
+    lib_steps = [s for s in lib_tracks[BRANCH] if "step_displacement" in s]
+    path_rows = []
+    for j, c in enumerate(lib_path[1:], start=1):
+        step = next((s for s in lib_steps if abs(s["parameter"] - c) <= 1e-12), None)
+        if step is None or not step["accepted"]:
+            raise RuntimeError(f"the library's step to {c} is not accepted: {step}")
+        mine = complex(*track[j * BLOCK_STEPS]["omega"])
+        if abs(track[j * BLOCK_STEPS]["compactness"] - c) > 1e-12:
+            raise RuntimeError("track and library path are not aligned")
+        lib_w = complex(*step["omega"])
+        path_rows.append({"compactness": c, "library_root": [lib_w.real, lib_w.imag],
+                          "difference": abs(mine - lib_w)})
+    w_end = complex(*track[-1]["omega"])
 
     # bracket and solve
-    k = next(i for i in range(N_STEPS) if track[i + 1]["Q"] < tgt["Q"] < track[i]["Q"])
-    c_hi, w_hi = track[k]["compactness"], complex(*track[k]["omega"])
-    c_lo, w_lo = track[k + 1]["compactness"], complex(*track[k + 1]["omega"])
+    k = next(i for i in range(len(track) - 1) if brackets(i))
+    (c_lo, w_lo), (c_hi, w_hi) = sorted([(track[k]["compactness"], complex(*track[k]["omega"])),
+                                         (track[k + 1]["compactness"], complex(*track[k + 1]["omega"]))],
+                                        key=lambda x: x[0])
 
     def predict(c):
         return w_lo + (w_hi - w_lo) * (c - c_lo) / (c_hi - c_lo)
@@ -186,10 +222,11 @@ def compute(verbose: bool = True) -> dict:
 
     # branch identity
     wind = []
-    for c, w in ((START, complex(*track[0]["omega"])), (c_star, w_star), (cs[-1], w_465)):
-        for r in WINDING_RADII:
+    for c, w in ((START, complex(*track[0]["omega"])), (c_star, w_star), (cs[-1], w_end)):
+        for r_req in WINDING_RADII:
+            r = min(r_req, WINDING_IM_FRACTION * abs(w.imag))
             out = winding(lambda z, c=c: modes.gs_residual(z, c), w, r)
-            wind.append({"compactness": c, "radius": r, **out})
+            wind.append({"compactness": c, "radius": r, "radius_requested": r_req, **out})
     say(f"  winding counts: {[x['count'] for x in wind]}")
 
     w_t = complex(*tgt["omega"])
@@ -203,18 +240,24 @@ def compute(verbose: bool = True) -> dict:
         "inputs": inputs(),
         "method": {"library": "eco_library.modes (read-only): gs_residual, solve, TOLERANCE['GS'], REGION, "
                               "frozen_seeds('GS'), continue_modes, variation with CONTOUR_VARIANTS",
-                   "branch": BRANCH, "start": START, "step": STEP, "n_steps": N_STEPS,
+                   "branch": BRANCH, "start": START, "step": STEP, "direction": direction,
+                   "n_steps": len(track) - 1, "block_steps": BLOCK_STEPS, "max_library_steps": MAX_LIBRARY_STEPS,
+                   "track_rule": "from START towards Q_T (down if Q_T is below Q at START, up otherwise), extended "
+                                 "by block_steps at a time until a step brackets Q_T",
                    "library_path_step": LIBRARY_STEP, "residual_tolerance": modes.TOLERANCE["GS"],
                    "c_solver": f"brentq on the bracketing step, xtol {C_XTOL}", "dQ_dC": "central difference, "
                    f"h = {H_DERIVATIVE}", "winding_radii": list(WINDING_RADII),
+                   "winding_radius_rule": f"min(requested radius, {WINDING_IM_FRACTION:g} |Im omega|): the library's "
+                                          "exterior solution is defined only for Im omega < 0, so the circle stays "
+                                          f"at least {1 - WINDING_IM_FRACTION:.1g} |Im omega| below the real axis",
                    "winding_rule": f"argument principle from {WINDING_POINTS} points, refined until no phase step "
                                    f"exceeds {MAX_PHASE_STEP:.4f} rad and confirmed by halving every interval once"},
         "target": tgt,
         "seed_check": {"compactness": START, "catalogue_root": [gs_lib.real, gs_lib.imag],
                        "difference": abs(complex(*track[0]["omega"]) - gs_lib)},
         "track": track,
-        "library_path_check": {"compactness": cs[-1], "library_root": [w_465_lib.real, w_465_lib.imag],
-                               "difference": abs(w_465 - w_465_lib)},
+        "library_path_check": {"path": lib_path, "points": path_rows,
+                               "max_difference": max(r["difference"] for r in path_rows)},
         "c_star": {"value": c_star, "interval": [min(c_minus, c_plus), max(c_minus, c_plus)],
                    "half_width": 0.5 * abs(c_plus - c_minus), "from_library_wh_pole": c_libpole,
                    "omega": [w_star.real, w_star.imag], "Q": quality(w_star), "residual": r_star,
@@ -225,6 +268,8 @@ def compute(verbose: bool = True) -> dict:
                    "bracket": [c_lo, c_hi]},
         "branch_identity": {"winding": wind,
                             "max_step_displacement": max(s["step_displacement"] for s in track[1:]),
+                            "min_radius_over_max_step": (min(x["radius"] for x in wind) /
+                                                         max(s["step_displacement"] for s in track[1:])),
                             "displacement_start_to_c_star": abs(w_star - complex(*track[0]["omega"]))},
         "for_the_e0_record": {"compactness": c_e0, "Q": quality(w_e0), "Q_minus_target": quality(w_e0) - tgt["Q"],
                               "note": f"C* rounded to {DIGITS_FOR_E0} decimals; every compactness in the interval "

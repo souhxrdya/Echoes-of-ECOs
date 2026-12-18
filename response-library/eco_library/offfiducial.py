@@ -61,7 +61,7 @@ import h5py
 import numpy as np
 from scipy.integrate import trapezoid
 
-from . import replay_policy
+from . import replay_policy, throat
 from .adapter_archive import read_archive, request_id, write_archive
 from .baseline_runtime import load_frozen_runtime
 from .boson_star import (FIDUCIAL_SIGMA_C, SIGMA_C_DOMAIN, _background_diagnostics,
@@ -148,6 +148,10 @@ POLICY = {
     "order_band": .5, "richardson_safety_factor": 1.25, "agreement_floor_relative": 1e-12,
     "control_budget_fraction": .1, "acceptance_windows": ["late", "full"],
     "qh_independent_late_gate": .01, "qh_negative_lag_screen": 1e-3, "qh_pde_expected_order": 2,
+    "qh_like_for_like_gate": ("the original late gate qh_independent_late_gate, applied to the frequency-domain "
+                              "response built with the PDE's own truncated wall kernel against the wall PDE"),
+    "qh_like_for_like_exempt_checks": ["negative_lag_screen"],
+    "qh_kernel_floor_period_factor": 4, "qh_kernel_floor_factor": 10,
     "qh_hierarchy_identity_tolerance": 1e-12, "bs_profile_expected_order": 2,
     "gs_metric_continuity_tolerance": 1e-12, "wh_symmetry_tolerance": 1e-12,
     "wh_offset_tolerance": 1e-12, "nested_ratio_tolerance": 1e-12,
@@ -491,7 +495,8 @@ def build_plan(experiment=None, points=None, block=None):
         "WH": {"params": points["WH"], "fiducial": FIDUCIALS["WH"], "sequence": "WH", "bh_sequence": "BH",
                "controls": ["WH_RIGHT_DOMAIN", "WH_LEFT_DOMAIN", "WH_HALF_TIMESTEP",
                             "BH_RIGHT_DOMAIN", "BH_LEFT_DOMAIN", "BH_HALF_TIMESTEP"],
-               "model": "Thin-shell Schwarzschild wormhole with axial delta throat (Yang-Xia-Miao EPJC 85, 742); not Damour-Solodukhin"},
+               "model": "Thin-shell Schwarzschild wormhole, perfect-fluid shell, axial junction Lambda = -2(r0-2M)/r0^2 "
+                        "(docs/JUNCTION.md; geometry as in Yang-Xia-Miao EPJC 85, 742); not Damour-Solodukhin"},
         "BS": {"params": points["BS"], "fiducial": FIDUCIALS["BS"], "sequence": "BS", "bh_sequence": "BH",
                "controls": ["BS_RIGHT_DOMAIN", "BS_HALF_TIMESTEP", "BS_BVP_TOL", "BS_DEFAULT_PROFILE_TO_20001",
                             "BS_DOMAIN_FIXED_SPACING", "BH_RIGHT_DOMAIN", "BH_LEFT_DOMAIN", "BH_HALF_TIMESTEP"],
@@ -661,14 +666,16 @@ def td_model_checks(job, result):
         n = min(i0, len(x)-1-i0)
         k = np.arange(1, n+1)
         mirror = float(np.max(np.abs(V[i0+k]-V[i0-k]))) if n > 0 else None
-        lam_error = abs(meta["throat_Lambda"]-2*(r0-1)/r0**2)
+        prescription = meta.get("throat_prescription", "yxm-printed")   # records before docs/JUNCTION.md carry none
+        lam_error = abs(meta["throat_Lambda"]-throat.throat_lambda(r0, prescription))
         rstar0 = float(load_frozen_runtime()["schwarzschild_rstar"](r0))
         offset_error = max(abs(meta["rstar0"]-rstar0),
                            abs(meta["source_native"]-(e.source_global_rstar-rstar0)),
                            abs(meta["observer_native"]-(e.observer_global_rstar-rstar0)))
         checks["wh_throat_node"] = {"passed": bool(x[i0] == 0.), "throat_coordinate": float(x[i0])}
-        checks["wh_lambda"] = {"passed": bool(lam_error <= 1e-15), "abs_error": lam_error,
-                               "formula": "Lambda=2(r0-M)/r0^2 (Yang-Xia-Miao Eqs. 19/28/37 in M units)"}
+        checks["wh_lambda"] = {"passed": bool(lam_error <= 1e-15 and prescription == throat.PRODUCTION),
+                               "abs_error": lam_error, "prescription": prescription,
+                               "formula": throat.PRESCRIPTIONS[prescription]["formula"] + " (docs/JUNCTION.md)"}
         checks["wh_symmetry"] = {"passed": bool(mirror is not None and mirror < POLICY["wh_symmetry_tolerance"]),
                                  "max_abs_mirror_potential_difference": mirror, "mirrored_nodes": n}
         checks["wh_coordinate_offset"] = {"passed": bool(offset_error < POLICY["wh_offset_tolerance"]),
@@ -880,6 +887,8 @@ def compute_job(label, job, root, provenance, plan_jobs):
         r = rt["r_from_schwarzschild_rstar"](x)
         V = rt["rw_potential"](r, 2, 1.)
         margin = direct["right_boundary_return_M"]-float(direct["time"][-1])
+        fraction = kernel_fraction_evidence(rt, s["dx"], direct["kernel_nfft"], len(direct["time"]), s["surface"], p,
+                                            direct["negative_lag_kernel_L2_fraction"])
         result = {"t": direct["time"], "psi": direct["correction"], "x": x, "r": r, "V": V,
                   "kernel_causal_prefix": wall["impulse"],
                   "metadata": {k: v for k, v in direct.items() if k not in ("time", "correction")},
@@ -888,7 +897,10 @@ def compute_job(label, job, root, provenance, plan_jobs):
                       "negative_lag_screen": {"passed": bool(direct["negative_lag_kernel_L2_fraction"]
                                                               < POLICY["qh_negative_lag_screen"]),
                           "value": direct["negative_lag_kernel_L2_fraction"], "tolerance": POLICY["qh_negative_lag_screen"],
-                          "scope": "screen on discarded kernel norm; not a waveform error bound"},
+                          "value_state": fraction["value_state"],
+                          "wrap_around_floor_estimate": fraction["wrap_around_floor_estimate"],
+                          "scope": "screen on discarded kernel norm; not a waveform error bound; an "
+                                   "UPPER_LIMIT_NUMERICAL_FLOOR value is not a measured fraction"},
                       "boundary_causal": {"passed": bool(margin > 0), "margin_M": margin},
                       "kernel_identity": {"passed": bool(wall["nfft"] == direct["kernel_nfft"] and _same_ratio(
                               wall["negative_lag_L2_fraction"], direct["negative_lag_kernel_L2_fraction"])),
@@ -897,6 +909,7 @@ def compute_job(label, job, root, provenance, plan_jobs):
                           "tolerance": NORM_RATIO_RELATIVE_TOLERANCE,
                           "scope": "stored causal prefix is the PDE's own kernel construction"}}}
         result["checks"]["experiment_consistency"] = pde_experiment_consistency(request, result)
+        result["metadata"].update(negative_lag_kernel_fraction_evidence=fraction)
         result["metadata"].update(full_kernel_sha256=wall["full_kernel_sha256"], kernel_period_M=wall["period_M"],
                                   omitted_positive_lag_L2_fraction=wall["omitted_positive_lag_L2_fraction"],
                                   grid="x=surface+h*arange(nx), x[0] is the wall plane",
@@ -1406,6 +1419,147 @@ def residual_evidence(name, seq, sequences, payloads, plan):
             "residual_refinement": raw, "paired_budget": budget}
 
 
+def kernel_fraction_evidence(rt, h, nfft, nt, surface, params, value):
+    """Label the FFT negative-lag fraction of the wall kernel against its wrap-around floor (docs/VALIDATION.md 6).
+
+    The PDE's kernel is k = irfft(conj(R_local), N) on the frequencies rfftfreq(N, h), with no window: the N-periodic
+    sum of the band-limited kernel, N the next power of two >= max(32 nt, 32768) for an nt-sample history (zero
+    padding factor N/nt).  Its negative-lag half (indices N/2+1..N-1) therefore also holds the kernel's long
+    positive-lag tail at lags (N/2, N) h, folded back by the period.  That tail is read off the same construction
+    at the period factor*N, where those lags lie in the causal half; its L2 norm relative to the whole kernel is the
+    floor estimate.  The FFT value is MEASURED if it is at least qh_kernel_floor_factor times the floor, otherwise
+    UPPER_LIMIT_NUMERICAL_FLOOR: an upper limit set by the numerical floor, not a measured kernel fraction."""
+    factor = int(POLICY["qh_kernel_floor_period_factor"])
+    big = factor*int(nfft)
+    omega = 2*np.pi*np.fft.rfftfreq(big, h)
+    kernel = np.fft.irfft(np.conj(rt["quantum_local_reflection"](omega, surface, kappa=.25, **params)), big)
+    norm = float(np.linalg.norm(kernel))
+    floor = float(np.linalg.norm(kernel[nfft//2+1:nfft])/norm)
+    longer = float(np.linalg.norm(kernel[big-nfft//2+1:])/norm)
+    state = "MEASURED" if value >= POLICY["qh_kernel_floor_factor"]*floor else "UPPER_LIMIT_NUMERICAL_FLOOR"
+    return {"value": value, "value_state": state, "wrap_around_floor_estimate": floor,
+            "same_lags_at_longer_period": longer, "floor_factor": POLICY["qh_kernel_floor_factor"],
+            "fft": {"nfft": int(nfft), "dt_M": h, "period_M": int(nfft)*h, "history_samples": int(nt),
+                    "history_M": (int(nt)-1)*h, "zero_padding_factor": int(nfft)/int(nt), "window": "none",
+                    "kernel": "irfft(conj(R_local(rfftfreq(N, h))), N); negative lags = indices N/2+1..N-1"},
+            "floor_procedure": (f"L2 norm of the same kernel construction at period {factor} N over the lags (N/2, N) h "
+                                "(the tail that the period N folds into the negative lags), relative to its whole "
+                                "norm; same_lags_at_longer_period is the fraction over the lags (-N/2, 0) h at "
+                                f"period {factor} N")}
+
+
+def _pde_refinement_for_like_for_like(payloads, sequences):
+    """The PDE sequence's refinement with only the exempt checks failed (they concern the omitted kernel part)."""
+    seq = sequences.get("QH_PDE") or {}
+    labels = seq.get("labels") or []
+    if not labels or seq.get("state") in (None, "INCOMPLETE", "INVALID_INPUT") or any(l not in payloads for l in labels):
+        return {w: {"state": "UNQUANTIFIED", "reason": f"PDE_SEQUENCE_{seq.get('state', 'MISSING')}"}
+                for w in WINDOWS}
+    exempt = set(POLICY["qh_like_for_like_exempt_checks"])
+    if seq["state"] == "NUMERICALLY_ASSESSED" or any(c not in exempt for l in labels for c in failed_checks(payloads[l])):
+        return seq["refinement"]
+    t, ys = common_series([series(payloads[l], seq["field"]) for l in labels], dt=POLICY["common_grid_dt"])
+    return assess(t, ys, seq["actual_h"], expected_order=seq["expected_order"], order_tolerance=POLICY["order_band"],
+                  windows=_windows({"windows": seq["windows_M"]}))
+
+
+def qh_like_for_like(payloads, sequences, levels):
+    """Redesigned validation (docs/VALIDATION.md section 6): both methods with the same kernel and the same wall.
+
+    The frequency-domain response built with the PDE's own truncated causal wall kernel (QH_CAUSAL_h; identical
+    discrete wall, check kernel_matches_pde) against the independent wall PDE (QH_PDE_h) at every level.  Gate: the
+    original late gate at the finest level, the PDE's own refinement order, and every job check except those listed
+    in qh_like_for_like_exempt_checks (the negative-lag screen measures the kernel part both sides omit)."""
+    exempt = set(POLICY["qh_like_for_like_exempt_checks"])
+    pde_labels = [f"QH_PDE_{h:g}" for h in PDE_LEVELS]
+    causal_labels = [f"QH_CAUSAL_{h:g}" for h in PDE_LEVELS]
+    by_level = {}
+    for h in PDE_LEVELS:
+        row = levels.get(f"{h:g}", {}).get("causal_kernel_FD_minus_PDE")
+        by_level[f"{h:g}"] = ({"state": "INCOMPLETE"} if row is None else
+                              {"state": "MEASURED", **{w: row[w].get("relative_L2") for w in row}})
+    finest = levels.get(f"{PDE_LEVELS[-1]:g}", {}).get("causal_kernel_FD_minus_PDE") or {}
+    late = finest.get("late", {})
+    order = _pde_refinement_for_like_for_like(payloads, sequences)
+    checks = {label: [c for c in failed_checks(payloads[label]) if c not in exempt]
+              for label in pde_labels+causal_labels if label in payloads}
+    complete = all(label in payloads for label in pde_labels+causal_labels)
+    passed = (complete and late.get("relative_L2") is not None
+              and late["relative_L2"] < POLICY["qh_independent_late_gate"]
+              and order.get("late", {}).get("state") == "OBSERVED_ORDER_CONSISTENT" and not any(checks.values()))
+    return {"test": "LIKE_FOR_LIKE", "passed": bool(passed), "complete": complete,
+            "late_relative_L2_finest": late.get("relative_L2"),
+            "full_relative_L2_finest": finest.get("full", {}).get("relative_L2"),
+            "gate": POLICY["qh_independent_late_gate"], "by_level": by_level,
+            "pde_late_state": order.get("late", {}).get("state"),
+            "pde_refinement": {w: {k: v.get(k) for k in ("state", "p_observed", "fine_relative_error_estimate", "reason")}
+                               for w, v in order.items()},
+            "failed_checks": checks, "exempt_checks": sorted(exempt),
+            "kernels": "SAME: the PDE's truncated causal wall kernel in both (kernel_matches_pde)",
+            "boundary": "SAME: the wall plane of the PDE and the same source and Jost data as the production response",
+            "normalisation": "independent PDE correction norm in the window"}
+
+
+LEADING_EDGE_VALUE_RULE = (
+    "P - C is the response to the negative-lag half of the periodic FFT kernel.  Its value is MEASURED when that half's "
+    "L2 fraction is resolved above its wrap-around floor (kernel_negative_lag_fraction value_state MEASURED); otherwise "
+    "it is UPPER_LIMIT_NUMERICAL_FLOOR: the kernel's positive-lag tail, folded into the negative lags by the FFT "
+    "period, is then of the same order, and the value is an upper limit set by that floor, not a measured leading "
+    "edge.  NOT_ASSESSED when the PDE record carries no kernel-fraction evidence.")
+
+
+def leading_edge_value_state(kernel_evidence):
+    """The resolution label of the leading edge P - C from its kernel's negative-lag evidence (LEADING_EDGE_VALUE_RULE)."""
+    if not isinstance(kernel_evidence, dict) or "value_state" not in kernel_evidence:
+        return "NOT_ASSESSED"
+    return "MEASURED" if kernel_evidence["value_state"] == "MEASURED" else "UPPER_LIMIT_NUMERICAL_FLOOR"
+
+
+def qh_leading_edge(payloads, windows):
+    """The omitted leading edge and the decomposition of the original test (docs/VALIDATION.md section 6).
+
+    On one common grid: production correction P (full real-axis kernel), the frequency-domain correction C with the
+    PDE's truncated wall kernel, and the PDE correction Q.  P - C is the contribution of the kernel at negative lags,
+    the leading edge of the prescription's upper-half-plane pole that every causal wall omits.  The original test
+    statistic is |P - Q|/|Q|, the like-for-like one |C - Q|/|Q|; by the triangle inequality
+    ||P - Q| - |P - C|| <= |C - Q|, which is recorded as decomposition_residual <= like_for_like.  Each window's
+    ``state`` says whether the numbers were computed; ``value_state`` whether the edge is resolved above the FFT
+    floor (LEADING_EDGE_VALUE_RULE)."""
+    fine, out = payloads.get("QH_fine"), {"levels": {}}
+    for h in PDE_LEVELS:
+        pde, causal = payloads.get(f"QH_PDE_{h:g}"), payloads.get(f"QH_CAUSAL_{h:g}")
+        if fine is None or pde is None or causal is None:
+            out["levels"][f"{h:g}"] = {"state": "INCOMPLETE"}
+            continue
+        t, (q, prod, trunc) = common_series([series(pde, "psi"), series(fine, "correction"), series(causal, "psi")],
+                                            dt=POLICY["common_grid_dt"])
+        evidence = pde["metadata"].get("negative_lag_kernel_fraction_evidence")
+        value_state = leading_edge_value_state(evidence)
+        row = {"state": "MEASURED", "kernel_negative_lag_fraction": evidence, "leading_edge_value_state": value_state}
+        for name, (lo, hi) in windows.items():
+            if t[0] > lo or t[-1] < hi:
+                row[name] = {"state": "UNQUANTIFIED", "reason": "RECORD_TOO_SHORT"}
+                continue
+            mask = (t >= lo) & (t <= hi)
+            norm = lambda y: float(np.sqrt(trapezoid(y[mask]**2, t[mask])))
+            n_pde, n_prod = norm(q), norm(prod)
+            edge, original, same = norm(prod-trunc), norm(prod-q), norm(trunc-q)
+            row[name] = {"state": "MEASURED", "value_state": value_state,
+                         "leading_edge_relative_to_production": edge/n_prod if n_prod > 0 else None,
+                         "leading_edge_relative_to_pde": edge/n_pde if n_pde > 0 else None,
+                         "original_relative": original/n_pde if n_pde > 0 else None,
+                         "like_for_like_relative": same/n_pde if n_pde > 0 else None,
+                         "decomposition_residual": abs(original-edge)/n_pde if n_pde > 0 else None,
+                         "is_error_bound": False}
+        out["levels"][f"{h:g}"] = row
+    out["finest"] = out["levels"][f"{PDE_LEVELS[-1]:g}"]
+    out["definition"] = ("production correction minus the frequency-domain correction with the PDE's truncated causal "
+                         "wall kernel: the contribution of the kernel at negative lags (the leading edge of the "
+                         "upper-half-plane pole at i kappa/2 of the prescription), which every causal wall omits")
+    out["value_state_rule"] = LEADING_EDGE_VALUE_RULE
+    return out
+
+
 def qh_independent_evidence(payloads, sequences):
     labels = [f"QH_PDE_{h:g}" for h in PDE_LEVELS]
     windows = _windows({"windows": sequences.get("QH", {}).get("windows_M", WINDOWS)})
@@ -1438,7 +1592,11 @@ def qh_independent_evidence(payloads, sequences):
             and pde_late.get("state") == "OBSERVED_ORDER_CONSISTENT" and not any(checks.values()))
     out["gate"] = {"passed": bool(gate), "late_relative_L2_finest": late.get("relative_L2"),
                    "gate": POLICY["qh_independent_late_gate"], "pde_late_state": pde_late.get("state"),
-                   "failed_checks": checks}
+                   "failed_checks": checks, "test": "ORIGINAL",
+                   "kernels": ("DIFFERENT: the production response keeps the kernel at negative lags (the leading edge "
+                               "of the prescription's upper-half-plane pole); the wall PDE omits it")}
+    out["like_for_like"] = qh_like_for_like(payloads, sequences, out["levels"])
+    out["leading_edge"] = qh_leading_edge(payloads, windows)
     return out
 
 
@@ -1648,7 +1806,9 @@ def make_report(plan, root, provenance, execution_logs, repo=REPO, mode="resume"
     qh_identity = all(not failed_checks(payloads[label]) for label in plan["sequences"]["QH"]["labels"]
                       if label in payloads)
     extra["QH"] = {"passed": bool(qh_ind["gate"]["passed"] and qh_identity),
-                   "reason": "independent PDE late gate, kernel screen, PDE order and hierarchy identity",
+                   "reason": ("original independent-PDE test (production response against the wall PDE, which "
+                              "omits the kernel's leading edge): late gate, kernel screen, PDE order and hierarchy "
+                              "identity"),
                    "independent": qh_ind["gate"]}
     points = {}
     for name in plan["points"]:
@@ -1666,7 +1826,7 @@ def make_report(plan, root, provenance, execution_logs, repo=REPO, mode="resume"
     for label, job in plan["jobs"].items():
         path = output_path(root, job)
         if label in payloads:
-            file_hashes[label] = {"file": str(path.relative_to(root)), "sha256": _sha256_file(path)}
+            file_hashes[label] = {"file": path.relative_to(root).as_posix(), "sha256": _sha256_file(path)}
     return {"report_version": REPORT_VERSION, "plan_version": plan["plan_version"],
             "plan_sha256": plan_sha256(plan), "analysis_mode": mode, "analyzer_provenance": provenance,
             "producer_provenance": provenance_summary(payloads),
@@ -1693,11 +1853,18 @@ def manifest_hashes(value):
     raise ValueError("Manifest holds neither files_sha256 nor archive_sha256")
 
 
+def archive_file_hashes(root):
+    """SHA-256 of every file of an archive tree, keyed by its POSIX path relative to the root: the same keys on
+    every operating system (a str() of a Windows path would give backslashes, which integrity_check never matches)."""
+    root = Path(root)
+    return {p.relative_to(root).as_posix(): _sha256_file(p) for p in sorted(root.rglob("*"))
+            if p.is_file() and not p.name.endswith(".tmp")}
+
+
 def integrity_check(root, manifest):
     """Byte-level immutability of an archive tree against a published hash manifest."""
     root = Path(root)
-    actual = {p.relative_to(root).as_posix(): _sha256_file(p) for p in sorted(root.rglob("*"))
-              if p.is_file() and not p.name.endswith(".tmp")}
+    actual = archive_file_hashes(root)
     mismatched = sorted(k for k in manifest if k in actual and actual[k] != manifest[k])
     missing = sorted(k for k in manifest if k not in actual)
     return {"state": "PASS" if not (mismatched or missing) else "FAIL", "checked": len(manifest),
@@ -1990,8 +2157,7 @@ def command_verify(args):
                                "failed_checks": failed}
         except Exception as exc:
             readback[label] = {"archive_state": "FAILED", "reason": f"{type(exc).__name__}: {exc}"}
-    files = {str(p.relative_to(root)): _sha256_file(p) for p in sorted(root.rglob("*")) if p.is_file()
-             and not p.name.endswith(".tmp")}
+    files = archive_file_hashes(root)
     from .paths import PROJECT_ROOT
     baseline = {name: _sha256_file(PROJECT_ROOT/name) for name in (
         "baseline/eco-waveform-final.ipynb", "baseline/eco_outputs_final/ECO_waveforms.h5")}

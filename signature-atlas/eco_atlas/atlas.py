@@ -58,6 +58,7 @@ import hashlib
 import io
 import json
 import math
+import textwrap
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -509,7 +510,9 @@ def _match_clause(lab, m, floor=COMPLETE) -> dict:
     The row's refinement_mode ([Re, Im]: ESTIMATE or LEVELS) and level_differences are kept in the clause value."""
     st = m.get("state")
     bas = worst(m.get("basis"), floor)
-    text = f"{lab} {m['branch_id']}: matched component = verified pole within {rules.K_SIG:g} sigma in Re and in Im"
+    known = m.get("mode_sigma_num", 0.0) is not None          # None: a library pole UNQUANTIFIED (spread unknown)
+    text = (f"{lab} {m['branch_id']}: matched component = {'verified' if known else 'listed'} pole within "
+            f"{rules.K_SIG:g} sigma in Re and in Im")
     val = {k: m.get(k) for k in ("component", "difference", "combined_sigma", "state", "basis", "missing",
                                  "refinement_mode", "level_differences")}
     if st == "CONSISTENT":
@@ -519,7 +522,9 @@ def _match_clause(lab, m, floor=COMPLETE) -> dict:
                 C(text + " (tension within incomplete terms: not decisive)", UNT, val, bas))
     if st == "SEEN_LEVEL_DEPENDENT":
         return C(text + " (seen; the comparison changes with resolution: not decisive)", UNT, val, bas)
-    return C(text + (" (seen, comparison unquantified)" if st == "SEEN_UNQUANTIFIED" else ""), UNT, val, UNQUANTIFIED)
+    return C(text + (" (seen, comparison unquantified" + ("" if known else ": the pole's numerical spread is unknown, "
+                                                          "its variants agreeing to roundoff") + ")"
+                     if st == "SEEN_UNQUANTIFIED" else ""), UNT, val, UNQUANTIFIED)
 
 
 def _levels_note(rows) -> str:
@@ -879,7 +884,9 @@ def entry_summary(s: dict) -> dict:
         "packet_times": [p["t"] for p in pu.get("pulses", [])], "dominant_late_omega": pu.get("dominant_omega_L"),
         "dominant_late_omega_basis": pu.get("dominant_omega_basis"),
         "dominant_cavity_pole": tq.get("dominant_pole"), "dominant_cavity_pole_sigma": None,
+        "dominant_cavity_pole_state": tq.get("dominant_state"),
         "slowest_cavity_pole": tq.get("slowest_pole"), "slowest_decay_time": tq.get("slowest_decay_time"),
+        "slowest_cavity_pole_state": tq.get("slowest_state"),
         "ringing_status": ring.get("status"), "ringing_floor_state": ring.get("floor_state"),
         "unlisted_stable_components": [c["omega"] for c in comps if c.get("unlisted")] if searched else None,
         "tail_approximants": [c["omega"] for c in comps if c.get("non_oscillatory")] if searched else None,
@@ -1002,6 +1009,8 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
         ad = (s.get("cavity") or {}).get("at_dominant_pole") or {}
         doms.append(dom)
         tr.append({"entry_id": s["entry_id"], "compactness": s["value"], "pole": None if dom is None else dom["omega"],
+                   "pole_state": (tq or {}).get("dominant_state"),
+                   "undecided_components": (tq or {}).get("dominant_undecided_components"),
                    "sigma": [comp_sigma(dom, "re"), comp_sigma(dom, "im")], **_trend_record(dom),
                    "decay_time": (dom or {}).get("decay_time"),
                    "absL": ad.get("absL"), "tau_loop": ad.get("tau_loop"), "loop_interp": ad.get("interpolation"),
@@ -1013,7 +1022,8 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
         lab = f"{a['compactness']:g} -> {b['compactness']:g}"
         bas = worst(a["basis"], b["basis"])
         if a["pole"] is None or b["pole"] is None:
-            cl.append(C(f"{lab}: dominant cavity pole present at both points", UNT, None, UNQUANTIFIED))
+            cl.append(C(f"{lab}: dominant cavity pole present and determined at both points", UNT,
+                        [[x["pole_state"], x["undecided_components"]] for x in (a, b)], UNQUANTIFIED))
             continue
         cl.append(_pole_trend(f"{lab}: Re(dominant pole) decreases", a, b, ca, cb, "re", -1, bas))
         cl.append(_pole_trend(f"{lab}: decay time of the dominant pole grows", a, b, ca, cb, "decay", +1, bas))
@@ -1036,8 +1046,9 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
         f"uncertainty in Re (at most {_g(max(sre, default=None), 2)}) is not propagated into the loop values; the loop "
         "clauses carry the pole's evidence basis")
 
-    # ---------------- WH-1: verified modes recovered; one clause per verified pole that is not recovered
-    cl, nums, decided = [wh_pop], {}, []
+    # ---------------- WH-1: listed modes recovered; one clause per matched pole (verified, or UNQUANTIFIED in the
+    # library: its comparison decides nothing)
+    cl, nums, decided, unq = [wh_pop], {}, [], []
     for s in wh:
         r, lab = s.get("ringing") or {}, s["label"]
         c0, ok, fl = _ringing_clause(lab, r)
@@ -1046,12 +1057,14 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
             continue
         mc = r.get("mode_comparison") or []
         if not mc:
-            cl.append(C(f"{lab}: verified WH poles listed for comparison", UNT, s.get("modes_status"), UNQUANTIFIED))
+            cl.append(C(f"{lab}: WH poles listed for comparison", UNT, s.get("modes_status"), UNQUANTIFIED))
             continue
         matched = [m for m in mc if m.get("state") not in ("NOT_SEEN", "NOT_ANALYSED")]
-        cl.append(C(f"{lab}: at least one verified WH pole is matched (one-to-one)", PASS if matched else FAIL,
+        cl.append(C(f"{lab}: at least one listed WH pole is matched (one-to-one)", PASS if matched else FAIL,
                     [m["branch_id"] for m in matched], worst(fl)))
         cl.extend(_match_clause(lab, m, fl) for m in matched)
+        unq += [f"{lab} {m['branch_id'].split('@')[0]}" for m in matched
+                if "mode_sigma_num" in m and m["mode_sigma_num"] is None]
         decided += [m for m in matched if m.get("state") in ("CONSISTENT", "TENSION")]
         # a verified pole that is not recovered is an unobserved component: it neither supports nor contradicts the
         # agreement of the matched poles (its excitation amplitude is unknown), so it is recorded with its injection
@@ -1083,7 +1096,10 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
     nbr = sum(x.get("threshold_bracketed") is True for x in cal)
     nlow = sum(x.get("threshold_basis") == REFINEMENT_ONLY for x in cal)
     tested = [x.get("A_first_failed_over_A_ref") for _, x in blind]
-    seen_txt = (f"  Verified poles not recovered: {len(unseen)}"
+    unq_txt = (f"  {len(unq)} listed pole{'s' if len(unq) > 1 else ''} whose numerical spread is unknown (UNQUANTIFIED in "
+               f"the library: its variants agree with it to roundoff; {', '.join(unq)}) {'are' if len(unq) > 1 else 'is'} "
+               "matched as well; that comparison decides nothing (an unknown term is never zero)." if unq else "")
+    seen_txt = (f"  Listed poles not recovered: {len(unseen)}"
                 + (f"; {len(cal)} with a calibrated injection threshold at their frequency (A_thr "
                    f"{_rng([x['A_thr_over_A_ref'] for x in cal], 2)} A_ref; bracketed for {nbr}, otherwise only an upper "
                    "bound on the method's threshold" + (f"; on a REFINEMENT_ONLY floor for {nlow}, where A_thr can only be "
@@ -1095,11 +1111,11 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
                    f"({'; '.join(lab + ' ' + x['branch_id'] + ': ' + str(x['recoverability']) for lab, x in other)})"
                    if other else "")
                 + ".  Not recovered is not 'absent' and does not say why a pole is unseen." if unseen else "")
-    add("WH-1", "WH: matched late components agree with the verified even/odd throat-cavity poles",
+    add("WH-1", "WH: matched late components agree with the library's even- and odd-parity cavity poles",
         f"In every accepted WH entry ({', '.join(s['label'] for s in wh)}) each verified pole matched one-to-one to a "
         f"stable late component agrees with its complex-plane root within {rules.K_SIG:g}x the combined uncertainty "
-        f"in Re and in Im{_levels_note(decided)}.{seen_txt}  Stable components missing from the (non-exhaustive) verified lists are "
-        "treated in UNL-1.",
+        f"in Re and in Im{_levels_note(decided)}.{unq_txt}{seen_txt}  Stable components missing from the (non-exhaustive) "
+        "lists are treated in UNL-1.",
         "INTERNAL_CONSISTENCY", wh, "ringing.extract, ringing.compare_with_modes, ringing.recoverability", nums, cl,
         "internal consistency of two computations of the same equations; a pole that is not recovered is an "
         "unobserved component, not a changed or missing pole; no pole is said to be unseen because of the threshold "
@@ -1113,6 +1129,9 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
         win = (s.get("ringing") or {}).get("window")
         slows.append(slow)
         tr.append({"entry_id": s["entry_id"], "r0_over_M": s["value"], "pole": None if slow is None else slow["omega"],
+                   "pole_state": (tq or {}).get("slowest_state"),
+                   "undecided_components": (tq or {}).get("slowest_undecided_components"),
+                   "slowest_confirmed_decay_time": (tq or {}).get("slowest_confirmed_decay_time"),
                    "sigma": [comp_sigma(slow, "re"), comp_sigma(slow, "im")], **_trend_record(slow),
                    "decay_time": (slow or {}).get("decay_time"), "fit_window": win,
                    "e_folds_in_fit_window": (None if (slow is None or not win or not _finite(*win, slow.get("decay_time")))
@@ -1124,7 +1143,8 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
         lab = f"r0/M {a['r0_over_M']:g} -> {b['r0_over_M']:g}"
         bas = worst(a["basis"], b["basis"])
         if a["pole"] is None or b["pole"] is None:
-            cl.append(C(f"{lab}: slowest cavity pole present at both points", UNT, None, UNQUANTIFIED))
+            cl.append(C(f"{lab}: slowest cavity pole present and determined at both points", UNT,
+                        [[x["pole_state"], x["undecided_components"]] for x in (a, b)], UNQUANTIFIED))
             continue
         cl.append(_pole_trend(f"{lab}: slowest-pole decay time decreases", a, b, ca, cb, "decay", -1, bas))
         cl.append(_pole_trend(f"{lab}: slowest-pole frequency increases", a, b, ca, cb, "re", +1, bas))
@@ -1136,7 +1156,9 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
         "ESTABLISHED", wh, "ringing.extract; classify trapping", tr, cl,
         f"slowest decay times {', '.join(_g(x['decay_time'], 4) for x in tr)} M against fit windows ending at "
         f"{', '.join(_g(x, 4) for x in ends)} M ({', '.join(_g(x['e_folds_in_fit_window'], 3) for x in tr)} e-folds "
-        "inside the fit window; '-' where not measured): where that number is below 1 the record shows the "
+        "inside the fit window; '-' where not measured or where the slowest pole is UNDETERMINED, a component whose "
+        "cavity-pole status is unknown decaying more slowly than every confirmed pole): where that number is below 1 "
+        "the record shows the "
         "frequency and damping, not the decay; monotonic over the sampled points only")
 
     # ---------------- CAV-1 / CAV-2: first-order cavity estimates for long-lived verified poles
@@ -1239,7 +1261,10 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
                    "sigma_num": m.get("sigma_num"), "abs_1_minus_L_at_omega": ex.get("abs_1_minus_L_at_omega"),
                    "abs_1_minus_L_at_omega_by_variant": ex.get("abs_1_minus_L_at_omega_by_variant"),
                    "L_at_omega_continuation_uncertainty": ex.get("L_at_omega_continuation_uncertainty"),
-                   "x_out": ex.get("x_out")}
+                   "x_out": ex.get("x_out"),
+                   "newton_by_variant": {k: {kk: v.get(kk) for kk in ("state", "rule", "stall_level",
+                                                                     "largest_window_step")}
+                                         for k, v in (ex.get("newton_by_variant") or {}).items()} or None}
             pole_cl.append(C(f"{key} (Q = {_quality(m):.3g}): the Newton root of 1 - L lies within {rules.K_SIG:g} x "
                              "(pole sigma_num + continuation spread) of the pole, in Re and in Im",
                              st, val, COMPLETE if st != UNT else UNQUANTIFIED))
@@ -1272,9 +1297,11 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
         "by different computations: internal consistency, not an independent physics benchmark; the continuation "
         f"starts at each pole's own X_out = min(band radius, {rules.CAVITY_EXACT_SCALE:g}/|Im omega|); its spread is "
         "the largest complex distance of the 1.5 X_out and half-step variants' roots from the base root plus the "
-        "iteration uncertainty, the same for Re and Im; a root counts as converged when its Newton step is below "
-        f"tol or stalls below CAVITY_NEWTON_STALL = {rules.CAVITY_NEWTON_STALL:g} (rules.py), else NOT_CONVERGED "
-        "(UNTESTED)")
+        "iteration uncertainty, the same for Re and Im; a variant's Newton iteration counts as converged when a step "
+        f"falls below tol, or when each of its last {rules.CAVITY_STALL_WINDOW} of "
+        f"{rules.CAVITY_NEWTON_ITERATIONS} steps lies below CAVITY_NEWTON_STALL = {rules.CAVITY_NEWTON_STALL:g} "
+        "(cavity.newton_stall, rules.py; signature-rules/6), else the pole is NOT_CONVERGED (UNTESTED); each "
+        "variant's stall level (the median of that window) and largest window step are listed with the pole")
 
     # ---------------- BHQ-1: the Schwarzschild n = 0 ringing in the late ECO signal (GS, WH, BS)
     cl, nums, thr = [gs_pop, wh_pop, bs_pop], {}, []
@@ -1739,9 +1766,15 @@ def claims(sig: dict, targeted: dict = None, stale: dict = None, hashes: dict = 
 
     # ---------------- LIM-1, targeted, UNT-2
     inc = sorted([s for s in ent.values() if not s["usable_for_claims"]], key=lambda s: s["entry_id"])
+
+    def _assessed(s):
+        # QH: the library's assessment of its two independent-PDE tests (a failed test is not a failed model)
+        va = s.get("validation_assessment") or {}
+        return ("" if va.get("classification") in (None, "BOTH_TESTS_PASS") else
+                f"; library assessment {va['classification']}: {va['explanation']}")
     out.append({"id": "LIM-1", "title": "Inconclusive library entries are display-only",
                 "statement": ("Analysed for display only and supporting no claim: " +
-                              "; ".join(f"{s['label']} ({', '.join(s['reasons'])})" for s in inc) + "."
+                              "; ".join(f"{s['label']} ({', '.join(s['reasons'])}{_assessed(s)})" for s in inc) + "."
                               if inc else "Every catalogue entry is accepted by the library."),
                 "kind": "LIMITATION", "status": "LIMITATION", "evidence_basis": "-", "clauses": [],
                 "failed_or_untested": [], "inputs": _inputs(inc), "calculation": "adapter (usable_for_claims)",
@@ -2743,6 +2776,9 @@ def _packets(r: dict) -> str:
     return _fmt(n) + ("" if ss == "COMPLETED" else f" (search {ss or 'not recorded'})")
 
 
+UNDETERMINED_COLS = {"dominant_cavity_pole": "dominant_cavity_pole_state", "slowest_decay_time": "slowest_cavity_pole_state"}
+
+
 def write_tables(atlas: dict) -> None:
     buf = io.StringIO()
     cols = ["entry_id", "model", "value", "library_state", "class", "trapping", "late_residual_peak_over_A_ref",
@@ -2755,8 +2791,14 @@ def write_tables(atlas: dict) -> None:
             "loop_delay_test", "controls_state"]
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(cols)
+
+    def cell(r, c):
+        # an UNDETERMINED dominant or slowest cavity pole (classify._trapping) is named, not left blank
+        if r.get(UNDETERMINED_COLS.get(c, "")) == "UNDETERMINED":
+            return "UNDETERMINED"
+        return json.dumps(r.get(c)) if isinstance(r.get(c), (list, dict)) else r.get(c)
     for r in atlas["entries"]:
-        w.writerow([json.dumps(r.get(c)) if isinstance(r.get(c), (list, dict)) else r.get(c) for c in cols])
+        w.writerow([cell(r, c) for c in cols])
     assert_writable(ATLAS / "atlas_entries.csv").write_text(buf.getvalue(), encoding="utf8")
     lines = ["# Claim table (generated from atlas.json; do not edit by hand)", "",
              f"Rules {atlas['rules_version']}; scope: {atlas['scope']}.  Inputs: {atlas['consistency']}.", "",
@@ -2783,9 +2825,13 @@ def write_tables(atlas: dict) -> None:
     for r in atlas["entries"]:
         peak = _fmt(r["late_residual_peak_over_A_ref"]) + (" (descriptive)" if r.get("late_residual_peak_state") ==
                                                            "NON_ASYMPTOTIC" else "")
-        cls = (str(r["class"]) + (f" ({r['class_reason'][:60]})" if r["class_reason"] else "")
+        cls = (str(r["class"]) + (f" ({textwrap.shorten(r['class_reason'], 110, placeholder=' …')})"
+                                  if r["class_reason"] else "")
                + (f" — {r['trapping'].split(' (')[0]}" if r["trapping"] else ""))
-        row = [r["parameter"], r["library_state"], cls, peak, _fmt(r["dominant_cavity_pole"], 6),
-               _fmt(r["slowest_decay_time"]), _packets(r)]
+        und = lambda c, text: ("UNDETERMINED (a component whose cavity-pole status is unknown may be it)"
+                               if r.get(UNDETERMINED_COLS[c]) == "UNDETERMINED" else text)
+        row = [r["parameter"], r["library_state"], cls, peak,
+               und("dominant_cavity_pole", _fmt(r["dominant_cavity_pole"], 6)),
+               und("slowest_decay_time", _fmt(r["slowest_decay_time"])), _packets(r)]
         lines.append("| " + " | ".join(_cell(x) for x in row) + " |")
     assert_writable(ATLAS / "CLAIMS.md").write_text("\n".join(lines) + "\n", encoding="utf8")

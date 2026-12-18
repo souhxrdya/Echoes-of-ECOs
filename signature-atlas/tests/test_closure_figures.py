@@ -1204,6 +1204,29 @@ def test_fig7_first_packet_bar_is_drawn_on_its_basis(out, fresh, controls, dt, w
     assert ("first-packet time bar REFINEMENT_ONLY (dashed)" in txt) == (want == "REFINEMENT_ONLY")
 
 
+def test_fig7_undetermined_slowest_pole_is_a_lower_limit(out, fresh):
+    """classify._trapping: a component whose cavity-pole status is unknown decays more slowly than every confirmed
+    pole, so the slowest cavity pole is UNDETERMINED.  Fig 7 then draws the slowest confirmed pole's decay time as an
+    open triangle with an upward arrow (a lower limit, no bar), never as the slowest pole, and names the component."""
+    lib, sig = make_lib(), make_sig()
+    sig["entries"]["wh-a"]["class"]["trapping"] = {
+        "slowest_state": "UNDETERMINED", "slowest_decay_time": None, "slowest_confirmed_decay_time": 2.1e4,
+        "slowest_undecided_components": [[0.1218677, -2.459e-7]], "slowest_over_bh_decay_time_sigma": None}
+    figures.fig_trends(lib, sig)
+    fig = out.saved["fig7_trends.png"]
+    (pt,) = by_gid(fig, "trend_lower:wh-a", Line2D)
+    assert pt.get_fillstyle() == "none" and list(pt.get_ydata()) == [pytest.approx(2.1e4)]
+    assert not by_gid(fig, "trend:wh-a") and not by_gid(fig, "trend_unc:wh-a")
+    txt = joined(fig)
+    assert "WH 2.005: slowest cavity pole UNDETERMINED: a component whose cavity-pole status is unknown " \
+           "(0.1219-2.46e-07i) decays more slowly than every confirmed pole" in txt
+    assert "the slowest confirmed pole's decay time 2.1e+04 M, a lower limit (no bar)" in txt
+    sig["entries"]["wh-a"]["value"] = 2.0               # off the axis: noted, not drawn
+    figures.fig_trends(lib, sig)
+    fig = out.saved["fig7_trends.png"]
+    assert not by_gid(fig, "trend_lower:wh-a") and "decays more slowly than every confirmed pole; not drawn" in joined(fig)
+
+
 @pytest.mark.parametrize("state", ["COMPLETED", "COMPLETED_REFINEMENT_ONLY", "FLOOR_UNKNOWN", None])
 def test_fig7_first_packet_is_a_finding_only_after_a_completed_search(out, fresh, state):
     """The first-packet time is filled only after a COMPLETED packet search (atlas QH-1 uses first packets only

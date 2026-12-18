@@ -74,6 +74,40 @@ class RootState(unittest.TestCase):
         ex = {**self.ex, "offset": [1e-9, 1e-4]}                        # Re fine, Im far outside its tolerance
         self.assertEqual(cavity.root_state(ex, 1e-6, 1e-6), "NOT_A_LOOP_ROOT")
 
+    def test_one_step_below_the_criterion_is_not_convergence(self):
+        # signature-rules/6 amendment: the steps of GS M/a = 0.40's start-radius x1.5 variant in the first /6 run.  Its
+        # sixth step (9.8e-9) fell below CAVITY_NEWTON_STALL while not halving, which /5 accepted; the noise level of
+        # the stall is about 1.6e-8, so the amended test refuses it
+        steps = [5.5e-8, 2.3e-8, 2.4e-8, 2.2e-8, 4.3e-9, 9.8e-9, 5.4e-9, 1.5e-8, 1.3e-8, 2.4e-8, 3.4e-8, 4.0e-8,
+                 9.4e-9, 1.8e-8, 1.1e-8, 1.8e-8]
+        d = cavity.newton_stall(steps, 1e-12)
+        self.assertEqual((d["state"], d["rule"]), ("NOT_CONVERGED", "STALL"))
+        self.assertIsNone(d["iteration_uncertainty"])
+        self.assertGreater(d["stall_level"], rules.CAVITY_NEWTON_STALL)
+        self.assertEqual(d["largest_window_step"], 4.0e-8)
+        # a window with a single step above the criterion is refused as well
+        d = cavity.newton_stall([3e-9] * 15 + [1.2e-8], 1e-12)
+        self.assertEqual(d["state"], "NOT_CONVERGED")
+        self.assertLess(d["stall_level"], rules.CAVITY_NEWTON_STALL)    # recorded, but not what decides
+
+    def test_stall_below_the_criterion_converges_with_its_largest_step(self):
+        steps = [4e-9, 2e-11] + [5e-11, 9e-11, 1.4e-11, 5.1e-11, 5.7e-11, 5.5e-11, 7.8e-11] * 2
+        d = cavity.newton_stall(steps, 1e-12)
+        self.assertEqual((d["state"], d["rule"]), ("CONVERGED", "STALL"))
+        w = steps[-rules.CAVITY_STALL_WINDOW:]
+        self.assertEqual(d["iteration_uncertainty"], max(w))
+        self.assertEqual(d["stall_level"], float(np.median(w)))
+
+    def test_step_below_tol_converges_at_once(self):
+        d = cavity.newton_stall([2.6e-13, 4.4e-18], 1e-12)
+        self.assertEqual((d["state"], d["rule"], d["iteration_uncertainty"]), ("CONVERGED", "TOL", 2.6e-13))
+
+    def test_incomplete_or_non_finite_iteration_is_not_convergence(self):
+        self.assertEqual(cavity.newton_stall([1e-10] * (rules.CAVITY_NEWTON_ITERATIONS - 1), 1e-12)["rule"],
+                         "INCOMPLETE")
+        self.assertEqual(cavity.newton_stall([1e-10] * 15 + [float("nan")], 1e-12)["state"], "NOT_CONVERGED")
+        self.assertEqual(cavity.newton_stall([], 1e-12)["state"], "NOT_CONVERGED")
+
     def test_first_order_label_domain(self):
         d = {"im_ratio": 1.0, "phase_residual": 0.0}
         self.assertTrue(cavity.first_order_label(d, 3.0).startswith("BELOW_Q_GATE"))
@@ -526,7 +560,9 @@ class ExactLoopCondition(unittest.TestCase):
 
     def test_gs_pole_and_displaced_frequency(self):
         from eco_signatures import adapter
-        eid = "gs-compactness-0.44-E0"
+        # GS M/a = 0.49: every continuation variant reaches tol.  (Until signature-rules/6 this used GS 0.44, whose
+        # start-radius x1.5 variant stalls at a noise level of about 1e-8, so its pole is now NOT_CONVERGED.)
+        eid = "gs-compactness-0.49-E0"
         e = adapter.load_library(run_library_audit=False, only=[eid]).entries[eid]
         m = e.modes[0]
         shifted = m.omega + complex(0.0, -50 * m.sigma_num - 1e-6)

@@ -31,7 +31,7 @@ FILE = "catalogue.json"
 DEFINITION_VERSION = "eco-model-definitions/1"
 REFLECTION_DIR = "reflection"
 INPUTS = {"reflection": "reflection-summary.json", "transfer_review": "transfer-gate-review.json",
-          "bs_mode_study": "bs-mode-matching-study.json", "qh_study": "qh-1e6-study.json",
+          "bs_mode_study": "bs-mode-matching-study.json", "qh_study": "qh-kernel-study.json",
           "waveform_audit": "waveform-audit.json", "edge_robustness": "edge-robustness-o120.json",
           "record_length": "record-length-requirements.json"}
 # The declared definition of each model; the stored record metadata must equal scope and solver exactly.
@@ -40,10 +40,16 @@ MODEL_DEFINITIONS = {
            "scope": "Zero-surface-energy thin-shell gravastar, axial subclass",
            "solver_id": "frozen_axial_fd4_rk4_td_v1",
            "excludes": "polar perturbations and shell dynamics; other gravastar classes"},
-    "WH": {"model_id": "WH/yang-xia-miao-thin-shell-schwarzschild-wormhole/axial-delta-throat", "kind": "SPACETIME",
-           "scope": "Yang-Xia-Miao thin-shell Schwarzschild wormhole with axial delta throat; not Damour-Solodukhin",
+    "WH": {"model_id": "WH/thin-shell-schwarzschild-wormhole/perfect-fluid-shell-axial-junction", "kind": "SPACETIME",
+           "scope": ("Thin-shell Schwarzschild wormhole, perfect-fluid shell, axial junction "
+                     "Lambda = -2(r0-2M)/r0^2 (docs/JUNCTION.md); not Damour-Solodukhin"),
            "solver_id": "frozen_axial_fd4_rk4_td_v1",
-           "excludes": "the Damour-Solodukhin geometry (a different spacetime)"},
+           "excludes": ("the Damour-Solodukhin geometry (a different spacetime); shells with shear stress or other "
+                        "throat matter (a different junction); polar perturbations"),
+           "definition_version": "eco-model-definitions/2",
+           "supersedes": {"model_id": "WH/yang-xia-miao-thin-shell-schwarzschild-wormhole/axial-delta-throat",
+                          "definition_version": "eco-model-definitions/1",
+                          "throat": "Lambda = 2(r0-M)/r0^2 (Yang-Xia-Miao Eq. 19, printed); results/historical/"}},
     "BS": {"model_id": "BS/mini-boson-star/axial-metric-sector", "kind": "SPACETIME",
            "scope": "mini BS, decoupled linear axial metric sector; no polar or scalar perturbations",
            "solver_id": "frozen_mini_bs_ekg_axial_fd4_rk4_v1",
@@ -67,10 +73,20 @@ QH_PRESCRIPTION = {
                "q = |omega|, kappa = 1/(4M), R(-omega) = conj R(omega), global plane x = 0",
     "kind": "PRESCRIPTION: an effective boundary condition on Schwarzschild, not a spacetime"}
 QH_VALIDATED = {"EplM": [1e8, 1e12], "gamma": [1., 1.],
-                "basis": "docs/VALIDATION.md: at E_Pl M = 1e6 the prescription keeps a negative-lag fraction "
-                         ">= 7.2e-4 at every near-horizon plane and the causal implementation differs from the "
-                         "exact frequency-domain one by >= 1.49% in the late window (gate 1%); the accepted "
-                         "points 1e8, 1e10, 1e12 pass the predeclared independent causal-PDE gate"}
+                "basis": "docs/VALIDATION.md section 6 and results/checks/qh-kernel-study.json: the production "
+                         "response keeps the kernel at negative lags, the leading edge of the prescription's "
+                         "upper-half-plane pole at i kappa/2, which every causal wall omits; at E_Pl M = 1e6 that "
+                         "leading edge is a percent-level part of the late-window correction at every admissible "
+                         "wall plane, so the response there depends on the acausal part of the prescription; the "
+                         "points 1e8, 1e10, 1e12 pass both the original and the like-for-like independent-PDE "
+                         "tests"}
+QH_TESTS = {
+    "original": ("ORIGINAL (record): production response (full real-axis kernel) against the independent wall PDE "
+                 "(kernel truncated at the wall); the two compute different kernels"),
+    "like_for_like": ("LIKE_FOR_LIKE (redesigned validation): frequency-domain response with the PDE's own truncated "
+                      "causal wall kernel against the independent wall PDE; same kernel, wall plane, source and Jost "
+                      "data; same late gate"),
+}
 BS_MODES_STATUS = "NOT_VALIDATED_MATCHING_ILL_CONDITIONED"
 BS_MODES_REASON = ("docs/VALIDATION.md: the axial poles drift by 19-29% between Schwarzschild matching radii "
                    "1.4 and 2.6 R99 while the matching condition loses its conditioning (|d res/d omega| falls "
@@ -123,15 +139,27 @@ def _single(metas, key):
     return metas[0].get(key)
 
 
+def definition_version(model):
+    """The version of one model's definition: WH was redefined by the throat correction (docs/JUNCTION.md);
+    the other definitions are unchanged."""
+    return MODEL_DEFINITIONS[model].get("definition_version", DEFINITION_VERSION)
+
+
 def model_identity(model, metas):
     """The declared definition, checked against the stored metadata of every production level."""
     d = MODEL_DEFINITIONS[model]
     stored = {k: _single(metas, k) for k in ("model_family", "model_scope", "solver_id")}
     if stored != {"model_family": model, "model_scope": d["scope"], "solver_id": d["solver_id"]}:
         raise ValueError(f"{model}: stored model definition differs from the declared one: {stored}")
-    return {"model_id": d["model_id"], "kind": d["kind"], "definition_version": DEFINITION_VERSION,
-            "scope": d["scope"], "solver_id": d["solver_id"], "excludes": d["excludes"], "equations": EQUATIONS,
-            "frozen_declarations_sha256": _sha_obj(_single(metas, "baseline_provenance"))}
+    out = {"model_id": d["model_id"], "kind": d["kind"], "definition_version": definition_version(model),
+           "scope": d["scope"], "solver_id": d["solver_id"], "excludes": d["excludes"], "equations": EQUATIONS,
+           "frozen_declarations_sha256": _sha_obj(_single(metas, "baseline_provenance"))}
+    if model == "WH":
+        stored_throat = {k: _single(metas, k) for k in ("throat_prescription", "throat_formula")}
+        if stored_throat["throat_prescription"] != "perfect-fluid-shell":
+            raise ValueError(f"WH: stored throat prescription is not the production one: {stored_throat}")
+        out["throat"] = {**stored_throat, "junction": "docs/JUNCTION.md", "supersedes": d["supersedes"]}
+    return out
 
 
 def bs_equilibrium(metas):
@@ -150,6 +178,52 @@ def bs_equilibrium(metas):
                     "the properties are stored results and are not part of the identity"}
 
 
+def qh_assessment(entry):
+    """Separate the validation tests from the physical model (docs/VALIDATION.md section 6); recomputed by the audit.
+
+    A failed original test is attributed to the design of the test (ORIGINAL_TEST_FAILED_BY_DESIGN) only when the
+    like-for-like test passes and the leading edge alone, resolved above the FFT floor (value state MEASURED), exceeds
+    the original late gate on that gate's own normalisation (the PDE correction in the window): an exact causal wall
+    (like-for-like difference zero) would then fail the original test as well.  Otherwise a failed original test is
+    UNEXPLAINED.  The decomposition residual ||P - Q| - |P - C||/|Q| is at most the like-for-like difference
+    |C - Q|/|Q| by the triangle inequality: it is recorded as a consistency check of the three numbers, not a test."""
+    original, same = entry["independent_method"], entry["like_for_like_validation"]
+    late = entry["leading_edge"]["finest_level"].get("late", {})
+    edge, residual = late.get("leading_edge_relative_to_production"), late.get("decomposition_residual")
+    edge_pde = late.get("leading_edge_relative_to_pde")
+    edge_state = late.get("value_state", "NOT_ASSESSED")
+    gate = original["gate_relative_late"]
+    edge_fails_gate = edge_state == "MEASURED" and edge_pde is not None and edge_pde > gate
+    if same["state"] != "PASS":
+        verdict = "LIKE_FOR_LIKE_FAILED"
+        text = "the two methods disagree with the same kernel: a numerical disagreement, not a kernel difference"
+    elif original["state"] == "PASS":
+        verdict = "BOTH_TESTS_PASS"
+        text = ("both tests pass: with the same kernel the methods agree, and the leading edge the wall omits is "
+                "within the original gate")
+    elif edge_fails_gate:
+        verdict = "ORIGINAL_TEST_FAILED_BY_DESIGN"
+        text = ("failed validation test, not a failed physical model: the original test compares different kernels; "
+                "with the same kernel the methods agree within the gate, and the leading edge of the prescription's "
+                "upper-half-plane pole, which the production response keeps and every causal wall omits, exceeds the "
+                "original gate by itself, so an exact causal wall would fail the original test as well; the original "
+                "INCONCLUSIVE label is retained as the record of that test")
+    else:
+        verdict = "UNEXPLAINED"
+        text = ("the original test fails, but the leading edge alone is not shown to exceed its gate (within the gate, "
+                "or not resolved above the FFT floor), so the failure is not attributed to the different kernels")
+    return {"original_test": original["state"], "like_for_like_test": same["state"], "classification": verdict,
+            "gate_relative_late": gate,
+            "leading_edge_late_relative_to_pde": edge_pde, "leading_edge_late_relative_to_production": edge,
+            "leading_edge_late_value_state": edge_state, "leading_edge_exceeds_original_gate": edge_fails_gate,
+            "decomposition_residual_late": residual,
+            "rule": ("ORIGINAL_TEST_FAILED_BY_DESIGN iff the original test fails, the like-for-like test passes and the "
+                     "leading edge, MEASURED, exceeds the original late gate relative to the PDE correction; the "
+                     "decomposition residual is at most the like-for-like difference by the triangle inequality "
+                     "(a consistency check, not a test)"),
+            "explanation": text, "state_rule": "entry state from the original predeclared rule"}
+
+
 def qh_prescription(metas, params):
     settings = {k: _single(metas, k) for k in QH_DEFINING_KEYS}
     version = {**QH_PRESCRIPTION, "stored_settings": settings}
@@ -165,7 +239,7 @@ def analysis_identities(model, params, identity):
     from .interface_export import ANALYSIS_NAMES, analysis_param_hash
     phash, named, unmapped = analysis_param_hash(model, params)
     names = ANALYSIS_NAMES[model]
-    payload = {"family": model, "model_id": identity["model_definition"]["model_id"], "definition_version": DEFINITION_VERSION,
+    payload = {"family": model, "model_id": identity["model_definition"]["model_id"], "definition_version": definition_version(model),
                "params": {names.get(k, k): format(float(v), ".12g") for k, v in sorted(params.items())}}
     if model == "BS":
         payload["equilibrium_request_sha256"] = identity["bs_equilibrium"]["request_sha256"]
@@ -282,7 +356,7 @@ def assemble_pair(library, results):
             identity["bs_equilibrium"] = bs_equilibrium(metas)
         if model == "QH":
             identity["qh_prescription"] = qh_prescription(metas, params)
-        core = {"model_id": identity["model_definition"]["model_id"], "definition_version": DEFINITION_VERSION,
+        core = {"model_id": identity["model_definition"]["model_id"], "definition_version": definition_version(model),
                 "frozen_declarations_sha256": identity["model_definition"]["frozen_declarations_sha256"],
                 "params": identity["params_exact"], "experiment_fingerprint": entry["experiment_fingerprint"],
                 "bs_equilibrium_request_sha256": (identity.get("bs_equilibrium") or {}).get("request_sha256"),
@@ -298,9 +372,24 @@ def assemble_pair(library, results):
             gate = block_summaries[block]["qh_independent_gate"]
             entry["independent_method"] = {
                 "method": "independent causal time-domain PDE (wall in the near-horizon free region)",
+                "test": QH_TESTS["original"],
                 "state": "PASS" if gate["passed"] else "FAIL", "gate_relative_late": gate["gate"],
                 "late_relative_L2_finest": gate["late_relative_L2_finest"], "pde_late_state": gate["pde_late_state"],
                 "failed_checks": gate["failed_checks"]}
+            lfl = block_summaries[block]["qh_like_for_like"]
+            entry["like_for_like_validation"] = {
+                "method": "frequency-domain response with the independent PDE's truncated causal wall kernel versus "
+                          "the independent causal time-domain PDE",
+                "test": QH_TESTS["like_for_like"], "state": "PASS" if lfl["passed"] else "FAIL",
+                "gate_relative_late": lfl["gate"], "late_relative_L2_finest": lfl["late_relative_L2_finest"],
+                "full_relative_L2_finest": lfl["full_relative_L2_finest"], "by_level": lfl["by_level"],
+                "complete": lfl["complete"],
+                "pde_late_state": lfl["pde_late_state"], "failed_checks": lfl["failed_checks"],
+                "exempt_checks": lfl["exempt_checks"]}
+            lead = block_summaries[block]["qh_leading_edge"]       # not "edge": that name holds the edge points
+            entry["leading_edge"] = {"definition": lead["definition"], "finest_level": lead["finest"],
+                                     "value_state_rule": lead.get("value_state_rule"), "is_error_bound": False}
+            entry["validation_assessment"] = qh_assessment(entry)
             entry["prescription_domain"] = {**QH_VALIDATED, "in_validated_domain": identity["qh_prescription"]["in_validated_domain"],
                                             "study_sha256": input_sha[INPUTS["qh_study"]]}
             if not identity["qh_prescription"]["in_validated_domain"]:
@@ -356,8 +445,9 @@ def assemble_pair(library, results):
     out["domains"]["QH"]["validated_interval"] = QH_VALIDATED["EplM"]
     out["domains"]["QH"]["validated_basis"] = QH_VALIDATED["basis"]
     out["statements"] = {**out["statements"],
-                         "modes": "GS, WH: verified poles, not exhaustive; BS: withdrawn (" + BS_MODES_STATUS +
-                                  "); QH: not computed",
+                         "modes": ("GS, WH: poles VERIFIED_BY_VARIATION, or UNQUANTIFIED without sigma_num where the "
+                                   "variants agree to roundoff; not exhaustive; BS: withdrawn (" + BS_MODES_STATUS +
+                                   "); QH: not computed"),
                          "reflection": "GS, WH: reflection 0.2 arrays; group delays only at RESOLVED frequencies",
                          "qh": "a prescription, not a spacetime; validated for E_Pl M in [1e8, 1e12] at gamma = 1",
                          "independent_method_gap": "BS waveforms (no independent-method comparison)",
@@ -387,9 +477,12 @@ STATUS_RULES = [
     "grid, dt and domain do not all match; the QH internal-stage mode only with bitwise-equal stages and an "
     "exact record = stage + correction identity",
     "QH: in_validated_domain recomputed from the parameters; outside it never ACCEPTED_V1; accepted QH entries "
-    "pass the independent PDE gate",
+    "pass the original independent PDE gate and the like-for-like gate (each gate's state recomputes from its "
+    "numbers: late difference, PDE order, failed checks; like-for-like also completeness); the entry state follows "
+    "the original predeclared rule (retained as the record of the original test) and the assessment of the two "
+    "tests recomputes from their numbers",
     "modes: BS withdrawn (no rows), QH none; GS/WH rows VERIFIED_BY_VARIATION only with a finite positive "
-    "sigma_num, no BH counterpart, not exhaustive",
+    "sigma_num, UNQUANTIFIED only with sigma_num None, no other evidence, no BH counterpart, not exhaustive",
     "reflection: VERIFIED_BY_VARIATION iff at least two variants, not all identical, every variant and the "
     "independent check within 1e-6; group delay claimable iff verified; tau-state counts cover the grid",
     "transfer: AGREES iff FD-TD <= allowance = 10 x (TD budget + FD spread + BH monitor); the stated ratio is "
@@ -470,11 +563,22 @@ def status_audit(catalogue):
             if e["state"] == "ACCEPTED_V1" and not inside:
                 bad(e, "accepted outside the validated QH domain")
             im = e["independent_method"]
-            gate_ok = im["late_relative_L2_finest"] <= im["gate_relative_late"] and not any(im["failed_checks"].values())
+            gate_ok = (im["late_relative_L2_finest"] is not None and im["late_relative_L2_finest"] < im["gate_relative_late"]
+                       and im["pde_late_state"] == "OBSERVED_ORDER_CONSISTENT" and not any(im["failed_checks"].values()))
             if (im["state"] == "PASS") != gate_ok:
                 bad(e, "independent PDE state contradicts its gate numbers")
             if e["state"] == "ACCEPTED_V1" and im["state"] != "PASS":
                 bad(e, "accepted QH entry without a passed independent PDE gate")
+            lf = e["like_for_like_validation"]
+            lf_ok = (lf.get("complete") is True and lf["late_relative_L2_finest"] is not None
+                     and lf["late_relative_L2_finest"] < lf["gate_relative_late"]
+                     and lf["pde_late_state"] == "OBSERVED_ORDER_CONSISTENT" and not any(lf["failed_checks"].values()))
+            if (lf["state"] == "PASS") != lf_ok:
+                bad(e, "like-for-like state contradicts its gate numbers")
+            if e["state"] == "ACCEPTED_V1" and lf["state"] != "PASS":
+                bad(e, "accepted QH entry without a passed like-for-like gate")
+            if e["validation_assessment"] != qh_assessment(e):
+                bad(e, "QH validation assessment does not recompute")
             if e["modes"] is not None:
                 bad(e, "QH entry carries modes")
             if set(e["identity"]["unmapped_library_params"]) != {"gamma"}:
@@ -494,6 +598,10 @@ def status_audit(catalogue):
                 if row["export_evidence"] == "VERIFIED_BY_VARIATION" and not (
                         isinstance(row["sigma_num"], float) and math.isfinite(row["sigma_num"]) and row["sigma_num"] > 0):
                     bad(e, f"mode {row['branch_id']}: verified without a finite positive sigma_num")
+                if row["export_evidence"] == "UNQUANTIFIED" and row["sigma_num"] is not None:
+                    bad(e, f"mode {row['branch_id']}: UNQUANTIFIED with a sigma_num (an unknown spread is never a number)")
+                if row["export_evidence"] not in ("VERIFIED_BY_VARIATION", "UNQUANTIFIED"):
+                    bad(e, f"mode {row['branch_id']}: evidence {row['export_evidence']} is not exportable")
                 if row["export_evidence"] != row["numerical_evidence"] or row["bh_counterpart"] is not None or row["exhaustive"]:
                     bad(e, f"mode {row['branch_id']}: evidence, counterpart or exhaustiveness overstated")
             refl = e["reflection"]
@@ -609,11 +717,12 @@ def main(argv=None):
             print(f"exists, not overwritten: {runtime}", file=sys.stderr)
             return 2
         catalogue = assemble(args.library, args.results)
-        args.catalogue.write_text(json.dumps(catalogue, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8")
+        args.catalogue.write_text(json.dumps(catalogue, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8",
+                                  newline="\n")
         record = {"basis": args.basis, "catalogue": args.catalogue.as_posix(),
                   "catalogue_sha256": ver.file_sha256(args.catalogue), "policy": ver.POLICY_VERSION,
                   "reference_runtime": ver.runtime_fingerprint()}
-        runtime.write_text(json.dumps(record, indent=1, sort_keys=True)+"\n", encoding="utf8")
+        runtime.write_text(json.dumps(record, indent=1, sort_keys=True)+"\n", encoding="utf8", newline="\n")
         print(json.dumps(catalogue["counts"]), record["catalogue_sha256"])
         return 0
     if args.command == "audit":
@@ -623,7 +732,7 @@ def main(argv=None):
     result = check(args.library, args.results, args.catalogue)
     text = json.dumps(result, indent=1, sort_keys=True, allow_nan=False)+"\n"
     if args.check_output:
-        args.check_output.write_text(text, encoding="utf8")
+        args.check_output.write_text(text, encoding="utf8", newline="\n")
     print(json.dumps({k: result[k] for k in ("state", "rebuild_identical", "integrity")}),
           json.dumps(result["base_catalogue"]), json.dumps(result["status_audit"]["state"]),
           json.dumps({k: result["rebuild_policy"][k] for k in ("tier", "state", "derived_differing_count")}),

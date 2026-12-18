@@ -7,8 +7,9 @@ inconsistency instead of repairing it.  It checks, per entry:
 * integrity: the file SHA-256, header and manifest checksums against ``entries-index.json``; every array
   checksum, shape and dtype against the file's manifest (an independent reader, not the library's);
   the index belongs to this catalogue (catalogue SHA-256);
-* identity: entry id, model, parameters, state and reasons against ``catalogue.json``; the library point
-  id, the analysis parameter hash and the experiment fingerprint recomputed from their definitions;
+* identity: entry id, model, parameters, state and reasons against ``catalogue.json`` (QH also the library's
+  assessment of its two independent-PDE tests); the library point id, the analysis parameter hash and the
+  experiment fingerprint recomputed from their definitions;
 * experiment: exactly E0 (sigma 4 M, r*_s 55, r*_o 95, unit left-going Gaussian, F_in 1, t0 0, the
   stated time and Fourier conventions); areal radii map to the global tortoise coordinates to 1e-9;
   the interface coordinate follows from the parameter (GS shell, WH throat) or the declared QH plane;
@@ -20,8 +21,10 @@ inconsistency instead of repairing it.  It checks, per entry:
   shared BH sequence; QH: the internal BH stage, bitwise equal to the block BH, with the stored
   correction satisfying record = stage + correction exactly), declared orders;
 * residual source: ECO - BH on the common grid (GS, WH, BS); the stored correction (QH);
-* modes (GS, WH): VERIFIED_BY_VARIATION with sigma_num equal to the spread of the stored variations, no BH
-  counterpart, not exhaustive, inside the searched region; none for BS (withdrawn) and QH (none);
+* modes (GS, WH): VERIFIED_BY_VARIATION with sigma_num equal to the spread of the stored variations, or
+  UNQUANTIFIED by the library's rule (every variation converged and lies within 1e-13 |omega| of the root: sigma_num
+  is None, an unknown term, never zero, so every comparison with that pole decides nothing), no BH counterpart, not
+  exhaustive, inside the searched region; none for BS (withdrawn) and QH (none);
 * reflectivity (GS, WH): the stated grid, plane at the interface, at least two distinct variants within
   1e-6, delay states recomputed from R, tau and sigma_tau by the library's rule.
 
@@ -62,6 +65,10 @@ E0 = {"F_in": 1.0, "M_ADM": 1.0, "amplitude": 1.0, "ell": 2, "field": "Q_RW", "i
 E0_LIBRARY_FINGERPRINT = "57c7498aa5ead7ce1e40c4cc2193dff20d66bb05c3f34eae6c23b0b04805cb22"
 QH_SURFACE_PLANE = -40.0
 MODE_REGION = (0.05, 1.0, -0.6)          # library modes.py search region: Re in [0.05, 1], -0.6 <= Im < 0
+MODE_EVIDENCE = ("VERIFIED_BY_VARIATION", "UNQUANTIFIED")   # library modes.variation (a NOT_CONVERGED row is refused)
+UNQUANTIFIED_SPREAD = 1e-13              # library modes.variation: every variant within 1e-13 |omega| -> UNQUANTIFIED
+# library catalogue.qh_assessment: how the original and the like-for-like independent-PDE tests of a QH entry combine
+QH_ASSESSMENTS = ("BOTH_TESTS_PASS", "ORIGINAL_TEST_FAILED_BY_DESIGN", "LIKE_FOR_LIKE_FAILED", "UNEXPLAINED")
 REFLECTIVITY_GRID = 0.01 + 0.0025 * np.arange(597)
 VARIANT_AGREEMENT = 1e-6
 DELAY_RULE = {"R_min": 1e-3, "gd_rel": 1e-6, "gd_floor": 1.0}   # library reflection.py delay_states
@@ -158,7 +165,7 @@ def read_export(path) -> tuple:
 @dataclass(frozen=True)
 class Mode:
     omega: complex
-    sigma_num: float
+    sigma_num: Optional[float]     # None: the library's UNQUANTIFIED (variants agree to roundoff), unknown, never zero
     branch_id: str
     family: str
     evidence: str
@@ -237,6 +244,9 @@ class EntryRecord:
     prescription_domain: Optional[dict]
     provenance: dict
     checks: List[str] = field(default_factory=list)   # the checks this adapter ran and passed
+    # QH: the library's assessment of its original and like-for-like independent-PDE tests (catalogue 1.1
+    # validation_assessment; response-library/docs/VALIDATION.md section 6); None for the other models
+    validation_assessment: Optional[dict] = None
 
     @property
     def label(self) -> str:
@@ -266,6 +276,20 @@ class Library:
 # ------------------------------------------------------------------------------------------ checks
 def _fail(entry_id: str, message: str):
     raise AdapterError(f"{entry_id}: {message}")
+
+
+def _check_assessment(eid, model, header, cat, checks) -> Optional[dict]:
+    """QH: the library's assessment of the original and like-for-like independent-PDE tests, equal to the
+    catalogue's and of a known classification; no other model carries one."""
+    assessment = header.get("validation_assessment")
+    if model == "QH":
+        if (not isinstance(assessment, dict) or assessment != cat.get("validation_assessment")
+                or assessment.get("classification") not in QH_ASSESSMENTS):
+            _fail(eid, "QH validation assessment missing, unknown or different from the catalogue")
+        checks.append(f"QH validation assessment {assessment['classification']} equals the catalogue")
+    elif assessment is not None:
+        _fail(eid, "a validation assessment outside QH")
+    return assessment
 
 
 def _check_experiment(eid: str, header: dict, cat: dict, checks: list) -> None:
@@ -455,28 +479,37 @@ def _check_modes(eid: str, model: str, header: dict, cat: dict, checks: list) ->
         w = complex(*a["omega"])
         if complex(*crow["omega"]) != w:
             _fail(eid, f"mode {a['branch_id']}: omega differs from the catalogue")
-        if a["evidence"] != "VERIFIED_BY_VARIATION" or a["bh_counterpart"] is not None or a["exhaustive"]:
+        if a["evidence"] not in MODE_EVIDENCE or a["bh_counterpart"] is not None or a["exhaustive"]:
             _fail(eid, f"mode {a['branch_id']}: evidence, counterpart or exhaustiveness overstated")
         if (a["ell"], a["polarisation"]) != (2, "axial"):
             _fail(eid, f"mode {a['branch_id']}: not ell = 2 axial")
         if not (MODE_REGION[0] <= w.real <= MODE_REGION[1] and MODE_REGION[2] <= w.imag < 0):
             _fail(eid, f"mode {a['branch_id']}: outside the searched region")
         s = a["sigma_num"]
-        if s is None or not (math.isfinite(s) and s > 0):
-            _fail(eid, f"mode {a['branch_id']}: sigma_num must be finite and positive")
-        spread = max(abs(complex(*v["omega"]) - w) for v in lib["variation"] if v["converged"])
-        if not all(v["converged"] for v in lib["variation"]) or abs(spread - s) > max(1e-15, 1e-6 * s):
-            _fail(eid, f"mode {a['branch_id']}: sigma_num {s} is not the spread {spread} of its variations")
+        if not lib["variation"] or not all(v["converged"] for v in lib["variation"]):
+            _fail(eid, f"mode {a['branch_id']}: a variation did not converge")
+        spread = max(abs(complex(*v["omega"]) - w) for v in lib["variation"])
+        if a["evidence"] == "VERIFIED_BY_VARIATION":
+            if s is None or not (math.isfinite(s) and s > 0):
+                _fail(eid, f"mode {a['branch_id']}: sigma_num must be finite and positive")
+            if abs(spread - s) > max(1e-15, 1e-6 * s):
+                _fail(eid, f"mode {a['branch_id']}: sigma_num {s} is not the spread {spread} of its variations")
+        elif s is not None or spread > UNQUANTIFIED_SPREAD * abs(w):
+            _fail(eid, f"mode {a['branch_id']}: UNQUANTIFIED needs sigma_num None and every variation within "
+                       f"{UNQUANTIFIED_SPREAD:g} |omega| (spread {spread:.3e})")
         if not lib.get("continuation_accepted", False):
             _fail(eid, f"mode {a['branch_id']}: continuation not accepted")
-        out.append(Mode(w, float(s), a["branch_id"], a["family"], a["evidence"], int(a["selected_index"]),
-                        False, None))
+        out.append(Mode(w, None if s is None else float(s), a["branch_id"], a["family"], a["evidence"],
+                        int(a["selected_index"]), False, None))
     if len({m.branch_id for m in out}) != len(out):
         _fail(eid, "mode branch ids are not unique")
     fams = {m.family for m in out}
     if model == "WH" and fams != {"even", "odd"}:
         _fail(eid, f"WH mode families {fams}")
-    checks.append(f"{model}: {len(out)} modes VERIFIED_BY_VARIATION, sigma_num = variation spread, no BH counterpart")
+    n_unq = sum(m.sigma_num is None for m in out)
+    checks.append(f"{model}: {len(out) - n_unq} modes VERIFIED_BY_VARIATION, sigma_num = variation spread"
+                  + (f"; {n_unq} UNQUANTIFIED, variations within {UNQUANTIFIED_SPREAD:g} |omega|, sigma_num unknown"
+                     if n_unq else "") + "; no BH counterpart")
     return out
 
 
@@ -584,6 +617,7 @@ def load_entry(path: Path, cat: dict, row: dict, run_library_audit: bool = True)
     if header["block"] != cat["block"]:
         _fail(eid, "block differs from the catalogue")
     checks.append("entry id, model, parameters, state, reasons and block equal the catalogue and index")
+    assessment = _check_assessment(eid, model, header, cat, checks)
     _check_experiment(eid, header, cat, checks)
     x_int = _check_interface(eid, model, params, header, checks)
     _check_identity(eid, model, params, header, cat, row, checks)
@@ -612,7 +646,7 @@ def load_entry(path: Path, cat: dict, row: dict, run_library_audit: bool = True)
         provenance={"file": f"response-library/results/entries/{path.name}", "file_sha256": file_sha,
                     "header_sha256": sums["header"], "manifest_sha256": sums["manifest"],
                     "catalogue_entry_identity_sha256": header["identities"]["entry_identity_sha256"]},
-        checks=checks)
+        checks=checks, validation_assessment=assessment)
 
 
 def load_library(entries_dir=None, catalogue=None, index=None, run_library_audit: bool = True,

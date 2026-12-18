@@ -1,8 +1,11 @@
-# Versions used to compute and check the committed results (Linux, CPython 3.10.12).
+# Versions used to compute and check the committed results (Windows, CPython 3.11.9; the results before the
+# wormhole throat correction, kept in results/historical/: Linux, CPython 3.10.12).
 numpy==1.26.4
 scipy==1.15.3
 h5py==3.13.0
 pytest==9.2.0
-# walkthrough notebook and its figures
+# walkthrough notebook and its figures (the committed figures were drawn with matplotlib 3.10.3)
 matplotlib==3.9.2
 notebook==7.6.5
+# the throat derivation check, scripts/studies/wh_junction_derivation.py (docs/JUNCTION.md)
+sympy==1.13.3

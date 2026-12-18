@@ -789,8 +789,11 @@ def fig8(pair, out, manifest):
     at each mu node) of the three GS/WH pairs with M_1, M_f and M_fit marked."""
     cid = pair["entries"]["cstar"]
     wh, g47 = pair["entries"]["wh_2.005"], pair["entries"]["gs_0.47"]
-    pids = {"C*-WH": f"ECO_ECO|{cid}|{wh}", "0.47-WH": f"ECO_ECO|{g47}|{wh}", "C*-0.47": f"ECO_ECO|{cid}|{g47}"}
-    names = {"C*-WH": "GS C* – WH 2.005", "0.47-WH": "GS 0.47 – WH 2.005", "C*-0.47": "GS C* – GS 0.47"}
+    # the study orders each pair by parameter, its first member the reference: (GS C*, GS 0.47) either way round
+    cg = next((p for p in (f"ECO_ECO|{cid}|{g47}", f"ECO_ECO|{g47}|{cid}") if p in pair["pairs"]), None)
+    pids = {"C*-WH": f"ECO_ECO|{cid}|{wh}", "0.47-WH": f"ECO_ECO|{g47}|{wh}", "C*-0.47": cg}
+    names = {"C*-WH": "GS C* – WH 2.005", "0.47-WH": "GS 0.47 – WH 2.005",
+             "C*-0.47": "GS C* – GS 0.47" if cg and cg.split("|")[1] == cid else "GS 0.47 – GS C*"}
     prof = pair["mass_profile"]["pairs"]
     main = pids["C*-WH"]
     mp = prof[main]["map"]

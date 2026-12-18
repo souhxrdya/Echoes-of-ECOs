@@ -10,7 +10,9 @@ and supports no positive finding. Where a refinement ladder is NON_ASYMPTOTIC it
 finite-resolution comparison, never an uncertainty, and the quantity is decided on each refinement level. No rigorous
 error bound is claimed. "Not recovered above A_thr" means the extraction did not find the component and
 an injected one of amplitude A_thr would have been recovered in the same window; it never means "absent". Claim ids
-refer to [CLAIMS.md](CLAIMS.md) (rules `signature-rules/5`); their statuses are in [README.md](README.md).
+refer to [CLAIMS.md](CLAIMS.md) (rules `signature-rules/6`); their statuses are in [README.md](README.md).
+The wormhole entries use the corrected throat junction of 2026-12-18 (§3); the atlas made with the earlier one is
+kept at the tag `wh-junction-yxm-historical`.
 
 ## 1. After the prompt response, the BH ringing enters the GS, WH and BS residuals as subtracted reference signal
 
@@ -19,10 +21,10 @@ In every accepted GS, WH and BS entry the late residual (ECO − BH) contains th
 ringing (|a| = 3.04e-2 A_ref) to 2.2e-6 relative or better at GS 0.40, 0.44, 0.47 and the three BS points, with
 3x its uncertainty below the 1e-3 tolerance (at GS 0.40–0.47 on each refinement level against the method and control
 terms: the residual's a(190) ladders there are NON_ASYMPTOTIC, so their level spread is descriptive, not an
-uncertainty). At GS 0.49 and the four WH points the measured ratio is also −1 within 3.5e-5, but the uncertainty of
-the comparison (its method term, 1.4–2.3e-3 of |a|; refinement 3.2e-9 A_ref at the WH points, while GS 0.49 is decided
-on each refinement level; the controls add ≤ 1e-10 A_ref) exceeds the tolerance, so the comparison is uninformative
-there (BHQ-1 UNDETERMINED). In the total ECO signal of every
+uncertainty). At GS 0.49 and the four WH points the measured ratio is also −1 within 3.1e-5, but three times the
+uncertainty of the comparison (its method term, 3.7e-4 to 2.9e-3 of |a|; refinement 3.2e-9 A_ref at the WH points,
+while GS 0.49 is decided on each refinement level; the controls add ≤ 3.9e-10 A_ref) exceeds the tolerance (at WH 2.05
+by 10%), so the comparison is uninformative there (BHQ-1 UNDETERMINED). In the total ECO signal of every
 one of these entries no stable component at the BH frequency is recovered above the injection threshold A_thr
 (1e-6 to 1e-2 of the BH's own |a(190)|, bracketed, in each entry's own realized window).
 
@@ -70,10 +72,17 @@ long. The first 1e-3 A_ref crossing of the residual is at 141.5–155.5 M, after
 (118.5–129.5 M).
 
 The cavity picture is tested in two ways. For the Q = 48 pole at 0.49 the first-order estimate ln|L|/τ_loop gives the
-damping to 0.65% and the resonance phase to 7e-4 rad, evaluated directly at the pole's Re(ω) (CAV-1, CAV-2). The
-exact loop condition L(ω_n) = 1, with L continued analytically to complex frequency, holds at 0.44, 0.47 and 0.49
-(Newton root within 3x the pole's sigma plus the continuation spread); at 0.40 (Q = 2.0) one continuation variant
-(start radius ×1.5) does not converge, so that pole is untested (CAV-3 UNDETERMINED).
+damping to 0.65% and the resonance phase to 7e-4 rad, evaluated directly at the pole's Re(ω) (CAV-1, CAV-2). The exact
+loop condition L(ω_n) = 1, with L continued analytically to complex frequency, holds at 0.47 and 0.49 (Newton root
+within 3x the pole's sigma plus the continuation spread; CAV-3, with the wormhole poles of §3). At 0.40 and 0.44
+(Q = 2.0 and 3.5) it is untested. Of the three continuations of L, the one that starts 1.5 times further out (at 81
+and 142 M) lets start errors grow by up to e^18, and its Newton steps settle at a noise level around the 1e-8 below
+which an iteration counts as converged: the largest of its last six steps is 4.0e-8 at 0.40 and 2.6e-8 at 0.44, while
+the other two continuations stall below 1.1e-10. At 0.47 the same continuation converges, with its largest step at
+9.2e-9. Until this pass the test accepted the first step below 1e-8 that no longer halved, so at 0.40 one step
+decided: the run before the wormhole correction found that continuation NOT_CONVERGED, and the first run after it,
+with GS 0.40's inputs equal to roundoff, accepted a step of 9.8e-9. The amended test (signature-rules/6) requires each
+of the last 6 of 16 steps to lie below the criterion, whose value is unchanged.
 
 This is the axial behaviour Pani et al. (2009) describe for thin-shell gravastars, whose axial modes become long-lived
 as the shell approaches the would-be horizon; no tabulated value of that paper was compared (as in the library). The
@@ -83,42 +92,68 @@ into the library's own pole condition and root solver (targeted addition, UNL-1)
 time-domain values (for Re at 0.47 on each refinement level against the other terms: that ladder is NON_ASYMPTOTIC):
 second, strongly damped gravastar poles (Q ≈ 1.35 and 2.9).
 
-## 3. Thin-shell wormhole: long-lived even/odd doublets, no clean separated echo train
+## 3. Thin-shell wormhole: a nearly transparent throat, one cavity across the throat, no clean echo train
 
-The throat (r0 = 2.0005–2.05 M) lies deep inside the photon-sphere barrier of each side, so waves are trapped
-between the two barriers and partly reflected by the δ-throat. The late residual is a superposition of several stable
-poles. Every verified pole matched one-to-one to a stable late component agrees with its complex-plane root within 3x
-the combined uncertainty in Re and in Im (largest difference 7.4e-6; for Re of 0.5117 − 0.1373i at r0/M = 2.05 on
-each refinement level against the other terms, its ladder being NON_ASYMPTOTIC), including the Q = 14,000 pole
-0.18692 − 6.6e-6i at r0/M = 2.0005 (WH-1). One verified pole is not recovered: 0.561 − 0.230i at r0/M = 2.05, where
-the method recovers no injected pole at any tested amplitude (up to 0.01 A_ref). It is an unobserved component, and
-the method is blind there; nothing is said about why it is unseen.
+The throat (r0 = 2.0005–2.05 M) lies deep inside the photon-sphere barrier of each side. The library's throat junction
+is that of a perfect-fluid shell, Λ = −2(r0 − 2M)/r0² (`../response-library/docs/JUNCTION.md`, which states its
+assumptions and conventions; the earlier records used +2(r0 − M)/r0² and are kept at the tag
+`wh-junction-yxm-historical`). This throat reflects little (|r| = 0.001–0.04 at the lowest pole), so waves cross it
+and are trapped between the barriers on its two sides: one cavity, whose poles alternate in parity (even, odd, even,
+…) instead of forming the even/odd doublets of a strongly reflecting throat. Odd perturbations vanish at the throat
+and do not involve Λ, so the odd poles are those of the earlier records (to 4e-15); every even pole moved, the lowest
+to lower frequency and a longer life.
 
-The beating of the even/odd pairs makes the late envelope rise and fall: the pulse search finds two or three separated
-maxima per entry (177–442 M), with envelope widths of 41–108 M where defined; where they are tested for being
-pulse-like (r0/M = 2.005, 2.02, 2.05) they are not. They are beats of the even/odd doublets: under our criteria
-there is no clean separated echo train in these sampled E0 records (NEG-1). For every WH pole with Q ≥ 10 the damping
-equals the leakage per round trip (τ_loop = 47–86 M) to 5% (CAV-1). The resonance phase holds for all but one: WH
-2.0005, Q = 18.5, Mω = 0.389, phase residual −0.159 rad against the 0.1 rad tolerance (CAV-2, NOT_ESTABLISHED; the
-threshold was not changed). There the estimate of the neglected higher-order terms (|O1 − O2| = 0.14 rad) is itself
-comparable with the tolerance: a limit of the first-order approximation, and the exact loop condition holds at that
-pole (CAV-3).
+The late residual is a superposition of several stable poles. Every verified pole matched one-to-one to a stable late
+component whose comparison decides (13 matches) agrees with its complex-plane root within 3x the combined uncertainty
+in Re and in Im (largest difference 2.4e-6, for the odd 0.5319 − 0.1411i at r0/M = 2.02; for Im of the even
+0.1781 − 7.5e-6i at 2.005 and Re of the even 0.4815 − 0.1097i at 2.05 on each refinement level against the other
+terms, those ladders being NON_ASYMPTOTIC). Two more matches decide nothing, so WH-1 is UNDETERMINED. At r0/M = 2.0005
+the lowest even pole, 0.1218677 − 2.46e-7i (Q = 2.5e5), is matched by a component 3.7e-9 away, but the pole's
+numerical spread is unknown (UNQUANTIFIED in the library: its variants agree with it to roundoff), and an unknown term
+is never zero. At 2.02 the match of the lowest even pole (Q = 1034) changes with resolution (Re difference −8.3e-9,
+−3.3e-10 and −2.2e-11 on the three levels, against a combined sigma of 2.3e-9). One verified pole is not recovered,
+the odd 0.561 − 0.230i (Q = 1.2) at r0/M = 2.05: an injected pole there is recovered at 0.0032 A_ref and not at
+0.001 A_ref, so it is not recovered above 0.0032 A_ref. It is an unobserved component, and nothing is said about why
+it is unseen.
 
-As the throat approaches 2M the cavity lengthens and the lowest resonances sit further below the barrier top
-(|L| → 0.9995), so the slowest decay time grows from 170 M (2.05) to 754, 7.2e3 and 1.5e5 M (2.02, 2.005, 2.0005),
-each step beyond 3x the combined uncertainty (WH-2). Inside the 310 M fit window these poles decay by 1.8, 0.41, 0.043
-and 0.002 e-folds: the record shows their frequencies and damping rates, not the decay itself.
+No clean echo train forms. At r0/M = 2.0005, where several poles of comparable amplitude coexist (0.454, 0.389 and
+0.523, at 0.09, 0.08 and 0.05 A_ref), the late envelope rises and falls: the pulse search finds three separated maxima
+(242, 327 and 419 M, FWHM 59–76 M), which are not pulse-like. At 2.005, 2.02 and 2.05 it finds one separated maximum
+(200–224 M, FWHM 51–85 M). Under our criteria there is no clean separated echo train in these sampled E0 records
+(NEG-1). The first resolved residual (1e-3 A_ref) comes at 158–205 M, after the throat's causal onset t_c(8)
+(128.7–147.2 M) and later than with the earlier, strongly reflecting throat (151–170 M), as expected when the strong
+reflection comes from the barrier on the far side instead of from the throat.
 
-Stable components missing from the verified list (UNL-1): at r0/M = 2.0005, 0.4754163 − 0.0438138i and
-0.6183581 − 0.1186518i satisfy the even-parity condition and 0.5232682 − 0.0715154i the odd one (each converges in one
-parity only; for Im of 0.6183581 the comparison is made on each refinement level against the other terms, that ladder
-being NON_ASYMPTOTIC), continuing the alternating even/odd sequence. At r0/M = 2.005 the component 0.57962 − 0.13660i
-is an even-parity root (0.5796162 − 0.1366004i, 9.6e-6 away, within 3x the complete uncertainty); seeded at the same
-value, the odd-parity solver converges to a different odd root, 0.8358528 − 0.3426825i (0.33 away, far beyond that
-uncertainty), which is another pole of that parity and not a root at the component (recorded, not used). All six
-unlisted GS and WH components are therefore roots of the library's pole conditions (UNL-1, internal consistency). The
-only benchmark used for this geometry is the library's (Yang–Xia–Miao 2025); Damour–Solodukhin and Qian et al.
-describe a different wormhole and are not used.
+For every verified WH pole with Q ≥ 10 (nine; the lowest even pole of 2.0005, UNQUANTIFIED, is not among them) the
+damping equals the leakage per round trip, ln|L|/τ_loop with τ_loop = 30–86 M, to 3.3% (CAV-1), and the resonance
+phase is a multiple of 2π to 0.022 rad (CAV-2). The earlier CAV-2 failure, at WH 2.0005, Mω = 0.389, Q = 18.5 (phase
+residual −0.159 rad against the 0.1 rad tolerance), was at an odd pole that the correction leaves unchanged. That pole
+now passes (−0.0044 rad) because the loop function it is tested with changed: with the throat nearly transparent, the
+estimate of the neglected higher-order terms there fell from 0.14 rad to 3.3e-5 rad. The exact loop condition holds at
+11 of the 15 verified WH poles. At the four others, all of low Q (WH 2.005 at Mω = 0.474, Q = 3.9; WH 2.05 at 0.411,
+0.482 and 0.561, Q = 7.0, 2.2 and 1.2), the continuation that starts 1.5 times further out reaches only a noise level
+near the convergence criterion, so the condition is untested there (CAV-3, §2).
+
+As the throat approaches 2M the cavity lengthens and the lowest even pole sits further below the barrier top (|L| =
+0.976, 0.996 and 0.9997 at r0/M = 2.05, 2.02 and 2.005), so it lives longer: in the library its decay time is 1242,
+8866 and 1.33e5 M at 2.05, 2.02 and 2.005, and 4.1e6 M at 2.0005, where its numerical spread is unknown
+(UNQUANTIFIED). In the E0 residuals this pole is a stable component at all four points, but the trend claim (WH-2) is
+UNDETERMINED: the slowest stable cavity pole is not determined at 2.0005 and 2.02 (the two undecided matches above),
+so none of the three steps can be tested. Where it is determined (2.005 and 2.05) it is that even pole, and inside the
+310 M fit window it decays by 0.0023 and 0.25 e-folds: the record shows its frequency and damping, not the decay
+itself.
+
+Stable components missing from the verified list (UNL-1): at r0/M = 2.0005, 0.4540561 − 0.0351114i and
+0.5982056 − 0.1120113i satisfy the even-parity condition and 0.5232682 − 0.0715154i the odd one; at 2.005,
+0.5542567 − 0.1240111i the even one. Each is a root of one parity only and agrees with its time-domain component
+within 3x the complete uncertainty (largest difference 2.1e-5, in Im of 0.5982). Seeded at 0.4541 (2.0005) and at
+0.5543 (2.005), the odd-parity solver converges to other odd roots, 0.5232682 − 0.0715154i (0.078 away, the unlisted
+odd component) and the listed 0.4736516 − 0.0603588i (0.10 away): other poles of that parity, not roots at the
+components (recorded, not used). They continue the alternating sequence above the listed poles: at 2.0005 the poles
+run even 0.122, odd 0.228, even 0.317, odd 0.389, even 0.454, odd 0.523, even 0.598. All six unlisted GS and WH
+components are therefore roots of the library's pole conditions (UNL-1, internal consistency). No published poles
+exist for this throat: the library's comparison with Yang–Xia–Miao (2025) checks its exterior solver with their
+coefficient only, and Damour–Solodukhin and Qian et al. describe a different wormhole and are not used.
 
 ## 4. Mini boson star: a stellar prompt response, after which the residual is the removed BH ringdown
 
@@ -215,52 +250,60 @@ control, already in the QH floors.
 | Feature | GS | WH | BS | QH |
 |---|---|---|---|---|
 | computed class (accepted points) | TRAPPED_RESONANCE ×4 | TRAPPED_RESONANCE ×4 | INCONCLUSIVE ×3 | INCONCLUSIVE ×3 |
-| late residual (ECO − BH) after 190 M | one dominant cavity pole | several long-lived poles, beats | the removed BH ringdown and an unmodelled remainder | delayed packet(s) |
-| modal content of the late residual | the gravastar pole (and a second, strongly damped one at 0.47 and 0.49) | even/odd throat-cavity poles | no damped component above A_thr at three test poles | none computed (no validated complex-frequency continuation) |
+| late residual (ECO − BH) after 190 M | one dominant cavity pole | several long-lived poles (beats at r0/M = 2.0005) | the removed BH ringdown and an unmodelled remainder | delayed packet(s) |
+| modal content of the late residual | the gravastar pole (and a second, strongly damped one at 0.47 and 0.49) | cavity poles of alternating parity, barrier to barrier through the throat | no damped component above A_thr at three test poles | none computed (no validated complex-frequency continuation) |
 | total signal: BH n = 0 component after 190 M | not recovered above A_thr | not recovered above A_thr | not recovered above A_thr | not extracted; the total equals the BH waveform to < 1e-6 A_ref until 282–356 M |
-| late residual peak / A_ref | 0.052–0.18 | 0.063–0.097 | 0.030 (removed BH ringing) | 1.1e-3 |
-| first resolved residual (1e-3 A_ref) | 141.5–155.5 M | 151.1–169.9 M | 115.4–120.8 M | 321.1–394.8 M |
-| parameter enters as | pole frequency and lifetime | lifetime of the slowest pole | prompt amplitude | delay only |
+| late residual peak / A_ref | 0.052–0.18 | 0.071–0.075 | 0.030 (removed BH ringing) | 1.1e-3 |
+| first resolved residual (1e-3 A_ref) | 141.5–155.5 M | 158.0–205.0 M | 115.4–120.8 M | 321.1–394.8 M |
+| parameter enters as | pole frequency and lifetime | frequencies and lifetimes of the even poles (slowest-pole trend undetermined, WH-2) | prompt amplitude | delay only |
 
 These are differences between the noise-free responses of four specific models at three or four sampled points each,
 for one source and one observer. They do not establish that a family can be identified uniquely from a signal, nor
 that any of these differences is observable in a detector: nothing is claimed between the sampled points, for other
 sources or observers beyond the three controls of §8, with noise, or about parameter estimation. Those questions
-belong to the later stages and were not started.
+belong to the later stages ([`../distinguishability`](../distinguishability) for stage 5).
 
 ## 7. What these records cannot establish
 
 * No clean separated echo train, under the criteria of NEG-1, in any accepted E0 record at the sampled points (a
-  completed packet search on all three levels against quantified floors). In GS and WH the round trip (9–28 M and 47–86 M) is comparable with the packet duration, so
-  reflections overlap into trapped ringing; in QH at most two packets fit in 520 M. Further QH packets appear only after the
-  E0 record ends (QH-3), so an E0-length record cannot distinguish "QH" from "a single delayed correction" by repetition.
+  completed packet search on all three levels against quantified floors). In GS and WH the round trip (9–28 M and
+  30–86 M) is comparable with the packet duration, so reflections overlap into trapped ringing; in QH at most two
+  packets fit in 520 M. Further QH packets appear only after the E0 record ends (QH-3), so an E0-length record cannot
+  distinguish "QH" from "a single delayed correction" by repetition.
 * Modal shifts relative to BH overtones are undefined (no branch proof), not zero (UNT-2).
 * Object poles are intrinsic, but observed components and classifications can depend on excitation, observer and
   record length; amplitudes depend on both the object and the experiment. The controls cover the four B0 points and
   three experiments only (CTL-1); the edge points (GS 0.49, WH 2.0005), the QH hierarchy identity under other sources
   and the long records of other QH points were not re-run.
 * The pole lists (library plus UNL-1) are not exhaustive. Several statements are undetermined rather than negative:
-  CAV-3 at GS 0.40; BHQ-1 at GS 0.49 and the WH points; BS-1; QH-2; QH-3 (packet 2's forward prediction); and, in
-  CTL-1, the BS/QH class comparisons and the new WH component. [VALIDATION.md](VALIDATION.md) §5 gives the calculations attempted.
+  WH-1 (the matches of the lowest even poles at r0/M = 2.0005 and 2.02) and WH-2 (the slowest cavity pole at those two
+  points); CAV-3 at six low-Q poles (GS 0.40 and 0.44, one WH 2.005 and three WH 2.05 poles), where one continuation
+  of the loop function does not converge below the criterion (§2); BHQ-1 at GS 0.49 and the WH points; BS-1; QH-2;
+  QH-3 (packet 2's forward prediction); and, in CTL-1, the BS/QH class comparisons, the WH class at σ = 3 M and the
+  new WH component. [VALIDATION.md](VALIDATION.md) §5 gives the calculations attempted.
 
 ## 8. Targeted additions (not version 1)
 
 All three were recomputed with the library's own production code and are kept apart from the version-1 library
 (`../signatures/runs`, untracked; results in `../signatures/results`).
 
-* **Source width and observer (CTL-1).** At GS 0.44, WH 2.005, BS 0.22 and QH 10^10 the experiments σ = 3 M,
-  σ = 5 M and observer r* = 120 M (compared at retarded time t − 25 M) were re-run, each with the library's 26
-  systematic control jobs, so every control record has complete late-window floors. The GS pole is unchanged in all
-  three (relative change ≤ 3.8e-9); the WH object poles are unchanged within 3x the combined uncertainty in Re and Im
-  (relative change ≤ 2.0e-5; 1.4e-4 for the strongly damped 0.5796 − 0.1366i at σ = 5, whose control ladder in Re is
-  NON_ASYMPTOTIC, so there the Re difference, 6.0e-5 on each refinement level, is compared with the other terms, 3.5e-3,
-  on every level). At σ = 3 one new WH object component appears, 0.6438 − 0.1950i.
-  Whether E0 would have recovered it is not decided: its expected E0 amplitude needs the excitation ratio at a
-  frequency above every matched object pole (Re(ω²) = 0.376 against 0.063–0.317), where no measurement brackets it. The GS and WH classes are unchanged; the BS and QH classes are INCONCLUSIVE in E0 and in every control, so
-  their comparisons compare nothing and CTL-1 is UNDETERMINED. The BS late residual remains the removed BH ringdown
-  (BH_DEFICIT confirmed, f_0 = 0.976–0.997), and the only oscillatory late component recovered in its controls is the
-  subtracted Schwarzschild mode, a property of the reference and not a BS pole. Descriptively, the late residual
-  amplitude scales by ×1.25–1.63 (σ = 3), ×0.52–0.67 (σ = 5) and ×0.98–0.99 (observer).
+* **Source width and observer (CTL-1).** At GS 0.44, WH 2.005, BS 0.22 and QH 10^10 the experiments σ = 3 M, σ = 5 M
+  and observer r* = 120 M (compared at retarded time t − 25 M) were re-run, each with the library's 26 systematic
+  control jobs, so every control record has complete late-window floors. The GS pole is unchanged in all three
+  (relative change ≤ 3.8e-9); the five WH object poles of r0/M = 2.005 (its four listed poles and the unlisted
+  0.5543 − 0.1240i) are unchanged within 3x the combined uncertainty in Re and Im (relative change ≤ 1.8e-7; 4.9e-5
+  for the strongly damped 0.5543 − 0.1240i at σ = 5; for Im of the slowest, 0.1781 − 7.5e-6i, on each refinement level
+  against the other terms, its ladders being NON_ASYMPTOTIC). At σ = 3 one new WH object component appears,
+  0.6439 − 0.1948i. Whether E0 would have recovered it is not decided: its expected E0 amplitude needs the excitation
+  ratio at a frequency above every matched object pole (Re(ω²) = 0.377 against 0.032–0.292), where no measurement
+  brackets it. The GS class is unchanged in all three controls and the WH class at σ = 5 and at the observer. At σ = 3
+  the WH control is INCONCLUSIVE: its pulse search found a maximum (496.3 M) where the floor is unknown
+  (492.2–504.8 M, the BH reference's refinement term being UNQUANTIFIED there), so the echo-train and onset criteria
+  were not run and TRAPPED_RESONANCE is undetermined. That control and the BS and QH classes, which are INCONCLUSIVE
+  in E0 and in every control, compare nothing, and CTL-1 is UNDETERMINED. The BS late residual remains the removed BH
+  ringdown (BH_DEFICIT confirmed, f_0 = 0.976–0.997), and the only oscillatory late component recovered in its
+  controls is the subtracted Schwarzschild mode, a property of the reference and not a BS pole. Descriptively, the
+  late residual amplitude scales by ×1.25–1.63 (σ = 3), ×0.52–0.67 (σ = 5) and ×0.98–0.99 (observer).
 * **QH timing under the controls, and what the hierarchy delay does not show.** The analytic-envelope peak of the
   first QH packet moves by −0.73 M (σ = 3), +0.31 M (σ = 5) and +0.06 M (observer), and its carrier moves from Mω = 0.376
   to 0.388 and 0.363: a narrower pulse has a bluer packet, and the reflection delay depends on frequency. (The time of

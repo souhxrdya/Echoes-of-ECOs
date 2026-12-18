@@ -8,15 +8,15 @@
   check    verify the stored results against the inputs, the code and a recomputation (fresh clone: nominal values;
            --raw also recomputes uncertainty records, which needs signatures/runs)
   cstar    locate C*, the GS compactness at which the dominant GS pole has WH 2.005's quality factor (pole
-           only, from the frozen library's solver; writes results/cstar.json in about a minute)
-  cstar-record  make the E0 record at C* with the library's own code: 11 time-domain runs (about 13 CPU-minutes),
+           only, from the frozen library's solver; writes results/cstar.json in about 2 minutes)
+  cstar-record  make the E0 record at C* with the library's own code: 11 time-domain runs (about 9 CPU-minutes),
            transfer validation, modes, reflection, catalogue entry and export (results/cstar-record/; raw runs
            in distinguishability/runs/, not tracked).  --rebuild instead runs afresh block B1's 44 jobs that stage 3
-           re-ran (about 65 CPU-minutes), runs the same steps on their GS archives and compares them with the
+           re-ran (about 56 CPU-minutes), runs the same steps on their GS archives and compares them with the
            published GS 0.47 entry (results/cstar-record/rebuild-gs-0.47.json)
   cstar-pair  the pair (GS C*, WH 2.005) and its neighbours by the main study's computation, with the mass fitted,
            its profile, its variants and the rescaled amplitude ratios (results/cstar_pair.json; needs the
-           record's raw block root and signatures/runs; about 5 minutes with --workers 7)
+           record's raw block root and signatures/runs; about 4 minutes with --workers 7)
 """
 from __future__ import annotations
 
@@ -30,14 +30,14 @@ WORKER_THREADS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")
 
 
 def pin_worker_threads() -> dict:
-    """Run the worker processes with single-threaded BLAS, as the stored results were computed, and return the
-    setting they inherit.  OpenBLAS splits a dot product longer than 10,000 elements between threads, which changes
-    its rounding.  The finest comparison grid has 11,936 nodes, and where the objective is flat (the QH-BH valleys,
-    the tau of the C* marks) the located minimum moves with that rounding, by up to about 1e-12 M in tau.  Before,
-    this setting came only from stage 2's library, which sets these variables when the raw-run audit imports it, so a
-    fresh clone recomputed with every core.  numpy is imported first, so this process keeps its own threads and the
-    variables bind only the workers it spawns.  A value already set is kept: check then allows for the difference
-    (check._close_term)."""
+    """Run the worker processes with single-threaded BLAS, as the stored results were computed, and return the setting
+    they inherit.  OpenBLAS splits a dot product longer than 10,000 elements between threads, which changes its
+    rounding.  Only the finest comparison grid (11,936 nodes) is that long, and where the objective is flat (the QH-BH
+    valleys) the minimum located on it moves with that rounding: by at most 1.2e-12 M in tau with 2, 4 or 8 threads,
+    measured on 2026-12-18; the nominal fits do not move.  Before, this setting came only from stage 2's library,
+    which sets these variables when the raw-run audit imports it, so a fresh clone recomputed with every core.  numpy
+    is imported first, so this process keeps its own threads and the variables bind only the workers it spawns.  A
+    value already set is kept: check then allows for the difference (check._close_term)."""
     import numpy  # noqa: F401
     for key in WORKER_THREADS:
         os.environ.setdefault(key, "1")

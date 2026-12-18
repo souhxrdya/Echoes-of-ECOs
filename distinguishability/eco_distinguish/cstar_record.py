@@ -1,7 +1,7 @@
 """The E0 record at C* (RESULTS.md section 14, step 3), made with the frozen library's own code.
 
 Block CSTAR is block B1's point set with GS at the compactness that results/cstar.json gives for the record
-(0.46942545).  The library's planner accepts any named block; its command line accepts only the declared ones,
+(0.47716923).  The library's planner accepts any named block; its command line accepts only the declared ones,
 so the plan is made through ``eco_library.offfiducial.ensure_plan``.  Only the 11 GS jobs run: three GS levels,
 three levels of the matched BH reference (BHGS) and the five controls of the GS point.  The plan's WH, BS and QH
 points repeat block B1; they are not run, the block report calls them INCONCLUSIVE (sequence incomplete) and no
@@ -15,13 +15,13 @@ repeats the GS part of that assembly for one block (``base_catalogue`` repeats c
 ``catalogue_11`` repeats catalogue.assemble_pair), and the export runs with the block registered in memory.
 ``rebuild`` validates the repetition.  It runs block B1's 44 jobs that stage 3 re-ran (the same plan) afresh with
 the library's runner and the same steps on their 11 GS archives, and the result must equal the frozen
-gs-compactness-0.47-E0 under the library's own comparison rule (eco_library.pipeline, ``compare``).  Stage 3's
-archives themselves were made before the library's gs_modes fix, and the library's block report and verification,
-which read in resume mode, refuse archives made by other library sources; their arrays are compared with the
-fresh ones instead.
+gs-compactness-0.47-E0 under the library's own comparison rule (eco_library.pipeline, ``compare``).  The fresh
+archives' arrays are also compared with stage 3's archives of the same jobs (signatures/runs/E0-B1; since the
+wormhole throat correction of 2026-12-18 a copy of the library's own B1 run, before it a re-run made before the
+library's gs_modes fix).
 
 Modes.  The GS pole comes from the library's own call, ``modes.gs_modes(target)`` as in ``modes.compute_point``,
-continued from the frozen seed at 0.47; at C* the path is 0.47 -> 0.46942545, one step.  Before the library's fix
+continued from the frozen seed at 0.47; at C* the path is 0.47 -> 0.47716923, one step.  Before the library's fix
 (RESULTS.md, section 14) a target within 0.0025 of 0.47 took no step and was given the 0.47 root, so this module
 checks that the path ends at the record's compactness.
 
@@ -59,7 +59,7 @@ MODEL = "GS"
 GS_JOBS = ("GS_coarse", "GS_medium", "GS_fine", "BHGS_coarse", "BHGS_medium", "BHGS_fine",
            "GS_RIGHT_DOMAIN", "GS_HALF_TIMESTEP", "BHGS_HALF_TIMESTEP", "BHGS_RIGHT_DOMAIN", "BHGS_LEFT_DOMAIN")
 # Study inputs of the catalogue that hold no row of a new GS entry: copied from the library unchanged.
-COPIED_STUDIES = ("robustness-report-summary.json", "bs-mode-matching-study.json", "qh-1e6-study.json",
+COPIED_STUDIES = ("robustness-report-summary.json", "bs-mode-matching-study.json", "qh-kernel-study.json",
                   "waveform-audit.json", "edge-robustness-o120.json")
 REBUILT_ENTRY = "gs-compactness-0.47-E0"
 DEVIATIONS = [
@@ -505,8 +505,9 @@ def catalogue_11(lay: Layout, base: dict) -> dict:
     out["domains"]["QH"]["validated_interval"] = c.QH_VALIDATED["EplM"]
     out["domains"]["QH"]["validated_basis"] = c.QH_VALIDATED["basis"]
     out["statements"] = {**out["statements"],
-                         "modes": "GS, WH: verified poles, not exhaustive; BS: withdrawn (" + c.BS_MODES_STATUS +
-                                  "); QH: not computed",
+                         "modes": ("GS, WH: poles VERIFIED_BY_VARIATION, or UNQUANTIFIED without sigma_num where the "
+                                   "variants agree to roundoff; not exhaustive; BS: withdrawn (" + c.BS_MODES_STATUS +
+                                   "); QH: not computed"),
                          "reflection": "GS, WH: reflection 0.2 arrays; group delays only at RESOLVED frequencies",
                          "qh": "a prescription, not a spacetime; validated for E_Pl M in [1e8, 1e12] at gamma = 1",
                          "independent_method_gap": "BS waveforms (no independent-method comparison)",
@@ -632,11 +633,10 @@ def _array_sums(path) -> dict:
 
 
 def run_b1(lay: Layout, workers: int, budget: float) -> dict:
-    """Block B1's jobs that stage 3 re-ran (signatures/runs/E0-B1/labels.txt: 44 of the plan's 53; the BS background
+    """Block B1's jobs that stage 3 uses (signatures/runs/E0-B1/labels.txt: 44 of the plan's 53; the BS background
     and table jobs, the QH independent-gate jobs and the runtime replay are not among them), run afresh by the
-    library's budgeted, resumable runner on stage 3's plan (the library's B1 plan).  Stage 3's archives were made
-    before the library's gs_modes fix and are refused in resume mode; each fresh archive's arrays are compared with
-    the same archive of stage 3's re-run by their stored SHA-256."""
+    library's budgeted, resumable runner on stage 3's plan (the library's B1 plan).  Each fresh archive's arrays are
+    compared with the same archive of stage 3's root by their stored SHA-256."""
     from eco_library import offfiducial as off
     lm = b1_layout(lay)
     lm.root.mkdir(parents=True, exist_ok=True)
@@ -722,10 +722,11 @@ def mirror_check(lay: Layout, out_dir) -> dict:
             "compared": rows, "state": "PASS" if all(r["identical"] for r in rows.values()) else "FAIL"}
 
 
-# Differences from the published entry that a re-run on other archives and another runtime must show, by class.  The
-# library's archives are not available: the plan is re-run on this machine (Windows, python 3.11), as stage 3 did, and
-# the published entry was made on Linux (python 3.10).  Strings, states, keys and list lengths are compared exactly;
-# a number may differ only in a field computed from the archives or by fresh numerics, never in a copied one.
+# Differences from the published entry that a re-run on other archives or another runtime may show, by class.  The
+# library's archives are not in Git, so the plan is re-run here.  The published entry was made on Linux (python 3.10)
+# up to the wormhole throat correction of 2026-12-18 and on Windows (python 3.11) since, like the re-run.  Strings,
+# states, keys and list lengths are compared exactly; a number may differ only in a field computed from the archives
+# or by fresh numerics, never in a copied one.
 _NUM = r"-?(?:\d+\.?\d*(?:e[-+]?\d+)?|inf|nan)"
 REPRODUCTION_CLASSES = (
     ("ARCHIVE_CHECKSUM", "TD archive bytes: the re-run here is not bit-identical (its arrays are compared below)",

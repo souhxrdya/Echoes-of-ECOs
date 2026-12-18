@@ -83,4 +83,4 @@ for model, b in (("GS", "b3"), ("WH", "b1")):
         "record_ends": [p["metadata"].get("record_end") or float(off.series(p, "psi")[0][-1]) for p in E+B], "windows": rows,
         "supplementary_retarded_time_difference": {"predeclared": False, "retarded_shift_M": shift, "definition": "ROBUSTNESS_RESULTS.md Section 3 (residual at t-25 vs E0 record, E0 windows)", "windows": supp}}
     print(name, ver["integrity"]["state"], ver["integrity"]["matched"], {k: v.get("record_check_state") for k, v in ver["readback"].items()})
-args.output.write_text(json.dumps(out, indent=1, sort_keys=True, default=float)+"\n")
+args.output.write_text(json.dumps(out, indent=1, sort_keys=True, default=float)+"\n", encoding="utf8", newline="\n")

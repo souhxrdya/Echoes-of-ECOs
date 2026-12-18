@@ -7,6 +7,7 @@ import h5py
 import numpy as np
 from scipy.integrate import solve_ivp
 
+from eco_library import throat
 from eco_library import reflection as rf
 from eco_library.transfer import runtime, seam_of
 
@@ -49,14 +50,33 @@ class FrozenRangeTests(unittest.TestCase):
 
 class CoefficientTests(unittest.TestCase):
     def test_wh_interface_formula_equals_the_frozen_wh_seam_transfer(self):
+        """Historical prescription: the frozen wh_seam_transfer exactly (it refuses the production Lambda < 0)."""
         rt = runtime()
         p = {"r0_over_M": 2.005}
         seam = seam_of("WH", p)
         w = np.array([.15, .3, .45])+0j
         sc = rt["make_seam_scattering"](w, seam, 95.-seam, -65.)
-        _, _, lam = rf.throat_coefficients(w, 2.005)
+        _, _, lam = rf.throat_coefficients(w, 2.005, prescription="yxm-printed")
         frozen = rt["wh_seam_transfer"](sc, sc, lam)["R_eff"]
-        np.testing.assert_allclose(rf.interface("WH", p, w.real, sc.Rbar), frozen, rtol=0, atol=1e-15)
+        np.testing.assert_allclose(rf.interface("WH", p, w.real, sc.Rbar, prescription="yxm-printed"), frozen,
+                                   rtol=0, atol=1e-15)
+        _, _, production = rf.throat_coefficients(w, 2.005)
+        self.assertEqual(production, throat.throat_lambda(2.005))
+        self.assertLess(production, 0.)
+        with self.assertRaises(ValueError):
+            rt["wh_seam_transfer"](sc, sc, production)
+
+    def test_wh_production_interface_is_the_throat_algebra(self):
+        rt = runtime()
+        p = {"r0_over_M": 2.005}
+        seam = seam_of("WH", p)
+        w = np.array([.15, .3, .45])+0j
+        sc = rt["make_seam_scattering"](w, seam, 95.-seam, -65.)
+        lam = throat.throat_lambda(2.005)
+        expected = throat.interface_reflection(w, lam, sc.Rbar)
+        np.testing.assert_allclose(rf.interface("WH", p, w.real, sc.Rbar), expected, rtol=0, atol=1e-15)
+        rd, td, _ = rf.throat_coefficients(w, 2.005)
+        np.testing.assert_allclose(np.abs(rd)**2+np.abs(td)**2, 1., atol=1e-14)   # real axis: flux conservation
 
     def test_barrier_is_independent_of_start_radius_and_step_and_matches_the_independent_solve(self):
         seam = seam_of("GS", {"compactness": .44})
