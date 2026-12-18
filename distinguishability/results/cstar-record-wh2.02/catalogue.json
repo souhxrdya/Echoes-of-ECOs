@@ -1,0 +1,807 @@
+{
+ "blocks": {
+  "CSTAR4": {
+   "adaptive_refinement_triggered": {},
+   "integrity": {
+    "checked": 15,
+    "matched": 15,
+    "mismatched": [],
+    "missing": [],
+    "state": "PASS"
+   },
+   "plan_sha256": "88258f4110530d7f7ca9608923693ab31fb673fb3d3ddc3f6f30ad85cee141ba",
+   "plan_version": "library-v1-block/0.1",
+   "producer_provenance": [
+    {
+     "git_commit": "21bd2ae0ffebcf10e3044e534af775d720559965",
+     "git_dirty": true,
+     "h5py": "3.13.0",
+     "numpy": "1.26.4",
+     "platform": "Windows-10-10.0.26300-SP0",
+     "python": "3.11.9",
+     "scipy": "1.15.3"
+    }
+   ],
+   "root": "blocks/CSTAR4",
+   "runtime_regression": "UNAVAILABLE",
+   "unavailable": {
+    "BH_HALF_TIMESTEP": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bh-0d423af341904d1fb7885fce.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BH_LEFT_DOMAIN": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bh-4f5ae71b695854aa7101aaf8.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BH_RIGHT_DOMAIN": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bh-da00aee19bc765c2e27474df.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BH_RUNTIME_REPLAY": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bh-b15ba8891901352eecce13d1.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BH_coarse": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bh-d781cf054808f50c333a787d.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BH_fine": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bh-90b33270f799057672500ffe.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BH_medium": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bh-adedca83d45d12987d41b1cf.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BS_BACKGROUND_SEQUENCE": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\souha\\\\Documents\\\\Echoes-of-ECOs\\\\distinguishability\\\\runs\\\\cstar-wh2.02\\\\runs\\\\blocks\\\\CSTAR4\\\\background\\\\bsbg-4417f17f0e961b20992ab4b0.json'",
+    "BS_BVP_TOL": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bs-f25269257e641ac286b37a16.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BS_DOMAIN_24001": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bs-3ba27bcd6d51db3ef5b7c491.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BS_HALF_TIMESTEP": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bs-fb71f41e950f54b9737192a5.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BS_PROFILE_10001": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bs-a021363275c057cfbb54b704.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BS_PROFILE_20001": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bs-7a42c3969f4b8295f513a764.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BS_PROFILE_5001": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bs-5f04c025a886a2646e6a340f.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BS_RIGHT_DOMAIN": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bs-fb699dfffb18a35d2e8f1475.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BS_TABLE_BENCHMARK": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\souha\\\\Documents\\\\Echoes-of-ECOs\\\\distinguishability\\\\runs\\\\cstar-wh2.02\\\\runs\\\\blocks\\\\CSTAR4\\\\background\\\\bsbg-6383ef2aa5b4a5072aeaabaf.json'",
+    "BS_coarse": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bs-bcc444bd0bde0565fc8e6e43.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BS_fine": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bs-8c3b9e94d28cd20c25c3c832.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "BS_medium": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\bs-612df74e38c94af6c62f686d.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_CAUSAL_0.0125": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-0ff78f47af6e7f25079c7293.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_CAUSAL_0.025": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-a744bdad600c9863e47c5f96.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_CAUSAL_0.05": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-21d980231a5114522500eb42.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_GRID2": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-af29143b0a0a1f292ad1511c.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_HALF_TIMESTEP": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-6751c746fe79b8a886acb7e7.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_JOST_STEP": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-2eb33905ab06a11c0a25e701.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_LEFT_DOMAIN": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-4da76240d9010cf8d718cf9a.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_PADDING2": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-615d81a2e29f280f75397937.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_PDE_0.0125": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-a53c85a0bfb75f2bf466e847.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_PDE_0.025": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-6ba880ebec5bdb0587cf28d5.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_PDE_0.05": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-80a9a109a6433b8279cf420a.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_PLANE_50": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-30c403f759ea9f717958e4aa.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_RADIUS300": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-c155603606a08aef6809ba42.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_RIGHT_DOMAIN": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-f2a210eb1abfc3d52421654b.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_coarse": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-392fcfbeac78b2a10ea5eaf1.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_fine": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-27dda0d086e1d41459ae31e0.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "QH_medium": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\qh-da28a7a40540ffa335ae7da9.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "WH_HALF_TIMESTEP": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\wh-5d998c02d41c242bf9b1a5c8.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "WH_LEFT_DOMAIN": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\wh-ce76076dfa73351bb2b4a820.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "WH_RIGHT_DOMAIN": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\wh-9543f8e215ad3b99b2de6af9.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "WH_coarse": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\wh-6341a22ee3be0209112d3168.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "WH_fine": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\wh-0513f487668953dc8e2dc1b9.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)",
+    "WH_medium": "FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Users\\souha\\Documents\\Echoes-of-ECOs\\distinguishability\\runs\\cstar-wh2.02\\runs\\blocks\\CSTAR4\\records\\wh-e8eefa7f9b07d663062ea4e5.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)"
+   }
+  }
+ },
+ "catalogue_version": "eco-response-library/1.1",
+ "changes_from_1_0": [
+  "entry identity: model or prescription definition from stored metadata, BS equilibrium, QH prescription, entry_identity_sha256, analysis_param_hash collision guard, proposed extended analysis identity (D9)",
+  "QH BH-reference flags derived from the stored stages (no constant flags)",
+  "declared order per sequence (GS 2 and BHGS 4 kept separate)",
+  "GS/WH reflection 0.2 arrays (VERIFIED_BY_VARIATION) with per-frequency group-delay states",
+  "GS/WH transfer-gate review: raw discrepancies and ratio to the combined budget",
+  "BS modes withdrawn (NOT_VALIDATED_MATCHING_ILL_CONDITIONED)",
+  "QH validated prescription domain E_Pl M in [1e8, 1e12] at gamma = 1",
+  "independent-method coverage per entry, with the BS gap stated",
+  "observer, source-width and record-length coverage per entry"
+ ],
+ "conventions": {
+  "field": "Q_RW axial ell=2",
+  "norm": "sqrt(trapezoid(y^2, t)) on inclusive window masks of the dt=0.07 cubic-spline common grid",
+  "spectrum": "X(omega)=int x(t) exp(+i omega t) dt",
+  "time": "exp(-i omega t)",
+  "units": "G=c=M_ADM=1"
+ },
+ "counts": {
+  "ACCEPTED_V1": 1,
+  "INCONCLUSIVE": 0,
+  "REJECTED": 0
+ },
+ "domains": {
+  "BS": {
+   "interval": [
+    0.18,
+    0.270963318550685
+   ],
+   "parameter": "sigma_c",
+   "points": {
+    "0.18": "lower edge",
+    "0.22": "interior",
+    "0.25": "interior",
+    "0.270963318551": "upper edge: mini BS I, maximum mass, stability critical point"
+   }
+  },
+  "GS": {
+   "interval": [
+    0.4,
+    0.49
+   ],
+   "parameter": "compactness",
+   "points": {
+    "0.4": "lower edge",
+    "0.44": "interior",
+    "0.47": "frozen fiducial",
+    "0.49": "upper edge"
+   }
+  },
+  "QH": {
+   "fixed": {
+    "gamma": 1.0
+   },
+   "interval": [
+    1000000.0,
+    1000000000000.0
+   ],
+   "parameter": "EplM",
+   "points": {
+    "1000000": "lower edge",
+    "100000000": "frozen fiducial",
+    "10000000000": "interior",
+    "1e+12": "upper edge"
+   },
+   "validated_basis": "docs/VALIDATION.md section 6 and results/checks/qh-kernel-study.json: the production response keeps the kernel at negative lags, the leading edge of the prescription's upper-half-plane pole at i kappa/2, which every causal wall omits; at E_Pl M = 1e6 that leading edge is a percent-level part of the late-window correction at every admissible wall plane, so the response there depends on the acausal part of the prescription; the points 1e8, 1e10, 1e12 pass both the original and the like-for-like independent-PDE tests",
+   "validated_interval": [
+    100000000.0,
+    1000000000000.0
+   ]
+  },
+  "WH": {
+   "interval": [
+    2.0005,
+    2.05
+   ],
+   "parameter": "r0_over_M",
+   "points": {
+    "2.0005": "lower edge, frozen fiducial",
+    "2.005": "interior",
+    "2.02": "interior",
+    "2.05": "upper edge"
+   }
+  }
+ },
+ "entries": [
+  {
+   "bh_reference": {
+    "levels": [
+     {
+      "Nx": [
+       2053,
+       3256
+      ],
+      "actual_dx": [
+       0.19968281970731647,
+       0.19968281970730573
+      ],
+      "actual_dx_relative_difference": 5.379234817994408e-14,
+      "dt": [
+       0.06988898689756076,
+       0.069888986897557
+      ],
+      "dt_relative_difference": 5.3812205082188433e-14,
+      "observer_global": [
+       95.0,
+       95.0
+      ],
+      "observer_native": [
+       95.0,
+       95.0
+      ],
+      "solver_id": [
+       "frozen_axial_fd4_rk4_td_v1",
+       "frozen_axial_fd4_rk4_td_v1"
+      ],
+      "x_left": [
+       -9.584987395488842,
+       -250.0
+      ],
+      "x_right": [
+       400.16415864392457,
+       399.96757814728016
+      ]
+     },
+     {
+      "Nx": [
+       4104,
+       6511
+      ],
+      "actual_dx": [
+       0.09984140985365823,
+       0.09984140985366709
+      ],
+      "actual_dx_relative_difference": 8.868092542325436e-14,
+      "dt": [
+       0.03494449344878038,
+       0.034944493448783476
+      ],
+      "dt_relative_difference": 8.856178400978828e-14,
+      "observer_global": [
+       95.0,
+       95.0
+      ],
+      "observer_native": [
+       95.0,
+       95.0
+      ],
+      "solver_id": [
+       "frozen_axial_fd4_rk4_td_v1",
+       "frozen_axial_fd4_rk4_td_v1"
+      ],
+      "x_left": [
+       -9.584987395488842,
+       -250.0
+      ],
+      "x_right": [
+       400.06431723407087,
+       399.9675781473727
+      ]
+     },
+     {
+      "Nx": [
+       8206,
+       13022
+      ],
+      "actual_dx": [
+       0.04992070492682912,
+       0.04992070492681932
+      ],
+      "actual_dx_relative_difference": 1.962656217831831e-13,
+      "dt": [
+       0.01747224672439019,
+       0.01747224672438676
+      ],
+      "dt_relative_difference": 1.9638476319664927e-13,
+      "observer_global": [
+       95.0,
+       95.0
+      ],
+      "observer_native": [
+       95.0,
+       95.0
+      ],
+      "solver_id": [
+       "frozen_axial_fd4_rk4_td_v1",
+       "frozen_axial_fd4_rk4_td_v1"
+      ],
+      "x_left": [
+       -9.584987395488842,
+       -250.0
+      ],
+      "x_right": [
+       400.01439652914405,
+       400.0174988521144
+      ]
+     }
+    ],
+    "match": {
+     "domain": false,
+     "dt": false,
+     "extraction": false,
+     "grid": false,
+     "solver": true
+    },
+    "match_rules": {
+     "domain": "identical computational interval: x_left and x_right identical",
+     "dt": "time step dt identical",
+     "extraction": "identical grid and identical global and native observer coordinates",
+     "grid": "identical native node set: x_left, actual_dx and Nx identical",
+     "solver": "metadata solver_id of the two records identical"
+    },
+    "mode": "MATCHED_RESOLUTION_NOT_IDENTICAL_GRID",
+    "sequence": "BHGS"
+   },
+   "block": "CSTAR4",
+   "control_coverage": {
+    "BHGS": {
+     "left_domain": "COVERED",
+     "right_domain": "COVERED",
+     "time_step": "COVERED"
+    },
+    "GS": {
+     "left_domain": "NOT_APPLICABLE",
+     "right_domain": "COVERED",
+     "time_step": "COVERED"
+    }
+   },
+   "coverage": {
+    "observer": "NOT_MEASURED (E0 only)",
+    "record_length": {
+     "basis": "slowest verified pole (catalogue v1.0 modes; not exhaustive)",
+     "decay_times_in_520M": 3.753646830504883,
+     "echo_arrivals_M": null,
+     "record_needed_M_declared_rule": 644.440791408781,
+     "round_trip_M": null,
+     "slowest_decay_time_M": 99.84392422188853
+    },
+    "record_length_file": "record-length-requirements.json",
+    "source_position": "NOT_STUDIED",
+    "source_width": "NOT_MEASURED (E0 only)"
+   },
+   "declared_order": {
+    "BHGS": 4,
+    "GS": 2
+   },
+   "domain_role": null,
+   "entry_id": "gs-compactness-0.482758-E0",
+   "experiment": {
+    "F_in": 1.0,
+    "M_ADM": 1.0,
+    "amplitude": 1.0,
+    "ell": 2,
+    "field": "Q_RW",
+    "initial_direction": "left",
+    "observer_global_rstar": 95.0,
+    "physical_fourier_convention": "integral psi(t)*exp(+i*omega*t) dt",
+    "polarisation": "axial",
+    "pulse_shape": "exp(-(x-xs)^2/(2*sigma^2)); carrier=0",
+    "sigma": 4.0,
+    "source_global_rstar": 55.0,
+    "t0": 0.0,
+    "time_convention": "exp(-i*omega*t)",
+    "units": "G=c=M_ADM=1"
+   },
+   "experiment_fingerprint": "57c7498aa5ead7ce1e40c4cc2193dff20d66bb05c3f34eae6c23b0b04805cb22",
+   "identity": {
+    "analysis_param_hash": "f0d052161e568e2a752b042719e864cf6f900e485ff8228becb94804501970a0",
+    "analysis_param_hash_rule": "request section 6.3 (analysis names, 12 significant digits); parameters without an analysis name are not hashed",
+    "analysis_param_hash_unique_in_catalogue": true,
+    "analysis_params": {
+     "compactness_M_over_a": 0.48275811
+    },
+    "entry_identity_payload": {
+     "bs_equilibrium_request_sha256": null,
+     "definition_version": "eco-model-definitions/1",
+     "experiment_fingerprint": "57c7498aa5ead7ce1e40c4cc2193dff20d66bb05c3f34eae6c23b0b04805cb22",
+     "frozen_declarations_sha256": "a1c1e7003a94fdf9d0874d6e8a6021e13e94b48c395235fc1a148cc55e533964",
+     "model_id": "GS/zero-surface-energy-thin-shell-gravastar/axial",
+     "params": {
+      "compactness": "0.48275811"
+     },
+     "qh_prescription_version_sha256": null
+    },
+    "entry_identity_sha256": "68af688fb45ecaca504960491d17ee931e1ee66440ab7f98cddb1d59f3c70dcf",
+    "experiment_fingerprint": "57c7498aa5ead7ce1e40c4cc2193dff20d66bb05c3f34eae6c23b0b04805cb22",
+    "extended_analysis_identity_proposal": {
+     "payload": {
+      "definition_version": "eco-model-definitions/1",
+      "family": "GS",
+      "model_id": "GS/zero-surface-energy-thin-shell-gravastar/axial",
+      "params": {
+       "compactness_M_over_a": "0.48275811"
+      }
+     },
+     "sha256": "414db098a6ba9dbc542f96538f8424aae7d4840fc7270ff4a7a0b2730b0804bf",
+     "status": "PROPOSED for analysis decision D9; not used by the pinned analysis code"
+    },
+    "library_point_id": "gs-7c9cf821717fbb91",
+    "model_definition": {
+     "definition_version": "eco-model-definitions/1",
+     "equations": "docs/METHOD.md",
+     "excludes": "polar perturbations and shell dynamics; other gravastar classes",
+     "frozen_declarations_sha256": "a1c1e7003a94fdf9d0874d6e8a6021e13e94b48c395235fc1a148cc55e533964",
+     "kind": "SPACETIME",
+     "model_id": "GS/zero-surface-energy-thin-shell-gravastar/axial",
+     "scope": "Zero-surface-energy thin-shell gravastar, axial subclass",
+     "solver_id": "frozen_axial_fd4_rk4_td_v1"
+    },
+    "params_exact": {
+     "compactness": "0.48275811"
+    },
+    "unmapped_library_params": {}
+   },
+   "independent_method": {
+    "max_ratio_to_combined_budget_late_full": 0.809522678383024,
+    "method": "frequency-domain transfer (seam scattering, damped Laplace inversion) versus direct TD",
+    "shared_ingredients": "shared by the FD and TD paths: potential, initial data, the frozen TD solver used for the BH monitor source, extraction; independent: seam scattering with damped Laplace inversion versus direct evolution (docs/VALIDATION.md)",
+    "state": "PASS"
+   },
+   "model": "GS",
+   "modes": {
+    "file": "transfer-modes/gs-0.48275811.json",
+    "rows": [
+     {
+      "approximation_state": null,
+      "bh_counterpart": null,
+      "branch_id": "GS-axial-0@M/a=0.47->0.48275811",
+      "continuation_accepted": true,
+      "exhaustive": false,
+      "export_evidence": "VERIFIED_BY_VARIATION",
+      "family": "axial",
+      "numerical_evidence": "VERIFIED_BY_VARIATION",
+      "omega": [
+       0.3710306192287364,
+       -0.010015631975538604
+      ],
+      "sigma_num": 2.8062360510511295e-13
+     }
+    ],
+    "sha256": "35d5acc0710be6bbc49e5451e9fda074026e514fa18f54c4a5dfafedf76d0e5d"
+   },
+   "modes_status": null,
+   "not_covered": [
+    "ringing beyond the record end (the record holds 3.8 slowest-pole decay times)"
+   ],
+   "observable_resolution": {
+    "full": {
+     "budget_fraction_of_norm": 0.00010502075178622608,
+     "non_subdominant_controls_L2": 0.0,
+     "non_subdominant_controls_relative": {},
+     "norm_L2": 0.6376767048828049,
+     "observable": "BH-subtracted residual (fine ECO minus fine matched BH)",
+     "refinement_budget_L2": 6.69692869433556e-05,
+     "state": "RESOLVED"
+    },
+    "late": {
+     "budget_fraction_of_norm": 0.00012662573631562295,
+     "non_subdominant_controls_L2": 0.0,
+     "non_subdominant_controls_relative": {},
+     "norm_L2": 0.5095836255997406,
+     "observable": "BH-subtracted residual (fine ECO minus fine matched BH)",
+     "refinement_budget_L2": 6.452640180595189e-05,
+     "state": "RESOLVED"
+    },
+    "prompt": {
+     "budget_fraction_of_norm": 4.673126087733717e-05,
+     "non_subdominant_controls_L2": 0.0,
+     "non_subdominant_controls_relative": {},
+     "norm_L2": 0.3833482998316289,
+     "observable": "BH-subtracted residual (fine ECO minus fine matched BH)",
+     "refinement_budget_L2": 1.7914349406315518e-05,
+     "state": "RESOLVED"
+    },
+    "ringdown": {
+     "budget_fraction_of_norm": 4.6729461789471035e-05,
+     "non_subdominant_controls_L2": 0.0,
+     "non_subdominant_controls_relative": {},
+     "norm_L2": 0.38334825723686855,
+     "observable": "BH-subtracted residual (fine ECO minus fine matched BH)",
+     "refinement_budget_L2": 1.791365773861056e-05,
+     "state": "RESOLVED"
+    }
+   },
+   "order_band": 0.5,
+   "params": {
+    "compactness": 0.48275811
+   },
+   "plan_decision": "ACCEPTED_PILOT_SCOPE",
+   "reasons": [],
+   "record_length_M": 520.0,
+   "records": {
+    "BHGS": [
+     {
+      "file": "blocks/CSTAR4/records/bh-a509ca9d4e7d5637ee8d189c.h5",
+      "identity": "bh-a509ca9d4e7d5637ee8d189c",
+      "label": "BHGS_coarse",
+      "sha256": "9775c6f3c81e5a46993b9bc5257a87466ae5f0ef5b194bdf58fff73c6ce97827"
+     },
+     {
+      "file": "blocks/CSTAR4/records/bh-61654545a1317ee80c08d598.h5",
+      "identity": "bh-61654545a1317ee80c08d598",
+      "label": "BHGS_medium",
+      "sha256": "3239f3d3fa43d057880412388350679eb24e0bb10c8ac54045b43acfb102e308"
+     },
+     {
+      "file": "blocks/CSTAR4/records/bh-00eba10dd0ef74c4c7ac1710.h5",
+      "identity": "bh-00eba10dd0ef74c4c7ac1710",
+      "label": "BHGS_fine",
+      "sha256": "4de96fedaa519607f684c19b9b5a963ed093db4559961c549fdad9f21b14ae8f"
+     }
+    ],
+    "GS": [
+     {
+      "file": "blocks/CSTAR4/records/gs-88c2b0ab8c025bdbc49a878f.h5",
+      "identity": "gs-88c2b0ab8c025bdbc49a878f",
+      "label": "GS_coarse",
+      "sha256": "eb349629996b4573464780924340662be408ccdb1f1759b79d52f7339dede573"
+     },
+     {
+      "file": "blocks/CSTAR4/records/gs-c026e5dcc3f0488a2d92e010.h5",
+      "identity": "gs-c026e5dcc3f0488a2d92e010",
+      "label": "GS_medium",
+      "sha256": "08eb6b675bae494bf4ee17592b9c8895b13c3da66b9852cf53ea7927ca4b8d5e"
+     },
+     {
+      "file": "blocks/CSTAR4/records/gs-07a4c7976b8d8d79981b0f86.h5",
+      "identity": "gs-07a4c7976b8d8d79981b0f86",
+      "label": "GS_fine",
+      "sha256": "e0cd5c1f4ee03e9b0de6231cdf2f49f9d9d7fb0e328670b09fa96f87809f6236"
+     }
+    ]
+   },
+   "refinement": {
+    "BHGS": {
+     "full": {
+      "fine_relative_error_estimate": 8.01994833251992e-09,
+      "p_observed": 3.9972100622311544,
+      "state": "OBSERVED_ORDER_CONSISTENT"
+     },
+     "late": {
+      "fine_relative_error_estimate": 4.636372733083708e-08,
+      "p_observed": 4.003849148395037,
+      "state": "OBSERVED_ORDER_CONSISTENT"
+     }
+    },
+    "GS": {
+     "full": {
+      "fine_relative_error_estimate": 2.768069699149275e-05,
+      "p_observed": 2.0172202059752053,
+      "state": "OBSERVED_ORDER_CONSISTENT"
+     },
+     "late": {
+      "fine_relative_error_estimate": 0.00012603175182423178,
+      "p_observed": 2.0124194199195715,
+      "state": "OBSERVED_ORDER_CONSISTENT"
+     }
+    }
+   },
+   "reflection": {
+    "arrays": {
+     "R_barrier": {
+      "evidence": "VERIFIED_BY_VARIATION",
+      "group_delay_claimable": true,
+      "independent_max_abs_difference": 3.389265260283034e-12,
+      "max_sigma_tau_over_scale": 2.6473161245932353e-06,
+      "min_abs_R": 0.002761228311738157,
+      "phase_ill_conditioned_omega_range": null,
+      "tau_states": {
+       "PHASE_ILL_CONDITIONED": 0,
+       "RESOLVED": 565,
+       "UNDEFINED": 0,
+       "UNRESOLVED": 32
+      },
+      "tau_states_packet_band": {
+       "PHASE_ILL_CONDITIONED": 0,
+       "RESOLVED": 301,
+       "UNDEFINED": 0,
+       "UNRESOLVED": 0
+      },
+      "unresolved_omega": [
+       1.0325,
+       1.1125,
+       1.1175,
+       1.2,
+       1.22,
+       1.24,
+       1.2675,
+       1.28,
+       1.295,
+       1.3025,
+       1.32,
+       1.325,
+       1.33,
+       1.335,
+       1.34,
+       1.3575,
+       1.365,
+       1.375,
+       1.3825,
+       1.39,
+       1.415,
+       1.42,
+       1.4225,
+       1.425,
+       1.4275,
+       1.45,
+       1.4525,
+       1.46,
+       1.4675,
+       1.475,
+       1.495,
+       1.4975
+      ],
+      "variant_max_abs_difference": {
+       "start_radii_changed": 3.879071404454082e-14,
+       "step_half": 3.237647804152612e-12
+      }
+     },
+     "R_interface": {
+      "evidence": "VERIFIED_BY_VARIATION",
+      "group_delay_claimable": true,
+      "independent_max_abs_difference": null,
+      "max_sigma_tau_over_scale": 3.105122251315582e-06,
+      "min_abs_R": 0.9999999999999997,
+      "phase_ill_conditioned_omega_range": null,
+      "tau_states": {
+       "PHASE_ILL_CONDITIONED": 0,
+       "RESOLVED": 596,
+       "UNDEFINED": 0,
+       "UNRESOLVED": 1
+      },
+      "tau_states_packet_band": {
+       "PHASE_ILL_CONDITIONED": 0,
+       "RESOLVED": 300,
+       "UNDEFINED": 0,
+       "UNRESOLVED": 1
+      },
+      "unresolved_omega": [
+       0.4425
+      ],
+      "variant_max_abs_difference": {
+       "radial_ode_notebook_settings": 2.971137885302327e-10,
+       "radial_ode_tight": 1.131973318269686e-12
+      }
+     }
+    },
+    "file": "reflection/gs-compactness-0.482758-E0.h5",
+    "group_delay_rule": "a group delay may be quoted only at frequencies whose tau state is RESOLVED (|R| >= R_min and sigma_tau <= 1e-6 max(|tau|, 1 M)); other frequencies are excluded, never interpolated",
+    "plan": "docs/METHOD.md (reflection coefficients)",
+    "plane_rstar": -4.59291690280593,
+    "rules": {
+     "R_min": 0.001,
+     "agreement": 1e-06,
+     "group_delay_floor_M": 1.0,
+     "group_delay_relative": 1e-06,
+     "packet_band": [
+      0.15,
+      0.9
+     ]
+    },
+    "sha256": "651ffef5e4563dc1ac221ae08443c07679ed88608d81b9050c4a8cd21f07273f",
+    "status": "VERIFIED_BY_VARIATION",
+    "version": "eco-reflection/0.2"
+   },
+   "robustness": "E0 only: source-width and observer dependence measured for block B0 points",
+   "state": "ACCEPTED_V1",
+   "transfer": {
+    "archive": "transfer-gs-630bd910d3a00835.h5",
+    "archive_sha256": "b91aadd33758a6e360682dea20eef66ecd7067d53a785b497a1d982500d809e9",
+    "file": "transfer-modes/transfer-gs-630bd910d3a00835.json",
+    "gate": {
+     "full": {
+      "allowance_relative": 0.001050350262402198,
+      "bh_monitor_discrepancy_relative": 1.5221804056139527e-09,
+      "fd_td_relative": 8.502823576601396e-05,
+      "fd_variant_spread_relative": 1.275227358810465e-08,
+      "state": "AGREES",
+      "td_budget_relative": 0.00010502075178622608
+     },
+     "late": {
+      "allowance_relative": 0.0012663011728285527,
+      "bh_monitor_discrepancy_relative": 1.1018012248062913e-10,
+      "fd_td_relative": 0.00010219581994875945,
+      "fd_variant_spread_relative": 4.2707871098229855e-09,
+      "state": "AGREES",
+      "td_budget_relative": 0.00012662573631562295
+     },
+     "prompt": {
+      "allowance_relative": 0.00046754224397706884,
+      "bh_monitor_discrepancy_relative": 2.5277836913853503e-09,
+      "fd_td_relative": 3.925055093056443e-05,
+      "fd_variant_spread_relative": 2.043573667833329e-08,
+      "state": "AGREES",
+      "td_budget_relative": 4.673126087733717e-05
+     },
+     "ringdown": {
+      "allowance_relative": 0.0004675233894277326,
+      "bh_monitor_discrepancy_relative": 2.441422372300676e-09,
+      "fd_td_relative": 3.9250536126664716e-05,
+      "fd_variant_spread_relative": 2.0435730929918207e-08,
+      "state": "AGREES",
+      "td_budget_relative": 4.6729461789471035e-05
+     }
+    },
+    "gate_review": {
+     "all_windows": {
+      "full": {
+       "fd_td_relative": 8.502823576601396e-05,
+       "ratio": 0.8096327089630088,
+       "residual_budget_relative": 0.00010502075178622608
+      },
+      "late": {
+       "fd_td_relative": 0.00010219581994875945,
+       "ratio": 0.807069896865434,
+       "residual_budget_relative": 0.00012662573631562295
+      },
+      "prompt": {
+       "fd_td_relative": 3.925055093056443e-05,
+       "ratio": 0.8399206482699338,
+       "residual_budget_relative": 4.673126087733717e-05
+      },
+      "ringdown": {
+       "fd_td_relative": 3.9250536126664716e-05,
+       "ratio": 0.8399526684792366,
+       "residual_budget_relative": 4.6729461789471035e-05
+      }
+     },
+     "file": "transfer-gate-review.json",
+     "file_sha256": "bd1b92101b3727d2303676fe5853ae5b87a4dc88d0c17f4555a1219cb277c7d4",
+     "independence": "shared by the FD and TD paths: potential, initial data, the frozen TD solver used for the BH monitor source, extraction; independent: seam scattering with damped Laplace inversion versus direct evolution (docs/VALIDATION.md)",
+     "original_rule": "FD-TD <= 10 x (TD residual budget + FD variant spread + BH monitor discrepancy) in late and full windows (eco_library.transfer.AGREEMENT_FACTOR)",
+     "windows": {
+      "full": {
+       "allowance_relative": 0.001050350262402198,
+       "bh_monitor_discrepancy_relative": 1.5221804056139527e-09,
+       "fd_td_relative": 8.502823576601396e-05,
+       "fd_variant_spread_relative": 1.275227358810465e-08,
+       "ratio_to_combined_budget": 0.809522678383024,
+       "state": "AGREES",
+       "td_budget_relative": 0.00010502075178622608
+      },
+      "late": {
+       "allowance_relative": 0.0012663011728285527,
+       "bh_monitor_discrepancy_relative": 1.1018012248062913e-10,
+       "fd_td_relative": 0.00010219581994875945,
+       "fd_variant_spread_relative": 4.2707871098229855e-09,
+       "ratio_to_combined_budget": 0.8070419750183394,
+       "state": "AGREES",
+       "td_budget_relative": 0.00012662573631562295
+      }
+     }
+    },
+    "sha256": "19398bee15debdd27f43736f33ebcda973624f3a3672fbda896cddc71117bcde",
+    "state": "VALIDATED_AGAINST_TD"
+   },
+   "transfer_status": null,
+   "window_states": {
+    "full": "QUANTIFIED_TD_DOMINANT",
+    "late": "QUANTIFIED_TD_DOMINANT",
+    "prompt": "QUANTIFIED_TD_DOMINANT",
+    "ringdown": "QUANTIFIED_TD_DOMINANT"
+   },
+   "windows_M": {
+    "full": [
+     100.0,
+     500.0
+    ],
+    "late": [
+     190.0,
+     500.0
+    ],
+    "prompt": [
+     100.0,
+     190.0
+    ],
+    "ringdown": [
+     150.0,
+     190.0
+    ]
+   }
+  }
+ ],
+ "inputs": {
+  "bs-mode-matching-study.json": {
+   "sha256": "62db1a3da31c2e160cd63eb09f2dd1cee0a519fff888f1349d934bcaef3664a9"
+  },
+  "edge-robustness-o120.json": {
+   "sha256": "02e0eae133dc1abd94fca6f996788e7e413e2922ab48008872e6fb4af71a5aab"
+  },
+  "qh-kernel-study.json": {
+   "sha256": "92041ae6626dfe76f800cd5d9f9c2a61a93b4ddb3025927e69e72e8e6aed831e"
+  },
+  "record-length-requirements.json": {
+   "sha256": "297e9afbe210c396b4572d1cc02ddbcac4d2829271dba617a206a20158b07688"
+  },
+  "reflection-summary.json": {
+   "sha256": "900a9f992561c9b23eb689dc6ad6686d3b20a6b7f5855101c104b772ce0cb16e"
+  },
+  "transfer-gate-review.json": {
+   "sha256": "bd1b92101b3727d2303676fe5853ae5b87a4dc88d0c17f4555a1219cb277c7d4"
+  },
+  "waveform-audit.json": {
+   "sha256": "5c7e72fbdbb1b526787551f59ec6ad3add47d1f56e6a6b77b07e9ecc57782045"
+  }
+ },
+ "plan": "docs/METHOD.md",
+ "policy": {
+  "acceptance_windows": [
+   "late",
+   "full"
+  ],
+  "control_budget_fraction": 0.1,
+  "estimates_are_error_bounds": false,
+  "resolution_fraction": 0.1
+ },
+ "statements": {
+  "bh_overtone_mapping": "NONE",
+  "coverage": "observer: B0 points and GS 0.49, WH 2.0005; source width: B0 points; source position: not studied; records 520 M (docs/VALIDATION.md)",
+  "detectability": "NOT_COMPUTED",
+  "echo_classification": "NOT_COMPUTED",
+  "independent_method_gap": "BS waveforms (no independent-method comparison)",
+  "modes": "GS, WH: poles VERIFIED_BY_VARIATION, or UNQUANTIFIED without sigma_num where the variants agree to roundoff; not exhaustive; BS: withdrawn (NOT_VALIDATED_MATCHING_ILL_CONDITIONED); QH: not computed",
+  "qh": "a prescription, not a spacetime; validated for E_Pl M in [1e8, 1e12] at gamma = 1",
+  "reflection": "GS, WH: reflection 0.2 arrays; group delays only at RESOLVED frequencies",
+  "total_error_bounds": "NONE"
+ },
+ "supersedes": {
+  "catalogue_version": "eco-response-library/1.0",
+  "file": "runs/summaries/base-catalogue.json",
+  "rule": "1.0 stays unchanged and must still rebuild; 1.1 adds fields and changes no state",
+  "sha256": "09700deda8cf4d5c83b6054911e2b444d0f2cf1d991672d6c327132bc68d0134"
+ }
+}

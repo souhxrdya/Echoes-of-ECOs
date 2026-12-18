@@ -1,6 +1,7 @@
-"""Step 4 of RESULTS.md section 14: the pair (GS C*, WH 2.005), with the mass fitted; and the same for the second
-target of eco_distinguish.cstar, the pair (GS C*(2.05), WH 2.05) (``cstar-pair --target 2.05``, results/
-cstar_pair-wh2.05.json; every rule below is the same, with WH 2.05 and its record in place of WH 2.005 and C*'s).
+"""Step 4 of RESULTS.md section 14: the pair (GS C*, WH 2.005), with the mass fitted; and the same for the other
+targets of eco_distinguish.cstar, the pairs (GS C*(r0), WH r0) for r0 = 2.05, 2.0005 and 2.02 (``cstar-pair
+--target r0``, results/cstar_pair-wh<r0>.json; every rule below is the same, with WH r0 and its record in place of
+WH 2.005 and C*'s).
 
 At C* the GS dominant late pole has WH 2.005's quality factor within its uncertainty, so after the mass rescaling that
 aligns their frequencies the two dominant poles also agree in damping within their uncertainties (an agreement within

@@ -36,7 +36,8 @@ The two INCONCLUSIVE library entries (BS σ_c 0.270963, QH E_Pl M 10^6) are excl
 
 1. This README: findings in brief, figures, commands, what can be checked where.
 2. [RESULTS.md](RESULTS.md): the findings with their numbers, including the negative and undecided ones, and the
-   follow-up at C* and C*(2.05): the pole, the E0 record and the pair for each.
+   follow-up at the four matched points C*, C*(2.05), C*(2.0005) and C*(2.02): the pole, the E0 record and the pair
+   for each.
 3. [METHOD.md](METHOD.md): the protocol, fixed before any cross-model comparison was computed. It covers windows,
    statistics, time and phase handling, strain conversion and noise weighting, uncertainty propagation, method variants
    and failure states. Its SHA-256 is recorded in the results file.
@@ -57,10 +58,11 @@ Details and numbers are in [RESULTS.md](RESULTS.md).
      M_τφ(L) and M_PA(L), the closest GS–WH pair is GS 0.47–WH 2.05 instead (0.128 and 0.172).
    * At equal mass, every quantified stage-3 observable separates it: the dominant late component's frequency,
      damping and quality factor, the residual onset, and the residual amplitudes.
-3. **Frequency can be matched by the unknown mass; damping cannot.** The GS–WH pair closest in frequency, GS 0.4–WH
-   2.0005 (0.9 %), still differs in the mass-invariant quality factor by 105 %. The pair closest in quality factor,
-   GS 0.47–WH 2.05, differs by 15 %. No GS–WH pair among the library's points is close in both; C* and C*(2.05), GS
-   points added for that purpose, are (findings 8 and 9).
+3. **Frequency can be matched by the unknown mass; damping cannot.** The GS–WH pair closest in frequency,
+   GS 0.4–WH 2.0005 (0.9 %), still differs in the mass-invariant quality factor by 105 %. The pair closest in quality
+   factor, GS 0.47–WH 2.05, differs by 15 %. No GS–WH pair among the library's points is close in both. At the four GS
+   points added for that purpose, one for each WH point, the quality factors agree and a mass ratio aligns the
+   frequencies (findings 8–10).
 4. **Most late-window similarities disappear once timing and amplitude are retained.** GS 0.4's late window matches the
    BH's after a free phase (M_τφ(L) = 0.097), but it is anti-correlated with it at the prompt-anchored alignment
    (M_PA(L) = 1.81).
@@ -102,7 +104,7 @@ Details and numbers are in [RESULTS.md](RESULTS.md).
      (−5.3×10^-5, 0.028 % of the μ = 1 value) is not a decomposition of the mismatch into a frequency part and a
      remainder.
    * The fit's numerical precision is u(M_fit) = 5.1×10^-6, comparison-grid term included. Separately, the question
-     variants, which change what is compared, give minima from 0.106 to 0.192. That range is descriptive, not an
+     variants, which change what is compared, give minima from 0.106 to 0.193. That range is descriptive, not an
      uncertainty.
    * With the mass fitted, GS 0.47 and GS C*, whose dominant Q are 8.11 and 11.96, come to 0.0180 of each other,
      about a tenth of GS C*'s mismatch with WH 2.005.
@@ -121,11 +123,29 @@ Details and numbers are in [RESULTS.md](RESULTS.md).
      with an interior delay.
    * GS 0.47, whose dominant Q differs from WH 2.05's by 15 %, comes closer to WH 2.05 with the mass fitted (0.0772,
      with the delay at its +5 M bound), and it is the closer of the two under six of the eight question variants. For
-     GS C*(2.05) the variants give minima from 0.036 to 0.094 (descriptive).
+     GS C*(2.05) the variants give minima from 0.036 to 0.095 (descriptive).
    * With the mass fitted, GS C*(2.05) and GS 0.47 come to 0.0028 of each other, about a thirtieth of GS C*(2.05)'s
      mismatch with WH 2.05.
+10. **At C*(2.0005) and C*(2.02), matched to WH 2.0005 and WH 2.02, both pairs separate at equal mass, and a mismatch
+    remains with the mass fitted.** C*(2.0005) = 0.46441492 lies between GS 0.44 and GS 0.47, and
+    C*(2.02) = 0.48275811 between GS 0.47 and GS 0.49. WH 2.0005's dominant late component is an even pole that the
+    library's catalogue does not list; a rule declared before the calculation accepts it on stage 3's confirmation and
+    a second solution with the library's own WH condition (RESULTS section 14). Each new E0 record's dominant Q is
+    WITHIN the target's.
+   * At equal mass the matched poles differ by 9.4 % (μ_f = 1.094204) and by 0.11 % (μ_f = 0.998878). Each pair
+     separates in all 86 decided statistics; the 87th is UNQUANTIFIED.
+   * On Lu with |τ| ≤ 5 M, GS C*(2.0005)–WH 2.0005's mismatch is 0.66334 at μ = 1, 0.52644 at μ_f and 0.27881 at the
+     free fit, μ* = 0.875699, with the delay at its −5 M bound. GS C*(2.02)–WH 2.02's is 0.048720, 0.050384 and
+     0.042298, at μ* = 1.007617 with an interior delay.
+   * Unlike GS C* and GS C*(2.05), both come closer to their WH point with the mass fitted than GS 0.47 does (0.279
+     against 0.324, and 0.0423 against 0.0658). The question variants give minima from 0.115 to 0.494 and from 0.0035
+     to 0.103 (descriptive).
+   * Across the four matched points the dominant frequencies nearly coincide at equal mass only where the WH pole is
+     odd: they are 0.11 % and 0.12 % apart for WH 2.02 and WH 2.05, against 2.7 % and 9.4 % for the even poles of
+     WH 2.005 and WH 2.0005. This is an observation at four points; its cause was not tested.
 
-   At both matched points a late-window mismatch remains with the mass fitted. They are two sampled pairs, at E0 only.
+   At all four matched points a late-window mismatch remains with the mass fitted. They are four sampled pairs, at E0
+   only.
 
 ## Figures
 
@@ -144,6 +164,8 @@ the results file and of each image.
 | `fig7_method_and_mass.png` | which method variants change which conclusions; and the unknown-mass fit, one row per pair on Lu = [190, 398.9] M: the minimum at equal mass M_1 (open), the minimum over the mass ratio M_fit (filled), its range over the question variants of the fit, a ring where the winner is neither STABLE nor SINGLE, and μ* with its location class and any active bound named |
 | `fig8_cstar_mass.png` | the pair at C* with the mass fitted: the objective of GS C*–WH 2.005 over the mass ratio and the delay, with its labelled minima, μ = 1, the frequency-aligning ratio and its stage-3 band; and for the three C* ECO–ECO pairs the profile min over τ of M against μ, with M_1, the value at the frequency-aligning ratio and M_fit marked |
 | `fig9_cstar_wh2.05_mass.png` | the same for the pair at C*(2.05): the objective of GS C*(2.05)–WH 2.05 over the mass ratio and the delay, with its labelled minima, μ = 1 and the frequency-aligning ratio; and the profiles of the three C*(2.05) ECO–ECO pairs |
+| `fig10_cstar_wh2.0005_mass.png` | the same for GS C*(2.0005)–WH 2.0005 and the three C*(2.0005) ECO–ECO pairs |
+| `fig11_cstar_wh2.02_mass.png` | the same for GS C*(2.02)–WH 2.02 and the three C*(2.02) ECO–ECO pairs |
 
 ## Files
 
@@ -154,9 +176,15 @@ the results file and of each image.
 | `results/cstar-record/` | The E0 record at C* (RESULTS.md section 14, step 3), made by the response library's own code: a one-entry catalogue in the library's format (`catalogue.json`, version 1.1), its export (`entries/gs-compactness-0.477169-E0.h5`, about 1 MB) and index. `build.json` records every step's outcome and the deviations from the library's pipeline. `rebuild-gs-0.47.json` is the validation of the same steps on the published GS 0.47 entry. `signature.json` is stage 3's signature record of the new entry |
 | `results/cstar_pair.json` | Step 4: the pair (GS C*, WH 2.005) and its neighbours by the main study's computation, with the mass fitted. For the three ECO–ECO pairs it also holds the fit's profile on its own grid (for GS C*–WH 2.005 also the map over μ and τ), the values at the mass ratio that aligns the dominant frequencies and at the two ends of its stage-3 band (with their uncertainty), and the residual amplitude ratios at equal mass, under the dilation alone and at the fitted alignment. Every one of the six comparisons has the question variants of the fit. It also holds the comparison with the main results where they overlap and the derived findings |
 | `results/cstar-wh2.05.json` | C*(2.05), the GS compactness at which the dominant GS pole has WH 2.05's quality factor, in the layout of `results/cstar.json` (`cstar --target 2.05`) |
-| `results/cstar-record-wh2.05/` | The E0 record at C*(2.05), in the layout of `results/cstar-record/` (`entries/gs-compactness-0.466346-E0.h5`). Its `build.json` names its target. It has no rebuild file: the validation on GS 0.47 serves both records |
+| `results/cstar-record-wh2.05/` | The E0 record at C*(2.05), in the layout of `results/cstar-record/` (`entries/gs-compactness-0.466346-E0.h5`). Its `build.json` names its target. It has no rebuild file: the validation on GS 0.47 serves every record |
 | `results/cstar_pair-wh2.05.json` | Step 4 at C*(2.05): the pair (GS C*(2.05), WH 2.05) with GS 0.47, in the layout of `results/cstar_pair.json`, with the map over μ and τ for GS C*(2.05)–WH 2.05 |
-| `figures/` | the nine figures and their manifest |
+| `results/cstar-wh2.0005.json` | C*(2.0005), for WH 2.0005 in the same layout, with the target pole solved again |
+| `results/cstar-record-wh2.0005/` | The E0 record at C*(2.0005) (`entries/gs-compactness-0.464415-E0.h5`) |
+| `results/cstar_pair-wh2.0005.json` | Step 4 at C*(2.0005): GS C*(2.0005) and WH 2.0005, with GS 0.47 |
+| `results/cstar-wh2.02.json` | C*(2.02), for WH 2.02 in the same layout |
+| `results/cstar-record-wh2.02/` | The E0 record at C*(2.02) (`entries/gs-compactness-0.482758-E0.h5`) |
+| `results/cstar_pair-wh2.02.json` | Step 4 at C*(2.02): GS C*(2.02) and WH 2.02, with GS 0.47 |
+| `figures/` | the eleven figures and their manifest |
 | `data/aLIGODesign_T1800044-v5.txt` | the aLIGO design ASD, with its URL, retrieval date and SHA-256 in the `.json` beside it |
 | `eco_distinguish/` | the package: see the module list below |
 
@@ -173,10 +201,11 @@ the results file and of each image.
 * `study` (the run);
 * `check` (verification);
 * `figures`;
-* `cstar` (the follow-up: C* and C*(2.05) from the frozen library's GS pole);
-* `cstar_record` (the E0 records at C* and C*(2.05), made with the library's own code, and their validation on
+* `cstar` (the follow-up: the four matched points C*, C*(2.05), C*(2.0005) and C*(2.02) from the frozen library's GS
+  pole);
+* `cstar_record` (the E0 records at the four matched points, made with the library's own code, and their validation on
   GS 0.47);
-* `cstar_pair` (the pairs at C* and C*(2.05) with the mass fitted).
+* `cstar_pair` (the pairs at the four matched points with the mass fitted).
 
 ## Commands
 
@@ -184,9 +213,9 @@ Run these from the repository root after `python -m pip install -e .`, which ins
 editable mode.
 
 ```
-python -m eco_distinguish check --workers 8  # verify the stored results (fresh clone; ~11 minutes)
+python -m eco_distinguish check --workers 8  # verify the stored results (fresh clone; ~15 minutes)
 python -m eco_distinguish check --raw --workers 8   # also uncertainty records and source controls
-                                                    # (needs signatures/runs; ~17 min)
+                                                    # (needs signatures/runs; ~21 min)
 python -m eco_distinguish run --workers 7  # recompute everything (needs signatures/runs; 25-30 minutes)
 python -m eco_distinguish analyse          # recompute the derived findings from the stored records
 python -m eco_distinguish figures          # redraw the figures from the stored results
@@ -197,6 +226,12 @@ python -m eco_distinguish cstar-pair --workers 7   # the pair at C* (needs the r
 python -m eco_distinguish cstar --target 2.05        # the same for WH 2.05: C*(2.05), results/cstar-wh2.05.json
 python -m eco_distinguish cstar-record --target 2.05 --workers 8   # the E0 record at C*(2.05) (10 CPU-minutes)
 python -m eco_distinguish cstar-pair --target 2.05 --workers 8     # the pair at C*(2.05) (~4.5 min)
+python -m eco_distinguish cstar --target 2.0005      # and for WH 2.0005: C*(2.0005), results/cstar-wh2.0005.json
+python -m eco_distinguish cstar-record --target 2.0005 --workers 8   # the E0 record at C*(2.0005) (11 CPU-minutes)
+python -m eco_distinguish cstar-pair --target 2.0005 --workers 8     # the pair at C*(2.0005) (~4.5 min)
+python -m eco_distinguish cstar --target 2.02        # and for WH 2.02: C*(2.02), results/cstar-wh2.02.json
+python -m eco_distinguish cstar-record --target 2.02 --workers 8   # the E0 record at C*(2.02) (13 CPU-minutes)
+python -m eco_distinguish cstar-pair --target 2.02 --workers 8     # the pair at C*(2.02) (~4.5 min)
 ```
 
 **What a fresh clone can check, and what needs the raw runs.** The stage-3 raw control runs (`signatures/runs/`) are
@@ -204,10 +239,10 @@ not tracked; `python -m eco_signatures runs make` regenerates them (root README)
 
 | Command | Fresh clone | With `signatures/runs` |
 |---|---|---|
-| `check` | Checks the protocol, settings and code hashes; the library fingerprints with the library's own audit, `signatures.json` and the noise curve; the pair sets and exclusions. Recomputes every stored nominal value of the 105 pairs, a fixed sample of method-variant values, the 26 unknown-mass fits (labelled minima, values, the seven numerical checks and the three comparison-grid levels read from the native records) with a sample of their variants, the rules every stored unknown-mass record must obey, and the derived findings. Checks the figure manifest and redraws the figures. Recomputes C* and C*(2.05) from the library's GS pole. Loads both records through the stage-3 adapter with the library's audit, checks that they and the validation were made by the current driver, and recomputes, for both targets, the pairs' nominal values, their agreement with the main results, the mass fits with their marks, the profiles, every variant of the fits, the rescaled amplitude ratios and the findings. The uncertainty records and source controls are reported SKIPPED, never passed | `--raw` also recomputes a sample of full uncertainty records, the uncertainty records of one unknown-mass fit, every source-control value, each record's stage-3 signature, and for each target the uncertainty records of two pairs and of the mass fit with its WH entry |
-| `cstar` | Runs, for either target: it needs only tracked files (the library code and catalogue, the baseline seed and notebook, `signatures.json`) | the same |
+| `check` | Checks the protocol, settings and code hashes; the library fingerprints with the library's own audit, `signatures.json` and the noise curve; the pair sets and exclusions. Recomputes every stored nominal value of the 105 pairs, a fixed sample of method-variant values, the 26 unknown-mass fits (labelled minima, values, the seven numerical checks and the three comparison-grid levels read from the native records) with a sample of their variants, the rules every stored unknown-mass record must obey, and the derived findings. Checks the figure manifest and redraws the figures. Recomputes the four matched points from the library's GS pole, and WH 2.0005's target pole from the library's WH condition. Loads the four records through the stage-3 adapter with the library's audit, checks that they and the validation were made by the current driver, and recomputes, for each target, the pairs' nominal values, their agreement with the main results, the mass fits with their marks, the profiles, every variant of the fits, the rescaled amplitude ratios and the findings. The uncertainty records and source controls are reported SKIPPED, never passed | `--raw` also recomputes a sample of full uncertainty records, the uncertainty records of one unknown-mass fit, every source-control value, each record's stage-3 signature, and for each target the uncertainty records of two pairs and of the mass fit with its WH entry |
+| `cstar` | Runs, for any target: it needs only tracked files (the library code and catalogue, the baseline seed and notebook, `signatures.json`) | the same |
 | `cstar-record` | Runs: it needs only tracked files and makes its own raw runs (`distinguishability/runs/`, not tracked) | `--rebuild` validates the steps on GS 0.47 against the published entry |
-| `cstar-pair` | Refuses: the uncertainties need the record's control runs (made by `cstar-record`) and `signatures/runs` | Recomputes `results/cstar_pair.json`, or `results/cstar_pair-wh2.05.json` with `--target 2.05` |
+| `cstar-pair` | Refuses: the uncertainties need the record's control runs (made by `cstar-record`) and `signatures/runs` | Recomputes `results/cstar_pair.json`, or with `--target 2.0005`, `2.02` or `2.05` that target's `results/cstar_pair-wh<target>.json` |
 | `run` | Refuses, because the uncertainties need the control runs. `--allow-incomplete --out <file>` writes a result labelled REFINEMENT_ONLY to another file | Recomputes `results/distinguishability.json` |
 
 The synthetic and regression tests used during development are retained locally rather than included in this public
@@ -246,8 +281,8 @@ counted and listed in the results.
     run at the same thread count repeats the first exactly. With 2, 4 and 8 threads the nominal fits are
     bit-identical; only the minima located on the finest grid move, by at most 1.2×10^-12 M in τ (QH 10^12 against the
     BH, 4 threads). Then 9, 8 and 7 terms differ by more than 10^-6 of themselves, all of them grid terms of the three
-    QH–BH fits, by at most 0.55 of a resolution (the allowance is 16), and `check` passes. The 6 fits of C*(2.05) were
-    checked with one thread only.
+    QH–BH fits, by at most 0.55 of a resolution (the allowance is 16), and `check` passes. The 18 fits of C*(2.05),
+    C*(2.0005) and C*(2.02) were checked with one thread only.
   * Another CPU changes the rounding in the same way; that was not tested here. With `--workers 1` the jobs run in the
     command's own process, with its default threads.
 * The figures redraw byte-identically only with the matplotlib version recorded in the manifest (3.10.3).
@@ -257,11 +292,11 @@ counted and listed in the results.
 * **Sampled points of one experiment.** Nonrotating, axial ℓ = 2, one Gaussian source and one observer, with the B0
   controls at four points. Nothing is claimed between parameter points.
 * **Equal mass, except the unknown-mass fit.** Every comparison is at equal mass except the unknown-mass fit (RESULTS
-  section 7 and the C* and C*(2.05) pairs). That fit rests on a declared scaling assumption: each record's whole
-  experiment scales with its own mass, and the two share the source time to within |τ| ≤ 5 M. It uses one window,
-  Lu = [190, 398.9] M, the longest the records support from 190 M, which cuts QH 10^12's late correction. In 15 of the
-  26 fits the delay bound is active. The minima change with the delay range by up to 98 %, and with the window start
-  by up to 655 %.
+  section 7 and the pairs at the four matched points). That fit rests on a declared scaling assumption: each record's
+  whole experiment scales with its own mass, and the two share the source time to within |τ| ≤ 5 M. It uses one
+  window, Lu = [190, 398.9] M, the longest the records support from 190 M, which cuts QH 10^12's late correction. In
+  15 of the 26 fits the delay bound is active. The minima change with the delay range by up to 98 %, and with the
+  window start by up to 655 %.
 * **The residual amplitude ratios are equal-mass diagnostics.** Their windows are fixed in t/M from the source time,
   so a mass rescaling moves them across the residual.
 * **Noise weighting is a weighting, not a detection statement.** The noise-weighted values depend on the
@@ -275,23 +310,29 @@ counted and listed in the results.
 
 The smallest useful next calculation (RESULTS section 14) started from one observation: the GS quality factor passes
 WH 2.005's value of 11.96 between the sampled GS 0.47 and GS 0.49. It has been carried out on the corrected records,
-and then repeated for WH 2.05, which the corrected records made the WH member of the closest GS–WH pairs and whose
-dominant Q of 6.95 the GS quality factor passes between GS 0.44 and GS 0.47. The C* steps changed no published library
+and then repeated for each of the other three sampled WH points: WH 2.05, which the corrected records made the WH
+member of the closest GS–WH pairs (dominant Q 6.95, between GS 0.44 and GS 0.47), WH 2.0005 (6.47, also between
+GS 0.44 and GS 0.47) and WH 2.02 (18.5, between GS 0.47 and GS 0.49). The C* steps changed no published library
 result:
-1. The GS axial-0 pole, continued from GS 0.47, has WH 2.005's quality factor at C* = 0.47716923 and WH 2.05's at
-   C*(2.05) = 0.46634595 (`cstar`, `cstar --target 2.05`).
+1. The GS axial-0 pole, continued from GS 0.47, has the quality factor of WH 2.005 at C* = 0.47716923, of WH 2.05 at
+   C*(2.05) = 0.46634595, of WH 2.0005 at C*(2.0005) = 0.46441492 and of WH 2.02 at C*(2.02) = 0.48275811 (`cstar`,
+   and `cstar --target` with 2.05, 2.0005 or 2.02). WH 2.0005's dominant late component is a pole that the library's
+   catalogue does not list; a rule declared before the calculation accepts it on stage 3's confirmation and a second
+   solution with the library's own WH condition.
 2. One E0 record was made at each with the response library's own code, after the same steps were validated on GS 0.47
-   (`cstar-record`). Both are ACCEPTED_V1.
-3. This comparison was rerun on each with the mass fitted (`cstar-pair`). Both pairs separate at equal mass. With the
-   mass fitted, aligning the dominant frequencies lowers the late-window mismatch by 0.028 % (C*) and 0.40 %
-   (C*(2.05)) of its μ = 1 value, the lowest mismatch lies 1.3 % and 1.45 % below that value, and a mismatch remains
-   whose size depends on the window and the delay range (findings 8 and 9).
+   (`cstar-record`). All four are ACCEPTED_V1.
+3. This comparison was rerun on each with the mass fitted (`cstar-pair`). All four pairs separate at equal mass. With
+   the mass fitted, aligning the dominant frequencies changes the late-window mismatch by −0.028 % (C*), −0.40 %
+   (C*(2.05)), −20.6 % (C*(2.0005)) and +3.42 % (C*(2.02)) of its μ = 1 value; the lowest mismatch lies 1.3 %, 1.45 %,
+   58.0 % and 13.2 % below that value; and a mismatch remains whose size depends on the window and the delay range
+   (findings 8–10).
 
-The two entries leave four things open:
-* other GS–WH pairs: the GS quality factor also passes WH 2.0005's dominant Q (6.47) and WH 2.02's (18.5);
-* other source widths and observers at C* and C*(2.05);
+The four entries leave four things open:
+* other source widths and observers at the four matched points;
 * what carries the mismatch that remains with the mass fitted. It is not decomposed here, and the window's start
   weighs heavily;
+* whether the pattern in the dominant frequencies at equal mass (finding 10) holds between and beyond the four sampled
+  WH points;
 * anything about noise or detection, which is stage 6.
 
 During the first C* calculation, the library's `gs_modes` was found to skip its continuation for targets within

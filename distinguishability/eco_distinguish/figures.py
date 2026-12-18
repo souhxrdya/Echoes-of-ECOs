@@ -12,6 +12,8 @@ fig6  source width and observer radius at the four B0 points
 fig7  method sensitivity of the conclusions, and the unknown-mass fit of the 26 pairs
 fig8  the C* pair with the mass fitted: the (mu, tau) map and the profiles (from results/cstar_pair.json)
 fig9  the same for the C*(2.05) pair, GS C*(2.05) against WH 2.05 (from results/cstar_pair-wh2.05.json)
+fig10 the same for the C*(2.0005) pair, GS C*(2.0005) against WH 2.0005 (from results/cstar_pair-wh2.0005.json)
+fig11 the same for the C*(2.02) pair, GS C*(2.02) against WH 2.02 (from results/cstar_pair-wh2.02.json)
 """
 from __future__ import annotations
 
@@ -782,7 +784,9 @@ def _location_text(r) -> str:
 
 # ------------------------------------------------------------------------------------------------ fig8
 PAIR_STYLE = (("C*-WH", INK, "-"), ("0.47-WH", COL["WH"], "--"), ("C*-0.47", COL["GS"], ":"))
-CSTAR_FIGURES = {"2.005": "fig8_cstar_mass.png", "2.05": "fig9_cstar_wh2.05_mass.png"}
+CSTAR_FIGURES = {"2.005": "fig8_cstar_mass.png", "2.05": "fig9_cstar_wh2.05_mass.png",
+                 "2.0005": "fig10_cstar_wh2.0005_mass.png", "2.02": "fig11_cstar_wh2.02_mass.png"}
+MARKERS_FIRST = ("2.02",)      # fig11: with the marker entries on top, the wide line labels stay below the dips
 M_LEVELS = (0.02, 0.03, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.5)        # those below 0.1 only where the map reaches them
 M_TICKS = (0.02, 0.03, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.5, 0.7, 1.0)
 
@@ -790,8 +794,8 @@ M_TICKS = (0.02, 0.03, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.5, 0.7, 1.0)
 def fig8(pair, out, manifest):
     """The C* comparisons (RESULTS.md section 14): the (mu, tau) map of M for (GS C*, WH 2.005) with its labelled
     minima, mu = 1 and the frequency-aligning ratio with its stage-3 band; and the profile (the minimum over tau of M
-    at each mu node) of the three GS/WH pairs with M_1, M_f and M_fit marked.  For the pair file of the second target
-    the same figure for (GS C*(2.05), WH 2.05) is fig9."""
+    at each mu node) of the three GS/WH pairs with M_1, M_f and M_fit marked.  For the other targets' pair files the
+    same figure is fig9 (GS C*(2.05), WH 2.05), fig10 (GS C*(2.0005), WH 2.0005) and fig11 (GS C*(2.02), WH 2.02)."""
     from .cstar import target_of
     t = target_of(pair)
     n, w = t.name, t.short
@@ -870,6 +874,8 @@ def fig8(pair, out, manifest):
         hand += [Line2D([], [], marker="o", mfc="white", mec=MUTED, ls="none", ms=6.5, label="M_1 (mu = 1)"),
                  Line2D([], [], marker="D", mfc="white", mec=MUTED, ls="none", ms=6, label="M_f (mu_f)"),
                  Line2D([], [], marker="*", color=MUTED, ls="none", ms=12, label="M_fit (mu*)")]
+        if t.key in MARKERS_FIRST:
+            hand = hand[-3:] + hand[:-3]
         ax2.legend(handles=hand, fontsize=7.5, loc="lower left", ncol=1)     # below the profiles, left of the dip
         st = fit["stats"]
         v = lambda k: an.val(st, f"w:Lu:{k}")
@@ -906,7 +912,7 @@ def make_all(results: Path, out: Path = FIG_DIR) -> dict:
     fig7(doc, out, manifest)
     from .cstar import TARGETS
     pair_sha = {}
-    for t in TARGETS.values():                   # fig8 (C*) and fig9 (C*(2.05)), each from its pair file
+    for t in TARGETS.values():                   # fig8 to fig11, one per target, each from its pair file
         pair_file = Path(results).parent / f"cstar_pair{t.slug}.json"
         pair_sha[f"cstar_pair{t.slug}_sha256"] = None
         if pair_file.exists():

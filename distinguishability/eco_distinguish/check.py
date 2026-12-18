@@ -17,8 +17,9 @@ Fresh clone (no raw runs needed):
     u_controls of a fit are taken as stored (their realizations need the raw control runs): the check says so;
   * the derived findings (analysis) are recomputed from the stored records and compared;
   * the figures are those of this results file (manifest) and, with the same matplotlib, redraw identically;
-  * the located C* (results/cstar.json) and C*(2.05) (results/cstar-wh2.05.json) are recomputed from the frozen
-    library's GS pole and compared, and their E0 records and pairs are checked (cstar_rows).
+  * the located C* (results/cstar.json) and the other matched points, C*(2.05), C*(2.0005) and C*(2.02)
+    (results/cstar-wh<r0>.json), are recomputed from the frozen library's GS pole and compared, and their E0 records
+    and pairs are checked (cstar_rows).
 Recomputed values are compared at 10^-8 relative (tau and phi at 10^-6), and recomputed numerical and grid terms to
 10^-6 of themselves or within 16 resolutions of their statistic (_close_term).  The command line runs its workers
 with single-threaded BLAS, the setting of the stored results, so on the machine that made them the recomputation
@@ -552,9 +553,9 @@ def changed_sources(recorded: dict) -> list:
 
 def cstar_rows(rep: Report, raw: bool, workers: int, curve, t=None) -> None:
     """The E0 record at a target's matched point and its pair: for C*, results/cstar-record and the pair (GS C*,
-    WH 2.005) in results/cstar_pair.json; for C*(2.05), results/cstar-record-wh2.05 and
-    results/cstar_pair-wh2.05.json.  The driver's validation on GS 0.47 (rebuild-gs-0.47.json) serves both and is
-    checked with C*."""
+    WH 2.005) in results/cstar_pair.json; for the other targets, results/cstar-record-wh<r0> and
+    results/cstar_pair-wh<r0>.json.  The driver's validation on GS 0.47 (rebuild-gs-0.47.json) serves every target
+    and is checked with C*."""
     from . import cstar as cs, cstar_pair as cp, cstar_record as cr
     t = t or cs.DEFAULT
     n, w = t.name, t.short
@@ -825,8 +826,8 @@ def run(results: Path, raw: bool = False, workers: int = 1) -> bool:
             "FAIL" if bad else "PASS", f"{len(bad)} violations; first: {bad[:3]}" if bad else "")
     rep.add("unknown-mass section-7 terms (sigma_ref, u_interp, u_controls) recomputed", "SKIPPED",
             "taken as stored: their realizations need the stage-3 raw runs; --raw recomputes the whole record of "
-            "WH 2.05 vs BH, of C* vs WH 2.005 and of C*(2.05) vs WH 2.05 only. The rules above check that u is their "
-            "stored sum with u_num and u_grid, and the recomputation below checks u_num and u_grid themselves")
+            "WH 2.05 vs BH and of each matched point against its WH entry only. The rules above check that u is "
+            "their stored sum with u_num and u_grid, and the recomputation below checks u_num and u_grid themselves")
     rep.add("unknown-mass support table recomputed (every array's finite support, the window caps, late content)",
             "PASS" if clean(study.mass_support(e0)) == doc.get("mass_support") else "FAIL")
     print("  recomputing the unknown-mass fits and their checks on the fine records ...", flush=True)
@@ -886,7 +887,8 @@ def run(results: Path, raw: bool = False, workers: int = 1) -> bool:
             diff = [n for n in man["figures"] if m2["figures"].get(n, {}).get("sha256") != man["figures"][n]["sha256"]]
             rep.add("figures redraw identically", "FAIL" if diff else "PASS", ", ".join(diff))
 
-    # the follow-up: C* and C*(2.05) (pole only; tracked inputs, so a fresh clone runs it), their records and pairs
+    # the follow-up: C* and the other matched points (pole only; tracked inputs, so a fresh clone runs it), their
+    # records and pairs
     from . import cstar
     for t in cstar.TARGETS.values():
         f = cstar.out_file(t)

@@ -14,8 +14,11 @@ late component, still labelled WH-even-2, now has Q = 11.96 instead of 7.90 (sec
 earlier records are marked *(earlier WH records)*. The earlier results are kept at the tag
 `wh-junction-yxm-historical`.
 
-*(Addition, 2026-12-18.)* Section 14 now also matches a GS point to WH 2.05, which the corrected records made the WH
-member of the closest GS–WH pairs: C*(2.05) = 0.46634595, with its E0 record and its pair (finding 12, fig9).
+*(Addition, 2026-12-18.)* Section 14 now also matches a GS point to each of the other three sampled WH points, each
+with its E0 record and its pair: C*(2.05) = 0.46634595 for WH 2.05, which the corrected records made the WH member of
+the closest GS–WH pairs (finding 12, fig9), and C*(2.0005) = 0.46441492 and C*(2.02) = 0.48275811 for WH 2.0005 and WH
+2.02 (finding 13, fig10, fig11). For WH 2.0005, whose dominant late component is not a catalogued pole, a rule is
+declared there.
 
 **Scope.**
 * These are similarities between responses at the sampled parameter points of one controlled experiment. E0 is
@@ -121,7 +124,7 @@ member of the closest GS–WH pairs: C*(2.05) = 0.46634595, with its E0 record a
       μ = 1 to 0.18914, 0.028 % of the μ = 1 value. The free fit reaches 0.18678 at μ* = 1.0199, 0.66 % below μ_f,
       with an interior delay: 1.27 % below the μ = 1 value.
     * The fit's numerical uncertainty is 5.1×10^-6, comparison-grid term included. Separately, across the question
-      variants, which change what is compared, the minimum lies between 0.106 and 0.192. That range is descriptive,
+      variants, which change what is compared, the minimum lies between 0.106 and 0.193. That range is descriptive,
       not an uncertainty.
     * With the mass fitted, GS 0.47 and GS C*, whose dominant Q are 8.11 and 11.96, come to 0.0180 of each other,
       about a tenth of GS C*'s mismatch with WH 2.005.
@@ -139,11 +142,31 @@ member of the closest GS–WH pairs: C*(2.05) = 0.46634595, with its E0 record a
       0.08368 at μ* = 0.9918, with an interior delay: 1.45 % below the μ = 1 value. GS 0.47 against WH 2.05 reaches
       0.0772, with its delay at the +5 M bound, and it is the lower of the two under six of the eight question
       variants.
-    * Across the question variants the minimum lies between 0.036 and 0.094 (descriptive).
+    * Across the question variants the minimum lies between 0.036 and 0.095 (descriptive).
     * With the mass fitted, GS C*(2.05) and GS 0.47 come to 0.0028 of each other, about a thirtieth of GS C*(2.05)'s
       mismatch with WH 2.05.
     * Together with C*, this is the second matched point at E0. It says nothing about a region, and nothing about
       detection.
+13. **At C*(2.0005) and C*(2.02), GS points added where the dominant GS pole has the quality factor of WH 2.0005 and
+    of WH 2.02, both pairs separate at equal mass, and a mismatch remains under every question tested. Across the four
+    matched points, the dominant frequencies also nearly coincide at equal mass only for the two odd WH poles**
+    (section 14).
+    * C*(2.0005) = 0.46441492 lies between GS 0.44 and GS 0.47. WH 2.0005's dominant late component, an even pole with
+      Q = 6.4659 that the library's catalogue does not list, is accepted under a rule declared for it and checked
+      against the library's own pole condition. C*(2.02) = 0.48275811 lies between GS 0.47 and GS 0.49, matched to
+      WH-odd-1 with Q = 18.523. Each E0 record's dominant Q is WITHIN the target's.
+    * At equal mass the matched poles differ by 9.4 % (μ_f = 1.094204) and by 0.11 % (μ_f = 0.998878). Each pair
+      separates in all 86 decided statistics; the 87th is UNQUANTIFIED.
+    * On Lu with |τ| ≤ 5 M, GS C*(2.0005)–WH 2.0005 goes from 0.663 at μ = 1 to 0.526 at μ_f, and the fit reaches
+      0.2788 at μ* = 0.876, 20 % below μ_f, with its delay at the −5 M bound. GS C*(2.02)–WH 2.02 goes from 0.04872 to
+      0.05038, and the fit reaches 0.04230 at μ* = 1.0076, with an interior delay.
+    * Across the question variants the minimum lies between 0.115 and 0.494 at C*(2.0005), and between 0.0035 and
+      0.103 at C*(2.02), where the lowest needs a delay of −41.7 M (descriptive).
+    * For the two odd WH poles (WH 2.02, WH 2.05) the matched GS pole has the WH frequency to 0.11 % and 0.12 % at
+      equal mass; for the two even ones (WH 2.005, WH 2.0005) it is 2.7 % and 9.4 % away. This is an observation at
+      four points. With the mass fitted, the matched point comes closer to its WH point than GS 0.47 does for WH 2.02
+      (0.0423 against 0.0658) and WH 2.0005 (0.279 against 0.324), but not for WH 2.005 and WH 2.05.
+    * These are four sampled pairs at E0. They say nothing about a region, and nothing about detection.
 
 ## 2. Each ECO against its matched BH, by window (fig1)
 
@@ -916,7 +939,7 @@ P, 55 in R, and all 91 in L and F.
   * Points between the sampled parameters; the fixed physical Planck energy for QH across masses (METHOD section 6).
   * Any detector-level question.
 
-## 14. Targeted follow-up: matching the dominant GS and WH poles (fig8, fig9)
+## 14. Targeted follow-up: matching the dominant GS and WH poles (fig8–fig11)
 
 The data answer the question at the sampled points.
 * The QH points are the BH plus a late correction.
@@ -930,8 +953,8 @@ makes the frequency free, and the GS quality factor rises with compactness throu
 member of the closest GS–WH pair and of the pair closest in Q *(earlier WH records)*. In the corrected records WH
 2.005's dominant late component is still the WH-even-2 pole, now with Q = 11.96, between GS 0.47 (8.11) and GS 0.49
 (48.0). The closest GS–WH pairs now involve WH 2.05 (sections 4 and 5), whose dominant Q of 6.95 lies between GS 0.44
-and GS 0.47. The same four steps were then carried out for WH 2.05, at a second matched point C*(2.05) (the
-last subsections).
+and GS 0.47. The same four steps were then carried out for the other three sampled WH points: for WH 2.05 at C*(2.05),
+and for WH 2.0005 and WH 2.02 at C*(2.0005) and C*(2.02) (the last subsections).
 
 **The four-part follow-up performed here:**
 1. Continue the GS axial-0 pole from GS 0.47 along the library's existing compactness path, towards the target's
@@ -1120,7 +1143,7 @@ at least 53 times their uncertainties.
 GS 0.49–WH 2.005 is the stored pair of the main results. GS 0.47 and GS 0.49 are the sampled points on either side of
 C*.
 * **The effect of matching Q.** Moving the GS point from 0.47 to C* changes each tabulated statistic of the pair with
-  WH 2.005 by 5.0–18.1 %, in either direction. The late-window M_τφ(L) falls from 0.2667 to 0.2217. At GS 0.49 it is
+  WH 2.005 by 4.9–18.1 %, in either direction. The late-window M_τφ(L) falls from 0.2667 to 0.2217. At GS 0.49 it is
   0.7047.
 * **C* against GS 0.47.** The two GS points, 7.17×10^-3 apart in compactness, are also resolved in all 87
   statistics. The closest margin is in the prompt window at 200 M_⊙, at 42 times its uncertainty. In the late window
@@ -1157,7 +1180,7 @@ every M is RESOLVED; a coordinate held at its bound has none):
 
 * **The mismatch barely changes at the frequency-aligning ratio.** For GS C*–WH 2.005 it goes from 0.18919 at μ = 1
   to 0.18914 at μ_f, a change of −5.3×10^-5, 0.028 % of M_1. Over μ_f's stage-3 band, 1.026646–1.026654, M_f stays
-  within 0.189134–0.189139 and the change within −5.0×10^-5 to −5.6×10^-5. Every value is RESOLVED: u ≤ 7.9×10^-6 for
+  within 0.189133–0.189139 and the change within −5.0×10^-5 to −5.6×10^-5. Every value is RESOLVED: u ≤ 7.9×10^-6 for
   M_1 and M_f, and u ≤ 1.3×10^-5 for the change, comparison-grid term included. These are minima of one statistic at
   two mass ratios. The change is not a decomposition of the mismatch into a frequency part and a remainder.
 * **The lowest mismatch lies near μ_f and only a little lower.**
@@ -1181,7 +1204,7 @@ every M is RESOLVED; a coordinate held at its bound has none):
     (0.1710).
   * The delay bound held at the BH prompt peak: 0.1763 at μ* = 1.0152, with τ at its −5 M bound. The other member as
     the reference: 0.1706 at μ = 1.0195 (in this section's convention).
-  * μ* stays within 1.0088–1.0326 under every variant, a range that contains μ_f = 1.0266: the questions move the best
+  * μ* stays within 1.0087–1.0327 under every variant, a range that contains μ_f = 1.0266: the questions move the best
     mass ratio by more than its distance from μ_f.
 * **The GS–GS pair.** For GS 0.47 against GS C* the fit removes 80.6 % of M_1. It does so at μ* = 0.957620, which
   lies 1.5×10^-3 from their frequency ratio, μ_f = 0.959151. M_f lies 1.1×10^-4 above M_fit, RESOLVED. With the mass
@@ -1237,7 +1260,7 @@ every M is RESOLVED; a coordinate held at its bound has none):
     Q = 3.9), the BH-like component (0.030 A_ref), the long-lived WH-odd-1 (0.020 A_ref, Q = 115), an unlabelled
     component at 0.5543 − 0.1240i (0.013 A_ref, Q = 2.2) and WH-even-0 (0.0002 A_ref, Q = 1.2×10^4).
 * **Method variants.** Across the ten method variants that recompute it, GS C*–WH 2.005's M_τφ(L) stays within
-  0.195–0.222 (white_tukey5 lowest). GS 0.47 against WH 2.005 stays within 0.212–0.267.
+  0.194–0.222 (white_tukey5 lowest). GS 0.47 against WH 2.005 stays within 0.211–0.267.
 
 **What step 4 establishes.** At C* the dominant late poles of GS and WH 2.005 agree within their uncertainties after
 the mass rescaling by μ_f = 1.026650 that aligns their frequencies. Under the stated assumptions:
@@ -1247,7 +1270,7 @@ the mass rescaling by μ_f = 1.026650 that aligns their frequencies. Under the s
 * The lowest mismatch, 0.18678 ± 5.1×10^-6, lies at μ* = 1.0199, 0.66 % below μ_f, with an interior delay; it is
   1.27 % below M_1. The three values 0.18919 (μ = 1), 0.18914 (μ_f) and 0.18678 (μ*) are minima of one statistic on
   the same samples, not a decomposition of the mismatch.
-* A nonzero late-window mismatch remains under every question variant: 0.106–0.192. That range describes how the
+* A nonzero late-window mismatch remains under every question variant: 0.106–0.193. That range describes how the
   minimum depends on the question; it is not an uncertainty. The fit's numerical precision is the ± above. The
   mismatch is a numerical mismatch between two E0 responses under the declared scaling assumption, not a detector
   statement.
@@ -1271,8 +1294,8 @@ remains under every question tested. The comparison does not say which parts of 
 
 **What it does not establish.**
 * **One pair.** It is a result for one pair of sampled points. It says nothing about other GS–WH pairs, other WH
-  points or any region of parameters. The same steps for WH 2.05, which now forms the closest GS–WH pairs
-  (sections 4 and 5), follow.
+  points or any region of parameters. The same steps for the other three WH points follow: WH 2.05, which now forms
+  the closest GS–WH pairs (sections 4 and 5), WH 2.0005 and WH 2.02.
 * **E0 only.** At C* the source width and the observer were not varied (the record's coverage says
   NOT_MEASURED (E0 only)).
 * **One window and one scaling assumption.** The fit uses Lu, |τ| ≤ 5 M and the source-time clock. Section 7 shows
@@ -1302,9 +1325,9 @@ The numbers in this subsection are read from `results/cstar-wh2.05.json`, which 
 
 * **Target.** Q_T = 6.952852 ± 2.2×10^-6 (COMPLETE): the stage-3 quality factor of WH 2.05's dominant late component,
   the WH-odd-1 pole, Mω = 0.4112973 − 0.0295776i.
-* **Result.** C*(2.05) = 0.466345951, with the interval 0.466345943–0.466345959 from the target's uncertainty. The
+* **Result.** C*(2.05) = 0.466345951, with the interval 0.466345943–0.466345960 from the target's uncertainty. The
   library's own WH-odd-1 pole at r0 = 2.05 gives the same value to 2.1×10^-11. The shell lies at a = 2.1443 M.
-* **The GS pole at C*(2.05)** is Mω = 0.4117934 − 0.0296133i, with a residual of 9.5×10^-15 and a spread of 3.9×10^-13
+* **The GS pole at C*(2.05)** is Mω = 0.4117934 − 0.0296133i, with a residual of 9.5×10^-15 and a spread of 4.0×10^-13
   under the library's numerical-setting variants. The mass ratio that matches the frequency, M_WH/M_GS = 0.998795,
   also matches the damping rate, to 7×10^-14. In the convention of section 7 this is μ = 0.9988: at equal mass the two
   dominant poles already differ by only 0.12 %.
@@ -1345,14 +1368,14 @@ seven deviations and names its target.
   * The frequency-domain transfer agrees with the time-domain record in every window (VALIDATED_AGAINST_TD), at
     0.81–0.83 of the combined budget.
   * The GS pole, from the library's call `modes.gs_modes(target)` in one step from 0.47, is
-    Mω = 0.4117934 − 0.0296133i (VERIFIED_BY_VARIATION, spread 3.9×10^-13). It agrees with
+    Mω = 0.4117934 − 0.0296133i (VERIFIED_BY_VARIATION, spread 4.0×10^-13). It agrees with
     `results/cstar-wh2.05.json`'s root to 2.5×10^-9. Both reflection arrays are VERIFIED_BY_VARIATION.
   * The record holds 11.1 decay times of the slowest verified pole (33.8 M) after the signal's arrival at 145 M; the
     library's rule needs 314 M of the 520 M record.
   * Stage 3's adapter loads the export with the library's own audit, and its control waveforms from the record's raw
     block root.
 * **Validation.** The steps are those validated on GS 0.47 above (`results/cstar-record/rebuild-gs-0.47.json`, which
-  serves both targets); only the compactness and the block name differ. No library file changes.
+  serves every target); only the compactness and the block name differ. No library file changes.
 
 ### C*(2.05): step 4, the pair at C*(2.05)
 
@@ -1361,7 +1384,7 @@ listed under step 4 above on GS C*(2.05), GS 0.47 and WH 2.05, with the (μ, τ)
 * **The pair order.** C*(2.05) lies below GS 0.47, so their pair is GS C*(2.05)–GS 0.47, with GS C*(2.05) as a.
 * **The comparison grid of the six fits.** 156 records are CONVERGED, and one coordinate held at a bound is AT_BOUND:
   the delay of GS 0.47–WH 2.05 in its fit. The bridge exceeds the interpolation part in 55 records, one of them M_fit
-  (GS C*(2.05)–GS 0.47, 4.8×10^-13), each at most 0.44 % of its grid term, and the excess is added to it.
+  (GS C*(2.05)–GS 0.47, 4.8×10^-13), each at most 0.45 % of its grid term, and the excess is added to it.
 * **The record's signature** is stage 3's `analyse_entry`, unchanged, with the record's control waveforms
   (`results/cstar-record-wh2.05/signature.json`).
 * **Checks against the main results.** GS 0.47 and WH 2.05, each against the BH and against each other, equal the
@@ -1397,7 +1420,7 @@ stage 3's floor of 0.694, so they bound nothing (stage 3's ladder rule).
 GS 0.44–WH 2.05 is the stored pair of the main results. GS 0.44 and GS 0.47 are the sampled points on either side of
 C*(2.05).
 * **The effect of matching Q.** Moving the GS point from 0.47 to C*(2.05) lowers every tabulated statistic of the pair
-  with WH 2.05, by 6.1–36.9 %. The late-window M_τφ(L) falls from 0.1284 to 0.1188. At GS 0.44 it is 0.2250.
+  with WH 2.05, by 6.0–37.0 %. The late-window M_τφ(L) falls from 0.1284 to 0.1188. At GS 0.44 it is 0.2250.
 * **C*(2.05) against GS 0.47.** The two GS points, 3.65×10^-3 apart in compactness, are resolved in all 87 statistics.
   The closest margin is in the prompt window at 200 M_⊙, at 26.9 times its uncertainty. In the late window they are
   much closer to each other (M_τφ(L) = 0.0130) than C*(2.05) is to WH 2.05 (0.1188).
@@ -1432,7 +1455,7 @@ digits; every M is RESOLVED; a coordinate held at its bound has none):
 
 * **The mismatch barely changes at the frequency-aligning ratio.** For GS C*(2.05)–WH 2.05 it goes from 0.084910 at
   μ = 1 to 0.084572 at μ_f, a change of −3.39×10^-4, 0.40 % of M_1. Over μ_f's stage-3 band, 0.998794–0.998802, M_f
-  stays within 0.0845706–0.0845725 and the change within −3.38×10^-4 to −3.40×10^-4. Every value is RESOLVED:
+  stays within 0.0845705–0.0845725 and the change within −3.37×10^-4 to −3.40×10^-4. Every value is RESOLVED:
   u ≤ 1.9×10^-6 for M_1 and M_f, and u ≤ 2.0×10^-7 for the change, comparison-grid term included. These are minima of
   one statistic at two mass ratios, not a decomposition of the mismatch.
 * **The lowest mismatch lies near μ_f and only a little lower.**
@@ -1457,7 +1480,7 @@ digits; every M is RESOLVED; a coordinate held at its bound has none):
     (0.0699).
   * The delay bound held at the BH prompt peak leaves the nominal minimum, 0.0837, whose delay is interior. The other
     member as the reference: 0.0860 at μ = 0.9940 (in this section's convention).
-  * μ* stays within 0.9621–1.0143 under every variant, a range that contains both μ_f = 0.9988 and μ = 1.
+  * μ* stays within 0.9620–1.0143 under every variant, a range that contains both μ_f = 0.9988 and μ = 1.
 * **The GS–GS pair.** For GS C*(2.05) against GS 0.47 the fit removes 75.0 % of M_1. It does so at μ* = 0.982794,
   which lies 9.4×10^-4 from their frequency ratio, μ_f = 0.983735. M_f lies 2.5×10^-5 above M_fit, RESOLVED. With the
   mass fitted, these two GS points, whose dominant Q are 6.95 and 8.11, come to 0.00276 of each other, about a
@@ -1481,7 +1504,7 @@ digits; every M is RESOLVED; a coordinate held at its bound has none):
 | stage-3 class | (model-internal) | TRAPPED_RESONANCE | TRAPPED_RESONANCE | SAME | SAME |
 
 * **What the match removes.** It removes the quality factor's separation, which is what it was built to do. At equal
-  mass it also brings the dominant frequencies within 0.12 % of each other, but they still SEPARATE, and every other
+  mass it also brings the dominant frequencies within 0.13 % of each other, but they still SEPARATE, and every other
   quantified observable separates the pair as it does GS 0.47 and WH 2.05.
 * **The prompt residual peak is quantified here.** GS C*(2.05)'s, 0.2040, is 3.7 times WH 2.05's. (At C* the same
   comparison was UNQUANTIFIED.)
@@ -1507,7 +1530,7 @@ digits; every M is RESOLVED; a coordinate held at its bound has none):
     (0.030 A_ref), WH-even-2 at 0.4815 − 0.1097i (0.018 A_ref, Q = 2.2) and the long-lived WH-even-0 at
     0.27959 − 0.00081i (0.014 A_ref, Q = 174). No component of the three GS records has a Q above 8.11.
 * **Method variants.** Across the ten method variants that recompute it, GS C*(2.05)–WH 2.05's M_τφ(L) stays within
-  0.105–0.119 (end450 lowest). GS 0.47 against WH 2.05 stays within 0.115–0.131.
+  0.105–0.119 (end450 lowest). GS 0.47 against WH 2.05 stays within 0.115–0.132.
 
 **What step 4 establishes at C*(2.05).** The dominant late poles of GS C*(2.05) and WH 2.05 agree within their
 uncertainties after the mass rescaling by μ_f = 0.998798, and at equal mass they differ by 0.12 %. Under the stated
@@ -1518,7 +1541,7 @@ assumptions:
 * The lowest mismatch, 0.083681 ± 4.9×10^-7, lies at μ* = 0.9918, 0.70 % below μ_f, with an interior delay; it is
   1.45 % below M_1. The three values are minima of one statistic on the same samples, not a decomposition of the
   mismatch.
-* A nonzero late-window mismatch remains under every question variant: 0.036–0.094. That range describes how the
+* A nonzero late-window mismatch remains under every question variant: 0.036–0.095. That range describes how the
   minimum depends on the question; it is not an uncertainty.
 * With the mass fitted, GS 0.47, whose dominant Q differs from WH 2.05's by 15 %, comes closer to WH 2.05 (0.0772)
   than GS C*(2.05) does, at the nominal setting and under six of the eight question variants. Matching the dominant Q
@@ -1528,11 +1551,11 @@ assumptions:
 * GS C*(2.05)'s residual amplitude ratios remain 3.7 (prompt) and 2.4 (late) times WH 2.05's under every alignment.
   They are descriptive, and their windows are fixed in t/M.
 
-**The two matched points agree.** At C* and at C*(2.05) the dominant late poles of a GS and a WH response agree within
-their uncertainties after the mass rescaling. In both pairs aligning them changes the late-window mismatch by less
-than 0.5 % of its μ = 1 value, the fitted mismatch stays above that of the neighbouring sampled GS point, GS 0.47, at
-the nominal setting, and a mismatch remains under every question tested. The comparison does not say which parts of
-the waveforms carry it.
+**C* and C*(2.05) agree.** At C* and at C*(2.05) the dominant late poles of a GS and a WH response agree within their
+uncertainties after the mass rescaling. In both pairs aligning them changes the late-window mismatch by less than
+0.5 % of its μ = 1 value, the fitted mismatch stays above that of the neighbouring sampled GS point, GS 0.47, at the
+nominal setting, and a mismatch remains under every question tested. The comparison does not say which parts of the
+waveforms carry it. (At C*(2.0005) and C*(2.02), below, the first two do not hold.)
 
 **What remains unresolved at C*(2.05).**
 * **Detection.** Whether the remaining mismatch separates the pair in detector data is not addressed; that is stage 6.
@@ -1542,13 +1565,451 @@ the waveforms carry it.
 * **The clock and the delay.** With |τ| ≤ 50 M the minimum is 0.036, at τ* = +30.3 M. The shared source time is a
   declared assumption; the records do not determine it.
 
-**What the two matched points do not establish.**
-* **Two pairs.** C* and C*(2.05) are two matched points. They say nothing about other GS–WH pairs (the GS quality
-  factor also passes WH 2.0005's 6.47 and WH 2.02's 18.5, section 5), other families or any region of parameters.
-* **E0 only.** At C*(2.05), as at C*, the source width and the observer were not varied (the record's coverage says
+### C*(2.0005) and C*(2.02): the same steps for WH 2.0005 and WH 2.02
+
+The GS quality factor also passes the dominant Q of the other two sampled WH points (section 5): WH 2.0005's 6.47 lies
+between GS 0.44 (3.46) and GS 0.47 (8.11), and WH 2.02's 18.5 between GS 0.47 and GS 0.49 (48.0). The four steps were
+repeated for both with the same code and rules. Each command takes `--target 2.0005` or `--target 2.02`, and every
+rule above applies with the target and its record in place of WH 2.005 and C*'s. The outputs are
+`results/cstar-wh2.0005.json`, `results/cstar-record-wh2.0005/`, `results/cstar_pair-wh2.0005.json` and fig10, and the
+same files for `wh2.02` and fig11. As before, GS 0.47 is compared alongside, and the stored pair of the sampled GS
+point on the other side of each matched point is tabulated: GS 0.44–WH 2.0005 and GS 0.49–WH 2.02.
+
+Generalizing the code to four targets changed none of the earlier results. The outputs of C* and C*(2.05) were
+regenerated: they differ only in the recorded SHA-256 values, times and durations. Their records' catalogues, exports
+and signatures are byte-identical, and so are fig1–fig9.
+
+**A rule added for WH 2.0005** *(declared 2026-12-18, when the gap below was found and before C*(2.0005) was computed;
+it changes nothing for the other three targets, whose dominant components are catalogue rows)*. Steps 1 and 2 check C*
+against the target's pole in the library's catalogue. WH 2.0005's dominant late component, Mω = 0.4540561 − 0.0351114i
+with Q = 6.465931 ± 1.1×10^-4 (COMPLETE), is not one of the four poles that the catalogue lists at r0/M = 2.0005
+(WH-even-0, WH-odd-1, WH-even-2 and WH-odd-3, all of lower frequency), so stage 3 leaves it unlabelled. Stage 3's root
+check confirms it as a pole of the library's WH condition: CONFIRMED_POLE on a COMPLETE basis, even parity, root
+0.45405606620 − 0.03511142425i, VERIFIED_BY_VARIATION (spread 8.7×10^-13). The library's pole census
+(`../response-library/results/checks/wh-pole-census.json`), which finds 6 even and 5 odd poles at this radius in
+0.05 ≤ Re Mω ≤ 1, −0.6 ≤ Im Mω < 0, lists the same root as its third even pole. The rule:
+* A dominant component that the catalogue does not list is accepted as a target only if stage 3's root check is
+  CONFIRMED_POLE, with a COMPLETE basis and a VERIFIED_BY_VARIATION root. Otherwise the calculation stops.
+* Its root is then solved again from stage 3's root, with the library's own WH condition of that parity
+  (`eco_library.modes.wh_residual`, production throat), its solver and its variation rule. The solver must accept the
+  root, the variants must verify it, and it must lie within its own spread of stage 3's root; otherwise the
+  calculation stops.
+* The root solved again serves as the target's library pole. It has no branch label, and it takes the place of the
+  catalogue row in the cross-checks of steps 1 and 2.
+
+For WH 2.0005 the root solved again has a residual of 4.1×10^-13 and a spread of 8.9×10^-13, and it lies 5.5×10^-14
+from stage 3's root.
+
+### C*(2.0005) and C*(2.02): steps 1 and 2
+
+The numbers are read from `results/cstar-wh2.0005.json` and `results/cstar-wh2.02.json`, which `python -m
+eco_distinguish cstar --target 2.0005` and `--target 2.02` write.
+
+| | C*(2.0005) | C*(2.02) |
+|---|---|---|
+| Target: the dominant late component | the unlisted even pole (above) | WH-odd-1 |
+| Its Mω | 0.4540561 − 0.0351114i | 0.3706143 − 0.0100044i |
+| Q_T (COMPLETE) | 6.465931 ± 1.1×10^-4 | 18.522580 ± 1.6×10^-5 |
+| C* | 0.464414916 | 0.482758112 |
+| Interval from Q_T's uncertainty | 0.464414489–0.464415344 | 0.482758102–0.482758121 |
+| C* from the library's pole instead differs by | 3.1×10^-9 | 1.3×10^-11 |
+| Shell radius a | 2.1532 M | 2.0714 M |
+| GS pole at C* | 0.4149648 − 0.0320886i | 0.3710306 − 0.0100156i |
+| Its residual; spread under the variants | 1.7×10^-14; 3.9×10^-13 | 2.6×10^-15; 2.9×10^-13 |
+| μ_f = M_WH/M_GS; damping matched to | 1.094204; 6×10^-14 | 0.998878; 4×10^-14 |
+| Dominant poles apart at equal mass | 9.42 % | 0.112 % |
+| dQ/dC; Q change for 10^-4 in compactness | 234; 0.023 (0.36 %) | 1746; 0.17 (0.94 %) |
+| C* from GS 0.47 | 5.59×10^-3 below | 1.276×10^-2 above |
+| Track in steps of 0.0005 | 0.47 → 0.46, 20 steps | 0.47 → 0.485, 30 steps |
+| Q along the track (monotonic) | 8.108 → 5.576 | 8.108 → 23.337 |
+| Library path met at; to | 0.465, 0.46; 2.5×10^-15 | 0.475, 0.48, 0.485; 1.1×10^-15 |
+| Circle radius at 0.47, C*, track end | 0.019985, 0.020, 0.020 | 0.019985, 0.0080, 0.0062 |
+| Smallest radius over largest step | 17 (step 1.2×10^-3) | 2.9 (step 2.2×10^-3) |
+| Q − Q_T at the record's compactness | 8.5×10^-7 (at 0.46441492) | −3.4×10^-6 (at 0.48275811) |
+
+* **Branch identity.** Around the tracked root at 0.47, at each C* and at each track end, the argument principle
+  counts exactly one zero of the Wronskian inside the circle. Q is monotonic along both tracks, so each C* is the only
+  crossing on its track. The library's path continues from the track ends to GS 0.44 (Q = 3.46) and to GS 0.49
+  (Q = 48.0) and labels them. Near C*(2.02) the radius is 0.8 |Im Mω|, which keeps the circle below the real axis, and
+  the smallest radius is 2.9 times the largest step (6.3 at C*, 17 at C*(2.05) and C*(2.0005)).
+* **The interval of C*(2.0005)** is wider than the others because Q_T's uncertainty is larger and Q is less steep. The
+  value from the library's pole lies 3.1×10^-9 from C*(2.0005), inside the interval's half-width, 4.3×10^-7.
+* **The mass ratios.** Both μ_f lie inside the fitted range μ ∈ [0.8, 1.25] (section 7). At C*(2.0005) the ratio that
+  matches the frequency is far from 1: at equal mass the two dominant poles differ by 9.4 %, in frequency and in
+  damping.
+
+### C*(2.0005) and C*(2.02): step 3, the E0 records
+
+`python -m eco_distinguish cstar-record --target 2.0005` and `--target 2.02` make the records in the same way as at
+C*, with their raw runs in `distinguishability/runs/cstar-wh2.0005` and `cstar-wh2.02`. The records are
+`results/cstar-record-wh2.0005/` and `results/cstar-record-wh2.02/`; each `build.json` lists the same seven deviations
+and names its target. The steps are those validated on GS 0.47 (`results/cstar-record/rebuild-gs-0.47.json`, which
+serves every target). No library file changes.
+
+| | C*(2.0005) | C*(2.02) |
+|---|---|---|
+| Block: B1 with the GS point moved | "CSTAR3", GS 0.46441492 | "CSTAR4", GS 0.48275811 |
+| Jobs run of 53; their run times in all | 11; 11.4 minutes | 11; 12.6 minutes |
+| State | ACCEPTED_V1, no reasons | ACCEPTED_V1, no reasons |
+| All four windows | QUANTIFIED_TD_DOMINANT | QUANTIFIED_TD_DOMINANT |
+| Error budget, of the norm | 6.5×10^-5–1.1×10^-4 | 4.7×10^-5–1.3×10^-4 |
+| Observed order: GS full, GS late; BHGS | 2.036, 2.023; 4.00 | 2.017, 2.012; 4.00 |
+| Transfer VALIDATED_AGAINST_TD, at most | 0.83 of the combined budget | 0.84 of the combined budget |
+| GS pole (VERIFIED_BY_VARIATION): from step 2's root; spread | 7.4×10^-9; 3.9×10^-13 | 7.3×10^-9; 2.9×10^-13 |
+| Both reflection arrays | VERIFIED_BY_VARIATION | VERIFIED_BY_VARIATION |
+| Slowest verified pole's decay time; held after 145 M | 31.2 M; 12.0 times | 99.8 M; 3.75 times |
+| The library's record-length rule needs | 301 M of the 520 M record | 644 M, more than the record |
+
+* Every systematic control is covered. Stage 3's adapter loads each export with the library's own audit, and its
+  control waveforms from the record's raw block root.
+* **C*(2.02)'s record rings beyond its end.** Its slowest verified pole is the GS pole itself (Q = 18.5), with a decay
+  time of 99.8 M, and the library's rule, a record end five decay times after the signal's arrival, asks for 644 M.
+  The library then adds "ringing beyond the record end (the record holds 3.8 slowest-pole decay times)" to the entry's
+  `not_covered` list and keeps its state, as it does for GS 0.49 (1.3 decay times). WH 2.02's own entry carries "decay
+  beyond the record end": its slowest pole, WH-even-0, has a decay time of 8.9×10^3 M. The windows compared end at
+  500 M, inside the record, so the note concerns what the record does not show, not the values compared.
+
+### C*(2.0005): step 4, the pair at C*(2.0005)
+
+`python -m eco_distinguish cstar-pair --target 2.0005` writes `results/cstar_pair-wh2.0005.json`. It computes
+everything listed under step 4 above on GS C*(2.0005), GS 0.47 and WH 2.0005, with the (μ, τ) map of GS C*(2.0005)–WH
+2.0005 (fig10). C*(2.0005) lies below GS 0.47, so their pair is GS C*(2.0005)–GS 0.47, with GS C*(2.0005) as a.
+* **The comparison grid of the six fits.** 142 records are CONVERGED, and 11 coordinates held at a bound are AT_BOUND,
+  all delays: the fitted delay of WH 2.0005–BH, and in GS C*(2.0005)–WH 2.0005 and GS 0.47–WH 2.0005 the delays at
+  μ = 1, at μ_f and its band, and of the fit. The bridge exceeds the interpolation part in 34 records, one of them
+  M_fit (GS C*(2.0005)–GS 0.47, 7.7×10^-13), each at most 0.43 % of its grid term, and the excess is added to it.
+* **Checks.** The record's signature is stage 3's `analyse_entry`, unchanged, with the record's control waveforms. GS
+  0.47 and WH 2.0005, each against the BH and against each other, equal the stored pairs at the stored precision (67
+  records, `consistency`).
+
+**The record measures the predicted pole.** Stage 3 finds the record's dominant late component at
+Mω = 0.4149636 − 0.0320876i, CONSISTENT with the library pole: its real part lies 1.2×10^-6 from it, against a
+combined uncertainty of 1.5×10^-6, and its imaginary part 9.5×10^-7, against 1.2×10^-6. Its quality factor,
+6.46611 ± 2.7×10^-4, is WITHIN WH 2.0005's 6.465931 ± 1.1×10^-4. After the mass rescaling by μ_f = 1.094207 the
+damping rates differ by 2.7×10^-5, relative; the relative uncertainty of the record's Q is 4.1×10^-5. At equal mass
+the dominant poles differ by 9.4 %, in frequency and in damping, and both differences SEPARATE.
+
+**At equal mass the pair separates, as GS 0.47 does.** Of the 87 statistics, 86 are decided, and all 86 are RESOLVED,
+by at least 185 times their uncertainties. The 87th, M_τφ(R) = 0.0378, is UNQUANTIFIED. Its refinement levels,
+0.0377816, 0.0377815 and 0.0377813, approach at an observed order of 0.55, below stage 3's floor of 0.694, so they
+bound nothing (stage 3's ladder rule). GS 0.47 is resolved from WH 2.0005 in all 87.
+
+| Statistic | GS C*(2.0005)–WH 2.0005 | GS 0.47–WH 2.0005 | GS 0.44–WH 2.0005 | GS C*(2.0005)–GS 0.47 |
+|---|---|---|---|---|
+| M_τφ(F) | 0.0319 | 0.0341 | 0.0191 | 0.00528 |
+| D_SC(F) | 0.259 | 0.266 | 0.201 | 0.128 |
+| M_τφ(R) | 0.0378 (UNQUANTIFIED) | 0.0371 | 0.0302 | 0.00714 |
+| M_τφ(L) | 0.6781 | 0.5669 | 0.9123 | 0.0261 |
+| D_SC(L) | 0.188 | 0.201 | 0.118 | 0.101 |
+| M_SC(L) | 1.164 | 0.992 | 1.058 (UNQUANTIFIED) | 0.180 |
+| M_τφ(L), 60 M_⊙ | 0.651 | 0.521 | 0.891 | 0.0205 |
+
+GS 0.44–WH 2.0005 is the stored pair of the main results. GS 0.44 and GS 0.47 are the sampled points on either side of
+C*(2.0005).
+* **The effect of matching Q at a 9.4 % frequency offset.** Moving the GS point from 0.47 to C*(2.0005) lowers
+  M_τφ(F), D_SC(F) and D_SC(L) by 6.2 %, 2.6 % and 6.4 %, and raises the late-window shape statistics: M_τφ(L) from
+  0.5669 to 0.6781 (+19.6 %), M_SC(L) by 17.3 % and M_τφ(L) at 60 M_⊙ by 25.0 %. M_τφ(R) of the matched pair is
+  UNQUANTIFIED.
+* **C*(2.0005) against GS 0.47.** The two GS points, 5.59×10^-3 apart in compactness, are resolved in all 87
+  statistics, the closest margin at 42.7 times its uncertainty. In the late window they are 26 times closer to each
+  other (M_τφ(L) = 0.0261) than C*(2.0005) is to WH 2.0005.
+
+**With the mass fitted** (fig10). As above, every value uses the same fixed samples of Lu = [190, 398.9] M, the delay
+range |τ| ≤ 5 M and a fitted phase; only μ differs.
+
+| Pair | M_1 (μ = 1) | M_f at μ_f | Change at μ_f | M_fit | μ*, τ* | M_fit below M_1 |
+|---|---|---|---|---|---|---|
+| GS C*(2.0005)–WH 2.0005 | 0.66334 | 0.52644 at μ_f = 1.094207 | −20.6 % | 0.27881 | 0.87570, −5 M (bound) | 58.0 % |
+| GS 0.47–WH 2.0005 | 0.54599 | 0.36375 at μ_f = 1.120864 | −33.4 % | 0.32366 | 0.91174, −5 M (bound) | 40.7 % |
+| GS C*(2.0005)–GS 0.47 | 0.022231 | 0.0060535 at μ_f = 0.976217 | −72.8 % | 0.0060086 | 0.97493, +4.00 M | 73.0 % |
+
+The percentages are of M_1, computed from the unrounded values. In both GS–WH rows the delay is at its −5 M bound at
+μ = 1 and at its +5 M bound at μ_f. For GS C*(2.0005)–WH 2.0005 in full (uncertainties in parentheses, comparison-grid
+term included and rounded up to two digits; every M is RESOLVED; a coordinate held at its bound has none):
+
+| Alignment | μ | τ (M) | φ (rad) | M | Bound |
+|---|---|---|---|---|---|
+| μ = 1 | 1 | −5 (bound) | −0.39345 (1.2×10^-4) | 0.663342 (1.8×10^-5) | τ at −5 M |
+| μ_f | 1.094207083 | +5 (bound) | −2.10175 (1.1×10^-4) | 0.526442 (1.5×10^-5) | τ at +5 M |
+| fit, label 0 | 0.8756992 (1.1×10^-6) | −5 (bound) | −0.68033 (9.8×10^-5) | 0.278814 (1.3×10^-5) | τ at −5 M |
+| label 1 | 0.90068 | −5 (bound) | | 0.279347 | τ at −5 M |
+| label 2 | 0.84948 | −5 (bound) | | 0.321458 | τ at −5 M |
+| label 3 | 0.80053 | +5 (bound) | | 0.355068 | τ at +5 M |
+
+* **Aligning the dominant frequencies lowers the mismatch by a fifth.** It goes from 0.66334 at μ = 1 to 0.52644 at
+  μ_f, a change of −0.13690, 20.6 % of M_1, with the delay at a bound at both. Over μ_f's stage-3 band,
+  1.094202–1.094212, M_f stays within 0.526427–0.526457 and the change within −0.13688 to −0.13692. Every value is
+  RESOLVED: u ≤ 1.8×10^-5 for M_1 and M_f, and u ≤ 3.3×10^-5 for the change, comparison-grid term included.
+* **The lowest mismatch lies far from μ_f.** The free fit is 0.27881 ± 1.3×10^-5 at μ* = 0.8756992 ± 1.1×10^-6, 20.0 %
+  below μ_f, with its delay at the −5 M bound (location BOUNDARY): τ* is a constraint of the question, not a
+  determined value. M_fit lies 58.0 % below M_1.
+* **A shallow valley along the delay bound.** Label 1, at μ = 0.9007 and also at the −5 M bound, lies only 5.3×10^-4
+  above label 0 (RESOLVED, u ≤ 4.9×10^-6). Along the profile over τ (fig10, right) the mismatch varies by at most
+  2.1 % over μ = 0.87–0.91. The fit is STABLE: label 0 is MATCHED in all 21 rows of its check, and its margin to label
+  1 is RESOLVED.
+* **C*(2.0005) comes closer to WH 2.0005 than GS 0.47 does.** GS 0.47 against WH 2.0005 reaches 0.32366 at
+  μ* = 0.9117, also with its delay at the −5 M bound; C*(2.0005)'s minimum is 13.9 % lower. It is also the lower one
+  under five of the eight question variants (window start 180 M and 200 M, end at 360 M, the Tukey gate and
+  |τ| ≤ 20 M).
+* **The question variants** (GS C*(2.0005)–WH 2.0005):
+  * Window start 180 M: 0.291 at μ* = 1.0743 (τ* = +4.38 M). Start 200 M: 0.184 at 0.9238; end at 360 M: 0.257 at
+    0.8998; the 5 M Tukey gate: 0.253 at 0.8952, all three with τ at its −5 M bound.
+  * |τ| ≤ 20 M: 0.156, at the new bound τ* = −20 M (μ* = 0.9330), 43.0 % below its control on [190, 383.9] M (0.274).
+  * |τ| ≤ 50 M: 0.115 at an interior τ* = −29.4 M and μ* = 0.9423, 54.4 % below its control on [190, 353.9] M (0.253).
+  * The delay bound held at the BH prompt peak: 0.473 at μ* = 0.9177, with τ at its −5 M bound. The other member as
+    the reference: 0.493 at μ = 0.8986 (in this section's convention), with τ at its bound.
+  * μ* stays within 0.8952–1.0744 under every variant, a range that contains μ = 1 but not μ_f = 1.0942.
+* **The GS–GS pair.** For GS C*(2.0005) against GS 0.47 the fit removes 73.0 % of M_1. It does so at μ* = 0.974929,
+  1.3×10^-3 from their frequency ratio, μ_f = 0.976217, with an interior delay. C*(2.0005)'s fitted mismatch with WH
+  2.0005 is 46 times theirs, 0.0060086.
+* **Two windows.** As at C*(2.05), the equal-mass M_τφ(L) of the table above, 0.6781, is on L = [190, 500] M and
+  shifts the cut segment; M_1 = 0.6633 is on Lu with the delay applied before the cut.
+
+**One observable at a time (equal mass, stage 3's rule; section 11).**
+
+| Observable | GS C*(2.0005) | WH 2.0005 | GS C*(2.0005)–WH | GS 0.47–WH |
+|---|---|---|---|---|
+| dominant late Q | 6.46611 | 6.46593 | WITHIN | SEPARATES |
+| dominant late Re Mω | 0.41496 | 0.45406 | SEPARATES | SEPARATES |
+| dominant late Im Mω | −0.032088 | −0.035111 | SEPARATES | SEPARATES |
+| prompt residual peak / A_ref | 0.2032 | 1.04×10^-4 | SEPARATES | SEPARATES |
+| late residual peak / A_ref | 0.1606 | 0.0750 | SEPARATES | SEPARATES |
+| residual onset, t/M | 148.06 | 205.04 | SEPARATES | SEPARATES |
+| late residual peak time | 190.05 | 241.22 | UNQUANTIFIED | UNQUANTIFIED |
+| first residual packet, t/M | 177.45 | 241.79 | NOT_DECISIVE | NOT_DECISIVE |
+| packet spacing / M | missing | 84.82 | MISSING | MISSING |
+| stage-3 class | INCONCLUSIVE | TRAPPED_RESONANCE | DIFFERENT | SAME |
+
+What each observable needs in order to be extracted is listed in the C*(2.05) table above.
+* **What the match removes.** The quality factor's separation, and nothing else: every other quantified observable
+  separates the pair, as it separates GS 0.47 and WH 2.0005.
+* **The class differs only through an undecided criterion.** Stage 3 leaves GS C*(2.0005)'s class INCONCLUSIVE because
+  one criterion of TRAPPED_RESONANCE is NOT_RUN: that cavity poles carry at least half of the stable oscillatory
+  amplitude at 190 M. The share is 0.869, but a refinement ladder of that amplitude is UNQUANTIFIED, so the criterion
+  is not decided. Every other required criterion passes, and stage 3 lists this one as the criterion that would
+  upgrade the class to TRAPPED_RESONANCE, the class of WH 2.0005 and of the other three matched records. DIFFERENT
+  therefore records an undecided criterion, not a measured difference.
+* **The amplitude ratios.** At equal mass GS C*(2.0005)'s prompt residual peak is about 1950 times WH 2.0005's, whose
+  residual sets on at 205 M, and its late one 2.14 times. After the rescaling WH 2.0005's prompt value is 3.7×10^-6 at
+  μ_f (dilation alone), 0.0207 at μ* and 0.0224 at the fitted (μ*, τ*); its late value is 0.0750 at μ_f. At μ*, with
+  or without the fitted delay, the late window mapped to WH 2.0005's clock ends past its usable record (504.9 M), so
+  those two values are not computed (never extrapolated). No control term was computed, so these values are
+  descriptive.
+* **Packet spacing** is missing for GS C*(2.0005), as for every GS point; WH 2.0005's is 84.82 M. It compares nothing.
+* **Late components** (stage 3; listed, not decided).
+  * At C*(2.0005), stage 3 finds the GS pole (0.201 A_ref), a BH-like component (0.030 A_ref) and an unlabelled one at
+    Mω = 0.5690 − 0.2366i (0.00092 A_ref, Q = 1.2).
+  * WH 2.0005 carries its dominant pole at 0.093 A_ref, less than half of GS C*(2.0005)'s, and several others of
+    comparable size: WH-odd-3 (Q = 18.5) at 0.078 A_ref, an unlabelled component at 0.5233 − 0.0715i (Q = 3.66) at
+    0.050, the BH-like one (0.030), an unlabelled one at 0.5982 − 0.1120i (Q = 2.67) at 0.019 and WH-even-2 (Q = 120)
+    at 0.019, with WH-odd-1 (0.0010) and WH-even-0 (7×10^-6) much smaller. The two unlabelled components lie 3.5×10^-7
+    and 2.2×10^-5 from census poles, of odd and of even parity.
+* **Method variants.** Across the ten method variants that recompute it, GS C*(2.0005)–WH 2.0005's M_τφ(L) stays
+  within 0.300–0.679 (shift50 lowest). GS 0.47 against WH 2.0005 stays within 0.238–0.568.
+
+**What step 4 establishes at C*(2.0005).** The dominant late poles of GS C*(2.0005) and WH 2.0005 agree within their
+uncertainties after the mass rescaling by μ_f = 1.094207; at equal mass they differ by 9.4 %. Under the stated
+assumptions:
+* At equal mass the pair separates in all 86 decided statistics, as GS 0.47 does in its 87.
+* On Lu with |τ| ≤ 5 M, aligning the dominant frequencies lowers the mismatch from 0.6633 to 0.5264, by 20.6 % of its
+  μ = 1 value.
+* The lowest mismatch, 0.27881 ± 1.3×10^-5, lies at μ* = 0.8757, 20.0 % below μ_f, with its delay at the −5 M bound;
+  it is 58.0 % below M_1. The mismatch is lowest away from the frequency-aligning ratio.
+* A nonzero late-window mismatch remains under every question variant: 0.115–0.494. That range describes how the
+  minimum depends on the question; it is not an uncertainty.
+* With the mass fitted, GS C*(2.0005) comes closer to WH 2.0005 than GS 0.47 does (0.279 against 0.324), at the
+  nominal setting and under five of the eight question variants.
+* WH 2.0005's late window carries several components of comparable size besides its dominant pole; the fit does not
+  attribute the remaining mismatch to any of them.
+
+### C*(2.02): step 4, the pair at C*(2.02)
+
+`python -m eco_distinguish cstar-pair --target 2.02` writes `results/cstar_pair-wh2.02.json`, with the (μ, τ) map of
+GS C*(2.02)–WH 2.02 (fig11). C*(2.02) lies above GS 0.47, so their pair is GS 0.47–GS C*(2.02), with GS 0.47 as a.
+* **The comparison grid of the six fits.** 143 records are CONVERGED, and 7 coordinates held at a bound are AT_BOUND,
+  all delays: the delays at μ = 1 of GS C*(2.02)–BH, WH 2.02–BH, GS 0.47–WH 2.02 and GS C*(2.02)–WH 2.02, and of the
+  last at μ_f and its band. The bridge exceeds the interpolation part in 37 records, one of them M_fit (GS 0.47–GS
+  C*(2.02), 3.8×10^-14), each at most 0.029 % of its grid term, and the excess is added to it.
+* **Checks.** As at C*(2.0005); the stored pairs are reproduced (67 records).
+
+**The record measures the predicted pole.** Stage 3 finds the record's dominant late component at
+Mω = 0.3710296 − 0.0100153i, CONSISTENT with the library pole: 1.0×10^-6 from it in the real part, against a combined
+uncertainty of 1.4×10^-6, and 2.9×10^-7 in the imaginary part, against 3.7×10^-7. Its quality factor,
+18.52306 ± 7.5×10^-4, is WITHIN WH 2.02's 18.522580 ± 1.6×10^-5. After the mass rescaling by μ_f = 0.998881 the
+damping rates differ by 2.6×10^-5, relative; the relative uncertainty of the record's Q is 4.1×10^-5. At equal mass
+the dominant poles differ by 0.11 %, and both differences SEPARATE.
+
+**At equal mass the pair separates, as GS 0.47 does.** Of the 87 statistics, 86 are decided, and all 86 are RESOLVED,
+by at least 18.9 times their uncertainties. The 87th, D_SC(P) at 100 M_⊙, 8.63×10^-6, is UNQUANTIFIED. Its refinement
+levels, 8.62368×10^-6, 8.62603×10^-6 and 8.62780×10^-6, approach at an observed order of 0.41, below stage 3's floor
+of 0.694. GS 0.47 is resolved from WH 2.02 in all 87.
+
+| Statistic | GS C*(2.02)–WH 2.02 | GS 0.47–WH 2.02 | GS 0.49–WH 2.02 | GS 0.47–GS C*(2.02) |
+|---|---|---|---|---|
+| M_τφ(F) | 0.0193 | 0.0431 | 0.0345 | 0.0621 |
+| D_SC(F) | 0.201 | 0.299 | 0.268 | 0.388 |
+| M_τφ(R) | 0.0307 | 0.0375 | 0.0260 | 0.0654 |
+| M_τφ(L) | 0.0400 | 0.3359 | 0.7350 | 0.3976 |
+| D_SC(L) | 0.128 | 0.242 | 0.225 | 0.311 |
+| M_SC(L) | 0.0688 | 1.483 | 1.194 | 1.246 |
+| M_τφ(L), 60 M_⊙ | 0.0243 | 0.291 | 0.710 | 0.321 |
+
+GS 0.49–WH 2.02 is the stored pair of the main results. GS 0.47 and GS 0.49 are the sampled points on either side of
+C*(2.02).
+* **The effect of matching Q.** Moving the GS point from 0.47 to C*(2.02) lowers every tabulated statistic of the pair
+  with WH 2.02, by 18.0–95.4 %. The late-window M_τφ(L) falls from 0.3359 to 0.0400, by a factor of 8.4. At GS 0.49 it
+  is 0.7350.
+* **C*(2.02) against GS 0.47.** The two GS points, 1.276×10^-2 apart in compactness, are resolved in 86 of 87
+  statistics, the closest margin at 61.1 times its uncertainty; the 87th, M_PA(L) at 30 M_⊙, is UNQUANTIFIED. In the
+  late window C*(2.02) is about ten times closer to WH 2.02 (M_τφ(L) = 0.0400) than to GS 0.47 (0.3976).
+
+**With the mass fitted** (fig11), on the same samples of Lu with |τ| ≤ 5 M:
+
+| Pair | M_1 (μ = 1) | M_f at μ_f | Change at μ_f | M_fit | μ*, τ* | M_fit below M_1 |
+|---|---|---|---|---|---|---|
+| GS C*(2.02)–WH 2.02 | 0.048720 | 0.050384 at μ_f = 0.998881 | +3.42 % | 0.042298 | 1.00762, −4.76 M | 13.2 % |
+| GS 0.47–WH 2.02 | 0.31382 | 0.066752 at μ_f = 0.914883 | −78.7 % | 0.065791 | 0.91870, −3.26 M | 79.0 % |
+| GS 0.47–GS C*(2.02) | 0.33036 | 0.074367 at μ_f = 0.915909 | −77.5 % | 0.074103 | 0.91392, −1.64 M | 77.6 % |
+
+The percentages are of M_1, computed from the unrounded values. For GS C*(2.02)–WH 2.02 in full (as above):
+
+| Alignment | μ | τ (M) | φ (rad) | M | Bound |
+|---|---|---|---|---|---|
+| μ = 1 | 1 | −5 (bound) | +1.68351 (1.2×10^-4) | 0.0487200 (6.5×10^-6) | τ at −5 M |
+| μ_f | 0.998880749 | −5 (bound) | +1.78643 (1.2×10^-4) | 0.0503838 (7.4×10^-6) | τ at −5 M |
+| fit, label 0 | 1.0076170 (3.6×10^-6) | −4.7612 (1.1×10^-3) | +0.90477 (3.3×10^-4) | 0.0422976 (2.4×10^-6) | none |
+| label 1 | 1.19432 | +5 (bound) | | 0.463682 | τ at +5 M |
+| label 2 | 1.20791 | −5 (bound) | | 0.483456 | τ at −5 M |
+| label 3 | 0.91175 | −5 (bound) | | 0.513625 | τ at −5 M |
+
+* At μ = 1 and at μ_f the profile over τ has a second branch with an interior delay: τ = −2.97 M (M = 0.048741,
+  2.1×10^-5 above the mark) and τ = −2.69 M (0.050788). The lower, at the bound, is the mark.
+* **Aligning the dominant frequencies raises the mismatch a little.** It goes from 0.048720 at μ = 1 to 0.050384 at
+  μ_f, with the delay at its −5 M bound at both: M_1 − M_f = −1.664×10^-3 (u = 9.4×10^-7), 3.42 % of M_1. As a
+  reduction it is therefore UNRESOLVED; the rise is 1.8×10^3 times its uncertainty. Over μ_f's stage-3 band,
+  0.998877–0.998885, M_f stays within 0.0503784–0.0503893 and the change within +1.658×10^-3 to +1.670×10^-3. M_1 and
+  M_f are RESOLVED, with u ≤ 7.4×10^-6, comparison-grid term included.
+* **The lowest mismatch lies near μ_f, 13 % below M_1.** The free fit is 0.042298 ± 2.4×10^-6 at
+  μ* = 1.0076170 ± 3.6×10^-6, 0.87 % above μ_f, with an interior delay τ* = −4.761 M (INTERIOR_IDENTIFIED). It is
+  STABLE: label 0 is MATCHED in all 20 rows of its check, and the next minimum lies 0.421 above it, at the delay bound
+  and μ = 1.194.
+* **C*(2.02) comes closer to WH 2.02 than GS 0.47 does.** GS 0.47 against WH 2.02 reaches 0.065791 at μ* = 0.9187 with
+  an interior delay, after its frequency alignment has already removed 78.7 % of its M_1. C*(2.02)'s minimum is 35.7 %
+  lower, and it is the lower one under seven of the eight question variants (not with the window starting at 180 M:
+  0.102 against 0.097).
+* **The question variants** (GS C*(2.02)–WH 2.02):
+  * Window start 180 M: 0.102 at μ* = 0.9970, with τ at its −5 M bound. Start 200 M: 0.0160 at 1.0058 (τ* = −2.07 M).
+    End at 360 M: 0.0415 at 1.0091 and the 5 M Tukey gate: 0.0306 at 1.0018, both with τ at its −5 M bound.
+  * |τ| ≤ 20 M: 0.0116 at an interior τ* = −18.7 M (μ* = 1.0038), 72.0 % below its control on [190, 383.9] M (0.0416).
+  * |τ| ≤ 50 M: 0.00355 at an interior τ* = −41.7 M and μ* = 0.9977, 91.5 % below its control on [190, 353.9] M
+    (0.0415).
+  * The delay bound held at the BH prompt peak leaves the nominal minimum, 0.0423, whose delay is interior. The other
+    member as the reference: 0.0411 at μ = 1.0071 (in this section's convention), with τ at its bound.
+  * μ* stays within 0.9969–1.0091 under every variant, a range that contains both μ_f = 0.9989 and μ = 1.
+* **The GS–GS pair.** GS 0.47 and GS C*(2.02), whose dominant Q are 8.11 and 18.52, come to 0.074103 of each other at
+  μ* = 0.913922, 2.0×10^-3 from their frequency ratio, μ_f = 0.915909, with an interior delay. That is 1.75 times
+  C*(2.02)'s fitted mismatch with WH 2.02: unlike C* and C*(2.05), C*(2.02) is closer to its WH point than to GS 0.47
+  with the mass fitted.
+* **Two windows.** The equal-mass M_τφ(L) of the table above, 0.0400, is on L = [190, 500] M; M_1 = 0.0487 is on Lu
+  with the delay applied before the cut.
+
+**One observable at a time (equal mass, stage 3's rule; section 11).**
+
+| Observable | GS C*(2.02) | WH 2.02 | GS C*(2.02)–WH | GS 0.47–WH |
+|---|---|---|---|---|
+| dominant late Q | 18.52306 | 18.52258 | WITHIN | SEPARATES |
+| dominant late Re Mω | 0.37103 | 0.37061 | SEPARATES | SEPARATES |
+| dominant late Im Mω | −0.010015 | −0.010004 | SEPARATES | SEPARATES |
+| prompt residual peak / A_ref | 0.2061 | 0.0210 | UNQUANTIFIED | SEPARATES |
+| late residual peak / A_ref | 0.1658 | 0.0719 | SEPARATES | SEPARATES |
+| residual onset, t/M | 152.30 | 166.38 | SEPARATES | SEPARATES |
+| late residual peak time | 193.83 | 211.75 | UNQUANTIFIED | UNQUANTIFIED |
+| first residual packet, t/M | 181.04 | 212.09 | NOT_DECISIVE | NOT_DECISIVE |
+| packet spacing / M | missing | missing | MISSING | MISSING |
+| stage-3 class | TRAPPED_RESONANCE | TRAPPED_RESONANCE | SAME | SAME |
+
+* **What the match removes.** The quality factor's separation. At equal mass it also brings the dominant frequencies
+  to 0.11 % of each other, but they still SEPARATE, as does every other quantified observable.
+* **The prompt residual peak of GS C*(2.02) is UNQUANTIFIED,** as at C*: its levels, 0.2061479, 0.2061488 and
+  0.2061493, approach at an observed order of 0.68, below stage 3's floor of 0.694. WH 2.02's value is 9.8 times
+  smaller.
+* **The amplitude ratios.** GS C*(2.02)'s late value is 2.31 times WH 2.02's at equal mass and under every alignment,
+  since μ_f and μ* lie within 0.8 % of 1; its prompt value is 9.8 times WH 2.02's (0.0210, or 0.0212 at the fitted
+  alignment). These values are descriptive.
+* **Late components** (stage 3; listed, not decided).
+  * At C*(2.02), stage 3 finds the GS pole (0.163 A_ref), a BH-like component (0.030 A_ref) and an unlabelled one at
+    Mω = 0.5343 − 0.1369i (0.018 A_ref, Q = 1.95).
+  * WH 2.02 carries its dominant WH-odd-1 pole at 0.082 A_ref, half of GS C*(2.02)'s, WH-even-2 at 0.4522 − 0.0561i
+    (Q = 4.03) at 0.069 A_ref, the BH-like component (0.030), WH-odd-3 (Q = 1.88) at 0.0078 and the long-lived
+    WH-even-0 (Q = 1.0×10^3) at 0.0024.
+* **Method variants.** Across the ten method variants GS C*(2.02)–WH 2.02's M_τφ(L) stays within 0.0261–0.0401
+  (white_tukey5 lowest). GS 0.47 against WH 2.02 stays within 0.285–0.337.
+
+**What step 4 establishes at C*(2.02).** The dominant late poles of GS C*(2.02) and WH 2.02 agree within their
+uncertainties after the mass rescaling by μ_f = 0.998881, and at equal mass they differ by 0.11 %. Under the stated
+assumptions:
+* At equal mass the pair separates in all 86 decided statistics, as GS 0.47 does in its 87.
+* On Lu with |τ| ≤ 5 M, aligning the dominant frequencies raises the mismatch from 0.04872 to 0.05038, by 3.4 % of its
+  μ = 1 value.
+* The lowest mismatch, 0.042298 ± 2.4×10^-6, lies at μ* = 1.0076, with an interior delay, 13.2 % below M_1.
+* A nonzero late-window mismatch remains under every question variant: 0.0035–0.103. That range describes how the
+  minimum depends on the question; it is not an uncertainty. Its lowest value needs a delay of −41.7 M; the shared
+  source time is a declared assumption, and the records do not determine it.
+* With the mass fitted, GS C*(2.02) comes closer to WH 2.02 than GS 0.47 does (0.0423 against 0.0658), at the nominal
+  setting and under seven of the eight question variants. It is also closer to WH 2.02 than to GS 0.47 (0.0741).
+* WH 2.02's late window carries WH-even-2 at 0.85 times the amplitude of its dominant pole; no GS record here has a
+  comparable second component. The fit does not attribute the remaining mismatch to it.
+
+### The four matched points
+
+Each sampled WH point now has its matched GS point. The numbers below are those of the subsections above; the parity
+of a WH pole is the library's reflection parity at the throat (`../response-library/docs/JUNCTION.md`, section 6).
+
+| WH target | Its dominant pole | Q_T | C* | μ_f (step 2) | Poles apart at equal mass |
+|---|---|---|---|---|---|
+| WH 2.0005 | unlisted, even | 6.465931 | 0.46441492 | 1.094204 | 9.42 % |
+| WH 2.005 | WH-even-2 | 11.963600 | 0.47716923 | 1.026647 | 2.66 % |
+| WH 2.02 | WH-odd-1 | 18.522580 | 0.48275811 | 0.998878 | 0.112 % |
+| WH 2.05 | WH-odd-1 | 6.952852 | 0.46634595 | 0.998795 | 0.120 % |
+
+| WH target | M_τφ(L) at equal mass: matched GS, GS 0.47 | M_1 | M_f | M_fit (μ*) | GS 0.47's M_fit |
+|---|---|---|---|---|---|
+| WH 2.0005 | 0.678, 0.567 | 0.66334 | 0.52644 | 0.27881 (0.8757; τ at its bound) | 0.32366 |
+| WH 2.005 | 0.222, 0.267 | 0.18919 | 0.18914 | 0.18678 (1.0199) | 0.17160 |
+| WH 2.02 | 0.0400, 0.336 | 0.048720 | 0.050384 | 0.042298 (1.0076) | 0.065791 |
+| WH 2.05 | 0.119, 0.128 | 0.084910 | 0.084572 | 0.083681 (0.9918) | 0.077219 |
+
+* **Common to all four.** The dominant late poles agree within their uncertainties after the mass rescaling (Q
+  WITHIN), and at equal mass each pair separates in all of its decided statistics (86 or 87 of 87). With the mass
+  fitted, a nonzero late-window mismatch remains under every question tested: across the four pairs and their variants
+  the minimum lies between 0.0035 and 0.494.
+* **At equal mass the frequencies nearly coincide only for the two odd WH poles.** For WH-odd-1 at r0/M = 2.02 and
+  2.05, the GS pole with the same Q differs in frequency from the WH pole by 0.11 % and 0.12 % at equal mass; for the
+  two even poles, at 2.005 and 2.0005, by 2.7 % and 9.4 %. This is an observation at four points. In the library the
+  odd WH solutions vanish at the throat, Ψ(0) = 0, and the even ones obey Ψ′(0+) = (Λ/2) Ψ(0); whether this explains
+  the pattern was not tested.
+* **Aligning the dominant frequencies lowers the mismatch substantially only at WH 2.0005.** At μ_f the mismatch
+  changes by −20.6 %, −0.028 %, +3.42 % and −0.40 % of its μ = 1 value (WH 2.0005, 2.005, 2.02 and 2.05). At the three
+  targets whose μ_f lies within 3 % of 1, the fit lies 0.66 %, 0.87 % and 0.70 % from μ_f (WH 2.005, 2.02 and 2.05);
+  at WH 2.0005 it lies 20.0 % below μ_f, with its delay at the bound.
+* **With the mass fitted, the matched point comes closer to its WH point than GS 0.47 does at two of the four
+  targets:** WH 2.02 and WH 2.0005, but not WH 2.005 and WH 2.05. Matching the dominant Q does not by itself bring the
+  responses closer.
+* **The WH late windows carry more than one strong component** (stage 3; listed, not decided). The WH dominant pole
+  carries about half of the matched GS pole's amplitude: 0.093 against 0.201 A_ref at WH 2.0005, 0.097 against 0.197
+  at WH 2.005, 0.082 against 0.163 at WH 2.02 and 0.103 against 0.205 at WH 2.05. The next WH pole carries 0.078,
+  0.063, 0.069 and 0.018 A_ref. In the matched GS records the largest component besides the GS pole and the BH-like
+  one carries 0.018 A_ref at C*(2.02) and at most 0.0068 A_ref at the other three. The fits do not attribute the
+  remaining mismatch to these components.
+
+**What the four matched points do not establish.**
+* **Four pairs.** C*, C*(2.05), C*(2.0005) and C*(2.02) are four matched points, one for each sampled WH point. They
+  say nothing about WH points between the sampled ones, other families or any region of parameters, and the parity
+  pattern above is an observation at these four points.
+* **E0 only.** At each matched point the source width and the observer were not varied (each record's coverage says
   NOT_MEASURED (E0 only)).
 * **One window and one scaling assumption.** The fits use Lu, |τ| ≤ 5 M and the source-time clock. Section 7 shows how
-  the minima change with each.
+  the minima change with each; at C*(2.02) a delay range of ±50 M lowers the minimum by 91.5 %.
 * **The residual observables need the matched BH waveform**, and their windows, fixed in t/M, also need the mass
   (section 11).
 * **No noise or detection statement** is made; that is stage 6.

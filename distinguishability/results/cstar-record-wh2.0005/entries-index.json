@@ -1,0 +1,154 @@
+{
+ "catalogue_sha256": "02de1762dc3b102e1962a62aa19711e1eeb785b9000cbb5667597ef9e53f5c16",
+ "exports": {
+  "gs-compactness-0.464415-E0": {
+   "bh_reference": {
+    "analysis_mode": "MATCHED_RESOLUTION",
+    "analysis_mode_status": "request section 6.5 rule: MATCHED_RESOLUTION_NOT_IDENTICAL_GRID maps to MATCHED_RESOLUTION (no cancellation credited)",
+    "match": {
+     "domain": false,
+     "dt": false,
+     "extraction": false,
+     "grid": false,
+     "solver": true
+    }
+   },
+   "block": "CSTAR3",
+   "catalogue_state": "ACCEPTED_V1",
+   "declared_order": {
+    "bh": 4,
+    "eco": 2,
+    "residual": 2
+   },
+   "entry_identity_sha256": "13838a788417948f3354957d6f97456216de6b47f8f0580d34d6ff80611d79a6",
+   "file": "gs-compactness-0.464415-E0.h5",
+   "file_sha256": "715ec13c96d13cb879d6a9c98c56403186e85b8c982878bb962d5f7a800226b1",
+   "header_sha256": "e469131d6273f3561d3bb912f26d2d33fdbfcefddfd2fb1dd4a6e0a12582fe42",
+   "identities": {
+    "analysis_param_hash": "a6333ed66f6d04352e51f7628a83280af42ed9ac8f771c9365f6461928c8f18f",
+    "analysis_params": {
+     "compactness_M_over_a": 0.46441492
+    },
+    "library_experiment_fingerprint": "57c7498aa5ead7ce1e40c4cc2193dff20d66bb05c3f34eae6c23b0b04805cb22",
+    "library_point_id": "gs-327faab9602cb124",
+    "unmapped_library_params": {}
+   },
+   "levels": [
+    {
+     "actual_dx": 0.20272500684170514,
+     "covers_0_500_from_t0": true,
+     "dt": 0.0709537523945968,
+     "level": "coarse",
+     "psi_sha256": "2e7164fcfa6df0c50ca5a2b80579cda928e9acd19ba6b792ccd30a01af973133",
+     "record_id": "gs-8796a24253165a6a901733c0",
+     "role": "eco",
+     "usable": true
+    },
+    {
+     "actual_dx": 0.10136250342085257,
+     "covers_0_500_from_t0": true,
+     "dt": 0.0354768761972984,
+     "level": "medium",
+     "psi_sha256": "cf55c157146c38d1ea438cb64793a6f82417443267426987b057c85f9edb093d",
+     "record_id": "gs-805962aad63a57a3237ef57e",
+     "role": "eco",
+     "usable": true
+    },
+    {
+     "actual_dx": 0.050681251710426284,
+     "covers_0_500_from_t0": true,
+     "dt": 0.0177384380986492,
+     "level": "fine",
+     "psi_sha256": "a4e7835b74af0c9e92999316194321d4bb6c60404f55e66e88e947b0d478ee23",
+     "record_id": "gs-0fdc4eeb4b391cebba06c31a",
+     "role": "eco",
+     "usable": true
+    },
+    {
+     "actual_dx": 0.20272500684171746,
+     "covers_0_500_from_t0": true,
+     "dt": 0.07095375239460111,
+     "level": "coarse",
+     "psi_sha256": "f5cd12022248da9268720b2d781bbd5e960b3f714477b52863310576bde5738e",
+     "record_id": "bh-8e953cec8f637844c7f907a5",
+     "role": "bh",
+     "usable": true
+    },
+    {
+     "actual_dx": 0.10136250342085873,
+     "covers_0_500_from_t0": true,
+     "dt": 0.035476876197300555,
+     "level": "medium",
+     "psi_sha256": "8a0b884916d0eb796bcd616404cfb3e8b63a6e08a6799486d40ef4956765654e",
+     "record_id": "bh-8163dcd4c387887599c99e48",
+     "role": "bh",
+     "usable": true
+    },
+    {
+     "actual_dx": 0.050681251710415154,
+     "covers_0_500_from_t0": true,
+     "dt": 0.017738438098645302,
+     "level": "fine",
+     "psi_sha256": "b593f2c1b4a0e14effda279dba79ef0f52e387b25c449dd4eb9cd4e432d5b1fb",
+     "record_id": "bh-3f814e7f149551396bf0d40c",
+     "role": "bh",
+     "usable": true
+    }
+   ],
+   "manifest_sha256": "2edfde53960682e903ba80c5b86b0149a21f6ede0dc15c157b7012dd16194fcc",
+   "model": "GS",
+   "modes": [
+    {
+     "branch_id": "GS-axial-0@M/a=0.47->0.46441492",
+     "evidence": "VERIFIED_BY_VARIATION",
+     "omega": [
+      0.41496475833638097,
+      -0.03208854851163715
+     ],
+     "sigma_num": 3.878519625482829e-13
+    }
+   ],
+   "modes_status": null,
+   "params": {
+    "compactness": 0.46441492
+   },
+   "ratio": 2.0,
+   "reflectivity": {
+    "R_barrier": {
+     "evidence": "VERIFIED_BY_VARIATION",
+     "plane": -2.98445692737922,
+     "variant_max_abs_difference": {
+      "start_radii_changed": 3.884020376371757e-14,
+      "step_half": 3.4380366141457023e-12
+     }
+    },
+    "R_interface": {
+     "evidence": "VERIFIED_BY_VARIATION",
+     "plane": -2.98445692737922,
+     "variant_max_abs_difference": {
+      "radial_ode_notebook_settings": 3.1098970171542136e-10,
+      "radial_ode_tight": 1.1697267614626794e-12
+     }
+    }
+   },
+   "reflectivity_archive_sha256": "081bcb94b2587f8fdafe677b3594edd5173e5a7a026de01a37f5f58d8118da51",
+   "reflectivity_tau_states": {
+    "R_barrier": {
+     "PHASE_ILL_CONDITIONED": 0,
+     "RESOLVED": 594,
+     "UNDEFINED": 0,
+     "UNRESOLVED": 3
+    },
+    "R_interface": {
+     "PHASE_ILL_CONDITIONED": 0,
+     "RESOLVED": 597,
+     "UNDEFINED": 0,
+     "UNRESOLVED": 0
+    }
+   },
+   "residual_source": "ECO_MINUS_MATCHED_BH"
+  }
+ },
+ "regenerate": "python -m eco_distinguish cstar-record --target 2.0005 (the library's code; raw runs under distinguishability/runs/, not tracked); array checksums are in the file's manifest",
+ "version": "eco-analysis-export/0.2"
+}

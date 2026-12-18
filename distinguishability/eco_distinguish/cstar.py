@@ -3,12 +3,13 @@ component.
 
 The first target is WH 2.005 (C*, results/cstar.json).  Since 2026-12-18 there is a second, WH 2.05 (C*(2.05),
 results/cstar-wh2.05.json): after the wormhole throat correction it is the WH member of the closest GS-WH pair, and
-its dominant late component is the odd pole WH-odd-1, which the throat coefficient does not change.  Every rule below
-is the same for both targets (``TARGETS``).
+its dominant late component is the odd pole WH-odd-1, which the throat coefficient does not change.  The other two
+WH entries followed the same day: WH 2.0005 (C*(2.0005), results/cstar-wh2.0005.json) and WH 2.02 (C*(2.02),
+results/cstar-wh2.02.json).  Every rule below is the same for all four targets (``TARGETS``).
 
 Steps 1 and 2 of the follow-up in RESULTS.md section 14: a pole calculation, with no time evolution and no library
-entry.  ``python -m eco_distinguish cstar [--target 2.05]`` writes the target's file; ``python -m eco_distinguish
-check`` recomputes both and compares.
+entry.  ``python -m eco_distinguish cstar [--target 2.05|2.0005|2.02]`` writes the target's file;
+``python -m eco_distinguish check`` recomputes all of them and compares.
 
 Method
 * The pole is the frozen library's own.  eco_library.modes, imported read-only, supplies the GS residual (the regular
@@ -37,6 +38,13 @@ Method
   Brent's method.  Each Q there comes from a root re-solved from the linear prediction between the bracket's roots.
   C*(Q_T - u_T) and C*(Q_T + u_T) give the interval; C* for the library's own pole of the same branch at the
   target's r0 is a cross-check.
+* (Added 2026-12-18 for WH 2.0005.)  The library's pole catalogue is not exhaustive: at r0/M = 2.0005 it lists
+  WH-even-0 to WH-odd-3, and stage 3 finds the dominant late component above them, unlisted.  Such a component is
+  accepted as a target only if stage 3's root check confirmed it as a pole of the library's own WH condition (state
+  CONFIRMED_POLE, basis COMPLETE, root VERIFIED_BY_VARIATION).  Its library pole is then that root, re-solved here
+  with the library's wh_residual of the check's parity, solve and variation (TOLERANCE['WH'], CONTOUR_VARIANTS)
+  from stage 3's root.  It must be accepted by the solver, VERIFIED_BY_VARIATION, and within its own sigma_num of
+  stage 3's root.  It has no branch label (``library_pole.branch_id`` is None) and serves the same cross-check.
 * At C* the file records the root, its residual, its spread under the library's numerical-setting variants
   (sigma_num), dQ/dC, the shell radius a/M = 1/C*, and the mass ratio that matches the frequency.  Q does not change
   with the mass, so at C* the single ratio M_WH/M_GS = Re(M omega)_WH / Re(M omega)_GS matches both the frequency and
@@ -77,7 +85,9 @@ class Target:
 
 
 TARGETS = {"2.005": Target("2.005", "wh-r0_over_M-2.005-E0", "", "CSTAR", "C*"),
-           "2.05": Target("2.05", "wh-r0_over_M-2.05-E0", "-wh2.05", "CSTAR2", "C*(2.05)")}
+           "2.05": Target("2.05", "wh-r0_over_M-2.05-E0", "-wh2.05", "CSTAR2", "C*(2.05)"),
+           "2.0005": Target("2.0005", "wh-r0_over_M-2.0005-E0", "-wh2.0005", "CSTAR3", "C*(2.0005)"),
+           "2.02": Target("2.02", "wh-r0_over_M-2.02-E0", "-wh2.02", "CSTAR4", "C*(2.02)")}
 DEFAULT = TARGETS["2.005"]
 OUT_FILE = RESULTS_DIR / "cstar.json"
 TARGET_ENTRY = DEFAULT.entry
@@ -171,15 +181,47 @@ def winding(f, centre: complex, radius: float, n0: int = WINDING_POINTS, max_ste
 
 
 def target(t: Target = DEFAULT) -> dict:
-    """The stage-3 dominant late component of the target, as stage 5 reads it (features.entry_features)."""
+    """The stage-3 dominant late component of the target, as stage 5 reads it (features.entry_features).  A component
+    the library's catalogue does not list must be a pole confirmed by stage 3's root check (see Method);
+    ``unlisted_root`` then holds that check."""
     sig = json.loads(SIGNATURES_JSON.read_text(encoding="utf8"))["entries"][t.entry]
     f = features.entry_features(sig)
     q = f["dominant_Q"]
-    if q is None or q["u"] is None or f["dominant_mode"] is None:
-        raise RuntimeError(f"{t.entry}: no quantified and labelled dominant late component in signatures.json")
-    return {"entry": t.entry, "component": f["dominant_mode"],
-            "omega": [f["dominant_re"]["v"], f["dominant_im"]["v"]], "Q": q["v"], "u_Q": q["u"],
-            "basis": q["basis"], "refinement_state": q["lad"]["state"]}
+    if q is None or q["u"] is None:
+        raise RuntimeError(f"{t.entry}: no quantified dominant late component in signatures.json")
+    out = {"entry": t.entry, "component": f["dominant_mode"],
+           "omega": [f["dominant_re"]["v"], f["dominant_im"]["v"]], "Q": q["v"], "u_Q": q["u"],
+           "basis": q["basis"], "refinement_state": q["lad"]["state"]}
+    if f["dominant_mode"] is None:
+        rc = (features.dominant_component(sig) or {}).get("root_check") or {}
+        if (rc.get("state"), rc.get("basis"), rc.get("root_evidence")) != ("CONFIRMED_POLE", "COMPLETE",
+                                                                          "VERIFIED_BY_VARIATION"):
+            raise RuntimeError(f"{t.entry}: the dominant late component is not in the library's catalogue, and stage "
+                               "3's root check did not confirm it as a pole of the library's WH condition")
+        out["unlisted_root"] = {"r0_over_M": float(sig["params"]["r0_over_M"]), "family": rc["family"],
+                                "root": rc["root"], "root_sigma_num": rc["root_sigma_num"], "state": rc["state"],
+                                "basis": rc["basis"], "axis_states": rc["axis_states"]}
+    return out
+
+
+def unlisted_pole(rc: dict):
+    """The library pole of an unlisted target component: stage 3's confirmed root of the library's WH condition,
+    re-solved here from that root with the library's own residual, solver and variation (see Method)."""
+    from eco_library import modes
+    r0, fam, guess = rc["r0_over_M"], rc["family"], complex(*rc["root"])
+    w, res, ok = modes.solve(lambda z: modes.wh_residual(z, r0, fam), guess, modes.TOLERANCE["WH"])
+    var = modes.variation(lambda z, **v: modes.wh_residual(z, r0, fam, **v), w, modes.TOLERANCE["WH"],
+                          modes.CONTOUR_VARIANTS)
+    diff = abs(w - guess)
+    if not ok or var["evidence"] != "VERIFIED_BY_VARIATION" or diff > var["sigma_num"]:
+        raise RuntimeError(f"the unlisted {fam} root at r0/M = {r0} is not reproduced: accepted {ok}, "
+                           f"{var['evidence']}, |difference from stage 3's root| {diff:.3g}")
+    return w, {"branch_id": None, "listed": False, "family": fam, "r0_over_M": r0, "omega": [w.real, w.imag],
+               "Q": quality(w), "residual": res, "evidence": var["evidence"], "sigma_num": var["sigma_num"],
+               "stage3_root": rc["root"], "difference_from_stage3_root": diff,
+               "rule": "stage 3's confirmed root of the library's WH condition (eco_library.modes.wh_residual of "
+                       "this parity, production throat), re-solved here from it with solve and variation: accepted "
+                       "by the solver, VERIFIED_BY_VARIATION and within its sigma_num of stage 3's root"}
 
 
 def _catalogue_rows() -> dict:
@@ -194,9 +236,13 @@ def compute(verbose: bool = True, t: Target = DEFAULT) -> dict:
     t0 = time.time()
     tgt = target(t)
     rows = _catalogue_rows()
-    wh_lib = complex(*rows[tgt["component"]]["omega"])
+    if tgt["component"] is not None:
+        wh_lib = complex(*rows[tgt["component"]]["omega"])
+        tgt["library_pole"] = {"branch_id": tgt["component"], "omega": [wh_lib.real, wh_lib.imag],
+                               "Q": quality(wh_lib)}
+    else:
+        wh_lib, tgt["library_pole"] = unlisted_pole(tgt["unlisted_root"])
     gs_lib = complex(*rows[f"{BRANCH}@M/a={START}->{START}"]["omega"])
-    tgt["library_pole"] = {"branch_id": tgt["component"], "omega": [wh_lib.real, wh_lib.imag], "Q": quality(wh_lib)}
 
     # the track, ten times finer than the library's path, towards the target's Q
     seed = next(s["omega"] for s in modes.frozen_seeds("GS") if f"GS-{s['family']}-{s['index']}" == BRANCH)
@@ -350,6 +396,8 @@ def compare(stored: dict, new: dict) -> list:
             bad.append(f"target {k}")
     near("target Q", stored["target"]["Q"], new["target"]["Q"], 1e-12)
     near("target u_Q", stored["target"]["u_Q"], new["target"]["u_Q"], 1e-15)
+    near("library pole", 0.0, abs(complex(*stored["target"]["library_pole"]["omega"]) -
+                                  complex(*new["target"]["library_pole"]["omega"])), 1e-10)
     if len(stored["track"]) != len(new["track"]):
         bad.append("track length")
     for s, n in zip(stored["track"], new["track"]):

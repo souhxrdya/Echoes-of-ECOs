@@ -3,7 +3,8 @@
 Block CSTAR is block B1's point set with GS at the compactness that results/cstar.json gives for the record
 (0.47716923).  Block CSTAR2 is the same for the second target of eco_distinguish.cstar, WH 2.05: GS at C*(2.05)
 of results/cstar-wh2.05.json (0.46634595), the record in results/cstar-record-wh2.05/ and its raw runs in
-distinguishability/runs/cstar-wh2.05 (``cstar-record --target 2.05``).  The library's planner accepts any named
+distinguishability/runs/cstar-wh2.05 (``cstar-record --target 2.05``).  Blocks CSTAR3 and CSTAR4 are the same for
+WH 2.0005 and WH 2.02 (C*(2.0005), C*(2.02); slugs -wh2.0005 and -wh2.02).  The library's planner accepts any named
 block; its command line accepts only the declared ones, so the plan is made through
 ``eco_library.offfiducial.ensure_plan``.  Only the 11 GS jobs run: three GS levels, three levels of the matched BH
 reference (BHGS) and the five controls of the GS point.  The plan's WH, BS and QH
@@ -31,7 +32,7 @@ checks that the path ends at the record's compactness.
 
 Writes: the library's runs layout under distinguishability/runs/ (not tracked) and the one-entry library
 results/cstar-record/ (catalogue.json, entries-index.json, entries/<entry>.h5, build.json; the validation
-rebuild-gs-0.47.json, which serves both targets) or results/cstar-record-wh2.05/.  It never writes under
+rebuild-gs-0.47.json, which serves every target) or results/cstar-record-wh<r0>/.  It never writes under
 response-library/, signatures/, signature-atlas/ or baseline/.
 """
 from __future__ import annotations

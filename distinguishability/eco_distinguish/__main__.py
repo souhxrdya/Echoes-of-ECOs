@@ -17,9 +17,9 @@
   cstar-pair  the pair (GS C*, WH 2.005) and its neighbours by the main study's computation, with the mass fitted,
            its profile, its variants and the rescaled amplitude ratios (results/cstar_pair.json; needs the
            record's raw block root and signatures/runs; about 4 minutes with --workers 7)
-  --target 2.05  (cstar, cstar-record, cstar-pair) the same for WH 2.05 and its matched point C*(2.05):
-           results/cstar-wh2.05.json, results/cstar-record-wh2.05/ (raw runs in distinguishability/runs/cstar-wh2.05)
-           and results/cstar_pair-wh2.05.json
+  --target 2.05, 2.0005 or 2.02  (cstar, cstar-record, cstar-pair) the same for that WH entry and its matched point
+           C*(2.05), C*(2.0005) or C*(2.02): results/cstar-wh<r0>.json, results/cstar-record-wh<r0>/ (raw runs in
+           distinguishability/runs/cstar-wh<r0>) and results/cstar_pair-wh<r0>.json
 """
 from __future__ import annotations
 
@@ -76,8 +76,9 @@ def main(argv=None) -> int:
     cp.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     cp.add_argument("--out", type=Path, default=None)
     for p in (cs, cr, cp):
-        p.add_argument("--target", choices=("2.005", "2.05"), default="2.005",
-                       help="the WH entry whose dominant late Q is matched: 2.005 (C*, default) or 2.05 (C*(2.05))")
+        p.add_argument("--target", choices=("2.005", "2.05", "2.0005", "2.02"), default="2.005",
+                       help="the WH entry whose dominant late Q is matched: 2.005 (C*, default), 2.05, 2.0005 or "
+                            "2.02 (C*(2.05), C*(2.0005), C*(2.02))")
     a = ap.parse_args(argv)
 
     import warnings
@@ -109,7 +110,7 @@ def main(argv=None) -> int:
     if a.cmd == "cstar-record":
         from . import cstar_record
         if a.rebuild and t != cstar.DEFAULT:
-            ap.error("--rebuild validates the driver on GS 0.47 and serves both targets; give it without --target")
+            ap.error("--rebuild validates the driver on GS 0.47 and serves every target; give it without --target")
         doc = cstar_record.rebuild(workers=a.workers) if a.rebuild else cstar_record.write(workers=a.workers, t=t)
         return 0 if doc.get("state") in ("PASS", "ACCEPTED_V1") else 1
     if a.cmd == "cstar-pair":
