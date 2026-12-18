@@ -1,8 +1,14 @@
-"""C*: the GS compactness at which the dominant GS pole has the quality factor of WH 2.005's dominant late component.
+"""C*: the GS compactness at which the dominant GS pole has the quality factor of a WH entry's dominant late
+component.
+
+The first target is WH 2.005 (C*, results/cstar.json).  Since 2026-12-18 there is a second, WH 2.05 (C*(2.05),
+results/cstar-wh2.05.json): after the wormhole throat correction it is the WH member of the closest GS-WH pair, and
+its dominant late component is the odd pole WH-odd-1, which the throat coefficient does not change.  Every rule below
+is the same for both targets (``TARGETS``).
 
 Steps 1 and 2 of the follow-up in RESULTS.md section 14: a pole calculation, with no time evolution and no library
-entry.  ``python -m eco_distinguish cstar`` writes ``results/cstar.json``; ``python -m eco_distinguish check``
-recomputes it and compares.
+entry.  ``python -m eco_distinguish cstar [--target 2.05]`` writes the target's file; ``python -m eco_distinguish
+check`` recomputes both and compares.
 
 Method
 * The pole is the frozen library's own.  eco_library.modes, imported read-only, supplies the GS residual (the regular
@@ -26,11 +32,11 @@ Method
   fixed radius 0.02 crossed the real axis at the less damped roots towards the corrected target.)  A count of 1 means
   that no other root comes within that radius; the file records each radius and the smallest one's ratio to the
   largest step of the track.
-* The target Q_T is the stage-3 quality factor of WH 2.005's dominant late component, with its stage-3 uncertainty
+* The target Q_T is the stage-3 quality factor of the target's dominant late component, with its stage-3 uncertainty
   u_T (signatures.json, read as stage 5 reads it).  C* solves Q_GS(C) = Q_T on the bracketing step of the track with
   Brent's method.  Each Q there comes from a root re-solved from the linear prediction between the bracket's roots.
-  C*(Q_T - u_T) and C*(Q_T + u_T) give the interval; C* for the library's own pole of the same branch at r0 = 2.005
-  is a cross-check.
+  C*(Q_T - u_T) and C*(Q_T + u_T) give the interval; C* for the library's own pole of the same branch at the
+  target's r0 is a cross-check.
 * At C* the file records the root, its residual, its spread under the library's numerical-setting variants
   (sigma_num), dQ/dC, the shell radius a/M = 1/C*, and the mass ratio that matches the frequency.  Q does not change
   with the mass, so at C* the single ratio M_WH/M_GS = Re(M omega)_WH / Re(M omega)_GS matches both the frequency and
@@ -44,6 +50,7 @@ import hashlib
 import json
 import math
 import time
+from dataclasses import dataclass
 from pathlib import Path
 
 from scipy.optimize import brentq
@@ -52,8 +59,28 @@ from . import __version__
 from . import features
 from .study import RESULTS_DIR, SIGNATURES_JSON
 
+
+
+@dataclass(frozen=True)
+class Target:
+    """A WH entry whose dominant late component's quality factor the GS pole is matched to, and the names of its
+    matched point's files: its C* file, E0 record and raw runs, block and pair file (cstar_record, cstar_pair)."""
+    key: str                 # r0/M as written in the library's entry id
+    entry: str
+    slug: str                # suffix of the target's file names; "" keeps the first target's names
+    block: str               # the library block name of the target's E0 record
+    name: str                # the matched point in labels
+
+    @property
+    def short(self) -> str:
+        return f"WH {self.key}"
+
+
+TARGETS = {"2.005": Target("2.005", "wh-r0_over_M-2.005-E0", "", "CSTAR", "C*"),
+           "2.05": Target("2.05", "wh-r0_over_M-2.05-E0", "-wh2.05", "CSTAR2", "C*(2.05)")}
+DEFAULT = TARGETS["2.005"]
 OUT_FILE = RESULTS_DIR / "cstar.json"
-TARGET_ENTRY = "wh-r0_over_M-2.005-E0"
+TARGET_ENTRY = DEFAULT.entry
 BRANCH = "GS-axial-0"
 START, STEP = 0.47, 0.0005                       # ten times finer than the library's 0.005
 LIBRARY_STEP = 0.005
@@ -66,6 +93,19 @@ MAX_PHASE_STEP = math.pi / 4
 C_XTOL = 1e-14
 H_DERIVATIVE = 1e-5
 DIGITS_FOR_E0 = 8                                # decimals of the compactness suggested for the E0 record
+
+
+def out_file(t: Target = DEFAULT) -> Path:
+    return RESULTS_DIR / f"cstar{t.slug}.json"
+
+
+def target_of(doc: dict) -> Target:
+    """The target of a stored C* or C*-pair document."""
+    entries = set((doc.get("entries") or {}).values()) | {(doc.get("target") or {}).get("entry")}
+    found = [t for t in TARGETS.values() if t.entry in entries]
+    if len(found) != 1:
+        raise ValueError(f"no single C* target in {sorted(e for e in entries if e)}")
+    return found[0]
 
 
 def _sha256(path: Path) -> str:
@@ -130,14 +170,14 @@ def winding(f, centre: complex, radius: float, n0: int = WINDING_POINTS, max_ste
             "min_abs": min(abs(v) for v in vals)}
 
 
-def target() -> dict:
-    """The stage-3 dominant late component of WH 2.005, as stage 5 reads it (features.entry_features)."""
-    sig = json.loads(SIGNATURES_JSON.read_text(encoding="utf8"))["entries"][TARGET_ENTRY]
+def target(t: Target = DEFAULT) -> dict:
+    """The stage-3 dominant late component of the target, as stage 5 reads it (features.entry_features)."""
+    sig = json.loads(SIGNATURES_JSON.read_text(encoding="utf8"))["entries"][t.entry]
     f = features.entry_features(sig)
     q = f["dominant_Q"]
-    if q is None or q["u"] is None:
-        raise RuntimeError(f"{TARGET_ENTRY}: no quantified dominant late Q in signatures.json")
-    return {"entry": TARGET_ENTRY, "component": f["dominant_mode"],
+    if q is None or q["u"] is None or f["dominant_mode"] is None:
+        raise RuntimeError(f"{t.entry}: no quantified and labelled dominant late component in signatures.json")
+    return {"entry": t.entry, "component": f["dominant_mode"],
             "omega": [f["dominant_re"]["v"], f["dominant_im"]["v"]], "Q": q["v"], "u_Q": q["u"],
             "basis": q["basis"], "refinement_state": q["lad"]["state"]}
 
@@ -148,11 +188,11 @@ def _catalogue_rows() -> dict:
     return {r["branch_id"]: r for e in cat["entries"] for r in (e.get("modes") or {}).get("rows") or []}
 
 
-def compute(verbose: bool = True) -> dict:
+def compute(verbose: bool = True, t: Target = DEFAULT) -> dict:
     from eco_library import modes
     say = print if verbose else (lambda *a, **k: None)
     t0 = time.time()
-    tgt = target()
+    tgt = target(t)
     rows = _catalogue_rows()
     wh_lib = complex(*rows[tgt["component"]]["omega"])
     gs_lib = complex(*rows[f"{BRANCH}@M/a={START}->{START}"]["omega"])
@@ -233,8 +273,9 @@ def compute(verbose: bool = True) -> dict:
     c_e0 = round(c_star, DIGITS_FOR_E0)
     w_e0, _ = pole(c_e0, w_star)
     doc = {
-        "what": "C*: the GS compactness M/a at which the GS-axial-0 pole has the quality factor of WH 2.005's "
-                "dominant late component (RESULTS.md section 14, steps 1 and 2; pole only, no time evolution)",
+        "what": f"{t.name}: the GS compactness M/a at which the GS-axial-0 pole has the quality factor of "
+                f"{t.short}'s dominant late component (RESULTS.md section 14, steps 1 and 2; pole only, no time "
+                "evolution)",
         "version": __version__,
         "computed_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "inputs": inputs(),
@@ -272,11 +313,11 @@ def compute(verbose: bool = True) -> dict:
                                                          max(s["step_displacement"] for s in track[1:])),
                             "displacement_start_to_c_star": abs(w_star - complex(*track[0]["omega"]))},
         "for_the_e0_record": {"compactness": c_e0, "Q": quality(w_e0), "Q_minus_target": quality(w_e0) - tgt["Q"],
-                              "note": f"C* rounded to {DIGITS_FOR_E0} decimals; every compactness in the interval "
-                                      "matches the target within its stage-3 uncertainty"},
-        "not_done": ["the E0 record at C* (an entry of the frozen response library, with its BHGS reference, three "
-                     "refinement levels and the library's controls)",
-                     "stage 5 on the pair (GS C*, WH 2.005) with the mass fitted"],
+                              "note": f"{t.name} rounded to {DIGITS_FOR_E0} decimals; every compactness in the "
+                                      "interval matches the target within its stage-3 uncertainty"},
+        "not_done": [f"the E0 record at {t.name} (an entry of the frozen response library, with its BHGS reference, "
+                     "three refinement levels and the library's controls)",
+                     f"stage 5 on the pair (GS {t.name}, {t.short}) with the mass fitted"],
     }
     say(f"  done in {time.time() - t0:.0f} s")
     return doc
@@ -286,10 +327,11 @@ def dumps(doc: dict) -> str:
     return json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
 
 
-def write(out_file: Path = OUT_FILE) -> dict:
-    doc = compute()
-    Path(out_file).write_bytes(dumps(doc).encode("utf8"))
-    print(f"wrote {out_file}")
+def write(out: Path = None, t: Target = DEFAULT) -> dict:
+    doc = compute(t=t)
+    out = Path(out) if out else out_file(t)
+    out.write_bytes(dumps(doc).encode("utf8"))
+    print(f"wrote {out}")
     return doc
 
 

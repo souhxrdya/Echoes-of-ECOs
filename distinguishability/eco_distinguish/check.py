@@ -17,7 +17,8 @@ Fresh clone (no raw runs needed):
     u_controls of a fit are taken as stored (their realizations need the raw control runs): the check says so;
   * the derived findings (analysis) are recomputed from the stored records and compared;
   * the figures are those of this results file (manifest) and, with the same matplotlib, redraw identically;
-  * the located C* (results/cstar.json) is recomputed from the frozen library's GS pole and compared.
+  * the located C* (results/cstar.json) and C*(2.05) (results/cstar-wh2.05.json) are recomputed from the frozen
+    library's GS pole and compared, and their E0 records and pairs are checked (cstar_rows).
 Recomputed values are compared at 10^-8 relative (tau and phi at 10^-6), and recomputed numerical and grid terms to
 10^-6 of themselves or within 16 resolutions of their statistic (_close_term).  The command line runs its workers
 with single-threaded BLAS, the setting of the stored results, so on the machine that made them the recomputation
@@ -549,77 +550,87 @@ def changed_sources(recorded: dict) -> list:
                   if n not in files or recorded.get(n) not in _sha256_variants(files[n]))
 
 
-def cstar_rows(rep: Report, raw: bool, workers: int, curve) -> None:
-    """The E0 record at C* (results/cstar-record) and the pair (GS C*, WH 2.005) (results/cstar_pair.json)."""
-    from . import cstar_pair as cp, cstar_record as cr
+def cstar_rows(rep: Report, raw: bool, workers: int, curve, t=None) -> None:
+    """The E0 record at a target's matched point and its pair: for C*, results/cstar-record and the pair (GS C*,
+    WH 2.005) in results/cstar_pair.json; for C*(2.05), results/cstar-record-wh2.05 and
+    results/cstar_pair-wh2.05.json.  The driver's validation on GS 0.47 (rebuild-gs-0.47.json) serves both and is
+    checked with C*."""
+    from . import cstar as cs, cstar_pair as cp, cstar_record as cr
+    t = t or cs.DEFAULT
+    n, w = t.name, t.short
     clean = lambda x: json.loads(study.dumps(x))
-    if not cr.BUILD_FILE.exists():
-        rep.add("C* record (results/cstar-record)", "FAIL", "build.json missing")
+    bfile, cfile, pfile, sfile = cr.build_file(t), cs.out_file(t), cp.pair_file(t), cp.signature_file(t)
+    if not bfile.exists():
+        rep.add(f"{n} record (results/{cr.record_dir(t).name})", "FAIL", "build.json missing")
         return
-    build = json.loads(cr.BUILD_FILE.read_text(encoding="utf8"))
+    build = json.loads(bfile.read_text(encoding="utf8"))
     try:
-        lib = cr.load_record(run_library_audit=True, controls=False)
+        lib = cr.load_record(run_library_audit=True, controls=False, t=t)
         (eid, rec), = lib.entries.items()
-        target = json.loads(cr.CSTAR_JSON.read_text(encoding="utf8"))["for_the_e0_record"]["compactness"]
+        target = json.loads(cfile.read_text(encoding="utf8"))["for_the_e0_record"]["compactness"]
         bad = [m for m, ok in (
             ("entry id", eid == build["entry_id"]), ("state", rec.state == build["state"] == "ACCEPTED_V1"),
-            ("compactness is cstar.json's", float(rec.value) == build["compactness"] == target),
-            ("cstar.json is the one used", build["inputs"]["cstar_json_sha256"] == cr._sha256(cr.CSTAR_JSON)),
+            (f"compactness is {cfile.name}'s", float(rec.value) == build["compactness"] == target),
+            (f"{cfile.name} is the one used", build["inputs"]["cstar_json_sha256"] == cr._sha256(cfile)),
+            ("block", build["block"] == t.block),
             ("usable for claims", bool(rec.usable_for_claims))) if not ok]
-        rep.add("C* record loads through the stage-3 adapter (library export audit) and matches its build file",
+        rep.add(f"{n} record loads through the stage-3 adapter (library export audit) and matches its build file",
                 "FAIL" if bad else "PASS", ", ".join(bad))
     except Exception as exc:
-        rep.add("C* record loads through the stage-3 adapter", "FAIL", f"{type(exc).__name__}: {exc}")
+        rep.add(f"{n} record loads through the stage-3 adapter", "FAIL", f"{type(exc).__name__}: {exc}")
         return
     here = cr._source_sha256(Path(cr.__file__))
-    rep.add("C* record made by this driver (build.json)",
+    rep.add(f"{n} record made by this driver (build.json)",
             "PASS" if build["inputs"]["cstar_record_py_sha256_lf"] == here else "FAIL")
-    if cr.REBUILD_FILE.exists():
+    if t == cs.DEFAULT and cr.REBUILD_FILE.exists():
         rb = json.loads(cr.REBUILD_FILE.read_text(encoding="utf8"))
         same = rb["inputs"]["cstar_record_py_sha256_lf"] == here
         rep.add("driver validated on GS 0.47 by this driver: the library's own assembly reproduced bit for bit, the "
                 "published entry's states reproduced (rebuild-gs-0.47.json; cstar-record --rebuild re-runs it)",
                 "PASS" if same and rb["state"] == "PASS" else "FAIL",
                 "" if same else "made by another version of cstar_record.py")
-    else:
+    elif t == cs.DEFAULT:
         rep.add("driver validated on GS 0.47", "FAIL", "rebuild-gs-0.47.json missing")
-    if not cp.PAIR_FILE.exists():
-        rep.add("C* pair (results/cstar_pair.json)", "FAIL", "file missing")
+    if not pfile.exists():
+        rep.add(f"{n} pair (results/{pfile.name})", "FAIL", "file missing")
         return
-    doc = json.loads(cp.PAIR_FILE.read_text(encoding="utf8"))
+    doc = json.loads(pfile.read_text(encoding="utf8"))
+    if cs.target_of(doc) != t:
+        rep.add(f"{n} pair (results/{pfile.name})", "FAIL", f"the file is the pair of {cs.target_of(doc).short}")
+        return
     diff = sorted(k for k, v in cp.code_hashes().items() if doc["code_sha256"].get(k) != v)
-    rep.add("C* pair: computational code unchanged since the run (either line ending)", "FAIL" if diff else "PASS",
+    rep.add(f"{n} pair: computational code unchanged since the run (either line ending)", "FAIL" if diff else "PASS",
             ", ".join(diff))
-    sig_ok = doc["inputs"]["record_signature_sha256"] == cr._sha256(cp.SIGNATURE_FILE) and \
+    sig_ok = doc["inputs"]["record_signature_sha256"] == cr._sha256(sfile) and \
         doc["inputs"]["signatures_json_sha256"] == study.sha256_bytes(study.SIGNATURES_JSON.read_bytes()) and \
         doc["inputs"]["results_sha256"] == study.sha256_bytes(study.RESULTS_FILE.read_bytes()) and \
         doc["inputs"]["record_catalogue_sha256"] == lib.catalogue_sha256
-    rep.add("C* pair: inputs are the stored record, its signature, signatures.json and the main results",
+    rep.add(f"{n} pair: inputs are the stored record, its signature, signatures.json and the main results",
             "PASS" if sig_ok else "FAIL")
-    print("  recomputing the C* pairs on the fine records ...", flush=True)
-    inp, _, _ = cp.load(run_library_audit=False, controls=False)
+    print(f"  recomputing the {n} pairs on the fine records ...", flush=True)
+    inp, _, _ = cp.load(run_library_audit=False, controls=False, t=t)
     payload = pickle.dumps({"inputs": inp, "curve": curve})
     jobs = study.pair_jobs(inp, ev.PRODUCTION)
-    res = study._run_jobs(study._job_nominal, jobs, payload, workers, "C* nominal")
+    res = study._run_jobs(study._job_nominal, jobs, payload, workers, f"{n} nominal")
     bad = []
     for j, r in zip(jobs, res):
         _cmp_stats(doc["pairs"][j["id"]]["stats"], r["values"], j["id"], bad)
-    rep.add(f"C* pair: stored nominal values of the {len(jobs)} pairs recomputed", "FAIL" if bad else "PASS",
+    rep.add(f"{n} pair: stored nominal values of the {len(jobs)} pairs recomputed", "FAIL" if bad else "PASS",
             f"{len(bad)} differ; first: {bad[:3]}" if bad else "")
     cons = clean(cp.consistency(doc))
-    rep.add("C* pair: the pairs the main results also hold are equal to them (recomputed from both files)",
+    rep.add(f"{n} pair: the pairs the main results also hold are equal to them (recomputed from both files)",
             "PASS" if cons == doc["consistency"] and cons["state"] == "PASS" else "FAIL",
             f"{len(cons['compared'])} records compared")
-    sigs = cp.signatures(json.loads(cp.SIGNATURE_FILE.read_text(encoding="utf8")), doc["entries"]["cstar"])
+    sigs = cp.signatures(json.loads(sfile.read_text(encoding="utf8")), doc["entries"]["cstar"], t)
     again = clean(cp.findings(doc, sigs))
-    rep.add("C* pair: findings recomputed from the stored records", "PASS" if again == doc["findings"] else "FAIL")
+    rep.add(f"{n} pair: findings recomputed from the stored records", "PASS" if again == doc["findings"] else "FAIL")
     marks = cp.mass_marks(jobs, sigs)
-    rep.add("C* pair: the frequency-aligning marks recomputed from the stage-3 signatures (orientation "
+    rep.add(f"{n} pair: the frequency-aligning marks recomputed from the stage-3 signatures (orientation "
             "M_b / M_a = Re w_b / Re w_a)", "PASS" if clean(marks) == doc.get("mass_marks") else "FAIL")
     prof = (doc.get("mass_profile") or {}).get("pairs") or {}
     pj = [{"id": j["id"], "a": j["a"], "b": j["b"], "marks": marks[j["id"]]["marks"],
-           "map": j["id"] == f"ECO_ECO|{doc['entries']['cstar']}|{cp.WH}"} for j in jobs if j["id"] in marks]
-    pres = study._run_jobs(cp._job_profile, pj, payload, workers, "C* mass profile") if pj else []
+           "map": j["id"] == f"ECO_ECO|{doc['entries']['cstar']}|{t.entry}"} for j in jobs if j["id"] in marks]
+    pres = study._run_jobs(cp._job_profile, pj, payload, workers, f"{n} mass profile") if pj else []
     bad = []
     for r in pres:
         st = prof.get(r["id"])
@@ -630,72 +641,72 @@ def cstar_rows(rep: Report, raw: bool, workers: int, curve) -> None:
                  {k: v for k, v in st.items() if k != "fit_reproduced"}, r["id"], bad)
     ok = len(pres) == len(marks) == len(prof) and not bad and \
         all(p["fit_reproduced"]["state"] == "PASS" for p in prof.values())
-    rep.add("C* pair: mass profiles recomputed on the fine level (the grid's profile, its minima, the tau branches at "
-            "mu = 1 and the marks, the (mu, tau) map); each reproduces its stored fit", "PASS" if ok else "FAIL",
+    rep.add(f"{n} pair: mass profiles recomputed on the fine level (the grid's profile, its minima, the tau branches "
+            "at mu = 1 and the marks, the (mu, tau) map); each reproduces its stored fit", "PASS" if ok else "FAIL",
             f"{len(bad)} differ; first: {bad[:3]}" if bad else "")
     mj = [{"id": j["id"], "a": j["a"], "b": j["b"], "marks": marks.get(j["id"], {}).get("marks")} for j in jobs]
-    mres = study._run_jobs(study._job_mass_nominal, mj, payload, workers, "C* mass fit")
+    mres = study._run_jobs(study._job_mass_nominal, mj, payload, workers, f"{n} mass fit")
     bad = []
     for j, r in zip(mj, mres):
         _cmp_mass(doc["mass_fit"][j["id"]], r, j["id"], bad)
     bad += mass_static(doc)
-    rep.add(f"C* pair: unknown-mass fits recomputed on the fine records and the three comparison-grid levels "
+    rep.add(f"{n} pair: unknown-mass fits recomputed on the fine records and the three comparison-grid levels "
             f"({len(mj)} pairs, with the marks), and their rules", "FAIL" if bad else "PASS",
             f"{len(bad)} differ; first: {bad[:3]}" if bad else "")
-    rep.add("C* pair: unknown-mass support table recomputed (every array's finite support, the window caps, late "
+    rep.add(f"{n} pair: unknown-mass support table recomputed (every array's finite support, the window caps, late "
             "content)", "PASS" if clean(study.mass_support(inp)) == doc.get("mass_support") else "FAIL")
     mvar = study.mass_question_variants()
     vj = study.mass_variant_jobs(mj, mvar, doc["mass_fit"])
-    vr = study._run_jobs(study._job_mass_variant, vj, payload, workers, "C* mass variants")
+    vr = study._run_jobs(study._job_mass_variant, vj, payload, workers, f"{n} mass variants")
     bad = []
     _cmp_variants(doc["mass_variants"]["pairs"], study.mass_variant_table(vj, vr)["pairs"], bad)
-    rep.add(f"C* pair: unknown-mass variants recomputed ({len(vj)} pair-variants)", "FAIL" if bad else "PASS",
+    rep.add(f"{n} pair: unknown-mass variants recomputed ({len(vj)} pair-variants)", "FAIL" if bad else "PASS",
             f"{bad[:3]}" if bad else "")
     bad = []
     for pid, am in (doc.get("rescaled_amplitudes") or {}).items():
         _, ea, eb = pid.split("|")
         al = {n: (x["mu"], x["tau"], x["kind"]) for n, x in am["alignments"].items()}
         cp._diff(clean(cp.rescaled_amplitudes(inp, ea, eb, al)), am, pid, bad)
-    rep.add(f"C* pair: residual amplitude ratios recomputed under each labelled alignment "
+    rep.add(f"{n} pair: residual amplitude ratios recomputed under each labelled alignment "
             f"({len(doc.get('rescaled_amplitudes') or {})} pairs, three levels)", "FAIL" if bad or not
             doc.get("rescaled_amplitudes") else "PASS", f"{bad[:3]}" if bad else "")
     if not raw:
-        rep.add("C* pair: uncertainty records and the record's stage-3 signature (--raw)", "SKIPPED",
+        rep.add(f"{n} pair: uncertainty records and the record's stage-3 signature (--raw)", "SKIPPED",
                 "pass --raw (needs the record's raw block root and signatures/runs)")
         return
     try:
         # the same call as cstar_pair.compute: the record's adapter checks include the library's export audit
-        inp, rec_lib, _ = cp.load(run_library_audit=True, controls=True)
+        inp, rec_lib, _ = cp.load(run_library_audit=True, controls=True, t=t)
         (cid, rec), = rec_lib.entries.items()
         missing = sorted(r.rid for r in inp.runs.values() if r.controls_state != "ASSESSED")
         if missing:
             raise RuntimeError("control runs missing for " + ", ".join(missing))
         sig = cp.record_signature(rec)
-        stored_sig = json.loads(cp.SIGNATURE_FILE.read_text(encoding="utf8"))
-        rep.add("C* record's stage-3 signature recomputed (analyse_entry with its control runs)",
+        stored_sig = json.loads(sfile.read_text(encoding="utf8"))
+        rep.add(f"{n} record's stage-3 signature recomputed (analyse_entry with its control runs)",
                 "PASS" if sig == stored_sig else "FAIL",
                 "" if sig == stored_sig else "differs in " + ", ".join(
                     sorted(k for k in set(sig) | set(stored_sig) if sig.get(k) != stored_sig.get(k))))
         sample = [j for j in study.pair_jobs(inp, ev.PRODUCTION)
-                  if j["id"] in (f"ECO_ECO|{cid}|{cp.WH}", f"ECO_BH|{cid}|BH")]
+                  if j["id"] in (f"ECO_ECO|{cid}|{t.entry}", f"ECO_BH|{cid}|BH")]
         ures = study._run_jobs(study._job_uncertainty, sample, pickle.dumps({"inputs": inp, "curve": curve}), workers,
-                               "C* uncertainty")
+                               f"{n} uncertainty")
         bad = []
         for j, r in zip(sample, ures):
             new = clean({k: study._compact(v, k) for k, v in r["records"].items() if study._stored(k)})
             if new != doc["pairs"][j["id"]]["stats"]:
                 bad.append(j["id"])
-        rep.add("C* pair: uncertainty records recomputed (C* vs WH 2.005, C* vs BH)", "FAIL" if bad else "PASS",
+        rep.add(f"{n} pair: uncertainty records recomputed ({n} vs {w}, {n} vs BH)", "FAIL" if bad else "PASS",
                 ", ".join(bad))
         payload_c = pickle.dumps({"inputs": inp, "curve": curve})
-        pid = f"ECO_ECO|{cid}|{cp.WH}"
+        pid = f"ECO_ECO|{cid}|{t.entry}"
         mj = [{"id": j["id"], "a": j["a"], "b": j["b"], "marks": marks[pid]["marks"]} for j in sample if j["id"] == pid]
-        mres = study._run_jobs(study._job_massfit, mj, payload_c, workers, "C* mass-fit uncertainty")
+        mres = study._run_jobs(study._job_massfit, mj, payload_c, workers, f"{n} mass-fit uncertainty")
         same = bool(mres) and clean(study.mass_entry(mj[0], mres[0])) == doc["mass_fit"][pid]
-        rep.add("C* pair: unknown-mass record recomputed with every realization (C* vs WH 2.005: the fit, mu = 1 and "
+        rep.add(f"{n} pair: unknown-mass record recomputed with every realization ({n} vs {w}: the fit, mu = 1 and "
                 "the frequency-aligning marks, with their comparison-grid levels and terms)", "PASS" if same else "FAIL")
     except Exception as exc:
-        rep.add("C* pair: uncertainty records and the record's stage-3 signature (--raw)", "FAIL",
+        rep.add(f"{n} pair: uncertainty records and the record's stage-3 signature (--raw)", "FAIL",
                 f"{type(exc).__name__}: {exc}")
 
 
@@ -814,8 +825,8 @@ def run(results: Path, raw: bool = False, workers: int = 1) -> bool:
             "FAIL" if bad else "PASS", f"{len(bad)} violations; first: {bad[:3]}" if bad else "")
     rep.add("unknown-mass section-7 terms (sigma_ref, u_interp, u_controls) recomputed", "SKIPPED",
             "taken as stored: their realizations need the stage-3 raw runs; --raw recomputes the whole record of "
-            "WH 2.05 vs BH and of C* vs WH 2.005 only. The rules above check that u is their stored sum with u_num and "
-            "u_grid, and the recomputation below checks u_num and u_grid themselves")
+            "WH 2.05 vs BH, of C* vs WH 2.005 and of C*(2.05) vs WH 2.05 only. The rules above check that u is their "
+            "stored sum with u_num and u_grid, and the recomputation below checks u_num and u_grid themselves")
     rep.add("unknown-mass support table recomputed (every array's finite support, the window caps, late content)",
             "PASS" if clean(study.mass_support(e0)) == doc.get("mass_support") else "FAIL")
     print("  recomputing the unknown-mass fits and their checks on the fine records ...", flush=True)
@@ -855,10 +866,12 @@ def run(results: Path, raw: bool = False, workers: int = 1) -> bool:
         man = json.loads(man_p.read_text(encoding="utf8"))
         rsha = hashlib.sha256(results.read_bytes()).hexdigest()
         rep.add("figures drawn from this results file", "PASS" if man["results_sha256"] == rsha else "FAIL")
-        pf = results.parent / "cstar_pair.json"
-        psha = hashlib.sha256(pf.read_bytes()).hexdigest() if pf.exists() else None
-        rep.add("the C* figure drawn from the stored C* pair file", "PASS" if man.get("cstar_pair_sha256") == psha and
-                psha is not None else "FAIL")
+        from . import cstar as cs
+        for t in cs.TARGETS.values():
+            pf = results.parent / f"cstar_pair{t.slug}.json"
+            psha = hashlib.sha256(pf.read_bytes()).hexdigest() if pf.exists() else None
+            rep.add(f"the {t.name} figure drawn from the stored {t.name} pair file",
+                    "PASS" if man.get(f"cstar_pair{t.slug}_sha256") == psha and psha is not None else "FAIL")
         stale = [n for n, m in man["figures"].items()
                  if not (figures.FIG_DIR / n).exists() or
                  hashlib.sha256((figures.FIG_DIR / n).read_bytes()).hexdigest() != m["sha256"]]
@@ -873,15 +886,17 @@ def run(results: Path, raw: bool = False, workers: int = 1) -> bool:
             diff = [n for n in man["figures"] if m2["figures"].get(n, {}).get("sha256") != man["figures"][n]["sha256"]]
             rep.add("figures redraw identically", "FAIL" if diff else "PASS", ", ".join(diff))
 
-    # the follow-up: C* (pole only; tracked inputs, so a fresh clone runs it)
+    # the follow-up: C* and C*(2.05) (pole only; tracked inputs, so a fresh clone runs it), their records and pairs
     from . import cstar
-    if not cstar.OUT_FILE.exists():
-        rep.add("C* recomputed from the library's GS pole (results/cstar.json)", "FAIL", "file missing")
-    else:
-        bad = cstar.compare(json.loads(cstar.OUT_FILE.read_text(encoding="utf8")), cstar.compute(verbose=False))
-        rep.add("C* recomputed from the library's GS pole (results/cstar.json)", "FAIL" if bad else "PASS",
-                "; ".join(bad[:4]))
-    cstar_rows(rep, raw, workers, curve)
+    for t in cstar.TARGETS.values():
+        f = cstar.out_file(t)
+        what = f"{t.name} recomputed from the library's GS pole (results/{f.name})"
+        if not f.exists():
+            rep.add(what, "FAIL", "file missing")
+        else:
+            bad = cstar.compare(json.loads(f.read_text(encoding="utf8")), cstar.compute(verbose=False, t=t))
+            rep.add(what, "FAIL" if bad else "PASS", "; ".join(bad[:4]))
+        cstar_rows(rep, raw, workers, curve, t)
 
     # raw checks
     missing = sorted({r.rid for r in e0.runs.values() if r.controls_state != "ASSESSED"})

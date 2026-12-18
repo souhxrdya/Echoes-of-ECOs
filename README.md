@@ -91,7 +91,7 @@ python -m pip install -e ".[test]"
 python -m eco_library audit           # the frozen library and its exported results are unchanged
 python -m eco_signatures check        # every library export read through the stage-3 adapter
 python -m eco_atlas audit             # the committed results, claims and figures: PASS, RAW_INPUTS_NOT_VERIFIED
-python -m eco_distinguish check --workers 8  # stage 5: inputs, code and stored comparisons recomputed (~7-12 min)
+python -m eco_distinguish check --workers 8  # stage 5: inputs, code and stored comparisons recomputed (~11 min)
 python -m pytest                      # the published regression tests of stages 3 and 4
 ```
 
@@ -115,7 +115,7 @@ four packages in editable mode into the environment (they find the repository's 
 files, so a non-editable install is not supported). The `python -m eco_…` commands then run from any folder;
 `python -m pytest` runs from the repository root.
 
-Stage 5 publishes its final code, method, results, eight figures and read-only walkthrough. Its public verification
+Stage 5 publishes its final code, method, results, nine figures and read-only walkthrough. Its public verification
 command is `python -m eco_distinguish check`; the development-only synthetic and regression test suite is retained
 locally, not shipped with this release. Raw simulations, scratch work and exploratory insight studies are not included.
 
@@ -191,7 +191,7 @@ and the figures stay the same ([VALIDATION.md](signature-atlas/VALIDATION.md) §
 | `python -m eco_signatures analyse`, `controls`, `all`, `verify`; `python -m eco_atlas atlas`, `figures`, `all`, `verify`, `compare` | refuse and write nothing | regenerate and compare (`verify`, and writing the published folders: only with the recorded runs) |
 | `python -m eco_distinguish check` | inputs, code, every stored nominal value, the derived findings and the figures; the uncertainty records and source controls are reported SKIPPED | with `--raw` also recomputes a sample of uncertainty records and every source-control value |
 | `python -m eco_distinguish run` | refuses (the uncertainties need the control runs); `--allow-incomplete --out <file>` writes a REFINEMENT_ONLY result elsewhere | recomputes `distinguishability/results` (~20 min with 7 workers) |
-| `python -m eco_distinguish cstar-record`, `cstar-pair` | `cstar-record` makes the E0 record at C* with the library's own code and its own raw runs in `distinguishability/runs/` (not tracked); `cstar-pair` refuses without those runs | `cstar-record --rebuild` validates the record's steps on GS 0.47; `cstar-pair` recomputes `distinguishability/results/cstar_pair.json` |
+| `python -m eco_distinguish cstar-record`, `cstar-pair` | `cstar-record` makes the E0 record at C* (with `--target 2.05`, at C*(2.05), matched to WH 2.05) with the library's own code and its own raw runs in `distinguishability/runs/` (not tracked); `cstar-pair` refuses without those runs | `cstar-record --rebuild` validates the record's steps on GS 0.47; `cstar-pair` recomputes `distinguishability/results/cstar_pair.json` (`cstar_pair-wh2.05.json` with `--target 2.05`) |
 
 ## References
 

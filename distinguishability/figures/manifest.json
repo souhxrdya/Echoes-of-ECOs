@@ -1,6 +1,7 @@
 {
  "results_sha256": "bff5db8c54214d4818dc81d4500ea6b0c12bc837c1bd868b93e4202d83056779",
- "cstar_pair_sha256": "0a6fc66ce03cb180b514841c8f1742f04c7af91a5176df902ee9423cc9761d2a",
+ "cstar_pair_sha256": "d108851ba19a603df2daa8809c36dee5679d7833918e27a0726b05853a29b457",
+ "cstar_pair-wh2.05_sha256": "4c2cfd900bd01751af478cdeda4df950b222a8a2efa97a626cfd0b272f13f3bc",
  "matplotlib": "3.10.3",
  "figures": {
   "fig1_eco_vs_bh.png": {
@@ -34,6 +35,10 @@
   "fig8_cstar_mass.png": {
    "sha256": "39365c58e15b2fcd79440fdb01c692ed7c0cd5c9be9a7f63a272d6aa0ce686bc",
    "shows": "the C* pair: the (mu, tau) map and the mass profiles"
+  },
+  "fig9_cstar_wh2.05_mass.png": {
+   "sha256": "188351da1a00e32cb4b19153db99ef0132674811114d2d515349996335d4c3d7",
+   "shows": "the C*(2.05) pair: the (mu, tau) map and the mass profiles"
   }
  }
 }

@@ -11,6 +11,7 @@ fig5  QH against the BH and against each other: where the difference lies and wh
 fig6  source width and observer radius at the four B0 points
 fig7  method sensitivity of the conclusions, and the unknown-mass fit of the 26 pairs
 fig8  the C* pair with the mass fitted: the (mu, tau) map and the profiles (from results/cstar_pair.json)
+fig9  the same for the C*(2.05) pair, GS C*(2.05) against WH 2.05 (from results/cstar_pair-wh2.05.json)
 """
 from __future__ import annotations
 
@@ -781,19 +782,26 @@ def _location_text(r) -> str:
 
 # ------------------------------------------------------------------------------------------------ fig8
 PAIR_STYLE = (("C*-WH", INK, "-"), ("0.47-WH", COL["WH"], "--"), ("C*-0.47", COL["GS"], ":"))
+CSTAR_FIGURES = {"2.005": "fig8_cstar_mass.png", "2.05": "fig9_cstar_wh2.05_mass.png"}
+M_LEVELS = (0.02, 0.03, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.5)        # those below 0.1 only where the map reaches them
+M_TICKS = (0.02, 0.03, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.5, 0.7, 1.0)
 
 
 def fig8(pair, out, manifest):
     """The C* comparisons (RESULTS.md section 14): the (mu, tau) map of M for (GS C*, WH 2.005) with its labelled
     minima, mu = 1 and the frequency-aligning ratio with its stage-3 band; and the profile (the minimum over tau of M
-    at each mu node) of the three GS/WH pairs with M_1, M_f and M_fit marked."""
+    at each mu node) of the three GS/WH pairs with M_1, M_f and M_fit marked.  For the pair file of the second target
+    the same figure for (GS C*(2.05), WH 2.05) is fig9."""
+    from .cstar import target_of
+    t = target_of(pair)
+    n, w = t.name, t.short
     cid = pair["entries"]["cstar"]
-    wh, g47 = pair["entries"]["wh_2.005"], pair["entries"]["gs_0.47"]
+    wh, g47 = t.entry, pair["entries"]["gs_0.47"]
     # the study orders each pair by parameter, its first member the reference: (GS C*, GS 0.47) either way round
     cg = next((p for p in (f"ECO_ECO|{cid}|{g47}", f"ECO_ECO|{g47}|{cid}") if p in pair["pairs"]), None)
     pids = {"C*-WH": f"ECO_ECO|{cid}|{wh}", "0.47-WH": f"ECO_ECO|{g47}|{wh}", "C*-0.47": cg}
-    names = {"C*-WH": "GS C* – WH 2.005", "0.47-WH": "GS 0.47 – WH 2.005",
-             "C*-0.47": "GS C* – GS 0.47" if cg and cg.split("|")[1] == cid else "GS 0.47 – GS C*"}
+    names = {"C*-WH": f"GS {n} – {w}", "0.47-WH": f"GS 0.47 – {w}",
+             "C*-0.47": f"GS {n} – GS 0.47" if cg and cg.split("|")[1] == cid else f"GS 0.47 – GS {n}"}
     prof = pair["mass_profile"]["pairs"]
     main = pids["C*-WH"]
     mp = prof[main]["map"]
@@ -808,15 +816,18 @@ def fig8(pair, out, manifest):
         ax = fig.add_subplot(gsp[0, 0])
         im = ax.pcolormesh(mu, tau, M.T, cmap=SEQ_CMAP_R, norm=LogNorm(vmin=np.nanmin(M), vmax=np.nanmax(M)),
                            shading="nearest", rasterized=True)
-        cs = ax.contour(mu, tau, M.T, levels=[0.1, 0.15, 0.2, 0.3, 0.5], colors="white", linewidths=0.6)
+        levels = [v for v in M_LEVELS if v >= 0.1 or v > np.nanmin(M)]
+        cs = ax.contour(mu, tau, M.T, levels=levels, colors="white", linewidths=0.6)
         ax.clabel(cs, fontsize=6.5, fmt="%g")
         if "f_lo" in mk:
             ax.axvspan(mk["f_lo"], mk["f_hi"], color="white", alpha=0.25, lw=0)
         ax.axvline(1.0, color="white", lw=1.0, ls="--")
         ax.axvline(mk["f"], color="white", lw=1.0)
+        close = abs(mk["f"] - 1.0) < 0.01                    # two lines this close: their labels on either side
         for x, txt in ((1.0, "mu = 1"), (mk["f"], "mu_f")):                 # inside, along the line
-            ax.text(x - 0.003, -1.2, txt, rotation=90, ha="right", va="center", fontsize=7.5, color="white",
-                    weight="bold")
+            right = close and x == max(1.0, mk["f"])
+            ax.text(x + 0.003 if right else x - 0.003, -1.2, txt, rotation=90, ha="left" if right else "right",
+                    va="center", fontsize=7.5, color="white", weight="bold")
         for l in fit["labels"][:5]:
             ax.plot(l["mu"], l["tau"], marker="*" if l["label"] == 0 else "o", ms=13 if l["label"] == 0 else 6,
                     color="#eda100" if l["label"] == 0 else "white", mec=INK, mew=0.7, ls="none", clip_on=False)
@@ -824,17 +835,17 @@ def fig8(pair, out, manifest):
                         textcoords="offset points", fontsize=7.5, color="white", weight="bold")
         ax.set_xlim(mu[0], mu[-1])
         ax.set_ylim(-5.0, 5.0)
-        ax.set_xlabel("mass ratio mu = M(WH 2.005) / M(GS C*)")
-        ax.set_ylabel("source delay tau of WH 2.005 (M of GS C*)")
+        ax.set_xlabel(f"mass ratio mu = M({w}) / M(GS {n})")
+        ax.set_ylabel(f"source delay tau of {w} (M of GS {n})")
         cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.015)
         cb.set_label("M on Lu = [190, 398.9] M (phase fitted)", fontsize=8)
-        ticks = [v for v in (0.1, 0.15, 0.2, 0.3, 0.5, 0.7, 1.0) if np.nanmin(M) <= v <= np.nanmax(M)]
+        ticks = [v for v in M_TICKS if np.nanmin(M) <= v <= np.nanmax(M)]
         cb.set_ticks(ticks)
         cb.set_ticklabels([f"{v:g}" for v in ticks])
         cb.ax.yaxis.set_minor_locator(NullLocator())
         cb.ax.tick_params(labelsize=7, colors=MUTED)
         f0 = fit["labels"][0]
-        ax.set_title("GS C* against WH 2.005: M over the whole domain (every second grid node). Star: the lowest "
+        ax.set_title(f"GS {n} against {w}: M over the whole domain (every second grid node). Star: the lowest "
                      f"minimum (label 0,\nmu* = {f0['mu']:.6f}, tau* = {f0['tau']:+.3g} M"
                      + (", at the delay bound" if f0["boundary_tau"] else "") + "); circles: the next minima by M; "
                      "band: mu_f with its stage-3\nuncertainty; the frame is the domain's edge", fontsize=8.5, pad=11)
@@ -863,7 +874,7 @@ def fig8(pair, out, manifest):
         st = fit["stats"]
         v = lambda k: an.val(st, f"w:Lu:{k}")
         u = lambda k: (an.rec_of(st, f"w:Lu:{k}") or {}).get("u")
-        three = (f"GS C* – WH 2.005:\nM_1 = {v('M_1'):.5f} at mu = 1\nM_f = {v('M_f'):.5f} at mu_f = {mk['f']:.6f}\n"
+        three = (f"GS {n} – {w}:\nM_1 = {v('M_1'):.5f} at mu = 1\nM_f = {v('M_f'):.5f} at mu_f = {mk['f']:.6f}\n"
                  f"M_fit = {v('M_fit'):.5f} at mu* = {v('mu'):.6f}")
         ax2.text(0.98, 0.03, three + f"\nu(M_fit) = {_round_up(u('M_fit'))}, rounded up: the fit's numerical "
                  "precision\n(the question variants' spread is separate)", transform=ax2.transAxes, fontsize=7,
@@ -871,10 +882,10 @@ def fig8(pair, out, manifest):
         ax2.set_title("The profile of each GS/WH pair: the lowest M over tau at each mu (fine level, production "
                       "grid);\nmarkers: the stored records at mu = 1, at the frequency-aligning ratio mu_f and at "
                       "the fitted minimum", fontsize=8.5, pad=11)
-        fig.suptitle("The C* pair with the mass fitted (RESULTS.md section 14): where the mismatch is lowest, and how "
-                     "it changes between mu = 1, mu_f and the fit", x=0.01, y=0.985, ha="left", fontsize=11.5,
+        fig.suptitle(f"The {n} pair with the mass fitted (RESULTS.md section 14): where the mismatch is lowest, and "
+                     "how it changes between mu = 1, mu_f and the fit", x=0.01, y=0.985, ha="left", fontsize=11.5,
                      color=INK)
-        _save(fig, out, "fig8_cstar_mass.png", manifest, "the C* pair: the (mu, tau) map and the mass profiles")
+        _save(fig, out, CSTAR_FIGURES[t.key], manifest, f"the {n} pair: the (mu, tau) map and the mass profiles")
 
 
 def make_all(results: Path, out: Path = FIG_DIR) -> dict:
@@ -893,13 +904,16 @@ def make_all(results: Path, out: Path = FIG_DIR) -> dict:
     fig5(doc, out, manifest, e0)
     fig6(doc, out, manifest)
     fig7(doc, out, manifest)
-    pair_file = Path(results).parent / "cstar_pair.json"
-    pair_sha = None
-    if pair_file.exists():
-        fig8(json.loads(pair_file.read_text(encoding="utf8")), out, manifest)
-        pair_sha = hashlib.sha256(pair_file.read_bytes()).hexdigest()
+    from .cstar import TARGETS
+    pair_sha = {}
+    for t in TARGETS.values():                   # fig8 (C*) and fig9 (C*(2.05)), each from its pair file
+        pair_file = Path(results).parent / f"cstar_pair{t.slug}.json"
+        pair_sha[f"cstar_pair{t.slug}_sha256"] = None
+        if pair_file.exists():
+            fig8(json.loads(pair_file.read_text(encoding="utf8")), out, manifest)
+            pair_sha[f"cstar_pair{t.slug}_sha256"] = hashlib.sha256(pair_file.read_bytes()).hexdigest()
     man = {"results_sha256": hashlib.sha256(Path(results).read_bytes()).hexdigest(),
-           "cstar_pair_sha256": pair_sha, "matplotlib": matplotlib.__version__, "figures": manifest}
+           **pair_sha, "matplotlib": matplotlib.__version__, "figures": manifest}
     (out / "manifest.json").write_text(json.dumps(man, indent=1) + "\n", encoding="utf8")
     print(f"wrote {len(manifest)} figures to {out}")
     return man

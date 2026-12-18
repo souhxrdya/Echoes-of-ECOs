@@ -1,4 +1,6 @@
-"""Step 4 of RESULTS.md section 14: the pair (GS C*, WH 2.005), with the mass fitted.
+"""Step 4 of RESULTS.md section 14: the pair (GS C*, WH 2.005), with the mass fitted; and the same for the second
+target of eco_distinguish.cstar, the pair (GS C*(2.05), WH 2.05) (``cstar-pair --target 2.05``, results/
+cstar_pair-wh2.05.json; every rule below is the same, with WH 2.05 and its record in place of WH 2.005 and C*'s).
 
 At C* the GS dominant late pole has WH 2.005's quality factor within its uncertainty, so after the mass rescaling that
 aligns their frequencies the two dominant poles also agree in damping within their uncertainties (an agreement within
@@ -51,11 +53,12 @@ from . import massfit as mf
 from . import noise, study
 from . import uncertainty as unc
 from . import cstar_record as cr
+from .cstar import DEFAULT, Target, target_of
 
 PAIR_FILE = study.RESULTS_DIR / "cstar_pair.json"
 SIGNATURE_FILE = cr.RECORD_DIR / "signature.json"
 GS_047 = "gs-compactness-0.47-E0"
-WH = "wh-r0_over_M-2.005-E0"
+WH = DEFAULT.entry
 FROZEN = (GS_047, WH)
 # statistics shown in the findings (the main study stores many more; all are in ``pairs``)
 TABLE_KEYS = ("w:F:D_SC", "w:F:M_tauphi", "w:P:M_tauphi", "w:R:M_tauphi", "w:L:D_SC", "w:L:M_tauphi",
@@ -66,6 +69,19 @@ REPRODUCE_RTOL = 1e-12           # the profile's refinement of the grid minimum 
 
 def _compactness(eid: str) -> float:
     return float(eid.split("-")[2])
+
+
+def pair_file(t: Target = DEFAULT) -> Path:
+    return study.RESULTS_DIR / f"cstar_pair{t.slug}.json"
+
+
+def signature_file(t: Target = DEFAULT) -> Path:
+    return cr.record_dir(t) / "signature.json"
+
+
+def frozen(t: Target = DEFAULT) -> tuple:
+    """The frozen library entries of the pair: GS 0.47 and the target."""
+    return GS_047, t.entry
 
 
 def gs_bracket(cid: str, entries) -> str:
@@ -90,17 +106,17 @@ def code_hashes() -> dict:
     return {n: _source_sha(study.PKG_DIR / n) for n in names}
 
 
-def load(run_library_audit: bool = True, controls: bool = True):
-    """(Inputs of the three entries, the C* record, the frozen library subset)."""
+def load(run_library_audit: bool = True, controls: bool = True, t: Target = DEFAULT):
+    """(Inputs of the three entries, the target's record, the frozen library subset)."""
     from eco_signatures import adapter
-    rec_lib = cr.load_record(run_library_audit=run_library_audit, controls=controls)
-    frozen = adapter.load_library(run_library_audit=run_library_audit, only=list(FROZEN))
-    recs = list(rec_lib.entries.values()) + [frozen.entries[e] for e in FROZEN]
+    rec_lib = cr.load_record(run_library_audit=run_library_audit, controls=controls, t=t)
+    lib = adapter.load_library(run_library_audit=run_library_audit, only=list(frozen(t)))
+    recs = list(rec_lib.entries.values()) + [lib.entries[e] for e in frozen(t)]
     prov = {"record_catalogue_sha256": rec_lib.catalogue_sha256, "record_index_sha256": rec_lib.index_sha256,
-            "library_catalogue_sha256": frozen.catalogue_sha256, "library_index_sha256": frozen.index_sha256,
+            "library_catalogue_sha256": lib.catalogue_sha256, "library_index_sha256": lib.index_sha256,
             "library_audit_run": bool(run_library_audit)}
     inp = inp_mod.build(recs, "E0", prov)
-    return inp, rec_lib, frozen
+    return inp, rec_lib, lib
 
 
 def record_signature(rec) -> dict:
@@ -213,29 +229,29 @@ def _diff(a, b, path: str, out: list) -> None:
         out.append(f"{path}: {a!r} != {b!r}")
 
 
-def signatures(sig_c: dict, cid: str) -> dict:
+def signatures(sig_c: dict, cid: str, t: Target = DEFAULT) -> dict:
     """Stage 3's signature records of the record (sig_c) and of the library entries the findings use: GS 0.47,
-    WH 2.005 and the stored GS point that brackets C* with GS 0.47."""
+    the target and the stored GS point that brackets the matched point with GS 0.47."""
     stored = json.loads(study.SIGNATURES_JSON.read_text(encoding="utf8"))
-    keep = FROZEN + (gs_bracket(cid, stored["entries"]),)
+    keep = frozen(t) + (gs_bracket(cid, stored["entries"]),)
     return {"entries": {cid: sig_c, **{e: stored["entries"][e] for e in keep}}}
 
 
-def compute(workers: int = 1, run_library_audit: bool = True, verbose: bool = True) -> tuple:
+def compute(workers: int = 1, run_library_audit: bool = True, verbose: bool = True, t: Target = DEFAULT) -> tuple:
     """(the pair document, the record's stage-3 signature)."""
     say = print if verbose else (lambda *a, **k: None)
     t0 = time.time()
-    say("loading the C* record and GS 0.47, WH 2.005 through the stage-3 adapter", flush=True)
-    inp, rec_lib, frozen = load(run_library_audit, controls=True)
+    say(f"loading the {t.name} record and GS 0.47, {t.short} through the stage-3 adapter", flush=True)
+    inp, rec_lib, _ = load(run_library_audit, controls=True, t=t)
     (cid, rec), = rec_lib.entries.items()
     missing_ctl = sorted(r.rid for r in inp.runs.values() if r.controls_state != "ASSESSED")
     if missing_ctl:
         raise SystemExit("control waveforms missing for " + ", ".join(missing_ctl) + ": the record's raw block root "
-                         "(distinguishability/runs/cstar, python -m eco_distinguish cstar-record) and stage 3's raw "
+                         f"(distinguishability/runs/cstar{t.slug}, {cr.command(t)}) and stage 3's raw "
                          "runs (signatures/runs) are needed")
     say("stage-3 signature analysis of the record", flush=True)
     sig_c = record_signature(rec)
-    sigs = signatures(sig_c, cid)
+    sigs = signatures(sig_c, cid, t)
     curve = noise.load_curve()
     payload = pickle.dumps({"inputs": inp, "curve": curve})
 
@@ -277,10 +293,10 @@ def compute(workers: int = 1, run_library_audit: bool = True, verbose: bool = Tr
     mres = study._run_jobs(study._job_massfit, mjobs, payload, workers, "mass fit")
     raw = {r["id"]: r for r in mres}
     pjobs = [{"id": j["id"], "a": j["a"], "b": j["b"], "marks": marks[j["id"]]["marks"],
-              "map": j["id"] == f"ECO_ECO|{cid}|{WH}"} for j in jobs if j["id"] in marks]
+              "map": j["id"] == f"ECO_ECO|{cid}|{t.entry}"} for j in jobs if j["id"] in marks]
     pres = study._run_jobs(_job_profile, pjobs, payload, workers, "mass profile")
     profile = {"what": "the nominal search's grid: min over tau of M at every mu node, the distinct minima, the tau "
-                       "branches at mu = 1 and at the marks; the (mu, tau) map for (C*, WH 2.005)",
+                       f"branches at mu = 1 and at the marks; the (mu, tau) map for ({t.name}, {t.short})",
                "pairs": {r["id"]: {k: v for k, v in r.items() if k != "id"} for r in pres}}
     for pid, p in profile["pairs"].items():
         p["fit_reproduced"] = fit_reproduced(p, raw[pid]["labels"])
@@ -307,12 +323,12 @@ def compute(workers: int = 1, run_library_audit: bool = True, verbose: bool = Tr
     ctx = ev.make_context(inp.t, inp.runs["BH"].levels[2], ev.PRODUCTION, curve)
     doc = {
         "version": "cstar-pair/2",
-        "question": "RESULTS.md section 14, step 4: does the GS-WH pair still separate at C*, where after the mass "
-                    "rescaling that aligns their dominant late frequencies the dominant poles also agree in damping "
-                    "within their uncertainties?",
-        "entries": {"cstar": cid, "gs_0.47": GS_047, "wh_2.005": WH},
+        "question": f"RESULTS.md section 14, step 4: does the GS-WH pair still separate at {t.name}, where after the "
+                    "mass rescaling that aligns their dominant late frequencies the dominant poles also agree in "
+                    "damping within their uncertainties?",
+        "entries": {"cstar": cid, "gs_0.47": GS_047, f"wh_{t.key}": t.entry},
         "inputs": {**inp.provenance,
-                   "record_build_sha256": _sha(cr.BUILD_FILE),
+                   "record_build_sha256": _sha(cr.build_file(t)),
                    "record_signature_sha256": None,
                    "signatures_json_sha256": _sha(study.SIGNATURES_JSON),
                    "results_sha256": _sha(study.RESULTS_FILE),
@@ -485,22 +501,24 @@ def pair_id(pairs: dict, x: str, y: str) -> str:
     raise KeyError(f"no stored pair of {x} and {y}")
 
 
-def gs_pair_label(pid: str, cid: str) -> str:
-    """The label of the pair (GS C*, GS 0.47), its reference member first."""
-    return "GS C* vs GS 0.47" if pid.split("|")[1] == cid else "GS 0.47 vs GS C*"
+def gs_pair_label(pid: str, cid: str, name: str = DEFAULT.name) -> str:
+    """The label of the pair (GS C*, GS 0.47), its reference member first (C* is ``name``)."""
+    return f"GS {name} vs GS 0.47" if pid.split("|")[1] == cid else f"GS 0.47 vs GS {name}"
 
 
 def findings(doc: dict, sigs: dict) -> dict:
     """What the pair records say, read with the main study's own decisions (no new threshold)."""
     stored = json.loads(study.RESULTS_FILE.read_text(encoding="utf8"))
+    t = target_of(doc)
+    wh, main, at47 = t.entry, f"GS {t.name} vs {t.short}", f"GS 0.47 vs {t.short}"
     cid = doc["entries"]["cstar"]
     cg = pair_id(doc["pairs"], cid, GS_047)
-    cg_label = gs_pair_label(cg, cid)
+    cg_label = gs_pair_label(cg, cid, t.name)
     gb = gs_bracket(cid, sigs["entries"])
-    gb_label = f"{analysis.short(gb)} vs WH 2.005"
-    ids = {"GS C* vs WH 2.005": f"ECO_ECO|{cid}|{WH}",
-           "GS 0.47 vs WH 2.005": f"ECO_ECO|{GS_047}|{WH}",
-           f"{gb_label} (stored)": f"ECO_ECO|{gb}|{WH}",
+    gb_label = f"{analysis.short(gb)} vs {t.short}"
+    ids = {main: f"ECO_ECO|{cid}|{wh}",
+           at47: f"ECO_ECO|{GS_047}|{wh}",
+           f"{gb_label} (stored)": f"ECO_ECO|{gb}|{wh}",
            cg_label: cg}
     table = {}
     for label, pid in ids.items():
@@ -510,9 +528,8 @@ def findings(doc: dict, sigs: dict) -> dict:
     for pid in doc["mass_fit"]:
         _, ea, eb = pid.split("|")
         mass[f"{analysis.short(ea)} vs {analysis.short(eb)}"] = analysis.mass_pair(doc, pid)
-    sbs = {label: side_by_side(doc, ids[label]) for label in ("GS C* vs WH 2.005", "GS 0.47 vs WH 2.005",
-                                                             cg_label) if ids[label] in doc["mass_fit"]}
-    pid = ids["GS C* vs WH 2.005"]
+    sbs = {label: side_by_side(doc, ids[label]) for label in (main, at47, cg_label) if ids[label] in doc["mass_fit"]}
+    pid = ids[main]
     rec = doc["pairs"][pid]["stats"]
     resolved = sorted(k for k, v in rec.items() if isinstance(v, dict) and v.get("dec") == "RESOLVED")
     unresolved = sorted(k for k, v in rec.items() if isinstance(v, dict) and v.get("dec") in
@@ -523,12 +540,12 @@ def findings(doc: dict, sigs: dict) -> dict:
         tally.setdefault(r["state"], []).append(r["observable"])
     comps = doc["features"][pid]["components"]
     dominant = {}
-    for label, a in (("GS C* vs WH 2.005", cid), ("GS 0.47 vs WH 2.005", GS_047), (gb_label, gb)):
-        dominant[label] = _dominant(sigs["entries"][a], sigs["entries"][WH])
+    for label, a in ((main, cid), (at47, GS_047), (gb_label, gb)):
+        dominant[label] = _dominant(sigs["entries"][a], sigs["entries"][wh])
     _, ga, gb = cg.split("|")
     dominant[cg_label] = _dominant(sigs["entries"][ga], sigs["entries"][gb])
     profile, amplitudes = {}, {}
-    for label in ("GS C* vs WH 2.005", "GS 0.47 vs WH 2.005", cg_label):
+    for label in (main, at47, cg_label):
         p = doc["mass_profile"]["pairs"].get(ids[label])
         if p is None:
             continue
@@ -545,17 +562,19 @@ def findings(doc: dict, sigs: dict) -> dict:
                                      "rule": "dec of the main study: RESOLVED when the statistic exceeds K_SIG x its "
                                              "decision uncertainty on every level used, with a COMPLETE record"},
             "cstar_pair_features": {"rows": rows, "by_state": tally},
-            "late_components": {"GS C*": comps["a"], "WH 2.005": comps["b"]},
+            "late_components": {f"GS {t.name}": comps["a"], t.short: comps["b"]},
             "record_state": {"state": sigs["entries"][cid].get("state"),
                              "usable_for_claims": sigs["entries"][cid].get("usable_for_claims"),
                              "controls": (sigs["entries"][cid].get("controls_provenance") or {}).get("state")}}
 
 
-def write(workers: int = 1, run_library_audit: bool = True, out_file: Path = PAIR_FILE) -> dict:
-    doc, sig_c = compute(workers, run_library_audit)
-    cr._write_json(SIGNATURE_FILE, sig_c)
-    doc["inputs"]["record_signature_sha256"] = _sha(SIGNATURE_FILE)
-    out_file = cr.writable(out_file)
+def write(workers: int = 1, run_library_audit: bool = True, out_file: Optional[Path] = None,
+          t: Target = DEFAULT) -> dict:
+    doc, sig_c = compute(workers, run_library_audit, t=t)
+    sig_file = signature_file(t)
+    cr._write_json(sig_file, sig_c)
+    doc["inputs"]["record_signature_sha256"] = _sha(sig_file)
+    out_file = cr.writable(out_file or pair_file(t))
     out_file.write_bytes(study.dumps(doc).encode("utf8"))
-    print(f"wrote {out_file} and {SIGNATURE_FILE}", flush=True)
+    print(f"wrote {out_file} and {sig_file}", flush=True)
     return doc

@@ -1,9 +1,12 @@
 """The E0 record at C* (RESULTS.md section 14, step 3), made with the frozen library's own code.
 
 Block CSTAR is block B1's point set with GS at the compactness that results/cstar.json gives for the record
-(0.47716923).  The library's planner accepts any named block; its command line accepts only the declared ones,
-so the plan is made through ``eco_library.offfiducial.ensure_plan``.  Only the 11 GS jobs run: three GS levels,
-three levels of the matched BH reference (BHGS) and the five controls of the GS point.  The plan's WH, BS and QH
+(0.47716923).  Block CSTAR2 is the same for the second target of eco_distinguish.cstar, WH 2.05: GS at C*(2.05)
+of results/cstar-wh2.05.json (0.46634595), the record in results/cstar-record-wh2.05/ and its raw runs in
+distinguishability/runs/cstar-wh2.05 (``cstar-record --target 2.05``).  The library's planner accepts any named
+block; its command line accepts only the declared ones, so the plan is made through
+``eco_library.offfiducial.ensure_plan``.  Only the 11 GS jobs run: three GS levels, three levels of the matched BH
+reference (BHGS) and the five controls of the GS point.  The plan's WH, BS and QH
 points repeat block B1; they are not run, the block report calls them INCONCLUSIVE (sequence incomplete) and no
 entry is made for them.
 
@@ -21,13 +24,15 @@ wormhole throat correction of 2026-12-18 a copy of the library's own B1 run, bef
 library's gs_modes fix).
 
 Modes.  The GS pole comes from the library's own call, ``modes.gs_modes(target)`` as in ``modes.compute_point``,
-continued from the frozen seed at 0.47; at C* the path is 0.47 -> 0.47716923, one step.  Before the library's fix
+continued from the frozen seed at 0.47; at C* the path is 0.47 -> 0.47716923, one step (at C*(2.05)
+0.47 -> 0.46634595, also one step).  Before the library's fix
 (RESULTS.md, section 14) a target within 0.0025 of 0.47 took no step and was given the 0.47 root, so this module
 checks that the path ends at the record's compactness.
 
 Writes: the library's runs layout under distinguishability/runs/ (not tracked) and the one-entry library
 results/cstar-record/ (catalogue.json, entries-index.json, entries/<entry>.h5, build.json; the validation
-rebuild-gs-0.47.json).  It never writes under response-library/, signatures/, signature-atlas/ or baseline/.
+rebuild-gs-0.47.json, which serves both targets) or results/cstar-record-wh2.05/.  It never writes under
+response-library/, signatures/, signature-atlas/ or baseline/.
 """
 from __future__ import annotations
 
@@ -43,6 +48,8 @@ from typing import Optional
 from unittest import mock
 
 import numpy as np
+
+from .cstar import DEFAULT, Target, out_file as cstar_file
 
 STAGE_DIR = Path(__file__).resolve().parents[1]
 REPO = STAGE_DIR.parent
@@ -131,16 +138,28 @@ class Layout:
         self.summary_file = self.summaries / f"block-{block}.json"
 
 
-def cstar_layout() -> Layout:
-    return Layout(RUNS_DIR / "cstar", BLOCK)
+def record_dir(t: Target = DEFAULT) -> Path:
+    return STAGE_DIR / "results" / f"cstar-record{t.slug}"
+
+
+def build_file(t: Target = DEFAULT) -> Path:
+    return record_dir(t) / "build.json"
+
+
+def command(t: Target = DEFAULT) -> str:
+    return "python -m eco_distinguish cstar-record" + ("" if t == DEFAULT else f" --target {t.key}")
+
+
+def cstar_layout(t: Target = DEFAULT) -> Layout:
+    return Layout(RUNS_DIR / f"cstar{t.slug}", t.block)
 
 
 def rebuild_layout() -> Layout:
     return Layout(RUNS_DIR / "rebuild-0.47", "B1")
 
 
-def record_compactness() -> float:
-    return float(_read(CSTAR_JSON)["for_the_e0_record"]["compactness"])
+def record_compactness(t: Target = DEFAULT) -> float:
+    return float(_read(cstar_file(t))["for_the_e0_record"]["compactness"])
 
 
 def block_points(gs_compactness: float) -> dict:
@@ -517,7 +536,7 @@ def catalogue_11(lay: Layout, base: dict) -> dict:
     return out
 
 
-def export_step(lay: Layout, cat11: dict, out_dir) -> dict:
+def export_step(lay: Layout, cat11: dict, out_dir, regenerate: str = command()) -> dict:
     """The library's export of the entry (block registered in memory), its audit, the catalogue and the index."""
     from eco_library import catalogue as c, catalogue_base as cb, interface_export as ie
     out_dir = writable(out_dir)
@@ -538,15 +557,15 @@ def export_step(lay: Layout, cat11: dict, out_dir) -> dict:
     _write_json(out_dir / "entries-index.json", {
         "version": ie.VERSION, "catalogue_sha256": _sha256(cat_path),
         "exports": {entry["entry_id"]: ie.index_row(path, header)},
-        "regenerate": "python -m eco_distinguish cstar-record (the library's code; raw runs under "
-                      "distinguishability/runs/, not tracked); array checksums are in the file's manifest"})
+        "regenerate": f"{regenerate} (the library's code; raw runs under distinguishability/runs/, not tracked); "
+                      "array checksums are in the file's manifest"})
     return {"export": path.name, "export_audit": audit, "status_audit": status}
 
 
 # ---------------------------------------------------------------------------------------------- the build
 
 def build(lay: Layout, gs_compactness: float, out_dir, workers: int = 4, budget: float = 14400.,
-          verbose: bool = True) -> dict:
+          verbose: bool = True, regenerate: str = command()) -> dict:
     """Every step for one block root; resumable (finished steps are read back)."""
     say = print if verbose else (lambda *a, **k: None)
     plan = make_plan(lay, block_points(gs_compactness))
@@ -571,7 +590,7 @@ def build(lay: Layout, gs_compactness: float, out_dir, workers: int = 4, budget:
     studies = study_inputs(lay, base)
     say("== catalogue and export", flush=True)
     cat11 = catalogue_11(lay, base)
-    export = export_step(lay, cat11, out_dir)
+    export = export_step(lay, cat11, out_dir, regenerate)
     from eco_library import offfiducial as off
     entry = cat11["entries"][0]
     return {"entry_id": entry["entry_id"], "state": entry["state"], "reasons": entry["reasons"],
@@ -580,38 +599,41 @@ def build(lay: Layout, gs_compactness: float, out_dir, workers: int = 4, budget:
             "reflection": reflection, "studies": studies, **export}
 
 
-def load_record(run_library_audit: bool = True, controls: bool = True):
-    """The one-entry library through stage 3's adapter (every adapter check; the library's own export audit when
-    ``run_library_audit``).  With ``controls`` and the raw block root present, the record's control waveforms
-    come from that root (stage 3's ``controls_root`` hook)."""
+def load_record(run_library_audit: bool = True, controls: bool = True, t: Target = DEFAULT):
+    """The one-entry library of the target's record through stage 3's adapter (every adapter check; the library's
+    own export audit when ``run_library_audit``).  With ``controls`` and the raw block root present, the record's
+    control waveforms come from that root (stage 3's ``controls_root`` hook)."""
     from eco_signatures import adapter
-    lib = adapter.load_library(entries_dir=RECORD_DIR / "entries", catalogue=RECORD_DIR / "catalogue.json",
-                               index=RECORD_DIR / "entries-index.json", run_library_audit=run_library_audit)
+    rd = record_dir(t)
+    lib = adapter.load_library(entries_dir=rd / "entries", catalogue=rd / "catalogue.json",
+                               index=rd / "entries-index.json", run_library_audit=run_library_audit)
     if controls:
-        root = cstar_layout().root
+        root = cstar_layout(t).root
         if (root / "plan.json").exists():
             for rec in lib.entries.values():
                 rec.controls_root = str(root)
     return lib
 
 
-def inputs() -> dict:
-    return {"cstar_json_sha256": _sha256(CSTAR_JSON),
+def inputs(t: Target = DEFAULT) -> dict:
+    return {"cstar_json_sha256": _sha256(cstar_file(t)),
             "library_catalogue_sha256": _sha256(LIBRARY_RESULTS / "catalogue.json"),
             "cstar_record_py_sha256_lf": _source_sha256(Path(__file__))}
 
 
-def write(workers: int = 4, budget: float = 14400., verbose: bool = True) -> dict:
-    """Make the record at C* and write results/cstar-record/."""
-    c = record_compactness()
-    result = build(cstar_layout(), c, RECORD_DIR, workers, budget, verbose)
-    lib = load_record(run_library_audit=True, controls=False)
+def write(workers: int = 4, budget: float = 14400., verbose: bool = True, t: Target = DEFAULT) -> dict:
+    """Make the record at the target's matched point and write its record folder (results/cstar-record/ for C*)."""
+    c = record_compactness(t)
+    result = build(cstar_layout(t), c, record_dir(t), workers, budget, verbose, command(t))
+    lib = load_record(run_library_audit=True, controls=False, t=t)
     rec = lib.entries[result["entry_id"]]
-    doc = {"version": "cstar-record/1", "compactness": c, "inputs": inputs(), **result,
+    doc = {"version": "cstar-record/1", "compactness": c, "inputs": inputs(t), **result,
            "stage3_adapter": {"loaded": True, "usable_for_claims": bool(rec.usable_for_claims),
                               "library_audit_run": True},
            "deviations_from_the_library_pipeline": DEVIATIONS}
-    _write_json(BUILD_FILE, doc)
+    if t != DEFAULT:
+        doc["target"] = {"entry": t.entry, "matched_point": t.name, "cstar_json": cstar_file(t).name}
+    _write_json(build_file(t), doc)
     return doc
 
 

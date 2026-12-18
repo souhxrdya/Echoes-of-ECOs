@@ -8,7 +8,7 @@
   check    verify the stored results against the inputs, the code and a recomputation (fresh clone: nominal values;
            --raw also recomputes uncertainty records, which needs signatures/runs)
   cstar    locate C*, the GS compactness at which the dominant GS pole has WH 2.005's quality factor (pole
-           only, from the frozen library's solver; writes results/cstar.json in about 2 minutes)
+           only, from the frozen library's solver; writes results/cstar.json in under a minute)
   cstar-record  make the E0 record at C* with the library's own code: 11 time-domain runs (about 9 CPU-minutes),
            transfer validation, modes, reflection, catalogue entry and export (results/cstar-record/; raw runs
            in distinguishability/runs/, not tracked).  --rebuild instead runs afresh block B1's 44 jobs that stage 3
@@ -17,6 +17,9 @@
   cstar-pair  the pair (GS C*, WH 2.005) and its neighbours by the main study's computation, with the mass fitted,
            its profile, its variants and the rescaled amplitude ratios (results/cstar_pair.json; needs the
            record's raw block root and signatures/runs; about 4 minutes with --workers 7)
+  --target 2.05  (cstar, cstar-record, cstar-pair) the same for WH 2.05 and its matched point C*(2.05):
+           results/cstar-wh2.05.json, results/cstar-record-wh2.05/ (raw runs in distinguishability/runs/cstar-wh2.05)
+           and results/cstar_pair-wh2.05.json
 """
 from __future__ import annotations
 
@@ -72,6 +75,9 @@ def main(argv=None) -> int:
     cp = sub.add_parser("cstar-pair", help="the pair (GS C*, WH 2.005) with the mass fitted (results/cstar_pair.json)")
     cp.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     cp.add_argument("--out", type=Path, default=None)
+    for p in (cs, cr, cp):
+        p.add_argument("--target", choices=("2.005", "2.05"), default="2.005",
+                       help="the WH entry whose dominant late Q is matched: 2.005 (C*, default) or 2.05 (C*(2.05))")
     a = ap.parse_args(argv)
 
     import warnings
@@ -94,17 +100,21 @@ def main(argv=None) -> int:
         from . import check, study
         ok = check.run(a.results or study.RESULTS_FILE, raw=a.raw, workers=a.workers)
         return 0 if ok else 1
-    if a.cmd == "cstar":
+    if a.cmd in ("cstar", "cstar-record", "cstar-pair"):
         from . import cstar
-        cstar.write(a.out or cstar.OUT_FILE)
+        t = cstar.TARGETS[a.target]
+    if a.cmd == "cstar":
+        cstar.write(a.out, t)
         return 0
     if a.cmd == "cstar-record":
         from . import cstar_record
-        doc = cstar_record.rebuild(workers=a.workers) if a.rebuild else cstar_record.write(workers=a.workers)
+        if a.rebuild and t != cstar.DEFAULT:
+            ap.error("--rebuild validates the driver on GS 0.47 and serves both targets; give it without --target")
+        doc = cstar_record.rebuild(workers=a.workers) if a.rebuild else cstar_record.write(workers=a.workers, t=t)
         return 0 if doc.get("state") in ("PASS", "ACCEPTED_V1") else 1
     if a.cmd == "cstar-pair":
         from . import cstar_pair
-        cstar_pair.write(workers=a.workers, out_file=a.out or cstar_pair.PAIR_FILE)
+        cstar_pair.write(workers=a.workers, out_file=a.out, t=t)
         return 0
     return 2
 

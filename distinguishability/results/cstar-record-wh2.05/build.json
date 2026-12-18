@@ -1,0 +1,201 @@
+{
+ "block": "CSTAR2",
+ "block_report": {
+  "gs_point": {
+   "fiducial": {
+    "compactness": 0.47
+   },
+   "missing_coverage": [],
+   "model": "Zero-surface-energy thin-shell gravastar, axial sector (Pani et al. arXiv:0909.0287)",
+   "outcome": "ACCEPTED_PILOT_SCOPE",
+   "params": {
+    "compactness": 0.46634595
+   },
+   "reasons": [],
+   "windows": {
+    "full": {
+     "bh_relative_estimate": 8.748149150390775e-09,
+     "correction_relative_estimate": null,
+     "eco_relative_estimate": 1.8723684450115434e-05,
+     "non_subdominant_controls_relative_difference": {},
+     "residual_relative_budget": 8.368416101514744e-05,
+     "state": "QUANTIFIED_TD_DOMINANT"
+    },
+    "late": {
+     "bh_relative_estimate": 5.1368651399590836e-08,
+     "correction_relative_estimate": null,
+     "eco_relative_estimate": 9.840459575592083e-05,
+     "non_subdominant_controls_relative_difference": {},
+     "residual_relative_budget": 0.00010503649611435544,
+     "state": "QUANTIFIED_TD_DOMINANT"
+    },
+    "prompt": {
+     "bh_relative_estimate": 8.721894866261761e-09,
+     "correction_relative_estimate": null,
+     "eco_relative_estimate": 1.1477941861021584e-05,
+     "non_subdominant_controls_relative_difference": {},
+     "residual_relative_budget": 6.572316435319766e-05,
+     "state": "QUANTIFIED_TD_DOMINANT"
+    },
+    "ringdown": {
+     "bh_relative_estimate": 1.3202404379153296e-08,
+     "correction_relative_estimate": null,
+     "eco_relative_estimate": 1.8026180244991655e-05,
+     "non_subdominant_controls_relative_difference": {},
+     "residual_relative_budget": 6.572158686558364e-05,
+     "state": "QUANTIFIED_TD_DOMINANT"
+    }
+   }
+  },
+  "gs_readback": {
+   "BHGS_HALF_TIMESTEP": "VERIFIED/PASSED",
+   "BHGS_LEFT_DOMAIN": "VERIFIED/PASSED",
+   "BHGS_RIGHT_DOMAIN": "VERIFIED/PASSED",
+   "BHGS_coarse": "VERIFIED/PASSED",
+   "BHGS_fine": "VERIFIED/PASSED",
+   "BHGS_medium": "VERIFIED/PASSED",
+   "GS_HALF_TIMESTEP": "VERIFIED/PASSED",
+   "GS_RIGHT_DOMAIN": "VERIFIED/PASSED",
+   "GS_coarse": "VERIFIED/PASSED",
+   "GS_fine": "VERIFIED/PASSED",
+   "GS_medium": "VERIFIED/PASSED"
+  }
+ },
+ "compactness": 0.46634595,
+ "deviations_from_the_library_pipeline": [
+  "plan: eco_library.offfiducial.ensure_plan with the undeclared block name (the command line accepts only B1-B3); block B1's points with GS replaced",
+  "jobs: only the 11 GS jobs run (offfiducial run --only); the plan's WH, BS and QH points are block B1's, are not run and get no entry",
+  "verification: offfiducial verify fails the 42 jobs that have no archive; the 11 GS archives must read back VERIFIED with every check passed",
+  "block summary: scripts/summarize_offfiducial_run.py repeated with the sequences that were not run left out (the script reads every sequence's refinement)",
+  "assembly: the library's per-entry assembly (catalogue_base.assemble, catalogue.assemble_pair) repeated for one block and the GS point; sequences that were not run are left out of adaptive_refinement_triggered",
+  "studies: the transfer-gate review and the record-length rows of this catalogue are computed with the library's study code; the other study inputs are copied from response-library/results/checks",
+  "export: interface_export.export_entry with the block added to catalogue_base.BLOCK_ROOTS in memory"
+ ],
+ "entry_id": "gs-compactness-0.466346-E0",
+ "export": "gs-compactness-0.466346-E0.h5",
+ "export_audit": [],
+ "inputs": {
+  "cstar_json_sha256": "9fdb6b3a0cdf2eda2b0118125fc9399c57303165c219f0f5272f6b7be4df93af",
+  "cstar_record_py_sha256_lf": "090d909ac2d579826ac2a8a97147ad1352abb50af1deca61ba4d5d8f2ba4a189",
+  "library_catalogue_sha256": "c1a589de98957e9a731684c3d8ea21538b1b1277db98b676885c1a474fa2099e"
+ },
+ "jobs_in_plan": 53,
+ "jobs_run": [
+  "GS_coarse",
+  "GS_medium",
+  "GS_fine",
+  "BHGS_coarse",
+  "BHGS_medium",
+  "BHGS_fine",
+  "GS_RIGHT_DOMAIN",
+  "GS_HALF_TIMESTEP",
+  "BHGS_HALF_TIMESTEP",
+  "BHGS_RIGHT_DOMAIN",
+  "BHGS_LEFT_DOMAIN"
+ ],
+ "modes": {
+  "file": "gs-0.46634595.json",
+  "rows": [
+   {
+    "branch_id": "GS-axial-0@M/a=0.47->0.46634595",
+    "evidence": "VERIFIED_BY_VARIATION",
+    "omega": [
+     0.4117934351918085,
+     -0.029613275380043144
+    ],
+    "path": [
+     0.47,
+     0.46634595
+    ],
+    "sigma_num": 3.9022134009177087e-13
+   }
+  ]
+ },
+ "plan_sha256": "d32542dee7c7478cdb1a04bdfe1298a675acf56e49feaf2bdc5b5b9babd1d06d",
+ "reasons": [],
+ "reflection": {
+  "R_barrier": "VERIFIED_BY_VARIATION",
+  "R_interface": "VERIFIED_BY_VARIATION"
+ },
+ "stage3_adapter": {
+  "library_audit_run": true,
+  "loaded": true,
+  "usable_for_claims": true
+ },
+ "state": "ACCEPTED_V1",
+ "status_audit": [],
+ "studies": {
+  "record_length": {
+   "basis": "slowest verified pole (catalogue v1.0 modes; not exhaustive)",
+   "decay_times_in_520M": 11.098428690535984,
+   "echo_arrivals_M": null,
+   "model": "GS",
+   "params": {
+    "compactness": 0.46634595
+   },
+   "record_needed_M_declared_rule": 314.0643643004174,
+   "round_trip_M": null,
+   "slowest_decay_time_M": 33.76863880021579,
+   "state_v1_0": "ACCEPTED_V1"
+  },
+  "transfer_review": {
+   "gate_late_full": {
+    "full": {
+     "allowance_relative": 0.000837033584304704,
+     "bh_monitor_discrepancy_relative": 2.445965139101464e-09,
+     "fd_td_relative": 6.855895473023426e-05,
+     "fd_variant_spread_relative": 1.6751450183853127e-08,
+     "ratio_to_combined_budget": 0.8190705369030552,
+     "state": "AGREES",
+     "td_budget_relative": 8.368416101514744e-05
+    },
+    "late": {
+     "allowance_relative": 0.0010504462674772288,
+     "bh_monitor_discrepancy_relative": 2.23238223746815e-10,
+     "fd_td_relative": 8.536096199007677e-05,
+     "fd_variant_spread_relative": 7.907395143684382e-09,
+     "ratio_to_combined_budget": 0.8126161673655259,
+     "state": "AGREES",
+     "td_budget_relative": 0.00010503649611435544
+    }
+   },
+   "windows": {
+    "full": {
+     "fd_td_relative": 6.855895473023426e-05,
+     "ratio": 0.8192584343150024,
+     "residual_budget_relative": 8.368416101514744e-05
+    },
+    "late": {
+     "fd_td_relative": 8.536096199007677e-05,
+     "ratio": 0.8126790701123779,
+     "residual_budget_relative": 0.00010503649611435544
+    },
+    "prompt": {
+     "fd_td_relative": 5.455043821183292e-05,
+     "ratio": 0.8300032225879711,
+     "residual_budget_relative": 6.572316435319766e-05
+    },
+    "ringdown": {
+     "fd_td_relative": 5.4550452581370477e-05,
+     "ratio": 0.8300233634488954,
+     "residual_budget_relative": 6.572158686558364e-05
+    }
+   }
+  }
+ },
+ "target": {
+  "cstar_json": "cstar-wh2.05.json",
+  "entry": "wh-r0_over_M-2.05-E0",
+  "matched_point": "C*(2.05)"
+ },
+ "transfer": {
+  "gate": {
+   "full": "AGREES",
+   "late": "AGREES",
+   "prompt": "AGREES",
+   "ringdown": "AGREES"
+  },
+  "state": "VALIDATED_AGAINST_TD"
+ },
+ "version": "cstar-record/1"
+}
