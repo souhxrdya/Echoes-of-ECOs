@@ -38,14 +38,17 @@ def test_one_mass_ratio_matches_frequency_and_damping(stored):
 
 
 def test_branch_identity(stored):
-    """The finer track starts at the catalogue's root, meets the library's own first step, and no other root comes
-    within the winding radius, which is far larger than any step of the track."""
+    """The finer track starts at the catalogue's root, meets the library's own steps, and no other root comes within
+    the winding radius, which is far larger than any step of the track.  The track runs from 0.47 towards the target's
+    Q (two directions since the throat correction: RESULTS.md section 14), so Q changes monotonically towards it."""
     assert stored["seed_check"]["difference"] < 1e-10
-    assert stored["library_path_check"]["difference"] < 1e-10
-    assert [w["count"] for w in stored["branch_identity"]["winding"]] == [1, 1, 1]
-    assert stored["branch_identity"]["max_step_displacement"] < min(cstar.WINDING_RADII) / 3
+    assert stored["library_path_check"]["max_difference"] < 1e-10
+    wind = stored["branch_identity"]["winding"]
+    assert [w["count"] for w in wind] == [1, 1, 1]
+    assert stored["branch_identity"]["max_step_displacement"] < min(w["radius"] for w in wind) / 3
     qs = [s["Q"] for s in stored["track"]]
-    assert all(a > b for a, b in zip(qs, qs[1:]))          # Q falls monotonically along the track
+    sign = 1 if stored["target"]["Q"] > qs[0] else -1
+    assert all((b - a) * sign > 0 for a, b in zip(qs, qs[1:]))
 
 
 def test_winding_counts_the_zeros_inside():

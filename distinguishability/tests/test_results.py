@@ -113,7 +113,9 @@ def _kendall_table(text: str) -> dict:
 def test_kendall_rankings_cover_the_91_eco_eco_pairs_and_every_document_says_so(results):
     """Regression (review of 424742f): the code ranks the 91 ECO-ECO pairs while the text said 105.  The population
     is recorded with the values, the RESULTS.md table repeats the stored values at its printed precision, and no
-    statement about the Kendall rankings in RESULTS.md, README.md or the walkthrough counts 105 pairs."""
+    statement about the Kendall rankings in RESULTS.md, README.md or the walkthrough counts 105 pairs.  (A paragraph
+    that mentions the rankings may quote another 105, such as the quality-factor difference of 105 %.)"""
+    import re
     from eco_distinguish.analysis import _kendall, val, views
     order = results["analysis"]["ordering"]
     pop = order["kendall_population"]
@@ -137,7 +139,7 @@ def test_kendall_rankings_cover_the_91_eco_eco_pairs_and_every_document_says_so(
     for text in texts:
         for para in text.replace("\r\n", "\n").split("\n\n"):
             if "Kendall" in para:
-                assert "105" not in para, para[:200]
+                assert not re.search(r"\b105\s+(ECO|pairs)", para), para[:200]
 
 
 def test_the_late_bh_share_and_the_qh_correction_share_are_attributed_correctly(results):

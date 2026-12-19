@@ -199,6 +199,7 @@ atlas. `figures/manifest.json` records the SHA-256 of the results file and of ea
 | `figures/` | the thirteen figures and their manifest |
 | `data/aLIGODesign_T1800044-v5.txt` | the aLIGO design ASD, with its URL, retrieval date and SHA-256 in the `.json` beside it |
 | `eco_distinguish/` | the package: see the module list below |
+| `tests/` | the unit tests (see Commands, "Unit tests") |
 
 **Modules of `eco_distinguish`:**
 * `conventions` (constants);
@@ -266,9 +267,29 @@ not tracked; `python -m eco_signatures runs make` regenerates them (root README)
 | `dominance` | Refuses: its validation needs block B1's archives in `signatures/runs/E0-B1`, and no record is made before it passes | Validates the steps on block B1's WH 2.0005, makes the seven records with their own raw runs (`distinguishability/runs/dominance/`, not tracked) and writes `results/dominance.json` |
 | `run` | Refuses, because the uncertainties need the control runs. `--allow-incomplete --out <file>` writes a result labelled REFINEMENT_ONLY to another file | Recomputes `results/distinguishability.json` |
 
-The synthetic and regression tests used during development are retained locally rather than included in this public
-stage folder. Historical test-file references in METHOD.md describe that validation, not additional files or commands
-required by this release. The supported public verification path is `check`, with `--raw` when the raw runs are available.
+**Unit tests.** `tests/` holds 213 unit tests. They are not among the `testpaths` of the root `pyproject.toml`, so
+`python -m pytest` alone does not run them; from the repository root:
+
+```bash
+python -m pytest distinguishability/tests -q
+```
+
+They take about 3.5 minutes, 2.6 of them in one test of the unknown-mass fit (`test_mass.py`, the zero-extension limit
+of the phase). They need no raw run. They test the numerics on synthetic signals with known answers; the rules of the
+parity test, the dominance reading, the bounded root check and the C* locator on constructed inputs; and the stored
+results, including tampered copies that the checker must reject. One test, of the systematic control waveforms, needs
+stage 3's raw runs (`signatures/runs`) and is skipped without them, with that reason.
+
+The tests were written with stage 5 (branch `distinguishability-v1`, up to 4428d0c) and were left out when the stage
+was published to `main` (6bc7590, whose README said they were kept locally). They were restored on 2026-12-19
+unchanged except for four tests. Three described the earlier WH: C* now lies above 0.47, so its track runs towards
+larger M/a, its winding radius is reduced below 0.02, its path check lists every library step, and the pair of GS 0.47
+and GS C* has 0.47 first (`test_cstar.py`, `test_cstar_record.py`). The fourth, a regression test for the Kendall
+rankings, forbade any 105 in a paragraph that mentions them; it now forbids only the error it was written for, giving
+the number of ranked pairs as 105, since a quality-factor difference of 105 % now appears in such a paragraph
+(`test_results.py`). `test_wh_studies.py` was added for `parity.py`, `dominance.py`, `whrecord.py` and the
+two-direction C* locator. The supported verification of the published outputs remains `check`, with `--raw` when the
+raw runs are available.
 
 **A missing control never silently downgrades a COMPLETE result.** Three guards enforce this:
 * `run` stops when any control set is missing.

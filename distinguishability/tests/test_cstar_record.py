@@ -110,7 +110,8 @@ def test_declared_classes(diff, cls):
 
 
 def test_pair_holds_every_pair_of_the_three_entries(pair):
-    ids = [pair["entries"]["cstar"], cp.GS_047, cp.WH]     # the main study's order: model, then value (C* < 0.47)
+    cid = pair["entries"]["cstar"]                        # the main study's order: model, then value
+    ids = sorted([cid, cp.GS_047], key=lambda e: float(e.split("-")[2])) + [cp.WH]
     assert sorted(pair["pairs"]) == sorted([f"ECO_BH|{e}|BH" for e in ids] +
                                            [f"ECO_ECO|{a}|{b}" for i, a in enumerate(ids) for b in ids[i + 1:]])
     assert len(pair["residual_pairs"]) == 3 and set(pair["mass_fit"]) == set(pair["pairs"])
@@ -136,8 +137,9 @@ def test_mass_profile_is_the_fits_own_and_marks_the_aligned_frequencies(pair):
     import math
     from eco_distinguish import conventions as C
     cid = pair["entries"]["cstar"]
+    cg = cp.pair_id(pair["pairs"], cid, cp.GS_047)           # its first member depends on where C* lies
     labels = {f"ECO_ECO|{cid}|{cp.WH}": "GS C* vs WH 2.005", f"ECO_ECO|{cp.GS_047}|{cp.WH}": "GS 0.47 vs WH 2.005",
-              f"ECO_ECO|{cid}|{cp.GS_047}": "GS C* vs GS 0.47"}
+              cg: cp.gs_pair_label(cg, cid)}
     prof = pair["mass_profile"]["pairs"]
     assert set(prof) == set(labels) == set(pair["mass_marks"])
     for pid, p in prof.items():
