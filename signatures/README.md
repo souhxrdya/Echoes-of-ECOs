@@ -86,6 +86,16 @@ python -m pytest signatures/tests            # the stage-3 tests (from the repos
 and the figures are stage 4: `python -m eco_atlas all` after this stage (see
 [`../signature-atlas/README.md`](../signature-atlas/README.md)).
 
+**The worker count and `adapter_checks` (noted 2026-12-19).** The published `signatures.json` was made with more than
+one worker. With `--workers 1` (the default), `all` and `verify` give a `signatures.json` that differs from it in one
+place only: each entry's `adapter_checks` list gains the line "library audit_export: no contradictions" (16 entries).
+The library's audit runs either way: in the main process, when the library is loaded, where any contradiction stops
+the run. With more than one worker each entry is loaded again in a worker process without the audit
+(`signatures._analyse_one`), and the list stored is that process's. So `verify` reproduces the published results with
+more than one worker, as in the commands above (run on 2026-12-19 with 8: all four identical), and with one worker it
+reports `DIFFERENT results/signatures.json: 16 values`. This is documented, not changed: a change to the code would
+change `code_sha256` and so every stored stage-3 result.
+
 **What needs the raw runs.** `analyse`, `controls`, `all` and `verify` read the raw runs in `runs/` (untracked, about
 370 MB) and check them before writing anything. Into the published folder (`results/`) they write only when every
 declared raw-run file is present and readable and every file the published results record has its recorded SHA-256,
