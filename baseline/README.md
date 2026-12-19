@@ -1,5 +1,52 @@
 # Baseline: the validated equation code
 
+> **Notice (2026-12-19): the wormhole of stage 1 is the historical model.** The notebook's thin-shell wormhole (WH)
+> uses the throat coefficient printed by Yang, Xia and Miao (2025), Λ_old = +2(r0 − M)/r0², in the jump
+> Ψ′(0+) − Ψ′(0−) = Λ Ψ(0). That is not the junction condition of the perfect-fluid shell the model describes, which
+> gives Λ = −2(r0 − 2M)/r0² ([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md)). The
+> notebook and `eco_outputs_final/` are hash-pinned (stage 2 loads the notebook's solver by its SHA-256), so they are
+> kept unchanged, as the record of the historical prescription. From stage 2 on, the library passes the corrected Λ
+> to the notebook's solver, and every wormhole result of stages 2 to 5 was recomputed. **The stage-1 wormhole outputs
+> and its r0 scan were not recomputed with the corrected coefficient**; whether to recompute them is an open decision.
+>
+> Files of `eco_outputs_final/` that hold the historical WH:
+> * wormhole only: `wormhole_complex_poles.csv`, `wormhole_complex_pole_continuation.csv`,
+>   `wormhole_complex_pole_convergence.csv`, `wormhole_complex_branches_r0_*.csv` (r0/M = 2.0005, 2.005, 2.02, 2.1),
+>   `wormhole_qnm_map.csv`, `wormhole_qnm_spacing.png`, `wormhole_published_QNM_benchmark.csv`,
+>   `wormhole_pulse_convergence.csv`, `wormhole_timing_audit.csv`, `wormhole_timing_discrepancy_audit.png`,
+>   `wormhole_wigner_uncertainty.png`, `wormhole_window_sensitivity.csv`, `wh_observer_domain_convergence.csv`,
+>   `wh_scattering_checks.csv`, `wh_transfer_parity.csv` and `wh_transfer_parity.png`;
+> * the WH groups, rows or columns of the multi-model files: `ECO_waveforms.h5` (among them
+>   `schwarzschild_thin_shell_wormhole_axial_matching` and `controlled_comparison/WH`),
+>   `controlled_bank_exercises.h5`,
+>   `finite_time_BH_approach.h5`, `finite_time_BH_approach.csv`, `finite_time_BH_approach_checks.csv`,
+>   `characteristic_convergence.csv`, `characteristic_convergence_waveforms.npz`,
+>   `characteristic_real_axis_diagnostic.csv`, `controlled_bank_baseline_replay.csv`, `controlled_bank_geometry.csv`,
+>   `controlled_bank_matrices.csv`, `controlled_bank_observed_variability.csv`, `controlled_bank_readback.csv`,
+>   `controlled_comparison_geometry.csv`, `controlled_comparison_readback.csv`, `controlled_distances.csv`,
+>   `controlled_late_spectra.npz`, `controlled_spectral_windows.csv`, `corrections3_coverage.csv`,
+>   `early_late_residual_metrics.csv`, `eco_central_reflection_comparison.csv`, `energy_by_window.csv`,
+>   `hilbert_mask_counts.csv`, `instantaneous_frequency_threshold_sensitivity.csv`,
+>   `reconstruction_numerical_sensitivity.csv`, `reconstruction_records.npz`, `reconstruction_reference_planes.csv`,
+>   `scan_measurements.csv` and `scan_resolution_and_extraction.csv` (the r0 scan: r0/M = 2.0005, 2.005, 2.02, 2.1),
+>   `selected_complex_modes_all_models.csv`, `standard_echo_validity_report.csv`,
+>   `transfer_reconstruction_comparison.csv`, `validation_summary.csv` (its WH checks), `waveform_parameter_map.csv`,
+>   and the WH curves and panels of the figures drawn from these files.
+>
+> The odd-parity poles obey Ψ(0) = 0 and do not involve the coefficient (JUNCTION.md, section 6), so the odd rows of
+> the pole tables are unaffected. The even rows, every WH waveform and everything derived from one are not the
+> corrected model's. Statements below that describe the historical WH and not the corrected one:
+> * the table row "axial throat matching of Yang, Xia and Miao (2025)": that is the historical prescription;
+> * its check against "published quasinormal frequencies": the three frequencies of their Table 6 (Prony estimates
+>   at r0/M = 2.12, 2.2 and 2.4) were computed with the printed coefficient, so reproducing them checks the exterior
+>   solver and the matching code, not the corrected junction, for which we found no published poles (JUNCTION.md,
+>   "Relation to earlier work");
+> * the WH transfer error of 6.4e-7: measured on the historical model. The corrected entries pass stage 2's own
+>   transfer check (VALIDATED_AGAINST_TD at 0.13 to 0.56 of the numerical budget; JUNCTION.md, section 5);
+> * "GS, WH and QH are trapped resonances", for the WH: stage 1's classification was made on the historical model and
+>   was not rerun. Stage 3 classifies all four corrected WH entries TRAPPED_RESONANCE by its own criteria;
+> * the WH checks among the 80 required checks of `validation_summary.csv`, and every WH number in `VALIDATION.md`.
+
 `eco-waveform-final.ipynb` is the frozen notebook that implements the equations of every model in this
 project and was validated before any later stage was built on it. It is not edited; later stages load
 its declarations directly from this file and check its SHA-256

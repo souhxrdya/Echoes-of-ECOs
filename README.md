@@ -32,11 +32,13 @@ amended after a run of this pass and is declared as such: CAV-3's convergence te
 Newton continuation instead of one step, which leaves that claim undetermined
 ([`signature-atlas/VALIDATION.md`](signature-atlas/VALIDATION.md), section 5). The earlier state of the repository is
 the tag `wh-junction-yxm-historical`; the earlier wormhole results are also kept in
-`response-library/results/historical/`.
+`response-library/results/historical/`. Stage 1 was not changed and was not recomputed: its hash-pinned notebook and
+its wormhole outputs, including the r0 scan, still use the printed coefficient and are kept as the record of the
+historical prescription (the notice at the top of [`baseline/README.md`](baseline/README.md) lists them).
 
 | Stage | Folder | Content | Depends on | Status |
 |---|---|---|---|---|
-| 1 | [`baseline`](baseline) | the equations of all models implemented and validated in one notebook | — | done, frozen |
+| 1 | [`baseline`](baseline) | the equations of all models implemented and validated in one notebook | — | done, frozen; its wormhole is the historical prescription, not recomputed (notice in its README) |
 | 2 | [`response-library`](response-library) | converged, independently checked responses of each model at four parameter points | 1 | done, frozen |
 | 3 | [`signatures`](signatures) | per-entry measurements: residual floors, late ringing, cavity poles, packets, classes; targeted source/observer controls and a long QH record | 2 (exports, library code read-only) and the raw runs in `signatures/runs` | first version (E0 only) |
 | 4 | [`signature-atlas`](signature-atlas) | the atlas: 17 claims decided clause by clause, per-entry summary, figures | 3 (its results and the raw inputs they record) | first version (E0 only) |

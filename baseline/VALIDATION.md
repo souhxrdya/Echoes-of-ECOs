@@ -1,3 +1,21 @@
+> **Notice (2026-12-19): every wormhole statement in this record concerns the historical model.** The notebook's
+> thin-shell wormhole uses the throat coefficient printed by Yang, Xia and Miao (2025), +2(r0 - M)/r0^2. That is not
+> the junction condition of its perfect-fluid shell, which gives -2(r0 - 2M)/r0^2
+> (`../response-library/docs/JUNCTION.md`). This record, the notebook and `eco_outputs_final/` are kept unchanged as
+> the record of the historical prescription; the stage-1 wormhole outputs and its r0 scan were NOT recomputed with
+> the corrected coefficient (the files are listed in the notice of `README.md`). From stage 2 on, the library passes
+> the corrected coefficient to the notebook's solver. Statements below that do not describe the corrected wormhole:
+> - the WH row of the reconstruction table (6.43457e-07) and the extra checks of both sides of the wormhole and its
+>   spatial-reflection families;
+> - "Schwarzschild thin-shell axial wormhole: three published Table 6 frequencies reproduced": those frequencies were
+>   computed with the printed coefficient, so they check the exterior solver and the matching code, not the
+>   corrected junction;
+> - corrections 2 and 4 (WH scan branch identity, wormhole timing refinement) and the WH parts of the
+>   controlled-bank, source and limiting-case tests, including the resolved approach to the BH waveform as the WH
+>   throat offset decreases, which was not tested for the corrected wormhole;
+> - the citation of Yang, Xia and Miao as the source of the wormhole's throat matching.
+> The odd-parity wormhole poles do not involve the coefficient (JUNCTION.md, section 6) and are unaffected.
+
 > Validation record written when the notebook was frozen. It refers to the executed copy of the notebook
 > and to the replay script `verify_freeze_release.py` used at the time; neither is part of this repository,
 > which keeps only the frozen notebook and its outputs.
