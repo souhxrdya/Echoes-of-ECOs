@@ -144,16 +144,20 @@ Details and numbers are in [RESULTS.md](RESULTS.md).
      odd: they are 0.11 % and 0.12 % apart for WH 2.02 and WH 2.05, against 2.7 % and 9.4 % for the even poles of
      WH 2.005 and WH 2.0005. Tested at pole level between r0/M = 2.00005 and 2.5 (RESULTS section 14, fig12), the
      pattern follows one pole, not the parity: WH-odd-1 lies 0.102–0.433 % from the GS-axial-0 pole with its Q at all
-     33 throats where it can be matched, and every other WH pole, the odd ones included, 2.53 % or more. Which pole
-     dominates a response between the sampled throats was not computed.
+     33 throats where it can be matched, and every other WH pole, the odd ones included, 2.53 % or more. E0 records
+     at seven throats between the sampled ones (RESULTS section 14, fig13) find the dominant pole stepping down one
+     rank at a time as the throat moves out (WH-even-4, WH-odd-3, WH-even-2, WH-odd-1), every margin decided, with
+     WH-odd-1 dominant from 2.02 to 2.05. So of these eleven throats, only those three have nearly coinciding
+     dominant frequencies; the change to WH-odd-1 lies between 2.015811 and 2.02.
 
    At all four matched points a late-window mismatch remains with the mass fitted. They are four sampled pairs, at E0
    only.
 
 ## Figures
 
-All figures are drawn from `results/distinguishability.json` and the library records, and fig12 from
-`results/parity.json` (`python -m eco_distinguish figures`). Family colours and markers are those of the signature
+All figures are drawn from `results/distinguishability.json` and the library records, fig12 from
+`results/parity.json`, and fig13 from `results/dominance.json` and `results/parity.json`
+(`python -m eco_distinguish figures`). Family colours and markers are those of the signature
 atlas. `figures/manifest.json` records the SHA-256 of the results file and of each image.
 
 | Figure | Shows |
@@ -170,6 +174,7 @@ atlas. `figures/manifest.json` records the SHA-256 of the results file and of ea
 | `fig10_cstar_wh2.0005_mass.png` | the same for GS C*(2.0005)–WH 2.0005 and the three C*(2.0005) ECO–ECO pairs |
 | `fig11_cstar_wh2.02_mass.png` | the same for GS C*(2.02)–WH 2.02 and the three C*(2.02) ECO–ECO pairs |
 | `fig12_parity_poles.png` | the parity test at pole level: each WH pole's offset from the GS pole of its Q |
+| `fig13_dominant_pole.png` | the dominant late component of the WH records at the four sampled and seven intermediate throats: every stable component's starting amplitude, with a line joining each pole that is dominant or runner-up somewhere, and the offset from the GS pole of its Q of the poles that dominate somewhere |
 
 ## Files
 
@@ -189,7 +194,9 @@ atlas. `figures/manifest.json` records the SHA-256 of the results file and of ea
 | `results/cstar-record-wh2.02/` | The E0 record at C*(2.02) (`entries/gs-compactness-0.482758-E0.h5`) |
 | `results/cstar_pair-wh2.02.json` | Step 4 at C*(2.02): GS C*(2.02) and WH 2.02, with GS 0.47 |
 | `results/parity.json` | The parity test at pole level: its rule, checks, tracks and every matched pole |
-| `figures/` | the twelve figures and their manifest |
+| `results/dominance/` | The E0 records of WH at seven throats between the sampled ones (`wh<r0>/`, each a one-entry library in the library's format with its export, `build.json` and stage 3's `signature.json`), and `validation-wh2.0005.json`, the validation of the same steps on block B1's own WH 2.0005 archives against the published entry |
+| `results/dominance.json` | Which WH pole dominates the late response at those seven throats and at the four sampled ones: its rule, the validation's state, and for each throat every stable component, the dominant one with its pole and δ, the runner-up and the margin |
+| `figures/` | the thirteen figures and their manifest |
 | `data/aLIGODesign_T1800044-v5.txt` | the aLIGO design ASD, with its URL, retrieval date and SHA-256 in the `.json` beside it |
 | `eco_distinguish/` | the package: see the module list below |
 
@@ -212,7 +219,10 @@ atlas. `figures/manifest.json` records the SHA-256 of the results file and of ea
   GS 0.47);
 * `cstar_pair` (the pairs at the four matched points with the mass fitted);
 * `parity` (the parity pattern of the four matched points, tested at pole level between and beyond the sampled WH
-  throats).
+  throats);
+* `whrecord` (the E0 records of WH at seven throats between the sampled ones, made with the library's own code, and
+  their validation on block B1's WH 2.0005);
+* `dominance` (which WH pole dominates those records and the four sampled ones, read with stage 3's analysis).
 
 ## Commands
 
@@ -220,9 +230,9 @@ Run these from the repository root after `python -m pip install -e .`, which ins
 editable mode.
 
 ```
-python -m eco_distinguish check --workers 8  # verify the stored results (fresh clone; ~36 minutes)
+python -m eco_distinguish check --workers 8  # verify the stored results (fresh clone; 28-36 minutes)
 python -m eco_distinguish check --raw --workers 8   # also uncertainty records and source controls
-                                                    # (needs signatures/runs; ~41 min)
+                                                    # (needs signatures/runs; ~39 min)
 python -m eco_distinguish run --workers 7  # recompute everything (needs signatures/runs; 25-30 minutes)
 python -m eco_distinguish analyse          # recompute the derived findings from the stored records
 python -m eco_distinguish figures          # redraw the figures from the stored results
@@ -240,6 +250,7 @@ python -m eco_distinguish cstar --target 2.02        # and for WH 2.02: C*(2.02)
 python -m eco_distinguish cstar-record --target 2.02 --workers 8   # the E0 record at C*(2.02) (13 CPU-minutes)
 python -m eco_distinguish cstar-pair --target 2.02 --workers 8     # the pair at C*(2.02) (~4.5 min)
 python -m eco_distinguish parity --workers 8   # the parity test at pole level: results/parity.json (~20 min)
+python -m eco_distinguish dominance --workers 8   # seven WH records and the reading (needs signatures/runs; ~40 min)
 ```
 
 **What a fresh clone can check, and what needs the raw runs.** The stage-3 raw control runs (`signatures/runs/`) are
@@ -247,11 +258,12 @@ not tracked; `python -m eco_signatures runs make` regenerates them (root README)
 
 | Command | Fresh clone | With `signatures/runs` |
 |---|---|---|
-| `check` | Checks the protocol, settings and code hashes; the library fingerprints with the library's own audit, `signatures.json` and the noise curve; the pair sets and exclusions. Recomputes every stored nominal value of the 105 pairs, a fixed sample of method-variant values, the 26 unknown-mass fits (labelled minima, values, the seven numerical checks and the three comparison-grid levels read from the native records) with a sample of their variants, the rules every stored unknown-mass record must obey, and the derived findings. Checks the figure manifest and redraws the figures. Recomputes the four matched points from the library's GS pole, and WH 2.0005's target pole from the library's WH condition. Loads the four records through the stage-3 adapter with the library's audit, checks that they and the validation were made by the current driver, and recomputes, for each target, the pairs' nominal values, their agreement with the main results, the mass fits with their marks, the profiles, every variant of the fits, the rescaled amplitude ratios and the findings. Recomputes the parity test at pole level from the library's WH pole census and solvers, and requires its own eight checks to have passed. The uncertainty records and source controls are reported SKIPPED, never passed | `--raw` also recomputes a sample of full uncertainty records, the uncertainty records of one unknown-mass fit, every source-control value, each record's stage-3 signature, and for each target the uncertainty records of two pairs and of the mass fit with its WH entry |
+| `check` | Checks the protocol, settings and code hashes; the library fingerprints with the library's own audit, `signatures.json` and the noise curve; the pair sets and exclusions. Recomputes every stored nominal value of the 105 pairs, a fixed sample of method-variant values, the 26 unknown-mass fits (labelled minima, values, the seven numerical checks and the three comparison-grid levels read from the native records) with a sample of their variants, the rules every stored unknown-mass record must obey, and the derived findings. Checks the figure manifest and redraws the figures. Recomputes the four matched points from the library's GS pole, and WH 2.0005's target pole from the library's WH condition. Loads the four records through the stage-3 adapter with the library's audit, checks that they and the validation were made by the current driver, and recomputes, for each target, the pairs' nominal values, their agreement with the main results, the mass fits with their marks, the profiles, every variant of the fits, the rescaled amplitude ratios and the findings. Recomputes the parity test at pole level from the library's WH pole census and solvers, and requires its own eight checks to have passed. Checks that the dominance validation passed with the current code, loads its seven records through the stage-3 adapter with the library's audit, matches each to its build file and signature, and recomputes the reading from them. The uncertainty records and source controls are reported SKIPPED, never passed | `--raw` also recomputes a sample of full uncertainty records, the uncertainty records of one unknown-mass fit, every source-control value, each record's stage-3 signature, and for each target the uncertainty records of two pairs and of the mass fit with its WH entry; the seven dominance records' stage-3 signatures and the validation's stage-3 comparison, from their raw runs |
 | `cstar` | Runs, for any target: it needs only tracked files (the library code and catalogue, the baseline seed and notebook, `signatures.json`) | the same |
 | `cstar-record` | Runs: it needs only tracked files and makes its own raw runs (`distinguishability/runs/`, not tracked) | `--rebuild` validates the steps on GS 0.47 against the published entry |
 | `cstar-pair` | Refuses: the uncertainties need the record's control runs (made by `cstar-record`) and `signatures/runs` | Recomputes `results/cstar_pair.json`, or with `--target 2.0005`, `2.02` or `2.05` that target's `results/cstar_pair-wh<target>.json` |
 | `parity` | Runs: it needs only tracked files (the library, its WH pole census and the four C* files) | the same |
+| `dominance` | Refuses: its validation needs block B1's archives in `signatures/runs/E0-B1`, and no record is made before it passes | Validates the steps on block B1's WH 2.0005, makes the seven records with their own raw runs (`distinguishability/runs/dominance/`, not tracked) and writes `results/dominance.json` |
 | `run` | Refuses, because the uncertainties need the control runs. `--allow-incomplete --out <file>` writes a result labelled REFINEMENT_ONLY to another file | Recomputes `results/distinguishability.json` |
 
 The synthetic and regression tests used during development are retained locally rather than included in this public
@@ -294,6 +306,11 @@ counted and listed in the results.
     C*(2.0005) and C*(2.02) were checked with one thread only.
   * Another CPU changes the rounding in the same way; that was not tested here. With `--workers 1` the jobs run in the
     command's own process, with its default threads.
+* The stage-3 signatures of the seven dominance records depend on BLAS threading in the same way. They were made
+  in a process per throat, with single-threaded BLAS, and `check --raw` recomputes them in worker processes set up
+  the same way, even with `--workers 1`: all seven are identical to the stored ones. With 8 threads, 973 numbers of
+  the signature at r0/M = 2.000998 change in their rounding and two texts change, with every state the same
+  (RESULTS section 14).
 * The figures redraw byte-identically only with the matplotlib version recorded in the manifest (3.10.3).
 
 ## Limitations
@@ -338,13 +355,19 @@ result:
 
 The pattern in the dominant frequencies at equal mass (finding 10) was then tested at pole level, from the library's
 poles alone (`parity`; RESULTS section 14, fig12): between r0/M = 2.00005 and 2.5 it follows one WH pole, WH-odd-1,
-not the parity.
+not the parity. Which pole dominates was then measured at seven throats between the four sampled WH points, from
+records made with the library's own code (`dominance`; RESULTS section 14, fig13): it steps down one rank at a time as
+the throat moves out, and WH-odd-1, the one pole near the GS pole of its Q, dominates at three of the eleven throats,
+from r0/M = 2.02 up (the change lies between 2.015811 and 2.02). The
+rule was amended once, after six of the records, to bound stage 3's root-check searches; the bound can only withhold
+a pole's name, and withheld one, of a minor component.
 
 The four entries leave four things open:
 * other source widths and observers at the four matched points;
 * what carries the mismatch that remains with the mass fitted. It is not decomposed here, and the window's start
   weighs heavily;
-* which WH pole dominates the late response between and beyond the four sampled WH points. At pole level only WH-odd-1
+* which WH pole dominates the late response beyond the four sampled WH points, and where exactly it changes between
+  them: it was measured at seven throats between them (RESULTS section 14, fig13). At pole level only WH-odd-1
   nearly coincides with the GS pole of its Q (finding 10), so this decides where the dominant frequencies can nearly
   coincide;
 * anything about noise or detection, which is stage 6.

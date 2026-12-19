@@ -26,6 +26,16 @@ WH pole, not the parity: WH-odd-1 lies 0.102–0.433 % from the GS-axial-0 pole 
 be matched, and every other WH pole, the odd ones included, 2.53 % or more. The test makes no record and changes no
 published result.
 
+*(Addition, 2026-12-19.)* Section 14 then measures which WH pole dominates the late E0 response at seven throats
+between the sampled ones, from records made with the library's own code and read with stage 3's analysis
+(`results/dominance.json`, fig13). The dominant pole steps down one rank at a time as the throat moves out: WH-even-4
+at r0/M = 2.0005, WH-odd-3 from 2.000998 to 2.003155, WH-even-2 from 2.005 to 2.015811 and WH-odd-1 from 2.02 to
+2.05, every margin decided. So of these eleven throats, the dominant frequencies nearly coincide at equal mass
+(|δ| < 0.5 %) only at the three from 2.02 up, where WH-odd-1 dominates; at the eight below, δ is +2.66 % or more.
+The change to WH-odd-1 lies between 2.015811 and 2.02. The rule was amended once, after six of the seven records:
+stage 3's root-check searches are bounded, which can only withhold a pole's name. It withheld one, of a minor
+component. No published result changed.
+
 **Scope.**
 * These are similarities between responses at the sampled parameter points of one controlled experiment. E0 is
   nonrotating, axial ℓ = 2, with a Gaussian source and an observer at r* = 95 M.
@@ -172,7 +182,9 @@ published result.
       equal mass; for the two even ones (WH 2.005, WH 2.0005) it is 2.7 % and 9.4 % away. This is an observation at
       four points. At pole level, between r0/M = 2.00005 and 2.5, it follows one pole, not the parity (section 14,
       fig12): WH-odd-1 lies 0.102–0.433 % from the GS pole with its Q at all 33 throats where it can be matched, and
-      every other WH pole, the odd ones included, 2.53 % or more.
+      every other WH pole, the odd ones included, 2.53 % or more. E0 records at seven throats between the sampled
+      ones (section 14, fig13) find WH-odd-1 dominant at the three throats from 2.02 to 2.05 and WH-even-4, WH-odd-3
+      or WH-even-2 at the eight below, so only at those three do the dominant frequencies nearly coincide.
     * With the mass fitted, the matched point comes closer to its WH point than GS 0.47 does for WH 2.02 (0.0423
       against 0.0658) and WH 2.0005 (0.279 against 0.324), but not for WH 2.005 and WH 2.05.
     * These are four sampled pairs at E0. They say nothing about a region, and nothing about detection.
@@ -948,7 +960,7 @@ P, 55 in R, and all 91 in L and F.
   * Points between the sampled parameters; the fixed physical Planck energy for QH across masses (METHOD section 6).
   * Any detector-level question.
 
-## 14. Targeted follow-up: matching the dominant GS and WH poles (fig8–fig12)
+## 14. Targeted follow-up: matching the dominant GS and WH poles (fig8–fig13)
 
 The data answer the question at the sampled points.
 * The QH points are the BH plus a late correction.
@@ -963,8 +975,9 @@ member of the closest GS–WH pair and of the pair closest in Q *(earlier WH rec
 2.005's dominant late component is still the WH-even-2 pole, now with Q = 11.96, between GS 0.47 (8.11) and GS 0.49
 (48.0). The closest GS–WH pairs now involve WH 2.05 (sections 4 and 5), whose dominant Q of 6.95 lies between GS 0.44
 and GS 0.47. The same four steps were then carried out for the other three sampled WH points: for WH 2.05 at C*(2.05),
-and for WH 2.0005 and WH 2.02 at C*(2.0005) and C*(2.02) (the subsections below). The last subsection tests, at
-pole level, the pattern that the four matched points show in the dominant frequencies (fig12).
+and for WH 2.0005 and WH 2.02 at C*(2.0005) and C*(2.02) (the subsections below). The last two subsections test,
+at pole level, the pattern that the four matched points show in the dominant frequencies (fig12), and measure which
+WH pole dominates the late response between the sampled throats (fig13).
 
 **The four-part follow-up performed here:**
 1. Continue the GS axial-0 pole from GS 0.47 along the library's existing compactness path, towards the target's
@@ -2140,10 +2153,11 @@ throat (190 even, 164 odd), 270 are matched (140 even, 130 odd). Of the 84 not m
   for higher j.
 
 **What the test does not establish.**
-* **Poles, not responses.** δ compares two poles. Which pole dominates a response's late window was measured only at
-  the four sampled throats (WH-even-4, WH-even-2, WH-odd-1 and WH-odd-1 at 2.0005, 2.005, 2.02 and 2.05); between and
-  beyond them it is not known. So the test does not say where a WH response's dominant frequency nearly coincides with
-  a GS one. It says only that, among the tested poles and against GS-axial-0, this needs WH-odd-1 to dominate.
+* **Poles, not responses.** δ compares two poles. When the test was made, which pole dominates a response's late
+  window had been measured only at the four sampled throats (WH-even-4, WH-even-2, WH-odd-1 and WH-odd-1 at 2.0005,
+  2.005, 2.02 and 2.05). Between them it was measured afterwards at seven throats (next subsection); beyond them it is
+  not known. So the test does not say where a WH response's dominant frequency nearly coincides with a GS one. It
+  says only that, among the tested poles and against GS-axial-0, this needs WH-odd-1 to dominate.
 * **The tested set.** It is complete only at the four sampled radii. Between them it is the census poles continued, so
   a pole that enters and leaves the region between two of them is missed; below 2.0005 and above 2.05 a pole that
   enters the region is not tested. Only GS-axial-0 is compared, at Q = 1.1597 to 3537.5, in the axial ℓ = 2 sector.
@@ -2151,3 +2165,150 @@ throat (190 even, 164 odd), 270 are matched (140 even, 130 odd). Of the 84 not m
   μ = 1 + δ, as at the four matched points.
 * **The cause is not examined.** Why WH-odd-1 stays this close to the GS branch, and why δ grows with j, was not
   tested.
+
+### The dominant pole between the sampled throats (fig13)
+
+The numbers in this subsection are read from `results/dominance.json`, which `python -m eco_distinguish dominance`
+writes (`eco_distinguish/dominance.py`), and from the seven E0 records it made with the library's own code
+(`eco_distinguish/whrecord.py`; `results/dominance/`). No file of the library or of stage 3 changed, and no published
+result.
+
+**The question.** At pole level the dominant frequency of a WH response can nearly coincide at equal mass with that of
+its matched GS pole only where WH-odd-1 dominates (previous subsection). Which pole dominates had been measured only
+at the four sampled throats: WH-even-4 at r0/M = 2.0005, WH-even-2 at 2.005, and WH-odd-1 at 2.02 and 2.05. Here
+the library's E0 record of WH is made at seven throats between them and read with stage 3's analysis.
+
+**The rule**, declared on 2026-12-19 before any record at a new throat was made. The docstrings of `dominance.py` and
+`whrecord.py` state it in full, and the results file records both modules' SHA-256.
+* **Throats.** Seven points of the parity test's grid, r0/M − 2 = 5×10^-5 · 10^(k/10): r0/M = 2.000998, 2.001991
+  and 2.003155 between 2.0005 and 2.005 (k = 13, 16, 18); 2.007924, 2.012559 and 2.015811 between 2.005 and 2.02
+  (k = 22, 24, 25); and 2.031548 between 2.02 and 2.05 (k = 28).
+* **Records.** At each throat the library's E0 record of WH is made with the library's own code, as the C* records
+  were for GS (step 3). Its block has block B1's points with WH at r0, and only its 12 WH and BH jobs run: three
+  refinement levels of each and the three controls. The other steps are the library's block report, verification and
+  summary; the transfer validation, which must give VALIDATED_AGAINST_TD as in the library's pipeline; the poles,
+  continued by the library's own call from the frozen seeds at 2.0005; the library's assembly for one entry; the
+  reflection coefficients and the two per-entry studies; and the export. Stage 3's analysis (`analyse_entry`, with the
+  record's control runs) gives the record's stable late components. A record supports a result only if it is
+  ACCEPTED_V1 and stage 3's adapter loads it as usable for claims.
+* **Validation**, required to pass before any new throat is run. The same steps are run on block B1's own WH and BH
+  archives (stage 3's copy of the library's run), and must give back the published WH 2.0005 entry. The archives'
+  checksums must equal the published ones. The library's own assembly, run unchanged on all 44 archives of the block,
+  must give the same entry, JSON for JSON. The entry, its export and its two study rows must equal the published ones
+  under the library's comparison rule. Stage 3's analysis of it must give the stored record's stable components.
+* **Dominant component.** The stable late component with the largest starting amplitude |a(190 M)| / A_ref that is
+  not BH-QNM-like, as for the four targets. The runner-up is the next in that order.
+* **Its pole.** A component is named only if stage 3 confirms it as a cavity pole: by its verified library mode or,
+  where the catalogue does not list it, by its root check's CONFIRMED_POLE root. The name is that of the parity test's
+  pole within 10^-6 of it. Any other component is not named.
+* **Margin.** The dominant component's |a(190)| exceeds the runner-up's decisively (DECIDED) if the difference exceeds
+  K_SIG = 3 times its uncertainty. The uncertainty is stage 3's for |a(190)|: the refinement of Re and Im a(190), the
+  method spread, the controls and the interpolation, of both components, summed. Where a refinement ladder is
+  NON_ASYMPTOTIC, stage 3's rule applies: the difference is decided on each refinement level with the other terms, and
+  a decision that changes with resolution is LEVEL_DEPENDENT. An unknown term leaves the margin UNDETERMINED.
+* **Reading.** At each throat: the dominant pole, its δ at equal mass from the parity test, and whether |δ| < τ =
+  0.5 %. It is descriptive, with no further threshold.
+
+**Change, made before any record at a new throat.** The first validation failed, on two fields of the entry's
+identity. It assembled the 1.1 entry with `cstar_record`'s copy of the library's per-entry assembly, written for GS
+before the throat correction. That copy writes the library's default model-definition version,
+`eco-model-definitions/1`. Since the correction the library writes version 2 for WH (`catalogue.definition_version`).
+So the version in the entry's identity payload and the payload's hash differed from the published ones, in the entry
+and in the export header: five differences in all. Every number and array was identical, as were the base entry and
+the stage-3 components. GS keeps version 1, so the four C* records are unaffected. The record steps now use their own
+copy of the library's per-entry assembly, which takes the version from the library. The validation was then run again
+from a fresh copy of the archives. Only the first run's verdicts and differences were read, and its output was set
+aside.
+
+**Amendment, made after six of the seven records had been made and read.** At r0/M = 2.001991 (k = 16) stage 3's
+analysis had not finished after 37 minutes; at the other six throats it took 67–140 s. A copy of the analysis that
+logged each evaluation of the pole condition showed why. For a component that the catalogue does not list, stage 3's
+root check starts the library's pole solver at the component, once in each WH parity. Started at
+Mω = 0.678 − 0.187i, the odd-parity search moved away from the component: after 41 evaluations it had reached
+|Mω| ≈ 8500, where one evaluation took 42 s. The solver accepts a root only inside its search region
+(0.05 ≤ Re Mω ≤ 1, −0.6 ≤ Im Mω < 0), so such a search could count only if it came back. The run was stopped and the
+rule amended (`whrecord.py` and `dominance.py`, "Amendment"):
+* Every root-check search is bounded. A search that evaluates the WH pole condition at |Mω| > 10, more than eight
+  times the region's farthest point, is stopped. The component's root check is then recorded as SEARCH_STOPPED, with
+  the parity, the point reached and the number of evaluations.
+* SEARCH_STOPPED decides nothing. Stage 3 leaves the cavity pole undecided for a root-check state it does not know,
+  so the component is not named.
+* The bound can only withhold a name, never give or change one. Where no search reaches it, the analysis is stage
+  3's, unchanged. Neither stage 3 nor the library was changed. Stage 3's own analysis has no such bound, but every
+  published analysis finished, so no published result is affected.
+* The validation and the seven records were made again with it. The time-domain archives of the first run were kept,
+  since the amendment does not touch them; every later step was rerun, and the first run's other outputs were set
+  aside.
+
+Its effect:
+* One search reached the bound: at k = 16, the odd-parity search from the component at Mω = 0.678 − 0.187i, stopped
+  at Mω = 15.13 − 2.44i after 28 evaluations. That component, with |a(190)| = 0.0021 A_ref the seventh of eight, is
+  not named. For orientation only, the parity test's nearest pole is WH-even-6, 0.0014 away.
+* In the validation and at the six other throats no search reached the bound. Their outputs equal the first run's
+  except for checksums. The library's reflection file records its own run time, so its bytes, and the checksums of it
+  that the catalogue, the export header and the signature carry, change with every run. Every value in the exports is
+  identical, and so is every field of the six signatures but the two export checksums.
+
+**Validation.** All four parts pass with the amended analysis. Apart from its inputs, which name the code, and the new
+record of the bound, the validation file is the same as the first passing one.
+* The 12 archives equal stage 3's copy, and the six that the published entry lists have its checksums.
+* The library's own assembly on the 44 archives gives the same base and 1.1 entry, identical.
+* The rebuilt entry, its export and its study rows show no difference from the published ones under the library's
+  comparison rule: every number within 10^-12 relative, with provenance keys such as checksums left out.
+* Stage 3's analysis of the rebuilt entry gives the stored record's eight stable components, with identical states,
+  frequencies and amplitudes. No root-check search reached the bound.
+
+**Records.** All seven are ACCEPTED_V1 and usable for claims. In each, the 12 archives read back VERIFIED with every
+check passed, the transfer is VALIDATED_AGAINST_TD, the library's four catalogued poles are continued to the throat,
+and the library's export and status audits report nothing. Each record's stage-3 signature was made in the throat's
+own process, with single-threaded BLAS. Recomputed from their raw runs in that setting (`check --raw`), all seven
+signatures are identical to the stored ones. With eight BLAS threads, 973 of the numbers in the signature at
+r0/M = 2.000998 change in their rounding (the largest relative change, 0.99, in an interpolation uncertainty of
+3×10^-16) and two texts change (which control gives one maximum, and a printed convergence order of 0.39 for 0.38),
+with every state the same.
+
+**The result.** Q is the dominant component's. δ is the parity test's, at equal mass, and "near" means |δ| < 0.5 %.
+The ratio is the runner-up's |a(190)| over the dominant component's. "By level": decided on each refinement level.
+
+| r0/M | Record | Dominant pole | \|a(190)\| / A_ref | Q | δ | Near | Runner-up | Ratio | Margin |
+|---|---|---|---|---|---|---|---|---|---|
+| 2.0005 | sampled | WH-even-4 * | 0.0933 | 6.47 | +9.42 % | no | WH-odd-3 | 0.84 | DECIDED, by level |
+| 2.000998 | new | WH-odd-3 | 0.0966 | 11.05 | +5.22 % | no | WH-even-4 * | 0.75 | DECIDED |
+| 2.001991 | new | WH-odd-3 | 0.0976 | 6.90 | +6.13 % | no | WH-even-2 | 0.63 | DECIDED |
+| 2.003155 | new | WH-odd-3 | 0.0847 | 5.16 | +7.15 % | no | WH-even-2 | 0.95 | DECIDED |
+| 2.005 | sampled | WH-even-2 | 0.0965 | 11.96 | +2.66 % | no | WH-odd-3 | 0.66 | DECIDED |
+| 2.007924 | new | WH-even-2 | 0.102 | 8.12 | +2.90 % | no | WH-odd-3 | 0.39 | DECIDED |
+| 2.012559 | new | WH-even-2 | 0.0928 | 5.66 | +3.31 % | no | WH-odd-1 | 0.60 | DECIDED |
+| 2.015811 | new | WH-even-2 | 0.0824 | 4.77 | +3.61 % | no | WH-odd-1 | 0.83 | DECIDED |
+| 2.02 | sampled | WH-odd-1 | 0.0815 | 18.52 | −0.112 % | yes | WH-even-2 | 0.85 | DECIDED |
+| 2.031548 | new | WH-odd-1 | 0.101 | 11.09 | −0.114 % | yes | WH-even-2 | 0.41 | DECIDED, by level |
+| 2.05 | sampled | WH-odd-1 | 0.103 | 6.95 | −0.120 % | yes | WH-even-2 | 0.18 | DECIDED |
+
+\* Named by its root check's CONFIRMED_POLE root: the library's catalogue does not list it. Every other name comes
+from the record's verified library mode.
+
+* **The dominant pole steps down one rank at a time as the throat moves out.** WH-even-4 dominates at 2.0005, WH-odd-3
+  from 2.000998 to 2.003155, WH-even-2 from 2.005 to 2.015811 and WH-odd-1 from 2.02 to 2.05. The rank j falls from 4
+  to 1, by one at each change, so the parity alternates. Among the eleven throats (fig13), WH-odd-3 is largest at
+  2.001991 and WH-even-2 at 2.007924. WH-even-4 only falls, to 0.0017 A_ref at 2.012559, and is not among the stable
+  components above it; WH-odd-1 only grows, from 0.0010 A_ref at 2.0005 to 0.103 at 2.05.
+* **Of the eleven throats, the dominant frequencies nearly coincide only at the three from 2.02 up.** δ is −0.112 %,
+  −0.114 % and −0.120 % at 2.02, 2.031548 and 2.05, where WH-odd-1 dominates. At the eight throats below, the dominant
+  pole is WH-even-4, WH-odd-3 or WH-even-2, and δ is +2.66 % or more (+9.42 % at 2.0005). WH-odd-3, which no sampled
+  throat showed dominant, is an odd pole that is not near: δ = +5.22 %, +6.13 % and +7.15 % at its three throats.
+* **Each change lies between two neighbouring throats.** From WH-even-4 to WH-odd-3 between 2.0005 and 2.000998, from
+  WH-odd-3 to WH-even-2 between 2.003155 and 2.005, and from WH-even-2 to WH-odd-1 between 2.015811 and 2.02.
+* **Every margin is decided, by a wide factor.** The closest race is at 2.003155, where WH-even-2 reaches 0.95 of
+  WH-odd-3's |a(190)|. There the difference is still more than 200 times its estimated uncertainty.
+
+**What this does not establish.**
+* **Where between the throats.** Each change is located only between two throats of the grid; the dominant pole is not
+  measured between them.
+* **Other choices of the ranking.** The ranking uses stage 3's starting amplitudes at 190 M in the E0 experiment.
+  Other start times, sources and observers were not tried; near a change, where two amplitudes are close, they could
+  order the components differently.
+* **Poles near, not responses compared.** "Near" uses the parity test's δ between the dominant WH pole and the GS pole
+  with its Q. No GS record was made at the matched points of the new throats, so responses are compared only at the
+  four matched points.
+* **Outside the library's WH interval.** Below 2.0005 and above 2.05 no record was made.
+* **Eleven sampled throats at E0.** They say nothing about a region, and nothing about detection.

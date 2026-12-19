@@ -21,7 +21,11 @@ Fresh clone (no raw runs needed):
     (results/cstar-wh<r0>.json), are recomputed from the frozen library's GS pole and compared, and their E0 records
     and pairs are checked (cstar_rows);
   * the parity test at pole level (results/parity.json) is recomputed from the library's WH pole census and its
-    GS and WH solvers, and compared; its own checks must all have passed.
+    GS and WH solvers, and compared; its own checks must all have passed;
+  * the dominant WH pole between the sampled throats (results/dominance.json): the validation of the record chain
+    passed with this code, the seven records load through the stage-3 adapter (the library's export audit) and match
+    their build files and signatures, and the reading is recomputed from them (dominance_rows; --raw recomputes the
+    records' stage-3 signatures with their control runs, and the validation's stage-3 comparison).
 Recomputed values are compared at 10^-8 relative (tau and phi at 10^-6), and recomputed numerical and grid terms to
 10^-6 of themselves or within 16 resolutions of their statistic (_close_term).  The command line runs its workers
 with single-threaded BLAS, the setting of the stored results, so on the machine that made them the recomputation
@@ -713,6 +717,129 @@ def cstar_rows(rep: Report, raw: bool, workers: int, curve, t=None) -> None:
                 f"{type(exc).__name__}: {exc}")
 
 
+def _dominance_signature(job: tuple) -> dict:
+    """One dominance record's stage-3 signature recomputed with its control runs, in a worker process."""
+    import warnings
+    warnings.filterwarnings("ignore", category=RuntimeWarning)
+    from . import whrecord as wr
+    rec_dir, root = job
+    (_, rec), = wr.load_record(Path(rec_dir), Path(root), run_library_audit=True, controls=True).entries.items()
+    return wr.signature(rec)
+
+
+def dominance_rows(rep: Report, raw: bool, workers: int = 1) -> None:
+    """The dominant WH pole between the sampled throats (results/dominance.json): the validation of the record chain
+    (results/dominance/validation-wh2.0005.json), the seven records with their build files and stage-3 signatures,
+    and the reading recomputed from them.  With --raw, every record's signature and the validation's stage-3
+    comparison are recomputed from the raw block roots (distinguishability/runs/dominance).
+
+    Each record's signature is recomputed where `dominance` made it: in a process of its own, which starts with the
+    BLAS threads that pin_worker_threads gives worker processes (one, unless set).  The stored digits depend on that
+    setting: recomputed with eight threads, a signature differs in the rounding of 973 of its numbers (largest
+    relative difference 0.99, in quantities at the noise floor such as an interpolation uncertainty of 3e-16) and in
+    two texts (which control gives one maximum; a printed order of 0.39 for 0.38), with every state the same; with
+    one thread it is identical (measured on 2026-12-19 on wh2.001).  The validation's comparison is recomputed in
+    this process, as `dominance` made it in its own."""
+    from . import cstar_record as cr, dominance as dm, parity, whrecord as wr
+    as_written = lambda x: json.loads(cr._dumps(x))   # these files keep every digit (cstar_record._write_json)
+    code = {"whrecord_py_sha256_lf": cr._source_sha256(Path(wr.__file__)),
+            "cstar_record_py_sha256_lf": cr._source_sha256(Path(cr.__file__)),
+            "library_catalogue_sha256": cr._sha256(cr.LIBRARY_RESULTS / "catalogue.json")}
+    if (cr.B1_RERUN / "plan.json").exists():         # stage 3's B1 run, the validation's source (not tracked)
+        code["b1_rerun_plan_sha256"] = cr._sha256(cr.B1_RERUN / "plan.json")
+    what = "dominance: the record chain validated on block B1's own WH 2.0005 archives by this code (the archives, " \
+           "the library's own assembly, the published entry and the stored stage-3 record; dominance --validate)"
+    if not wr.VALIDATION_FILE.exists():
+        rep.add(what, "FAIL", "validation file missing")
+    else:
+        val = json.loads(wr.VALIDATION_FILE.read_text(encoding="utf8"))
+        bad = [k for k, v in {**code, "signatures_json_sha256": cr._sha256(wr.SIGNATURES_JSON)}.items()
+               if val["inputs"].get(k) != v]
+        bad += [f"{k} {val[k]['state']}" for k in ("archives", "mirror", "reproduction", "stage3")
+                if val[k]["state"] != "PASS"]
+        rep.add(what, "FAIL" if bad or val["state"] != "PASS" else "PASS", ", ".join(bad))
+    bad = []
+    for k, r0 in wr.throats():
+        rd = wr.record_dir(r0)
+        try:
+            b = json.loads((rd / "build.json").read_text(encoding="utf8"))
+            sig = json.loads((rd / "signature.json").read_text(encoding="utf8"))
+            lib = wr.load_record(rd, wr.layout(k).root, run_library_audit=True, controls=False)
+            (eid, rec), = lib.entries.items()
+            bad += [f"{rd.name}: {m}" for m, ok in (
+                ("entry id", eid == b["entry_id"] == sig["entry_id"]),
+                ("state", rec.state == b["state"] == sig["state"]),
+                ("throat", float(rec.value) == b["r0_over_M"] == r0 and b["k"] == k),
+                ("block", b["block"] == wr.block(k)),
+                ("usable for claims", bool(rec.usable_for_claims) is sig["usable_for_claims"] is
+                 b["stage3_adapter"]["usable_for_claims"]),
+                ("signature is the stored one", b["signature_sha256"] == cr._sha256(rd / "signature.json")),
+                ("stopped root-check searches as built", wr.stopped_searches(sig) ==
+                 b["stage3_analysis"]["searches_stopped"]),
+                ("made by this code", all(b["inputs"].get(x) == v for x, v in code.items()))) if not ok]
+        except Exception as exc:
+            bad.append(f"{rd.name}: {type(exc).__name__}: {exc}")
+    rep.add(f"dominance: the {len(wr.GRID_K)} records load through the stage-3 adapter (library export audit) and "
+            "match their build files and signatures", "FAIL" if bad else "PASS", "; ".join(bad[:4]))
+    if not dm.OUT_FILE.exists():
+        rep.add("dominance: the reading (results/dominance.json)", "FAIL", "file missing")
+        return
+    doc = json.loads(dm.OUT_FILE.read_text(encoding="utf8"))
+    cur = {"dominance_py_sha256_lf": cr._source_sha256(Path(dm.__file__)), **code,
+           "signatures_json_sha256": cr._sha256(wr.SIGNATURES_JSON), "parity_json_sha256": cr._sha256(parity.OUT_FILE),
+           "validation_sha256": cr._sha256(wr.VALIDATION_FILE) if wr.VALIDATION_FILE.exists() else None}
+    for _, r0 in wr.throats():
+        rd = wr.record_dir(r0)
+        for f in ("build.json", "signature.json"):
+            cur[f"{rd.name}/{f}_sha256"] = cr._sha256(rd / f) if (rd / f).exists() else None
+    bad = [k for k, v in cur.items() if doc["inputs"].get(k) != v]
+    rep.add("dominance: made by this code from the stored records, the validation, the parity file and "
+            "signatures.json", "FAIL" if bad else "PASS", ", ".join(bad))
+    try:
+        again = as_written(dm.reread())
+        bad = [k for k in ("throats", "summary") if again[k] != doc[k]]
+    except Exception as exc:
+        bad = [f"{type(exc).__name__}: {exc}"]
+    rep.add("dominance: the reading recomputed from the stored records and signatures (dominant component, its pole "
+            "and delta, the runner-up and the margin at 11 throats)", "FAIL" if bad else "PASS", ", ".join(bad))
+    what = "dominance: the records' stage-3 signatures and the validation's stage-3 comparison recomputed with " \
+           "their control runs (--raw)"
+    if not raw:
+        rep.add(what, "SKIPPED", "pass --raw (needs the raw block roots in distinguishability/runs/dominance)")
+        return
+    bad = []
+    try:
+        jobs = []
+        for k, r0 in wr.throats():
+            rd, root = wr.record_dir(r0), wr.layout(k).root
+            if not (root / "plan.json").exists():
+                bad.append(f"{rd.name}: raw root missing")
+            else:
+                jobs.append((str(rd), str(root)))
+        if jobs:
+            from concurrent.futures import ProcessPoolExecutor
+            n = max(1, min(workers, 4, len(jobs)))         # four at a time, as dominance made them
+            print(f"  recomputing the stage-3 signatures of {len(jobs)} records in {n} worker processes ...",
+                  flush=True)
+            with ProcessPoolExecutor(max_workers=n) as pool:
+                for (rd, _), sig in zip(jobs, pool.map(_dominance_signature, jobs)):
+                    if sig != json.loads((Path(rd) / "signature.json").read_text(encoding="utf8")):
+                        bad.append(f"{Path(rd).name}: signature differs")
+        lay = wr.validation_layout()
+        out_dir = lay.lib / "record"
+        if not (out_dir / "catalogue.json").exists():
+            bad.append("validation: rebuilt record missing")
+        else:
+            print("  recomputing the validation's stage-3 comparison ...", flush=True)
+            (_, rec), = wr.load_record(out_dir, lay.root, run_library_audit=True, controls=True).entries.items()
+            stored = json.loads(wr.VALIDATION_FILE.read_text(encoding="utf8"))["stage3"]
+            if as_written(wr.stage3_check(wr.signature(rec))) != stored:
+                bad.append("validation: stage-3 comparison differs")
+    except Exception as exc:
+        bad.append(f"{type(exc).__name__}: {exc}")
+    rep.add(what, "FAIL" if bad else "PASS", "; ".join(bad[:4]))
+
+
 def run(results: Path, raw: bool = False, workers: int = 1) -> bool:
     rep = Report()
     results = Path(results)
@@ -879,6 +1006,10 @@ def run(results: Path, raw: bool = False, workers: int = 1) -> bool:
         psha = hashlib.sha256(parity.OUT_FILE.read_bytes()).hexdigest() if parity.OUT_FILE.exists() else None
         rep.add("the parity figure drawn from the stored parity file",
                 "PASS" if man.get("parity_sha256") == psha and psha is not None else "FAIL")
+        from . import dominance
+        dsha = hashlib.sha256(dominance.OUT_FILE.read_bytes()).hexdigest() if dominance.OUT_FILE.exists() else None
+        rep.add("the dominance figure drawn from the stored dominance file",
+                "PASS" if man.get("dominance_sha256") == dsha and dsha is not None else "FAIL")
         stale = [n for n, m in man["figures"].items()
                  if not (figures.FIG_DIR / n).exists() or
                  hashlib.sha256((figures.FIG_DIR / n).read_bytes()).hexdigest() != m["sha256"]]
@@ -916,6 +1047,9 @@ def run(results: Path, raw: bool = False, workers: int = 1) -> bool:
         bad = [f"stored check {k}: {v}" for k, v in stored["checks"].items() if v != "PASS"]
         bad += parity.compare(stored, parity.compute(verbose=False, workers=workers))
         rep.add(what, "FAIL" if bad else "PASS", "; ".join(bad[:4]))
+
+    # the dominant pole between the sampled throats (tracked records; --raw recomputes their signatures)
+    dominance_rows(rep, raw, workers)
 
     # raw checks
     missing = sorted({r.rid for r in e0.runs.values() if r.controls_state != "ASSESSED"})

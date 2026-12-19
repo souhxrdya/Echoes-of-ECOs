@@ -1,0 +1,181 @@
+{
+ "catalogue_sha256": "9800798d304eeb5d0b07fd09b0938eaf29023f09cc0c0ba9efe660c71339cbcd",
+ "exports": {
+  "wh-r0_over_M-2.01581-E0": {
+   "bh_reference": {
+    "analysis_mode": "MATCHED_RESOLUTION",
+    "analysis_mode_status": "request section 6.5 rule: MATCHED_RESOLUTION_NOT_IDENTICAL_GRID maps to MATCHED_RESOLUTION (no cancellation credited)",
+    "match": {
+     "domain": false,
+     "dt": false,
+     "extraction": false,
+     "grid": false,
+     "solver": true
+    }
+   },
+   "block": "DOM25",
+   "catalogue_state": "ACCEPTED_V1",
+   "declared_order": {
+    "bh": 4,
+    "eco": 4,
+    "residual": 4
+   },
+   "entry_identity_sha256": "48f9275804414e576a66d7e67e6da16324ebc1e0192ec58b179c893e70e7f788",
+   "file": "wh-r0_over_M-2.01581-E0.h5",
+   "file_sha256": "5da06fdc74d57a5d3b0c0ce4b24dc7af1ff71a40c50f012ca11fb8404881ffbf",
+   "header_sha256": "7b436149e28f83a8bfc60c00c30b197c9ab0fc53ca09047454d904142db3c420",
+   "identities": {
+    "analysis_param_hash": "29328d7baf2b14ea8b45b2b9768f19c6b58989933d2bf2c9c49c661fdcbac4f2",
+    "analysis_params": {
+     "r0_over_M": 2.0158113883
+    },
+    "library_experiment_fingerprint": "57c7498aa5ead7ce1e40c4cc2193dff20d66bb05c3f34eae6c23b0b04805cb22",
+    "library_point_id": "wh-b4c52f233775ba97",
+    "unmapped_library_params": {}
+   },
+   "levels": [
+    {
+     "actual_dx": 0.2,
+     "covers_0_500_from_t0": true,
+     "dt": 0.06999999999999999,
+     "level": "coarse",
+     "psi_sha256": "ea615f3baa8aa0ed5c3a88d308d387e95c51794384070edbd862535e1f81101f",
+     "record_id": "wh-f2dc42afb071c925ddb4bf0a",
+     "role": "eco",
+     "usable": true
+    },
+    {
+     "actual_dx": 0.1,
+     "covers_0_500_from_t0": true,
+     "dt": 0.034999999999999996,
+     "level": "medium",
+     "psi_sha256": "b6f7cdd1d7441dad898fa0ffbcb53f372c8dffb99ad3f79bc480a820f122ca19",
+     "record_id": "wh-af9a16fd23dbfc5a92ff7979",
+     "role": "eco",
+     "usable": true
+    },
+    {
+     "actual_dx": 0.05,
+     "covers_0_500_from_t0": true,
+     "dt": 0.017499999999999998,
+     "level": "fine",
+     "psi_sha256": "1ea85dec4a68fb4d3bb1dd931105af6f2efea924ebabbee7b571830a3b82958f",
+     "record_id": "wh-468f8d51db7d38dce1af803b",
+     "role": "eco",
+     "usable": true
+    },
+    {
+     "actual_dx": 0.19999999999998863,
+     "covers_0_500_from_t0": true,
+     "dt": 0.06999999999999601,
+     "level": "coarse",
+     "psi_sha256": "c25d8a27649d0d0376a41b0429a2f5c895f1ebb1f264a47cc5b8e548535d5368",
+     "record_id": "bh-d781cf054808f50c333a787d",
+     "role": "bh",
+     "usable": true
+    },
+    {
+     "actual_dx": 0.09999999999999432,
+     "covers_0_500_from_t0": true,
+     "dt": 0.034999999999998005,
+     "level": "medium",
+     "psi_sha256": "d61d2ddfc0796412cdf9d19fcdeb9505a1b9f609342881970c128be64771076b",
+     "record_id": "bh-adedca83d45d12987d41b1cf",
+     "role": "bh",
+     "usable": true
+    },
+    {
+     "actual_dx": 0.05000000000001137,
+     "covers_0_500_from_t0": true,
+     "dt": 0.017500000000003978,
+     "level": "fine",
+     "psi_sha256": "03cefdbfa57b81b24d04307c387967b582608a659eae4c4f727b82cddf13ceb7",
+     "record_id": "bh-90b33270f799057672500ffe",
+     "role": "bh",
+     "usable": true
+    }
+   ],
+   "manifest_sha256": "57506712e388ed10b330b77a94adf94fd42e0dcf55a9c13016087890239d6471",
+   "model": "WH",
+   "modes": [
+    {
+     "branch_id": "WH-even-0@r0=2.0005->2.0158113883 (log(r0/M-2) path)",
+     "evidence": "VERIFIED_BY_VARIATION",
+     "omega": [
+      0.2225353844540151,
+      -6.898855501314938e-05
+     ],
+     "sigma_num": 1.95806253071405e-13
+    },
+    {
+     "branch_id": "WH-odd-1@r0=2.0005->2.0158113883 (log(r0/M-2) path)",
+     "evidence": "VERIFIED_BY_VARIATION",
+     "omega": [
+      0.35988581603183567,
+      -0.007308717581295115
+     ],
+     "sigma_num": 5.274227301806871e-13
+    },
+    {
+     "branch_id": "WH-even-2@r0=2.0005->2.0158113883 (log(r0/M-2) path)",
+     "evidence": "VERIFIED_BY_VARIATION",
+     "omega": [
+      0.4434669513086761,
+      -0.04647274215106834
+     ],
+     "sigma_num": 7.95039975272624e-13
+    },
+    {
+     "branch_id": "WH-odd-3@r0=2.0005->2.0158113883 (log(r0/M-2) path)",
+     "evidence": "VERIFIED_BY_VARIATION",
+     "omega": [
+      0.5223080270325339,
+      -0.12338073390953298
+     ],
+     "sigma_num": 1.138958855051423e-12
+    }
+   ],
+   "modes_status": null,
+   "params": {
+    "r0_over_M": 2.0158113883
+   },
+   "ratio": 2.0,
+   "reflectivity": {
+    "R_barrier": {
+     "evidence": "VERIFIED_BY_VARIATION",
+     "plane": -7.664532613028417,
+     "variant_max_abs_difference": {
+      "start_radii_changed": 3.953752567499299e-14,
+      "step_half": 8.975548380162183e-12
+     }
+    },
+    "R_interface": {
+     "evidence": "VERIFIED_BY_VARIATION",
+     "plane": -7.664532613028417,
+     "variant_max_abs_difference": {
+      "start_radii_changed": 3.9537303345717706e-14,
+      "step_half": 9.041784033227841e-12
+     }
+    }
+   },
+   "reflectivity_archive_sha256": "987a00d03d129fa503fe3f7fbeed5fe87ca2c47ea6e74b96f7aaec307ec53999",
+   "reflectivity_tau_states": {
+    "R_barrier": {
+     "PHASE_ILL_CONDITIONED": 121,
+     "RESOLVED": 399,
+     "UNDEFINED": 0,
+     "UNRESOLVED": 77
+    },
+    "R_interface": {
+     "PHASE_ILL_CONDITIONED": 0,
+     "RESOLVED": 570,
+     "UNDEFINED": 0,
+     "UNRESOLVED": 27
+    }
+   },
+   "residual_source": "ECO_MINUS_MATCHED_BH"
+  }
+ },
+ "regenerate": "python -m eco_distinguish dominance (throat r0/M = 2.0158113883) (the library's code; raw runs under distinguishability/runs/, not tracked); array checksums are in the file's manifest",
+ "version": "eco-analysis-export/0.2"
+}

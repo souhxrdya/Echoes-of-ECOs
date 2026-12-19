@@ -1,0 +1,313 @@
+{
+ "block": "DOM24",
+ "block_report": {
+  "point": {
+   "fiducial": {
+    "r0_over_M": 2.0005
+   },
+   "missing_coverage": [],
+   "model": "Thin-shell Schwarzschild wormhole, perfect-fluid shell, axial junction Lambda = -2(r0-2M)/r0^2 (docs/JUNCTION.md; geometry as in Yang-Xia-Miao EPJC 85, 742); not Damour-Solodukhin",
+   "outcome": "ACCEPTED_PILOT_SCOPE",
+   "params": {
+    "r0_over_M": 2.01255943216
+   },
+   "reasons": [],
+   "windows": {
+    "full": {
+     "bh_relative_estimate": 8.02096323602225e-09,
+     "correction_relative_estimate": null,
+     "eco_relative_estimate": 1.0464888932023011e-08,
+     "non_subdominant_controls_relative_difference": {},
+     "residual_relative_budget": 1.689237633041038e-07,
+     "state": "QUANTIFIED_TD_DOMINANT"
+    },
+    "late": {
+     "bh_relative_estimate": 4.7177973626671756e-08,
+     "correction_relative_estimate": null,
+     "eco_relative_estimate": 6.508246107722152e-08,
+     "non_subdominant_controls_relative_difference": {},
+     "residual_relative_budget": 6.874522227069981e-08,
+     "state": "QUANTIFIED_TD_DOMINANT"
+    },
+    "prompt": {
+     "bh_relative_estimate": 7.99680210213897e-09,
+     "correction_relative_estimate": null,
+     "eco_relative_estimate": 7.932478570724526e-09,
+     "non_subdominant_controls_relative_difference": {},
+     "residual_relative_budget": 3.6314787232770605e-06,
+     "state": "QUANTIFIED_TD_DOMINANT"
+    },
+    "ringdown": {
+     "bh_relative_estimate": 1.2112984179881856e-08,
+     "correction_relative_estimate": null,
+     "eco_relative_estimate": 1.1976765295081941e-08,
+     "non_subdominant_controls_relative_difference": {},
+     "residual_relative_budget": 3.4248507734253398e-06,
+     "state": "QUANTIFIED_TD_DOMINANT"
+    }
+   }
+  },
+  "readback": {
+   "BH_HALF_TIMESTEP": "VERIFIED/PASSED",
+   "BH_LEFT_DOMAIN": "VERIFIED/PASSED",
+   "BH_RIGHT_DOMAIN": "VERIFIED/PASSED",
+   "BH_coarse": "VERIFIED/PASSED",
+   "BH_fine": "VERIFIED/PASSED",
+   "BH_medium": "VERIFIED/PASSED",
+   "WH_HALF_TIMESTEP": "VERIFIED/PASSED",
+   "WH_LEFT_DOMAIN": "VERIFIED/PASSED",
+   "WH_RIGHT_DOMAIN": "VERIFIED/PASSED",
+   "WH_coarse": "VERIFIED/PASSED",
+   "WH_fine": "VERIFIED/PASSED",
+   "WH_medium": "VERIFIED/PASSED"
+  }
+ },
+ "deviations_from_the_library_pipeline": [
+  "plan: eco_library.offfiducial.ensure_plan with an undeclared block name DOM<k> (the command line accepts only B1-B3); block B1's points with WH replaced",
+  "jobs: only the 12 WH and BH jobs run (offfiducial run --only); the plan's GS, BS and QH points are block B1's, are not run and get no entry",
+  "verification: offfiducial verify fails the jobs that have no archive; the 12 archives must read back VERIFIED with every check passed",
+  "block summary: cstar_record.block_summary (scripts/summarize_offfiducial_run.py with the sequences that were not run left out)",
+  "assembly: the library's per-entry assembly repeated for one block and the WH point (base_catalogue, the loop body of catalogue_base.assemble; catalogue_11, the loop body of catalogue.assemble_pair for a GS or WH entry); sequences that were not run are left out of adaptive_refinement_triggered",
+  "studies: the transfer-gate review and the record-length rows computed with the library's study code (cstar_record.study_inputs with the model set to WH); the other study inputs copied from response-library/results/checks",
+  "export: interface_export.export_entry with the block added to catalogue_base.BLOCK_ROOTS in memory (cstar_record.export_step)"
+ ],
+ "entry_id": "wh-r0_over_M-2.01256-E0",
+ "export": "wh-r0_over_M-2.01256-E0.h5",
+ "export_audit": [],
+ "inputs": {
+  "b1_rerun_plan_sha256": "7fe7b3b611f578ca01e7531105533585c720087049dc2e2448c235b214d11c63",
+  "cstar_record_py_sha256_lf": "c2070faf80c072a2bc4c519c388e514544359a76bcf5b48bb6f152391e8c1ce0",
+  "library_catalogue_sha256": "c1a589de98957e9a731684c3d8ea21538b1b1277db98b676885c1a474fa2099e",
+  "whrecord_py_sha256_lf": "c2050ea2dd051ff1d369ad4f6dc785c44ce3cf1280156c3b6ff6fa4c8fd4bf5f"
+ },
+ "jobs_in_plan": 53,
+ "jobs_run": [
+  "WH_coarse",
+  "WH_medium",
+  "WH_fine",
+  "WH_RIGHT_DOMAIN",
+  "WH_LEFT_DOMAIN",
+  "WH_HALF_TIMESTEP",
+  "BH_coarse",
+  "BH_medium",
+  "BH_fine",
+  "BH_RIGHT_DOMAIN",
+  "BH_LEFT_DOMAIN",
+  "BH_HALF_TIMESTEP"
+ ],
+ "k": 24,
+ "modes": {
+  "file": "wh-2.01255943216.json",
+  "rows": [
+   {
+    "branch_id": "WH-even-0@r0=2.0005->2.01255943216 (log(r0/M-2) path)",
+    "evidence": "VERIFIED_BY_VARIATION",
+    "omega": [
+     0.212567764539725,
+     -4.3100390398021654e-05
+    ],
+    "path": [
+     -7.600902459541748,
+     -7.411277804813126,
+     -7.221653150084503,
+     -7.03202849535588,
+     -6.842403840627258,
+     -6.652779185898634,
+     -6.463154531170011,
+     -6.273529876441389,
+     -6.083905221712766,
+     -5.894280566984143,
+     -5.704655912255521,
+     -5.515031257526898,
+     -5.3254066027982745,
+     -5.135781948069653,
+     -4.946157293341029,
+     -4.7565326386124065,
+     -4.566907983883784,
+     -4.377283329155161
+    ],
+    "sigma_num": 2.1276283854037007e-13
+   },
+   {
+    "branch_id": "WH-odd-1@r0=2.0005->2.01255943216 (log(r0/M-2) path)",
+    "evidence": "VERIFIED_BY_VARIATION",
+    "omega": [
+     0.3494204049647699,
+     -0.0053047940304969884
+    ],
+    "path": [
+     -7.600902459541748,
+     -7.411277804813126,
+     -7.221653150084503,
+     -7.03202849535588,
+     -7.126840822720192,
+     -7.03202849535588,
+     -6.842403840627258,
+     -6.652779185898634,
+     -6.463154531170011,
+     -6.273529876441389,
+     -6.083905221712766,
+     -5.894280566984143,
+     -5.704655912255521,
+     -5.515031257526898,
+     -5.3254066027982745,
+     -5.135781948069653,
+     -4.946157293341029,
+     -4.7565326386124065,
+     -4.566907983883784,
+     -4.377283329155161
+    ],
+    "sigma_num": 5.252828936312795e-13
+   },
+   {
+    "branch_id": "WH-even-2@r0=2.0005->2.01255943216 (log(r0/M-2) path)",
+    "evidence": "VERIFIED_BY_VARIATION",
+    "omega": [
+     0.43465758739865734,
+     -0.038391863263064034
+    ],
+    "path": [
+     -7.600902459541748,
+     -7.411277804813126,
+     -7.221653150084503,
+     -7.03202849535588,
+     -6.842403840627258,
+     -6.652779185898634,
+     -6.463154531170011,
+     -6.273529876441389,
+     -6.083905221712766,
+     -5.894280566984143,
+     -5.704655912255521,
+     -5.515031257526898,
+     -5.3254066027982745,
+     -5.135781948069653,
+     -4.946157293341029,
+     -4.7565326386124065,
+     -4.566907983883784,
+     -4.377283329155161
+    ],
+    "sigma_num": 7.566738936723339e-13
+   },
+   {
+    "branch_id": "WH-odd-3@r0=2.0005->2.01255943216 (log(r0/M-2) path)",
+    "evidence": "VERIFIED_BY_VARIATION",
+    "omega": [
+     0.512595989849626,
+     -0.10776825913239683
+    ],
+    "path": [
+     -7.600902459541748,
+     -7.411277804813126,
+     -7.221653150084503,
+     -7.03202849535588,
+     -7.126840822720192,
+     -7.03202849535588,
+     -6.842403840627258,
+     -6.652779185898634,
+     -6.463154531170011,
+     -6.273529876441389,
+     -6.083905221712766,
+     -5.894280566984143,
+     -5.704655912255521,
+     -5.515031257526898,
+     -5.3254066027982745,
+     -5.135781948069653,
+     -4.946157293341029,
+     -4.7565326386124065,
+     -4.566907983883784,
+     -4.377283329155161
+    ],
+    "sigma_num": 1.1163912324777678e-12
+   }
+  ]
+ },
+ "plan_sha256": "7a3e453edbfa93d6c0547798fc13b28432599abef1919afd7ca4391dab3ff6df",
+ "r0_over_M": 2.01255943216,
+ "reasons": [],
+ "reflection": {
+  "R_barrier": "VERIFIED_BY_VARIATION",
+  "R_interface": "VERIFIED_BY_VARIATION"
+ },
+ "signature_sha256": "16a07557b13c27f12849333b54dfbca945cf54491afed65e0bebb7455b12beb7",
+ "stage3_adapter": {
+  "library_audit_run": true,
+  "loaded": true,
+  "usable_for_claims": true
+ },
+ "stage3_analysis": {
+  "code": "eco_signatures.signatures.analyse_entry, unchanged, with every root check bounded at |M omega| = 10 (whrecord.bounded_root_check; Amendment)",
+  "root_search_bound_abs_M_omega": 10.0,
+  "searches_stopped": []
+ },
+ "state": "ACCEPTED_V1",
+ "status_audit": [],
+ "studies": {
+  "record_length": {
+   "basis": "slowest verified pole (catalogue v1.0 modes; not exhaustive); round trip: barrier peak to barrier peak through the throat and back",
+   "decay_times_in_520M": 0.016153113873012187,
+   "echo_arrivals_M": null,
+   "model": "WH",
+   "params": {
+    "r0_over_M": 2.01255943216
+   },
+   "record_needed_M_declared_rule": 116153.45111499849,
+   "round_trip_M": 42.07086575040398,
+   "slowest_decay_time_M": 23201.645988939832,
+   "state_v1_0": "ACCEPTED_V1"
+  },
+  "transfer_review": {
+   "gate_late_full": {
+    "full": {
+     "allowance_relative": 1.739113210747607e-06,
+     "bh_monitor_discrepancy_relative": 3.490737274689437e-13,
+     "fd_td_relative": 2.3399350600796458e-08,
+     "fd_variant_spread_relative": 4.987208696929426e-09,
+     "ratio_to_combined_budget": 0.13454759848979347,
+     "state": "AGREES",
+     "td_budget_relative": 1.689237633041038e-07
+    },
+    "late": {
+     "allowance_relative": 7.370524116882196e-07,
+     "bh_monitor_discrepancy_relative": 3.178721764749036e-13,
+     "fd_td_relative": 2.0517468673117642e-08,
+     "fd_variant_spread_relative": 4.959701025945683e-09,
+     "ratio_to_combined_budget": 0.2783719088052687,
+     "state": "AGREES",
+     "td_budget_relative": 6.874522227069981e-08
+    }
+   },
+   "windows": {
+    "full": {
+     "fd_td_relative": 2.3399350600796458e-08,
+     "ratio": 0.1385201829695917,
+     "residual_budget_relative": 1.689237633041038e-07
+    },
+    "late": {
+     "fd_td_relative": 2.0517468673117642e-08,
+     "ratio": 0.29845664899191804,
+     "residual_budget_relative": 6.874522227069981e-08
+    },
+    "prompt": {
+     "fd_td_relative": 2.8182205825788047e-07,
+     "ratio": 0.0776053172090633,
+     "residual_budget_relative": 3.6314787232770605e-06
+    },
+    "ringdown": {
+     "fd_td_relative": 2.7942122122197274e-07,
+     "ratio": 0.08158639301604129,
+     "residual_budget_relative": 3.4248507734253398e-06
+    }
+   }
+  }
+ },
+ "transfer": {
+  "gate": {
+   "full": "AGREES",
+   "late": "AGREES",
+   "prompt": "AGREES",
+   "ringdown": "AGREES"
+  },
+  "state": "VALIDATED_AGAINST_TD"
+ },
+ "version": "dominance-record/1"
+}

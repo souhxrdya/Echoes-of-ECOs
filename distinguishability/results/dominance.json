@@ -1,0 +1,2614 @@
+{
+ "computed_utc": "2026-12-19T00:00:19Z",
+ "inputs": {
+  "b1_rerun_plan_sha256": "7fe7b3b611f578ca01e7531105533585c720087049dc2e2448c235b214d11c63",
+  "cstar_record_py_sha256_lf": "c2070faf80c072a2bc4c519c388e514544359a76bcf5b48bb6f152391e8c1ce0",
+  "dominance_py_sha256_lf": "89dc4b99a746ba9825472c427334ec8cccfd43b58fae65a63fcf2ba9420fba03",
+  "library_catalogue_sha256": "c1a589de98957e9a731684c3d8ea21538b1b1277db98b676885c1a474fa2099e",
+  "parity_json_sha256": "153ebde57131290669bb07920559da5869ff5f74a43b9adeb483a4c568300104",
+  "signatures_json_sha256": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8",
+  "validation_sha256": "37ea721753ec6ffbdca6c51440b321d50fed03c5224d0f801a64f962f1e4021f",
+  "wh2.001/build.json_sha256": "03767da635ccb289b65ef2b0d8350ae5a41f75e0c4d85b4c927bcff443182b4a",
+  "wh2.001/signature.json_sha256": "d7d29bb54c8aebb89a1591deb527989d57fba5dd1c962aefb7fc60db84c2f0f3",
+  "wh2.00199/build.json_sha256": "e6ed35f4099f591918a19d0606af6039dba560e57699c490c8cab77938316653",
+  "wh2.00199/signature.json_sha256": "6f11e5e105aa2afd59561926aa33cb93542d5a3b7b37c7676320c0155dda9530",
+  "wh2.00315/build.json_sha256": "51a39f0b37b6e4bae07f0721f7e0190fa56e18f0b22b7d9589d4d611c0201a6f",
+  "wh2.00315/signature.json_sha256": "6d567702e7e315ce1a3076dbcfdfecc3fecc6cb6ca1b2cb87b10c1b8b15e960b",
+  "wh2.00792/build.json_sha256": "71d3c9dffa00e7996ee1b251979ed7120a5bcebf2b37372a541d354bd89837f9",
+  "wh2.00792/signature.json_sha256": "f4f594660cf21f80318cd8162b8a029ebd39bb1f92a87464d7fc8a94b5c3b7fc",
+  "wh2.01256/build.json_sha256": "51e9daa95b34918f28480f9fd87d07fef3da20e3a9a7b8d40650f535d780ac69",
+  "wh2.01256/signature.json_sha256": "16a07557b13c27f12849333b54dfbca945cf54491afed65e0bebb7455b12beb7",
+  "wh2.01581/build.json_sha256": "027ed4d259bb934c42e10ca09ec0d0ece3058d535e6e6144b12f8e9c95a82491",
+  "wh2.01581/signature.json_sha256": "f8471d49963309ab539985618439f1f81d31953d7194030024f4fdf5c6d095ec",
+  "wh2.03155/build.json_sha256": "7046febe48dc9494bb1087a7bcceecd158cd0cdbaf26ae96e50e2bbb84f9a2f6",
+  "wh2.03155/signature.json_sha256": "93766de874488db2bc9686f7b9d24972beaf49c295a81fb8f10066559020bc0c",
+  "whrecord_py_sha256_lf": "c2050ea2dd051ff1d369ad4f6dc785c44ce3cf1280156c3b6ff6fa4c8fd4bf5f"
+ },
+ "not_done": [
+  "other experiments (source width, observer position) at the new throats",
+  "throats outside the library's WH interval [2.0005, 2.05]",
+  "GS records at the matched points of the new throats"
+ ],
+ "rule": {
+  "amended": "2026-12-19, after the records at six throats had been made and read: every root-check search bounded at |M omega| = 10; a stopped search decides nothing (whrecord.py and the module docstring, Amendment)",
+  "declared": "2026-12-19, before any record at a new throat was made (module docstring; RESULTS.md section 14)",
+  "dominant": "features.dominant_component: the largest |a(190)| / A_ref among the stable components that are not BH-QNM-like",
+  "margin": "eco_signatures.evidence.decide on |a(190)| of the dominant minus the runner-up, with classify._amp_terms of both",
+  "named": "cavity_pole True: verified mode or root check CONFIRMED_POLE, named by the parity test's pole within 1e-06",
+  "near": "|delta| < 0.005 (parity.TAU)",
+  "stage3_analysis": "eco_signatures.signatures.analyse_entry, unchanged, with every root check bounded at |M omega| = 10 (whrecord.bounded_root_check; Amendment)",
+  "supports_a_result": "library state ACCEPTED_V1 and usable for claims",
+  "throats_k": [
+   13,
+   16,
+   18,
+   22,
+   24,
+   25,
+   28
+  ],
+  "throats_r0_over_M": [
+   2.000997631157,
+   2.001990535853,
+   2.003154786722,
+   2.007924465962,
+   2.01255943216,
+   2.0158113883,
+   2.03154786722
+  ]
+ },
+ "summary": {
+  "dominant_counts": {
+   "WH-even-2": 4,
+   "WH-even-4": 1,
+   "WH-odd-1": 3,
+   "WH-odd-3": 3
+  },
+  "margin_states": {
+   "DECIDED": 11
+  },
+  "near_at": [
+   2.02,
+   2.03154786722,
+   2.05
+  ],
+  "root_searches_stopped": [
+   {
+    "component": [
+     0.6783389928452606,
+     -0.18732813035646217
+    ],
+    "family": "odd",
+    "r0_over_M": 2.001990535853,
+    "residual_evaluations": 28,
+    "stopped_at": [
+     15.128352282012566,
+     -2.4354121926025525
+    ]
+   }
+  ],
+  "sequence": [
+   {
+    "dominant": "WH-even-4",
+    "margin": "DECIDED",
+    "near": false,
+    "r0_over_M": 2.0005,
+    "supports_a_result": true
+   },
+   {
+    "dominant": "WH-odd-3",
+    "margin": "DECIDED",
+    "near": false,
+    "r0_over_M": 2.000997631157,
+    "supports_a_result": true
+   },
+   {
+    "dominant": "WH-odd-3",
+    "margin": "DECIDED",
+    "near": false,
+    "r0_over_M": 2.001990535853,
+    "supports_a_result": true
+   },
+   {
+    "dominant": "WH-odd-3",
+    "margin": "DECIDED",
+    "near": false,
+    "r0_over_M": 2.003154786722,
+    "supports_a_result": true
+   },
+   {
+    "dominant": "WH-even-2",
+    "margin": "DECIDED",
+    "near": false,
+    "r0_over_M": 2.005,
+    "supports_a_result": true
+   },
+   {
+    "dominant": "WH-even-2",
+    "margin": "DECIDED",
+    "near": false,
+    "r0_over_M": 2.007924465962,
+    "supports_a_result": true
+   },
+   {
+    "dominant": "WH-even-2",
+    "margin": "DECIDED",
+    "near": false,
+    "r0_over_M": 2.01255943216,
+    "supports_a_result": true
+   },
+   {
+    "dominant": "WH-even-2",
+    "margin": "DECIDED",
+    "near": false,
+    "r0_over_M": 2.0158113883,
+    "supports_a_result": true
+   },
+   {
+    "dominant": "WH-odd-1",
+    "margin": "DECIDED",
+    "near": true,
+    "r0_over_M": 2.02,
+    "supports_a_result": true
+   },
+   {
+    "dominant": "WH-odd-1",
+    "margin": "DECIDED",
+    "near": true,
+    "r0_over_M": 2.03154786722,
+    "supports_a_result": true
+   },
+   {
+    "dominant": "WH-odd-1",
+    "margin": "DECIDED",
+    "near": true,
+    "r0_over_M": 2.05,
+    "supports_a_result": true
+   }
+  ]
+ },
+ "throats": [
+  {
+   "components": [
+    {
+     "Q": 6.465931350722484,
+     "amplitude": 0.09327172976329881,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.2123162044287617e-13,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-even-4",
+     "nearest_distance": 4.083479976336646e-09,
+     "nearest_parity_pole": "WH-even-4",
+     "omega": [
+      0.4540560655425519,
+      -0.0351114202203691
+     ],
+     "pole_omega": [
+      0.45405606620439787,
+      -0.035111424249734804
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 18.460208901551233,
+     "amplitude": 0.07818995925069275,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.554192435198746e-14,
+     "how": "verified mode WH-odd-3",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-3@r0=2.0005->2.0005 (log(r0/M-2) path)",
+     "name": "WH-odd-3",
+     "nearest_distance": 2.1911753718580008e-10,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.38896789251230707,
+      -0.010535305818766267
+     ],
+     "pole_omega": [
+      0.38896789269556037,
+      -0.010535305938920034
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 3.6584188971006872,
+     "amplitude": 0.050151404913246295,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.7739189208189803e-13,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-odd-5",
+     "nearest_distance": 3.508803516624583e-07,
+     "nearest_parity_pole": "WH-odd-5",
+     "omega": [
+      0.523268387821595,
+      -0.07151564685994372
+     ],
+     "pole_omega": [
+      0.5232681601392898,
+      -0.07151537988111664
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 2.1001638573476686,
+     "amplitude": 0.03042874348523679,
+     "bh_qnm_like": true,
+     "cavity_pole": false,
+     "how": "not a confirmed cavity pole (cavity_pole False)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.07990491898492096,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.37367112118981116,
+      -0.08896237307448157
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.6708327121234974,
+     "amplitude": 0.01914727717926511,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 8.215537858851738e-14,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-even-6",
+     "nearest_distance": 2.2473749120350028e-05,
+     "nearest_parity_pole": "WH-even-6",
+     "omega": [
+      0.5982125567055695,
+      -0.1119898962578508
+     ],
+     "pole_omega": [
+      0.5982056482640401,
+      -0.11201128183333597
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 119.52693071476713,
+     "amplitude": 0.018762342264574256,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 3.717783032384379e-14,
+     "how": "verified mode WH-even-2",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-2@r0=2.0005->2.0005 (log(r0/M-2) path)",
+     "name": "WH-even-2",
+     "nearest_distance": 6.953279941483265e-11,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.3166864186707742,
+      -0.0013247492292197238
+     ],
+     "pole_omega": [
+      0.31668641874016373,
+      -0.001324749234132502
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2395.3231240143105,
+     "amplitude": 0.0010340448127304932,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 6.765680675534221e-15,
+     "how": "verified mode WH-odd-1",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-1@r0=2.0005->2.0005 (log(r0/M-2) path)",
+     "name": "WH-odd-1",
+     "nearest_distance": 8.819780087078183e-11,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.22812611897144452,
+      -4.761906998775369e-05
+     ],
+     "pole_omega": [
+      0.22812611905108612,
+      -4.7619032106979774e-05
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 247759.91495847816,
+     "amplitude": 7.274199225435085e-06,
+     "bh_qnm_like": false,
+     "cavity_pole": null,
+     "how": "not a confirmed cavity pole (cavity_pole None)",
+     "match_state": "SEEN_UNQUANTIFIED",
+     "matched_mode": "WH-even-0@r0=2.0005->2.0005 (log(r0/M-2) path)",
+     "name": null,
+     "nearest_distance": 3.716509328511312e-09,
+     "nearest_parity_pole": "WH-even-0",
+     "omega": [
+      0.12186765612358919,
+      -2.4593900943179786e-07
+     ],
+     "root_check": null
+    }
+   ],
+   "dominant": {
+    "Q": 6.465931350722484,
+    "amplitude": 0.09327172976329881,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "delta": 0.09420389412450936,
+    "distance_to_parity_pole": 1.2123162044287617e-13,
+    "how": "root check CONFIRMED_POLE",
+    "index": 0,
+    "match_state": null,
+    "matched": true,
+    "matched_mode": null,
+    "name": "WH-even-4",
+    "near": false,
+    "nearest_distance": 4.083479976336646e-09,
+    "nearest_parity_pole": "WH-even-4",
+    "omega": [
+     0.4540560655425519,
+     -0.0351114202203691
+    ],
+    "pole_Q": 6.465930618100259,
+    "pole_omega": [
+     0.45405606620439787,
+     -0.035111424249734804
+    ],
+    "root_check": "CONFIRMED_POLE"
+   },
+   "entry_id": "wh-r0_over_M-2.0005-E0",
+   "k": null,
+   "library_state": "ACCEPTED_V1",
+   "margin": {
+    "difference": 0.015081770512606063,
+    "k_sig": 3.0,
+    "level_states": [
+     "DECIDED",
+     "DECIDED",
+     "DECIDED"
+    ],
+    "other_terms": {
+     "dominant": [
+      5.314315694567029e-06,
+      4.191766936903485e-06,
+      2.598764467509618e-10,
+      1.5353954219143873e-11,
+      2.8373137173076657e-14,
+      1.3300471835009375e-13
+     ],
+     "runner_up": [
+      1.8950505184522903e-07,
+      1.0519310938983395e-07,
+      7.125999096357916e-11,
+      6.631638294063436e-11,
+      2.863681514142513e-14,
+      6.340761249390425e-14
+     ]
+    },
+    "q_levels": [
+     0.015082572660909052,
+     0.015081816299118297,
+     0.015081770512606077
+    ],
+    "refinement_mode": "LEVELS",
+    "state": "DECIDED",
+    "uncertainty": 9.801193852902734e-06
+   },
+   "r0_over_M": 2.0005,
+   "runner_up": {
+    "Q": 18.460208901551233,
+    "amplitude": 0.07818995925069275,
+    "amplitude_ratio": 0.8383028753634143,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "distance_to_parity_pole": 1.554192435198746e-14,
+    "how": "verified mode WH-odd-3",
+    "index": 1,
+    "match_state": "CONSISTENT",
+    "matched_mode": "WH-odd-3@r0=2.0005->2.0005 (log(r0/M-2) path)",
+    "name": "WH-odd-3",
+    "nearest_distance": 2.1911753718580008e-10,
+    "nearest_parity_pole": "WH-odd-3",
+    "omega": [
+     0.38896789251230707,
+     -0.010535305818766267
+    ],
+    "pole_omega": [
+     0.38896789269556037,
+     -0.010535305938920034
+    ],
+    "root_check": null
+   },
+   "searches_stopped": [],
+   "source": "stored stage-3 record (signatures/results/signatures.json)",
+   "usable_for_claims": true
+  },
+  {
+   "components": [
+    {
+     "Q": 11.052774946779182,
+     "amplitude": 0.0966211312046207,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.200731024132406e-14,
+     "how": "verified mode WH-odd-3",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-3@r0=2.0005->2.000997631157 (log(r0/M-2) path)",
+     "name": "WH-odd-3",
+     "nearest_distance": 1.9751715906533796e-10,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.4123134892726718,
+      -0.01865203495312376
+     ],
+     "pole_omega": [
+      0.4123134894625723,
+      -0.018652034898873893
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 4.555043357059539,
+     "amplitude": 0.07276480480334374,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.4986479063453345e-14,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-even-4",
+     "nearest_distance": 2.2914378585811246e-08,
+     "nearest_parity_pole": "WH-even-4",
+     "omega": [
+      0.480783541087119,
+      -0.0527748589200569
+     ],
+     "pole_omega": [
+      0.48078356271650247,
+      -0.05277485135451075
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 57.31493791588094,
+     "amplitude": 0.035494382986298964,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 7.537313592164737e-14,
+     "how": "verified mode WH-even-2",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-2@r0=2.0005->2.000997631157 (log(r0/M-2) path)",
+     "name": "WH-even-2",
+     "nearest_distance": 1.1744206852769632e-10,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.3397097339668687,
+      -0.0029635357405904234
+     ],
+     "pole_omega": [
+      0.3397097340830356,
+      -0.002963535758131296
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.100165085060475,
+     "amplitude": 0.03042887377752831,
+     "bh_qnm_like": true,
+     "cavity_pole": false,
+     "how": "not a confirmed cavity pole (cavity_pole False)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.080229425844578,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.37367130828016787,
+      -0.08896236561075099
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.8506422185589644,
+     "amplitude": 0.027235384611707117,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 7.323475752079456e-15,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-odd-5",
+     "nearest_distance": 2.9982299873858248e-06,
+     "nearest_parity_pole": "WH-odd-5",
+     "omega": [
+      0.5558454254716755,
+      -0.09749477185401793
+     ],
+     "pole_omega": [
+      0.5558424832263473,
+      -0.09749534854756212
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 2.191426135837046,
+     "amplitude": 0.007621743476061711,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 7.749838343635287e-14,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-even-6",
+     "nearest_distance": 0.00018005860626945944,
+     "nearest_parity_pole": "WH-even-6",
+     "omega": [
+      0.6364670606711594,
+      -0.1452175481214775
+     ],
+     "pole_omega": [
+      0.6364715801671319,
+      -0.14539754999877133
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 1026.0849527009348,
+     "amplitude": 0.002425144893524132,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 6.031037214776491e-15,
+     "how": "verified mode WH-odd-1",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-1@r0=2.0005->2.000997631157 (log(r0/M-2) path)",
+     "name": "WH-odd-1",
+     "nearest_distance": 3.042534043153626e-11,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.2490124680186943,
+      -0.00012134105824436161
+     ],
+     "pole_omega": [
+      0.24901246803913984,
+      -0.0001213410357065425
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 112041.13375381165,
+     "amplitude": 1.7353855664231108e-05,
+     "bh_qnm_like": false,
+     "cavity_pole": null,
+     "how": "not a confirmed cavity pole (cavity_pole None)",
+     "match_state": "SEEN_UNQUANTIFIED",
+     "matched_mode": "WH-even-0@r0=2.0005->2.000997631157 (log(r0/M-2) path)",
+     "name": null,
+     "nearest_distance": 1.1047173015137513e-09,
+     "nearest_parity_pole": "WH-even-0",
+     "omega": [
+      0.13519696904946266,
+      -6.033363128336928e-07
+     ],
+     "root_check": null
+    }
+   ],
+   "dominant": {
+    "Q": 11.052774946779182,
+    "amplitude": 0.0966211312046207,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "delta": 0.05221837059976364,
+    "distance_to_parity_pole": 2.200731024132406e-14,
+    "how": "verified mode WH-odd-3",
+    "index": 0,
+    "match_state": "CONSISTENT",
+    "matched": true,
+    "matched_mode": "WH-odd-3@r0=2.0005->2.000997631157 (log(r0/M-2) path)",
+    "name": "WH-odd-3",
+    "near": false,
+    "nearest_distance": 1.9751715906533796e-10,
+    "nearest_parity_pole": "WH-odd-3",
+    "omega": [
+     0.4123134892726718,
+     -0.01865203495312376
+    ],
+    "pole_Q": 11.052774984026259,
+    "pole_omega": [
+     0.4123134894625723,
+     -0.018652034898873893
+    ],
+    "root_check": null
+   },
+   "entry_id": "wh-r0_over_M-2.001-E0",
+   "k": 13,
+   "library_state": "ACCEPTED_V1",
+   "margin": {
+    "difference": 0.023856326401276953,
+    "k_sig": 3.0,
+    "level_states": null,
+    "other_terms": {
+     "dominant": [
+      5.621399155608664e-07,
+      5.948544962858238e-07,
+      1.2155151885018256e-11,
+      1.612457320443461e-10,
+      4.053701818662603e-14,
+      1.4460654895742664e-14
+     ],
+     "runner_up": [
+      2.317459369986785e-05,
+      1.5666360670456292e-05,
+      1.0089375862554206e-10,
+      2.7258717505418417e-10,
+      6.020184351029911e-14,
+      8.230222059424364e-14
+     ]
+    },
+    "q_levels": null,
+    "refinement_mode": "ESTIMATE",
+    "state": "DECIDED",
+    "uncertainty": 4.002147212258701e-05
+   },
+   "r0_over_M": 2.000997631157,
+   "runner_up": {
+    "Q": 4.555043357059539,
+    "amplitude": 0.07276480480334374,
+    "amplitude_ratio": 0.7530941099131317,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "distance_to_parity_pole": 2.4986479063453345e-14,
+    "how": "root check CONFIRMED_POLE",
+    "index": 1,
+    "match_state": null,
+    "matched_mode": null,
+    "name": "WH-even-4",
+    "nearest_distance": 2.2914378585811246e-08,
+    "nearest_parity_pole": "WH-even-4",
+    "omega": [
+     0.480783541087119,
+     -0.0527748589200569
+    ],
+    "pole_omega": [
+     0.48078356271650247,
+     -0.05277485135451075
+    ],
+    "root_check": "CONFIRMED_POLE"
+   },
+   "searches_stopped": [],
+   "source": "record made here (results/dominance/wh2.001)",
+   "usable_for_claims": true
+  },
+  {
+   "components": [
+    {
+     "Q": 6.903246931307131,
+     "amplitude": 0.09762157060519706,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 9.555821852004313e-15,
+     "how": "verified mode WH-odd-3",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-3@r0=2.0005->2.001990535853 (log(r0/M-2) path)",
+     "name": "WH-odd-3",
+     "nearest_distance": 9.743602953473843e-10,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.4373538092129369,
+      -0.03167739858974767
+     ],
+     "pole_omega": [
+      0.43735380861434725,
+      -0.031677399358550386
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 28.261531403341493,
+     "amplitude": 0.061090859964964425,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 8.218184680208896e-15,
+     "how": "verified mode WH-even-2",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-2@r0=2.0005->2.001990535853 (log(r0/M-2) path)",
+     "name": "WH-even-2",
+     "nearest_distance": 1.3417900451453034e-10,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.3642579375138414,
+      -0.006444412588887053
+     ],
+     "pole_omega": [
+      0.36425793764580827,
+      -0.006444412613191677
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 3.3047155530810146,
+     "amplitude": 0.043812231094389635,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.5194403216923252e-14,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-even-4",
+     "nearest_distance": 2.4080760314532543e-07,
+     "nearest_parity_pole": "WH-even-4",
+     "omega": [
+      0.5104724583469238,
+      -0.07723394799758272
+     ],
+     "pole_omega": [
+      0.5104724304279143,
+      -0.07723370881389191
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 2.1001654737384974,
+     "amplitude": 0.030428944414861766,
+     "bh_qnm_like": true,
+     "cavity_pole": false,
+     "how": "not a confirmed cavity pole (cavity_pole False)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.08305315443702722,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.37367139543959743,
+      -0.08896236989707917
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.249200641058518,
+     "amplitude": 0.01103759538479444,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.262111765567347e-14,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-odd-5",
+     "nearest_distance": 3.101021481548376e-05,
+     "nearest_parity_pole": "WH-odd-5",
+     "omega": [
+      0.59171459804696,
+      -0.1315388647960921
+     ],
+     "pole_omega": [
+      0.5916915146990299,
+      -0.13155957210084862
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 412.39388587745606,
+     "amplitude": 0.005940281376013476,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 9.682541844307e-15,
+     "how": "verified mode WH-odd-1",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-1@r0=2.0005->2.001990535853 (log(r0/M-2) path)",
+     "name": "WH-odd-1",
+     "nearest_distance": 3.7607815998231875e-11,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.2727980143612725,
+      -0.00033074934389586846
+     ],
+     "pole_omega": [
+      0.27279801439785406,
+      -0.0003307493526476227
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 1.8105636125083449,
+     "amplitude": 0.0020715138627737935,
+     "bh_qnm_like": false,
+     "cavity_pole": null,
+     "how": "not a confirmed cavity pole (cavity_pole None; root check SEARCH_STOPPED)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.0013580321969321107,
+     "nearest_parity_pole": "WH-even-6",
+     "omega": [
+      0.6783389928452606,
+      -0.18732813035646217
+     ],
+     "root_check": "SEARCH_STOPPED"
+    },
+    {
+     "Q": 45954.33916021436,
+     "amplitude": 4.543984612935817e-05,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.6776271853762175e-14,
+     "how": "verified mode WH-even-0",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-0@r0=2.0005->2.001990535853 (log(r0/M-2) path)",
+     "name": "WH-even-0",
+     "nearest_distance": 5.342395010318234e-10,
+     "nearest_parity_pole": "WH-even-0",
+     "omega": [
+      0.15125720361280537,
+      -1.6457336388351167e-06
+     ],
+     "pole_omega": [
+      0.15125720410524812,
+      -1.6459408200422992e-06
+     ],
+     "root_check": null
+    }
+   ],
+   "dominant": {
+    "Q": 6.903246931307131,
+    "amplitude": 0.09762157060519706,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "delta": 0.061264756882269955,
+    "distance_to_parity_pole": 9.555821852004313e-15,
+    "how": "verified mode WH-odd-3",
+    "index": 0,
+    "match_state": "CONSISTENT",
+    "matched": true,
+    "matched_mode": "WH-odd-3@r0=2.0005->2.001990535853 (log(r0/M-2) path)",
+    "name": "WH-odd-3",
+    "near": false,
+    "nearest_distance": 9.743602953473843e-10,
+    "nearest_parity_pole": "WH-odd-3",
+    "omega": [
+     0.4373538092129369,
+     -0.03167739858974767
+    ],
+    "pole_Q": 6.903246754318742,
+    "pole_omega": [
+     0.43735380861434725,
+     -0.031677399358550386
+    ],
+    "root_check": null
+   },
+   "entry_id": "wh-r0_over_M-2.00199-E0",
+   "k": 16,
+   "library_state": "ACCEPTED_V1",
+   "margin": {
+    "difference": 0.03653071064023264,
+    "k_sig": 3.0,
+    "level_states": null,
+    "other_terms": {
+     "dominant": [
+      8.376962234990515e-07,
+      3.7074410252357914e-06,
+      1.9819451635427754e-10,
+      9.702973147174276e-11,
+      6.603051438958119e-14,
+      1.0547118733938987e-15
+     ],
+     "runner_up": [
+      5.371757048726333e-08,
+      4.9183391623297545e-08,
+      5.453598683757832e-11,
+      2.9521940447807538e-12,
+      7.070732888081466e-15,
+      1.2261025528204073e-14
+     ]
+    },
+    "q_levels": null,
+    "refinement_mode": "ESTIMATE",
+    "state": "DECIDED",
+    "uncertainty": 4.6642980301436824e-06
+   },
+   "r0_over_M": 2.001990535853,
+   "runner_up": {
+    "Q": 28.261531403341493,
+    "amplitude": 0.061090859964964425,
+    "amplitude_ratio": 0.6257926356463696,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "distance_to_parity_pole": 8.218184680208896e-15,
+    "how": "verified mode WH-even-2",
+    "index": 1,
+    "match_state": "CONSISTENT",
+    "matched_mode": "WH-even-2@r0=2.0005->2.001990535853 (log(r0/M-2) path)",
+    "name": "WH-even-2",
+    "nearest_distance": 1.3417900451453034e-10,
+    "nearest_parity_pole": "WH-even-2",
+    "omega": [
+     0.3642579375138414,
+     -0.006444412588887053
+    ],
+    "pole_omega": [
+     0.36425793764580827,
+     -0.006444412613191677
+    ],
+    "root_check": null
+   },
+   "searches_stopped": [
+    {
+     "component": [
+      0.6783389928452606,
+      -0.18732813035646217
+     ],
+     "family": "odd",
+     "residual_evaluations": 28,
+     "stopped_at": [
+      15.128352282012566,
+      -2.4354121926025525
+     ]
+    }
+   ],
+   "source": "record made here (results/dominance/wh2.00199)",
+   "usable_for_claims": true
+  },
+  {
+   "components": [
+    {
+     "Q": 5.1599559405654825,
+     "amplitude": 0.08473309891735081,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 5.535697695482614e-14,
+     "how": "verified mode WH-odd-3",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-3@r0=2.0005->2.003154786722 (log(r0/M-2) path)",
+     "name": "WH-odd-3",
+     "nearest_distance": 8.652558827194831e-09,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.4550819892413032,
+      -0.044097468513600385
+     ],
+     "pole_omega": [
+      0.4550819947378541,
+      -0.04409747519608828
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 18.137610099249876,
+     "amplitude": 0.08053705239678986,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.993125410447692e-14,
+     "how": "verified mode WH-even-2",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-2@r0=2.0005->2.003154786722 (log(r0/M-2) path)",
+     "name": "WH-even-2",
+     "nearest_distance": 1.9186745404879758e-10,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.3813462716325751,
+      -0.010512583233012232
+     ],
+     "pole_omega": [
+      0.38134627179925973,
+      -0.010512583327976041
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.1001610884058466,
+     "amplitude": 0.030429109451139004,
+     "bh_qnm_like": true,
+     "cavity_pole": false,
+     "how": "not a confirmed cavity pole (cavity_pole False)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.07882448651010676,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.37367129490236906,
+      -0.08896253172322341
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.705743592229442,
+     "amplitude": 0.026186525596826066,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 7.501659989830069e-15,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-even-4",
+     "nearest_distance": 2.7671767101836744e-06,
+     "nearest_parity_pole": "WH-even-4",
+     "omega": [
+      0.5318689576399114,
+      -0.09828517365196257
+     ],
+     "pole_omega": [
+      0.5318667653238598,
+      -0.0982834851563882
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 218.6067900525728,
+     "amplitude": 0.01089981665464201,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 8.086046390133458e-15,
+     "how": "verified mode WH-odd-1",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-1@r0=2.0005->2.003154786722 (log(r0/M-2) path)",
+     "name": "WH-odd-1",
+     "nearest_distance": 5.869849128973676e-11,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.2903034120928777,
+      -0.0006639853501875732
+     ],
+     "pole_omega": [
+      0.2903034121515841,
+      -0.0006639853502676441
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 1.9306123779084319,
+     "amplitude": 0.004875122844088517,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 8.477417952135788e-14,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-odd-5",
+     "nearest_distance": 0.00029433656581837254,
+     "nearest_parity_pole": "WH-odd-5",
+     "omega": [
+      0.6173228958950729,
+      -0.1598774831651764
+     ],
+     "pole_omega": [
+      0.6171237969925265,
+      -0.16009426333257246
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 23936.606702580506,
+     "amplitude": 9.138086440444332e-05,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 6.361668257492108e-15,
+     "how": "verified mode WH-even-0",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-0@r0=2.0005->2.003154786722 (log(r0/M-2) path)",
+     "name": "WH-even-0",
+     "nearest_distance": 3.644307544744623e-10,
+     "nearest_parity_pole": "WH-even-0",
+     "omega": [
+      0.16380338597417235,
+      -3.4216083342446654e-06
+     ],
+     "pole_omega": [
+      0.16380338597341948,
+      -3.4212439017712386e-06
+     ],
+     "root_check": null
+    }
+   ],
+   "dominant": {
+    "Q": 5.1599559405654825,
+    "amplitude": 0.08473309891735081,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "delta": 0.07147205439668847,
+    "distance_to_parity_pole": 5.535697695482614e-14,
+    "how": "verified mode WH-odd-3",
+    "index": 0,
+    "match_state": "CONSISTENT",
+    "matched": true,
+    "matched_mode": "WH-odd-3@r0=2.0005->2.003154786722 (log(r0/M-2) path)",
+    "name": "WH-odd-3",
+    "near": false,
+    "nearest_distance": 8.652558827194831e-09,
+    "nearest_parity_pole": "WH-odd-3",
+    "omega": [
+     0.4550819892413032,
+     -0.044097468513600385
+    ],
+    "pole_Q": 5.159955220958954,
+    "pole_omega": [
+     0.4550819947378541,
+     -0.04409747519608828
+    ],
+    "root_check": null
+   },
+   "entry_id": "wh-r0_over_M-2.00315-E0",
+   "k": 18,
+   "library_state": "ACCEPTED_V1",
+   "margin": {
+    "difference": 0.00419604652056095,
+    "k_sig": 3.0,
+    "level_states": null,
+    "other_terms": {
+     "dominant": [
+      1.0103347278283409e-05,
+      1.0577905860828518e-05,
+      2.2735337223966923e-10,
+      8.262208972542595e-11,
+      4.489811300523172e-14,
+      6.084022174945858e-14
+     ],
+     "runner_up": [
+      5.7748029261284195e-08,
+      6.271153030201759e-08,
+      7.588536743430296e-11,
+      4.96429564122991e-11,
+      1.6632528687665626e-14,
+      2.182976022169214e-14
+     ]
+    },
+    "q_levels": null,
+    "refinement_mode": "ESTIMATE",
+    "state": "DECIDED",
+    "uncertainty": 2.0821732937708538e-05
+   },
+   "r0_over_M": 2.003154786722,
+   "runner_up": {
+    "Q": 18.137610099249876,
+    "amplitude": 0.08053705239678986,
+    "amplitude_ratio": 0.9504792510344299,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "distance_to_parity_pole": 2.993125410447692e-14,
+    "how": "verified mode WH-even-2",
+    "index": 1,
+    "match_state": "CONSISTENT",
+    "matched_mode": "WH-even-2@r0=2.0005->2.003154786722 (log(r0/M-2) path)",
+    "name": "WH-even-2",
+    "nearest_distance": 1.9186745404879758e-10,
+    "nearest_parity_pole": "WH-even-2",
+    "omega": [
+     0.3813462716325751,
+     -0.010512583233012232
+    ],
+    "pole_omega": [
+     0.38134627179925973,
+     -0.010512583327976041
+    ],
+    "root_check": null
+   },
+   "searches_stopped": [],
+   "source": "record made here (results/dominance/wh2.00315)",
+   "usable_for_claims": true
+  },
+  {
+   "components": [
+    {
+     "Q": 11.96360025924128,
+     "amplitude": 0.09649956704187916,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.4032290805476784e-14,
+     "how": "verified mode WH-even-2",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-2@r0=2.0005->2.005 (log(r0/M-2) path)",
+     "name": "WH-even-2",
+     "nearest_distance": 2.4413450062744405e-10,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.3989016635257963,
+      -0.01667147241975361
+     ],
+     "pole_omega": [
+      0.3989016637387102,
+      -0.016671472539160053
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 3.923636526419002,
+     "amplitude": 0.06328857927796691,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.2799676839904617e-13,
+     "how": "verified mode WH-odd-3",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-3@r0=2.0005->2.005 (log(r0/M-2) path)",
+     "name": "WH-odd-3",
+     "nearest_distance": 9.979101729684742e-09,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.4736515530729033,
+      -0.06035874499124316
+     ],
+     "pole_omega": [
+      0.47365156112864415,
+      -0.06035875088103256
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.1001685077607113,
+     "amplitude": 0.030428944354214133,
+     "bh_qnm_like": true,
+     "cavity_pole": false,
+     "how": "not a confirmed cavity pole (cavity_pole False)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.07656708768636905,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.37367156882016195,
+      -0.08896228265478241
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 114.81125364035526,
+     "amplitude": 0.019767543546933768,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.701621429356066e-15,
+     "how": "verified mode WH-odd-1",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-1@r0=2.0005->2.005 (log(r0/M-2) path)",
+     "name": "WH-odd-1",
+     "nearest_distance": 5.844556796326578e-11,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.30904667145306297,
+      -0.0013458901529859939
+     ],
+     "pole_omega": [
+      0.3090466715115077,
+      -0.001345890153438484
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.2346837699951823,
+     "amplitude": 0.01319802479053454,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 4.0485339064539855e-15,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-even-4",
+     "nearest_distance": 3.1111679155005217e-06,
+     "nearest_parity_pole": "WH-even-4",
+     "omega": [
+      0.5542591961337442,
+      -0.12401289246731745
+     ],
+     "pole_omega": [
+      0.5542566746609339,
+      -0.12401106995787517
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 11844.587935822085,
+     "amplitude": 0.00019282860857112625,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.1477423461638247e-14,
+     "how": "verified mode WH-even-0",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-0@r0=2.0005->2.005 (log(r0/M-2) path)",
+     "name": "WH-even-0",
+     "nearest_distance": 1.2588821919516347e-10,
+     "nearest_parity_pole": "WH-even-0",
+     "omega": [
+      0.17806963723897565,
+      -7.516919887961326e-06
+     ],
+     "pole_omega": [
+      0.17806963723237385,
+      -7.516794165198554e-06
+     ],
+     "root_check": null
+    }
+   ],
+   "dominant": {
+    "Q": 11.96360025924128,
+    "amplitude": 0.09649956704187916,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "delta": 0.026646748128940745,
+    "distance_to_parity_pole": 2.4032290805476784e-14,
+    "how": "verified mode WH-even-2",
+    "index": 0,
+    "match_state": "CONSISTENT",
+    "matched": true,
+    "matched_mode": "WH-even-2@r0=2.0005->2.005 (log(r0/M-2) path)",
+    "name": "WH-even-2",
+    "near": false,
+    "nearest_distance": 2.4413450062744405e-10,
+    "nearest_parity_pole": "WH-even-2",
+    "omega": [
+     0.3989016635257963,
+     -0.01667147241975361
+    ],
+    "pole_Q": 11.963600179935625,
+    "pole_omega": [
+     0.3989016637387102,
+     -0.016671472539160053
+    ],
+    "root_check": null
+   },
+   "entry_id": "wh-r0_over_M-2.005-E0",
+   "k": null,
+   "library_state": "ACCEPTED_V1",
+   "margin": {
+    "difference": 0.03321098776391225,
+    "k_sig": 3.0,
+    "level_states": null,
+    "other_terms": {
+     "dominant": [
+      2.5327090311111355e-07,
+      5.489467492375555e-08,
+      4.000440256834992e-11,
+      1.3044884616952857e-10,
+      2.506328478091291e-14,
+      9.325873406851315e-15
+     ],
+     "runner_up": [
+      1.7957688065978195e-05,
+      1.5194259761014406e-05,
+      7.072999824719872e-11,
+      2.4109719776177485e-10,
+      3.035072193569022e-14,
+      7.431555371084642e-15
+     ]
+    },
+    "q_levels": null,
+    "refinement_mode": "ESTIMATE",
+    "state": "DECIDED",
+    "uncertainty": 3.348088934255925e-05
+   },
+   "r0_over_M": 2.005,
+   "runner_up": {
+    "Q": 3.923636526419002,
+    "amplitude": 0.06328857927796691,
+    "amplitude_ratio": 0.6558431422858172,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "distance_to_parity_pole": 1.2799676839904617e-13,
+    "how": "verified mode WH-odd-3",
+    "index": 1,
+    "match_state": "CONSISTENT",
+    "matched_mode": "WH-odd-3@r0=2.0005->2.005 (log(r0/M-2) path)",
+    "name": "WH-odd-3",
+    "nearest_distance": 9.979101729684742e-09,
+    "nearest_parity_pole": "WH-odd-3",
+    "omega": [
+     0.4736515530729033,
+     -0.06035874499124316
+    ],
+    "pole_omega": [
+     0.47365156112864415,
+     -0.06035875088103256
+    ],
+    "root_check": null
+   },
+   "searches_stopped": [],
+   "source": "stored stage-3 record (signatures/results/signatures.json)",
+   "usable_for_claims": true
+  },
+  {
+   "components": [
+    {
+     "Q": 8.118706494186954,
+     "amplitude": 0.10226719464095732,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.1474225358977364e-14,
+     "how": "verified mode WH-even-2",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-2@r0=2.0005->2.007924465962 (log(r0/M-2) path)",
+     "name": "WH-even-2",
+     "nearest_distance": 2.12869839878198e-10,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.4167666753144894,
+      -0.025667061348559467
+     ],
+     "pole_omega": [
+      0.41676667549525404,
+      -0.02566706146101747
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 3.0321402441052157,
+     "amplitude": 0.03946681711113351,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.673651537658541e-13,
+     "how": "verified mode WH-odd-3",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-3@r0=2.0005->2.007924465962 (log(r0/M-2) path)",
+     "name": "WH-odd-3",
+     "nearest_distance": 8.495050436365642e-08,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.49294846923891367,
+      -0.08128721456688141
+     ],
+     "pole_omega": [
+      0.49294851837459147,
+      -0.08128714526862593
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 60.71268659425932,
+     "amplitude": 0.034512085443119525,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 4.903929053023563e-15,
+     "how": "verified mode WH-odd-1",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-1@r0=2.0005->2.007924465962 (log(r0/M-2) path)",
+     "name": "WH-odd-1",
+     "nearest_distance": 6.280654630415997e-11,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.3288461926730379,
+      -0.0027082164463475738
+     ],
+     "pole_omega": [
+      0.32884619273552945,
+      -0.0027082164526784987
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.100167240244249,
+     "amplitude": 0.030429034291348814,
+     "bh_qnm_like": true,
+     "cavity_pole": false,
+     "how": "not a confirmed cavity pole (cavity_pole False)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.0765733614577832,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.3736715751927527,
+      -0.08896233786345863
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 1.8570010647955282,
+     "amplitude": 0.005431273938795176,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 5.618430578060438e-15,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-even-4",
+     "nearest_distance": 3.2797328361887964e-05,
+     "nearest_parity_pole": "WH-even-4",
+     "omega": [
+      0.5771185239525771,
+      -0.15538992811943347
+     ],
+     "pole_omega": [
+      0.5770858821198632,
+      -0.1553931180261756
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 5552.017961121586,
+     "amplitude": 0.00042705539945106784,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.7139577547613605e-15,
+     "how": "verified mode WH-even-0",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-0@r0=2.0005->2.007924465962 (log(r0/M-2) path)",
+     "name": "WH-even-0",
+     "nearest_distance": 1.1507046646787784e-10,
+     "nearest_parity_pole": "WH-even-0",
+     "omega": [
+      0.19426694198333563,
+      -1.7495165122276635e-05
+     ],
+     "pole_omega": [
+      0.19426694187141968,
+      -1.749513837333503e-05
+     ],
+     "root_check": null
+    }
+   ],
+   "dominant": {
+    "Q": 8.118706494186954,
+    "amplitude": 0.10226719464095732,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "delta": 0.028955517116156182,
+    "distance_to_parity_pole": 2.1474225358977364e-14,
+    "how": "verified mode WH-even-2",
+    "index": 0,
+    "match_state": "CONSISTENT",
+    "matched": true,
+    "matched_mode": "WH-even-2@r0=2.0005->2.007924465962 (log(r0/M-2) path)",
+    "name": "WH-even-2",
+    "near": false,
+    "nearest_distance": 2.12869839878198e-10,
+    "nearest_parity_pole": "WH-even-2",
+    "omega": [
+     0.4167666753144894,
+     -0.025667061348559467
+    ],
+    "pole_Q": 8.118706462140777,
+    "pole_omega": [
+     0.41676667549525404,
+     -0.02566706146101747
+    ],
+    "root_check": null
+   },
+   "entry_id": "wh-r0_over_M-2.00792-E0",
+   "k": 22,
+   "library_state": "ACCEPTED_V1",
+   "margin": {
+    "difference": 0.06280037752982381,
+    "k_sig": 3.0,
+    "level_states": null,
+    "other_terms": {
+     "dominant": [
+      9.254678567660601e-07,
+      1.6244934787287835e-06,
+      8.102497839335143e-11,
+      1.615045631953027e-10,
+      4.85722573273506e-15,
+      3.9517000782751666e-15
+     ],
+     "runner_up": [
+      3.004608697538408e-05,
+      8.748155846200183e-05,
+      8.083889113663645e-11,
+      1.417837800291033e-10,
+      2.9580504712356515e-14,
+      5.656933255160368e-15
+     ]
+    },
+    "q_levels": null,
+    "refinement_mode": "ESTIMATE",
+    "state": "DECIDED",
+    "uncertainty": 0.00012009896544545919
+   },
+   "r0_over_M": 2.007924465962,
+   "runner_up": {
+    "Q": 3.0321402441052157,
+    "amplitude": 0.03946681711113351,
+    "amplitude_ratio": 0.38591864428954736,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "distance_to_parity_pole": 2.673651537658541e-13,
+    "how": "verified mode WH-odd-3",
+    "index": 1,
+    "match_state": "CONSISTENT",
+    "matched_mode": "WH-odd-3@r0=2.0005->2.007924465962 (log(r0/M-2) path)",
+    "name": "WH-odd-3",
+    "nearest_distance": 8.495050436365642e-08,
+    "nearest_parity_pole": "WH-odd-3",
+    "omega": [
+     0.49294846923891367,
+     -0.08128721456688141
+    ],
+    "pole_omega": [
+     0.49294851837459147,
+     -0.08128714526862593
+    ],
+    "root_check": null
+   },
+   "searches_stopped": [],
+   "source": "record made here (results/dominance/wh2.00792)",
+   "usable_for_claims": true
+  },
+  {
+   "components": [
+    {
+     "Q": 5.660804324043208,
+     "amplitude": 0.09279423382253237,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 5.162006594254697e-14,
+     "how": "verified mode WH-even-2",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-2@r0=2.0005->2.01255943216 (log(r0/M-2) path)",
+     "name": "WH-even-2",
+     "nearest_distance": 9.764999118677728e-09,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.43465757992876763,
+      -0.03839185697363189
+     ],
+     "pole_omega": [
+      0.43465758739865734,
+      -0.038391863263064034
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 32.9343988688304,
+     "amplitude": 0.05603463599687001,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 3.3992242919858903e-15,
+     "how": "verified mode WH-odd-1",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-1@r0=2.0005->2.01255943216 (log(r0/M-2) path)",
+     "name": "WH-odd-1",
+     "nearest_distance": 3.007643044978789e-11,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.3494204049347284,
+      -0.005304794028978392
+     ],
+     "pole_omega": [
+      0.3494204049647699,
+      -0.0053047940304969884
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.1001616155831573,
+     "amplitude": 0.030430538745028116,
+     "bh_qnm_like": true,
+     "cavity_pole": false,
+     "how": "not a confirmed cavity pole (cavity_pole False)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.07922491124743908,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.3736726388375875,
+      -0.0889628293520232
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.3782052594737855,
+     "amplitude": 0.019922877746409433,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.502347160552436e-13,
+     "how": "verified mode WH-odd-3",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-3@r0=2.0005->2.01255943216 (log(r0/M-2) path)",
+     "name": "WH-odd-3",
+     "nearest_distance": 7.2204986969847835e-06,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.5126027048956866,
+      -0.10777091314000117
+     ],
+     "pole_omega": [
+      0.512595989849626,
+      -0.10776825913239683
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 1.555088130255324,
+     "amplitude": 0.001718233937690132,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 7.0098628090067454e-15,
+     "how": "root check CONFIRMED_POLE",
+     "match_state": null,
+     "matched_mode": null,
+     "name": "WH-even-4",
+     "nearest_distance": 0.001067405556059702,
+     "nearest_parity_pole": "WH-even-4",
+     "omega": [
+      0.6002453731767943,
+      -0.19299400513019227
+     ],
+     "pole_omega": [
+      0.5993855006773687,
+      -0.1936264400326416
+     ],
+     "root_check": "CONFIRMED_POLE"
+    },
+    {
+     "Q": 2465.949344216179,
+     "amplitude": 0.0009893991668759722,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.4759432572184476e-16,
+     "how": "verified mode WH-even-0",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-0@r0=2.0005->2.01255943216 (log(r0/M-2) path)",
+     "name": "WH-even-0",
+     "nearest_distance": 2.674423746417781e-10,
+     "nearest_parity_pole": "WH-even-0",
+     "omega": [
+      0.2125677647127331,
+      -4.310059434337233e-05
+     ],
+     "pole_omega": [
+      0.212567764539725,
+      -4.3100390398021654e-05
+     ],
+     "root_check": null
+    }
+   ],
+   "dominant": {
+    "Q": 5.660804324043208,
+    "amplitude": 0.09279423382253237,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "delta": 0.03305900034971421,
+    "distance_to_parity_pole": 5.162006594254697e-14,
+    "how": "verified mode WH-even-2",
+    "index": 0,
+    "match_state": "CONSISTENT",
+    "matched": true,
+    "matched_mode": "WH-even-2@r0=2.0005->2.01255943216 (log(r0/M-2) path)",
+    "name": "WH-even-2",
+    "near": false,
+    "nearest_distance": 9.764999118677728e-09,
+    "nearest_parity_pole": "WH-even-2",
+    "omega": [
+     0.43465757992876763,
+     -0.03839185697363189
+    ],
+    "pole_Q": 5.660803493967298,
+    "pole_omega": [
+     0.43465758739865734,
+     -0.038391863263064034
+    ],
+    "root_check": null
+   },
+   "entry_id": "wh-r0_over_M-2.01256-E0",
+   "k": 24,
+   "library_state": "ACCEPTED_V1",
+   "margin": {
+    "difference": 0.036759597825662356,
+    "k_sig": 3.0,
+    "level_states": null,
+    "other_terms": {
+     "dominant": [
+      2.476930690956114e-06,
+      4.959004947249768e-06,
+      1.974306065855025e-10,
+      5.5402959997508106e-11,
+      0.0,
+      0.0
+     ],
+     "runner_up": [
+      4.2033010943381965e-08,
+      3.227590521931445e-08,
+      3.585523891680431e-11,
+      1.9275102347560136e-11,
+      0.0,
+      0.0
+     ]
+    },
+    "q_levels": null,
+    "refinement_mode": "ESTIMATE",
+    "state": "DECIDED",
+    "uncertainty": 7.524536774523025e-06
+   },
+   "r0_over_M": 2.01255943216,
+   "runner_up": {
+    "Q": 32.9343988688304,
+    "amplitude": 0.05603463599687001,
+    "amplitude_ratio": 0.603859029689662,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "distance_to_parity_pole": 3.3992242919858903e-15,
+    "how": "verified mode WH-odd-1",
+    "index": 1,
+    "match_state": "CONSISTENT",
+    "matched_mode": "WH-odd-1@r0=2.0005->2.01255943216 (log(r0/M-2) path)",
+    "name": "WH-odd-1",
+    "nearest_distance": 3.007643044978789e-11,
+    "nearest_parity_pole": "WH-odd-1",
+    "omega": [
+     0.3494204049347284,
+     -0.005304794028978392
+    ],
+    "pole_omega": [
+     0.3494204049647699,
+     -0.0053047940304969884
+    ],
+    "root_check": null
+   },
+   "searches_stopped": [],
+   "source": "record made here (results/dominance/wh2.01256)",
+   "usable_for_claims": true
+  },
+  {
+   "components": [
+    {
+     "Q": 4.771258543353988,
+     "amplitude": 0.08241034534907074,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.140061075706216e-15,
+     "how": "verified mode WH-even-2",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-2@r0=2.0005->2.0158113883 (log(r0/M-2) path)",
+     "name": "WH-even-2",
+     "nearest_distance": 3.5778360280758824e-09,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.4434669479557104,
+      -0.04647274339947761
+     ],
+     "pole_omega": [
+      0.4434669513086761,
+      -0.04647274215106834
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 24.620312188268123,
+     "amplitude": 0.06862566295535645,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.047803407568705e-15,
+     "how": "verified mode WH-odd-1",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-1@r0=2.0005->2.0158113883 (log(r0/M-2) path)",
+     "name": "WH-odd-1",
+     "nearest_distance": 7.225610691438254e-11,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.3598858159633281,
+      -0.007308717558317925
+     ],
+     "pole_omega": [
+      0.35988581603183567,
+      -0.007308717581295115
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.1001697384747926,
+     "amplitude": 0.03042914301388291,
+     "bh_qnm_like": true,
+     "cavity_pole": false,
+     "how": "not a confirmed cavity pole (cavity_pole False)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.0817112129663794,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.3736718177692606,
+      -0.08896228979107006
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.1166787028725453,
+     "amplitude": 0.012950366573899502,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.5521714248326388e-13,
+     "how": "verified mode WH-odd-3",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-3@r0=2.0005->2.0158113883 (log(r0/M-2) path)",
+     "name": "WH-odd-3",
+     "nearest_distance": 3.4283857789185326e-06,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.5223113610039455,
+      -0.12337993487039779
+     ],
+     "pole_omega": [
+      0.5223080270325339,
+      -0.12338073390953298
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 1612.8431278357014,
+     "amplitude": 0.0015276071985514054,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 6.80873594477704e-15,
+     "how": "verified mode WH-even-0",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-0@r0=2.0005->2.0158113883 (log(r0/M-2) path)",
+     "name": "WH-even-0",
+     "nearest_distance": 5.808428603919673e-11,
+     "nearest_parity_pole": "WH-even-0",
+     "omega": [
+      0.22253538451006707,
+      -6.898853976229253e-05
+     ],
+     "pole_omega": [
+      0.2225353844540151,
+      -6.898855501314938e-05
+     ],
+     "root_check": null
+    }
+   ],
+   "dominant": {
+    "Q": 4.771258543353988,
+    "amplitude": 0.08241034534907074,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "delta": 0.03606393173001954,
+    "distance_to_parity_pole": 2.140061075706216e-15,
+    "how": "verified mode WH-even-2",
+    "index": 0,
+    "match_state": "CONSISTENT",
+    "matched": true,
+    "matched_mode": "WH-even-2@r0=2.0005->2.0158113883 (log(r0/M-2) path)",
+    "name": "WH-even-2",
+    "near": false,
+    "nearest_distance": 3.5778360280758824e-09,
+    "nearest_parity_pole": "WH-even-2",
+    "omega": [
+     0.4434669479557104,
+     -0.04647274339947761
+    ],
+    "pole_Q": 4.7712587076003,
+    "pole_omega": [
+     0.4434669513086761,
+     -0.04647274215106834
+    ],
+    "root_check": null
+   },
+   "entry_id": "wh-r0_over_M-2.01581-E0",
+   "k": 25,
+   "library_state": "ACCEPTED_V1",
+   "margin": {
+    "difference": 0.01378468239371429,
+    "k_sig": 3.0,
+    "level_states": null,
+    "other_terms": {
+     "dominant": [
+      4.7229751828914424e-07,
+      1.0154429046033142e-05,
+      2.0426990307575998e-10,
+      3.654189451030021e-11,
+      0.0,
+      0.0
+     ],
+     "runner_up": [
+      7.078472894633814e-08,
+      2.077241154085918e-08,
+      5.742910140493773e-11,
+      6.095707272280038e-12,
+      0.0,
+      0.0
+     ]
+    },
+    "q_levels": null,
+    "refinement_mode": "ESTIMATE",
+    "state": "DECIDED",
+    "uncertainty": 1.0731902372029969e-05
+   },
+   "r0_over_M": 2.0158113883,
+   "runner_up": {
+    "Q": 24.620312188268123,
+    "amplitude": 0.06862566295535645,
+    "amplitude_ratio": 0.8327311657859746,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "distance_to_parity_pole": 2.047803407568705e-15,
+    "how": "verified mode WH-odd-1",
+    "index": 1,
+    "match_state": "CONSISTENT",
+    "matched_mode": "WH-odd-1@r0=2.0005->2.0158113883 (log(r0/M-2) path)",
+    "name": "WH-odd-1",
+    "nearest_distance": 7.225610691438254e-11,
+    "nearest_parity_pole": "WH-odd-1",
+    "omega": [
+     0.3598858159633281,
+     -0.007308717558317925
+    ],
+    "pole_omega": [
+     0.35988581603183567,
+     -0.007308717581295115
+    ],
+    "root_check": null
+   },
+   "searches_stopped": [],
+   "source": "record made here (results/dominance/wh2.01581)",
+   "usable_for_claims": true
+  },
+  {
+   "components": [
+    {
+     "Q": 18.522579882964543,
+     "amplitude": 0.08153292835940812,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 5.399004596669151e-16,
+     "how": "verified mode WH-odd-1",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-1@r0=2.0005->2.02 (log(r0/M-2) path)",
+     "name": "WH-odd-1",
+     "nearest_distance": 6.666075719170399e-11,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.3706142955486395,
+      -0.01000439187981309
+     ],
+     "pole_omega": [
+      0.37061429561382536,
+      -0.010004391893756235
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 4.031039635025057,
+     "amplitude": 0.06906865046389742,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.9489400156416094e-15,
+     "how": "verified mode WH-even-2",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-2@r0=2.0005->2.02 (log(r0/M-2) path)",
+     "name": "WH-even-2",
+     "nearest_distance": 3.669779393508226e-09,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.45224443759828115,
+      -0.05609526059590207
+     ],
+     "pole_omega": [
+      0.4522444339286443,
+      -0.05609526056340755
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.1001699498346613,
+     "amplitude": 0.03042891966326762,
+     "bh_qnm_like": true,
+     "cavity_pole": false,
+     "how": "not a confirmed cavity pole (cavity_pole False)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.07901701416939988,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.37367163154506056,
+      -0.08896223650245028
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 1.8847682288549996,
+     "amplitude": 0.007811775704967568,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.1113997924921256e-13,
+     "how": "verified mode WH-odd-3",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-3@r0=2.0005->2.02 (log(r0/M-2) path)",
+     "name": "WH-odd-3",
+     "nearest_distance": 2.3819949846524e-06,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.5319193168105346,
+      -0.14111000723247458
+     ],
+     "pole_omega": [
+      0.5319215986519833,
+      -0.1411106906796429
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 1034.0930901649074,
+     "amplitude": 0.0023969087812230646,
+     "bh_qnm_like": false,
+     "cavity_pole": null,
+     "how": "not a confirmed cavity pole (cavity_pole None)",
+     "match_state": "SEEN_LEVEL_DEPENDENT",
+     "matched_mode": "WH-even-0@r0=2.0005->2.02 (log(r0/M-2) path)",
+     "name": null,
+     "nearest_distance": 2.3623652009850677e-11,
+     "nearest_parity_pole": "WH-even-0",
+     "omega": [
+      0.23326375118102366,
+      -0.00011278663081668254
+     ],
+     "root_check": null
+    }
+   ],
+   "dominant": {
+    "Q": 18.522579882964543,
+    "amplitude": 0.08153292835940812,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "delta": -0.0011220546802235276,
+    "distance_to_parity_pole": 5.399004596669151e-16,
+    "how": "verified mode WH-odd-1",
+    "index": 0,
+    "match_state": "CONSISTENT",
+    "matched": true,
+    "matched_mode": "WH-odd-1@r0=2.0005->2.02 (log(r0/M-2) path)",
+    "name": "WH-odd-1",
+    "near": true,
+    "nearest_distance": 6.666075719170399e-11,
+    "nearest_parity_pole": "WH-odd-1",
+    "omega": [
+     0.3706142955486395,
+     -0.01000439187981309
+    ],
+    "pole_Q": 18.52257986040803,
+    "pole_omega": [
+     0.37061429561382536,
+     -0.010004391893756235
+    ],
+    "root_check": null
+   },
+   "entry_id": "wh-r0_over_M-2.02-E0",
+   "k": null,
+   "library_state": "ACCEPTED_V1",
+   "margin": {
+    "difference": 0.012464277895510703,
+    "k_sig": 3.0,
+    "level_states": null,
+    "other_terms": {
+     "dominant": [
+      3.7190714057000474e-08,
+      1.162375130037141e-07,
+      7.581016370217242e-11,
+      2.4192287062518858e-11,
+      2.9733160378242474e-15,
+      1.50712775592865e-14
+     ],
+     "runner_up": [
+      1.2136562333206306e-06,
+      1.8828928706540737e-05,
+      1.5392891258500518e-10,
+      1.1420070444856378e-10,
+      1.821719858297044e-14,
+      1.4460654895742664e-14
+     ]
+    },
+    "q_levels": null,
+    "refinement_mode": "ESTIMATE",
+    "state": "DECIDED",
+    "uncertainty": 2.021285889900327e-05
+   },
+   "r0_over_M": 2.02,
+   "runner_up": {
+    "Q": 4.031039635025057,
+    "amplitude": 0.06906865046389742,
+    "amplitude_ratio": 0.8471258404878274,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "distance_to_parity_pole": 1.9489400156416094e-15,
+    "how": "verified mode WH-even-2",
+    "index": 1,
+    "match_state": "CONSISTENT",
+    "matched_mode": "WH-even-2@r0=2.0005->2.02 (log(r0/M-2) path)",
+    "name": "WH-even-2",
+    "nearest_distance": 3.669779393508226e-09,
+    "nearest_parity_pole": "WH-even-2",
+    "omega": [
+     0.45224443759828115,
+     -0.05609526059590207
+    ],
+    "pole_omega": [
+     0.4522444339286443,
+     -0.05609526056340755
+    ],
+    "root_check": null
+   },
+   "searches_stopped": [],
+   "source": "stored stage-3 record (signatures/results/signatures.json)",
+   "usable_for_claims": true
+  },
+  {
+   "components": [
+    {
+     "Q": 11.085930413033312,
+     "amplitude": 0.10090750600261894,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.5734353129616497e-15,
+     "how": "verified mode WH-odd-1",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-1@r0=2.0005->2.03154786722 (log(r0/M-2) path)",
+     "name": "WH-odd-1",
+     "nearest_distance": 1.3804243310664925e-10,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.3912787529336818,
+      -0.01764753784101288
+     ],
+     "pole_omega": [
+      0.391278752864602,
+      -0.017647537721497485
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.95207883544204,
+     "amplitude": 0.04088120044516676,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 4.489223043140369e-15,
+     "how": "verified mode WH-even-2",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-2@r0=2.0005->2.03154786722 (log(r0/M-2) path)",
+     "name": "WH-even-2",
+     "nearest_distance": 3.0523387511808906e-07,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.4681552496379887,
+      -0.07929247078658856
+     ],
+     "pole_omega": [
+      0.46815525129581154,
+      -0.07929216555721111
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.1001745250314676,
+     "amplitude": 0.030429353610225845,
+     "bh_qnm_like": true,
+     "cavity_pole": false,
+     "how": "not a confirmed cavity pole (cavity_pole False)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.07345589508627523,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.373672282661821,
+      -0.08896219771454998
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 426.861907638642,
+     "amplitude": 0.005788746287009528,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.301413560177312e-15,
+     "how": "verified mode WH-even-0",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-0@r0=2.0005->2.03154786722 (log(r0/M-2) path)",
+     "name": "WH-even-0",
+     "nearest_distance": 2.1877043140481915e-10,
+     "nearest_parity_pole": "WH-even-0",
+     "omega": [
+      0.2555484800182242,
+      -0.0002993339010171852
+     ],
+     "pole_omega": [
+      0.25554848023691296,
+      -0.0002993339070422024
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 1.5157182673941683,
+     "amplitude": 0.0023797692403379617,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.473387784975914e-14,
+     "how": "verified mode WH-odd-3",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-3@r0=2.0005->2.03154786722 (log(r0/M-2) path)",
+     "name": "WH-odd-3",
+     "nearest_distance": 0.0002097421977655021,
+     "nearest_parity_pole": "WH-odd-3",
+     "omega": [
+      0.5489400077157034,
+      -0.18108246747578105
+     ],
+     "pole_omega": [
+      0.5487382922337251,
+      -0.18113993619648705
+     ],
+     "root_check": null
+    }
+   ],
+   "dominant": {
+    "Q": 11.085930413033312,
+    "amplitude": 0.10090750600261894,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "delta": -0.0011417413110360597,
+    "distance_to_parity_pole": 1.5734353129616497e-15,
+    "how": "verified mode WH-odd-1",
+    "index": 0,
+    "match_state": "CONSISTENT",
+    "matched": true,
+    "matched_mode": "WH-odd-1@r0=2.0005->2.03154786722 (log(r0/M-2) path)",
+    "name": "WH-odd-1",
+    "near": true,
+    "nearest_distance": 1.3804243310664925e-10,
+    "nearest_parity_pole": "WH-odd-1",
+    "omega": [
+     0.3912787529336818,
+     -0.01764753784101288
+    ],
+    "pole_Q": 11.085930486153064,
+    "pole_omega": [
+     0.391278752864602,
+     -0.017647537721497485
+    ],
+    "root_check": null
+   },
+   "entry_id": "wh-r0_over_M-2.03155-E0",
+   "k": 28,
+   "library_state": "ACCEPTED_V1",
+   "margin": {
+    "difference": 0.060026305557452184,
+    "k_sig": 3.0,
+    "level_states": [
+     "DECIDED",
+     "DECIDED",
+     "DECIDED"
+    ],
+    "other_terms": {
+     "dominant": [
+      2.681341355476041e-07,
+      1.6532588260897985e-07,
+      5.153831528215136e-11,
+      1.1900039287304764e-10,
+      0.0,
+      0.0
+     ],
+     "runner_up": [
+      1.64264175357004e-06,
+      3.634762360704702e-05,
+      2.0100331121764015e-11,
+      1.6179978537533835e-10,
+      0.0,
+      0.0
+     ]
+    },
+    "q_levels": [
+     0.06002529925342197,
+     0.06002624938957294,
+     0.060026305557452184
+    ],
+    "refinement_mode": "LEVELS",
+    "state": "DECIDED",
+    "uncertainty": 3.8424077817598296e-05
+   },
+   "r0_over_M": 2.03154786722,
+   "runner_up": {
+    "Q": 2.95207883544204,
+    "amplitude": 0.04088120044516676,
+    "amplitude_ratio": 0.40513537659037707,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "distance_to_parity_pole": 4.489223043140369e-15,
+    "how": "verified mode WH-even-2",
+    "index": 1,
+    "match_state": "CONSISTENT",
+    "matched_mode": "WH-even-2@r0=2.0005->2.03154786722 (log(r0/M-2) path)",
+    "name": "WH-even-2",
+    "nearest_distance": 3.0523387511808906e-07,
+    "nearest_parity_pole": "WH-even-2",
+    "omega": [
+     0.4681552496379887,
+     -0.07929247078658856
+    ],
+    "pole_omega": [
+     0.46815525129581154,
+     -0.07929216555721111
+    ],
+    "root_check": null
+   },
+   "searches_stopped": [],
+   "source": "record made here (results/dominance/wh2.03155)",
+   "usable_for_claims": true
+  },
+  {
+   "components": [
+    {
+     "Q": 6.952852201192017,
+     "amplitude": 0.10252903862881714,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.9177393128962196e-14,
+     "how": "verified mode WH-odd-1",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-odd-1@r0=2.0005->2.05 (log(r0/M-2) path)",
+     "name": "WH-odd-1",
+     "nearest_distance": 2.3569681955607995e-10,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.41129732307261424,
+      -0.029577597162363113
+     ],
+     "pole_omega": [
+      0.4112973233082086,
+      -0.029577597154680495
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.1001700263716168,
+     "amplitude": 0.030428849541735265,
+     "bh_qnm_like": true,
+     "cavity_pole": false,
+     "how": "not a confirmed cavity pole (cavity_pole False)",
+     "match_state": null,
+     "matched_mode": null,
+     "name": null,
+     "nearest_distance": 0.07030099589095577,
+     "nearest_parity_pole": "WH-odd-1",
+     "omega": [
+      0.37367158179132354,
+      -0.08896222141521122
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 2.1952202135658547,
+     "amplitude": 0.01821924617850163,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 1.0077414646998453e-15,
+     "how": "verified mode WH-even-2",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-2@r0=2.0005->2.05 (log(r0/M-2) path)",
+     "name": "WH-even-2",
+     "nearest_distance": 6.15492304363923e-07,
+     "nearest_parity_pole": "WH-even-2",
+     "omega": [
+      0.48154899559924025,
+      -0.10968125034185645
+     ],
+     "pole_omega": [
+      0.4815487333028177,
+      -0.10968180714645613
+     ],
+     "root_check": null
+    },
+    {
+     "Q": 173.58216448088416,
+     "amplitude": 0.01380639791200603,
+     "bh_qnm_like": false,
+     "cavity_pole": true,
+     "distance_to_parity_pole": 2.165410400502691e-15,
+     "how": "verified mode WH-even-0",
+     "match_state": "CONSISTENT",
+     "matched_mode": "WH-even-0@r0=2.0005->2.05 (log(r0/M-2) path)",
+     "name": "WH-even-0",
+     "nearest_distance": 5.893911545530961e-10,
+     "nearest_parity_pole": "WH-even-0",
+     "omega": [
+      0.2795851405767665,
+      -0.0008053394811987034
+     ],
+     "pole_omega": [
+      0.27958514116565003,
+      -0.0008053395056793263
+     ],
+     "root_check": null
+    }
+   ],
+   "dominant": {
+    "Q": 6.952852201192017,
+    "amplitude": 0.10252903862881714,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "delta": -0.0012047542069080208,
+    "distance_to_parity_pole": 2.9177393128962196e-14,
+    "how": "verified mode WH-odd-1",
+    "index": 0,
+    "match_state": "CONSISTENT",
+    "matched": true,
+    "matched_mode": "WH-odd-1@r0=2.0005->2.05 (log(r0/M-2) path)",
+    "name": "WH-odd-1",
+    "near": true,
+    "nearest_distance": 2.3569681955607995e-10,
+    "nearest_parity_pole": "WH-odd-1",
+    "omega": [
+     0.41129732307261424,
+     -0.029577597162363113
+    ],
+    "pole_Q": 6.952852206984343,
+    "pole_omega": [
+     0.4112973233082086,
+     -0.029577597154680495
+    ],
+    "root_check": null
+   },
+   "entry_id": "wh-r0_over_M-2.05-E0",
+   "k": null,
+   "library_state": "ACCEPTED_V1",
+   "margin": {
+    "difference": 0.0843097924503155,
+    "k_sig": 3.0,
+    "level_states": null,
+    "other_terms": {
+     "dominant": [
+      1.3214497882052534e-07,
+      1.3026832477308625e-07,
+      8.537108520112469e-11,
+      1.482406905561895e-10,
+      0.0,
+      0.0
+     ],
+     "runner_up": [
+      6.757003818805979e-06,
+      3.0127533335358534e-05,
+      2.0696680133602818e-10,
+      1.874086862259372e-10,
+      0.0,
+      0.0
+     ]
+    },
+    "q_levels": null,
+    "refinement_mode": "ESTIMATE",
+    "state": "DECIDED",
+    "uncertainty": 3.7162389802273976e-05
+   },
+   "r0_over_M": 2.05,
+   "runner_up": {
+    "Q": 2.1952202135658547,
+    "amplitude": 0.01821924617850163,
+    "amplitude_ratio": 0.17769840059127281,
+    "bh_qnm_like": false,
+    "cavity_pole": true,
+    "distance_to_parity_pole": 1.0077414646998453e-15,
+    "how": "verified mode WH-even-2",
+    "index": 2,
+    "match_state": "CONSISTENT",
+    "matched_mode": "WH-even-2@r0=2.0005->2.05 (log(r0/M-2) path)",
+    "name": "WH-even-2",
+    "nearest_distance": 6.15492304363923e-07,
+    "nearest_parity_pole": "WH-even-2",
+    "omega": [
+     0.48154899559924025,
+     -0.10968125034185645
+    ],
+    "pole_omega": [
+     0.4815487333028177,
+     -0.10968180714645613
+    ],
+    "root_check": null
+   },
+   "searches_stopped": [],
+   "source": "stored stage-3 record (signatures/results/signatures.json)",
+   "usable_for_claims": true
+  }
+ ],
+ "validation": {
+  "file": "validation-wh2.0005.json",
+  "parts": {
+   "archives": "PASS",
+   "mirror": "PASS",
+   "reproduction": "PASS",
+   "stage3": "PASS"
+  },
+  "state": "PASS"
+ },
+ "version": "0.5.0",
+ "wall_seconds": 818.3584747314453,
+ "what": "which WH pole dominates the late E0 response at seven throats between the four sampled ones, from records made with the library's own code and read with stage 3's analysis (RESULTS.md section 14)"
+}

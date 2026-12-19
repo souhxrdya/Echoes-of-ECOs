@@ -5,6 +5,7 @@
  "cstar_pair-wh2.0005_sha256": "325b016d4a197c193e7edea820e25f656ced552501c0e901650e7be2773bc60a",
  "cstar_pair-wh2.02_sha256": "9507e93e85960bc0b6705f3b513eac894f8a5a338ef5144d21f59fb1ca7d3db5",
  "parity_sha256": "153ebde57131290669bb07920559da5869ff5f74a43b9adeb483a4c568300104",
+ "dominance_sha256": "f5a1e738e136dd84e35d157a30de889a84ad87b7dc31adbaedbb7d65e83703d3",
  "matplotlib": "3.10.3",
  "figures": {
   "fig1_eco_vs_bh.png": {
@@ -54,6 +55,10 @@
   "fig12_parity_poles.png": {
    "sha256": "b6eb21a69fda6c7e693bd9f0743735fa36c0d1d4aee4f7d79fac7e7ae70ffb6a",
    "shows": "the parity test at pole level: |delta| against Q and r0"
+  },
+  "fig13_dominant_pole.png": {
+   "sha256": "5248b08f4d640da19422452cbf9945c8fbec5b0610297e4b134a905da9bb041d",
+   "shows": "the dominant late component and its pole at 11 throats"
   }
  }
 }

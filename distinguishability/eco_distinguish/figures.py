@@ -14,6 +14,9 @@ fig8  the C* pair with the mass fitted: the (mu, tau) map and the profiles (from
 fig9  the same for the C*(2.05) pair, GS C*(2.05) against WH 2.05 (from results/cstar_pair-wh2.05.json)
 fig10 the same for the C*(2.0005) pair, GS C*(2.0005) against WH 2.0005 (from results/cstar_pair-wh2.0005.json)
 fig11 the same for the C*(2.02) pair, GS C*(2.02) against WH 2.02 (from results/cstar_pair-wh2.02.json)
+fig12 the parity test at pole level: each WH pole's offset from the GS pole of its Q (from results/parity.json)
+fig13 the dominant late component of the WH response at the four sampled and seven intermediate throats, its pole
+      and that pole's offset (from results/dominance.json and results/parity.json)
 """
 from __future__ import annotations
 
@@ -998,6 +1001,153 @@ def fig12(par, out, manifest):
         _save(fig, out, "fig12_parity_poles.png", manifest, "the parity test at pole level: |delta| against Q and r0")
 
 
+def _place_labels(ax, renderer, ends, points, pad=4.0):
+    """Name labels at line ends (x, y, name), each at the first of a few offsets where it covers no plotted point and
+    no other label (display coordinates), with a leader when moved off the end's height; else the first offset.  The
+    test uses the text's own box, not the leader's, which always reaches the end it names."""
+    from matplotlib.text import Text
+    marks = [ax.transData.transform(p) for p in points]
+    placed = []
+    for x, y, n in sorted(ends, key=lambda e: -e[1]):
+        for dy in (0, 9, -9, 18, -18, 27, -27):
+            t = ax.annotate(n, (x, y), xytext=(7, dy), textcoords="offset points", fontsize=7, color=INK, va="center",
+                            ha="left", arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.5, shrinkA=0, shrinkB=2)
+                            if dy else None)
+            t.update_positions(renderer)
+            bb = Text.get_window_extent(t, renderer)
+            free = not any(bb.x0 - pad <= mx <= bb.x1 + pad and bb.y0 - pad <= my <= bb.y1 + pad for mx, my in marks) \
+                and not any(bb.overlaps(o) for o in placed)
+            if free:
+                break
+            t.remove()
+        else:                                         # no free offset: the first one
+            t = ax.annotate(n, (x, y), xytext=(7, 0), textcoords="offset points", fontsize=7, color=INK, va="center",
+                            ha="left")
+            bb = t.get_window_extent(renderer)
+        placed.append(bb)
+
+
+def fig13(dom, par, out, manifest):
+    """The dominant pole between the sampled throats (RESULTS.md section 14): the starting amplitude |a(190 M)| / A_ref
+    of the stable late components of the WH records against r0/M - 2, with a line joining each pole that is dominant
+    or runner-up at some throat (left), and the offset |delta| at equal mass of the poles that dominate somewhere, from
+    the parity test, with the dominant pole at each throat (right)."""
+    rows = dom["throats"]
+    tau = 100.0 * par["rule"]["tau"]
+    xs = [r["r0_over_M"] - 2.0 for r in rows]
+    lead = sorted({(r.get(k) or {}).get("name") for r in rows for k in ("dominant", "runner_up")} - {None},
+                  key=lambda n: (_pole_rank(n), n))
+    winners = sorted({r["dominant"]["name"] for r in rows if r["dominant"] and r["dominant"]["name"]},
+                     key=lambda n: (_pole_rank(n), n))
+    parity_of = {p["name"]: p["parity"] for p in par["poles"]}
+    sampled = [r["r0_over_M"] for r in rows if r["k"] is None]
+    lo_x, hi_x = min(xs) / 1.6, max(xs) * 2.6
+    with plt.rc_context(STYLE):
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 6.6), gridspec_kw={"wspace": 0.2})
+        fig.subplots_adjust(top=0.80, bottom=0.11, left=0.055, right=0.97)
+        points, ends = [], {}
+        for n in lead:
+            c0 = PARITY_COL[parity_of[n]]
+            lw, ms = (2.0, 5.0) if n == "WH-odd-1" else (1.0, 4.2)
+            seg = []
+            for r in rows + [None]:                   # a line joins consecutive throats only: a gap where it is absent
+                hit = [c for c in r["components"] if c["name"] == n] if r else []
+                if hit:
+                    seg.append((r["r0_over_M"] - 2.0, hit[0]["amplitude"]))
+                    continue
+                if seg:
+                    ax1.plot([x for x, _ in seg], [y for _, y in seg], color=c0, lw=lw, zorder=4,
+                             marker=PARITY_MRK[parity_of[n]], ms=ms, mec=c0, mfc=c0)
+                    ends[n] = seg[-1]                 # labelled at the end of its last stretch
+                seg = []
+        for r in rows:
+            x = r["r0_over_M"] - 2.0
+            for c in r["components"]:
+                points.append((x, c["amplitude"]))
+                if c["name"] in lead:
+                    continue
+                if c["bh_qnm_like"]:
+                    ax1.plot(x, c["amplitude"], marker="*", ms=7, color=COL["BH"], ls="none", zorder=3)
+                elif c["name"]:
+                    ax1.plot(x, c["amplitude"], marker=PARITY_MRK[parity_of[c["name"]]], ms=3.6, color=MUTED,
+                             ls="none", zorder=3)
+                else:
+                    ax1.plot(x, c["amplitude"], marker="o", ms=4.5, mfc="white", mec=MUTED, ls="none", zorder=3)
+        undecided = [r for r in rows if r["dominant"] and (r["margin"] or {}).get("state") != "DECIDED"]
+        for r in rows:
+            d = r["dominant"]
+            if d:
+                ring = dict(marker="o", ms=12, mfc="none", mec=INK, mew=1.1, ls="none", zorder=6)
+                if r in undecided:
+                    ring.update(mec=MUTED, mew=1.0)
+                ax1.plot(r["r0_over_M"] - 2.0, d["amplitude"], **ring)
+                if d.get("delta") is not None:
+                    ax2.plot(r["r0_over_M"] - 2.0, 100.0 * abs(d["delta"]), **ring)
+        tracks = []
+        for n in winners:
+            pts = sorted((p for p in par["poles"] if p["name"] == n and p.get("match")
+                          and min(xs) / 1.3 <= p["x"] <= max(xs) * 1.3), key=lambda p: p["x"])
+            c0 = PARITY_COL[parity_of[n]]
+            lw = 2.0 if n == "WH-odd-1" else 0.9
+            ax2.plot([p["x"] for p in pts], [100.0 * abs(p["match"]["delta"]) for p in pts], color=c0, lw=lw,
+                     marker=PARITY_MRK[parity_of[n]], ms=3.4, mec=c0, mfc=c0, zorder=2, alpha=0.8)
+            tracks.append((pts[-1]["x"], 100.0 * abs(pts[-1]["match"]["delta"]), n))
+        for (xe, ye, n), yl in zip(sorted(tracks, key=lambda e: e[1]),
+                                   _spread_log([e[1] for e in sorted(tracks, key=lambda e: e[1])], 1.3)):
+            ax2.annotate(n, (xe, ye), xytext=(xe * 1.12, yl), textcoords="data", fontsize=7, color=INK,
+                         va="center", ha="left")
+        ax2.axhline(tau, color=INK, ls="--", lw=0.9, zorder=1)
+        ax2.text(0.99, tau * 1.12, f"tau = {tau:g} %", transform=ax2.get_yaxis_transform(), ha="right", va="bottom",
+                 fontsize=7.5, color=INK)
+        for ax in (ax1, ax2):
+            ax.set_xscale("log")
+            ax.set_yscale("log")
+            ax.set_xlim(lo_x, hi_x)
+            ax.set_xlabel("r0/M - 2 of the WH throat")
+            for r0 in sampled:
+                ax.axvline(r0 - 2.0, color=MUTED, ls=":", lw=0.9, zorder=0)
+                ax.text(r0 - 2.0, 1.01, f"{r0:g}", transform=ax.get_xaxis_transform(), ha="center", va="bottom",
+                        fontsize=7.5, color=MUTED)
+        ax1.set_ylabel("starting amplitude |a(190 M)| / A_ref of a stable late component")
+        ax2.set_ylabel("|delta| = |Re omega_WH / Re omega_GS - 1| at equal mass (%)")
+        hand = [Line2D([], [], marker="o", color=PARITY_COL["even"], ls="-", lw=1.0, ms=5,
+                       label="even WH pole that is dominant or runner-up at some throat"),
+                Line2D([], [], marker="s", color=PARITY_COL["odd"], ls="-", lw=1.0, ms=5,
+                       label="odd WH pole that is dominant or runner-up at some throat (WH-odd-1: thick)"),
+                Line2D([], [], marker="o", color=MUTED, ls="none", ms=4,
+                       label="another named WH pole (circle even, square odd)"),
+                Line2D([], [], marker="*", color=COL["BH"], ls="none", ms=7, label="BH-QNM-like component"),
+                Line2D([], [], marker="o", mfc="white", mec=MUTED, ls="none", ms=5,
+                       label="component not named (not a confirmed cavity pole)"),
+                Line2D([], [], marker="o", color=INK, mfc="none", ls="none", ms=10,
+                       label="dominant component (margin DECIDED)")]
+        if undecided:
+            hand.append(Line2D([], [], marker="o", color=MUTED, mfc="none", ls="none", ms=10,
+                               label="dominant component, margin not decided"))
+        ax1.legend(handles=hand, fontsize=7.2, loc="lower right", frameon=True, framealpha=0.95, facecolor="white",
+                   edgecolor="none")
+        ax1.set_title("Stable late components of the E0 records; dotted: the four sampled throats (stored stage-3 "
+                      "records),\nthe others are records made here with the library's code", fontsize=8.5, pad=18)
+        ax2.set_title("|delta| of the poles that dominate somewhere (parity test), and of the dominant pole at each "
+                      "throat\n(ringed); below the dashed line the dominant frequencies nearly coincide", fontsize=8.5,
+                      pad=18)
+        fig.canvas.draw()
+        _place_labels(ax1, fig.canvas.get_renderer(), [(x, y, n) for n, (x, y) in ends.items()], points)
+        seq, run = [], None
+        for r in rows:
+            n = (r["dominant"] or {}).get("name") or "unnamed"
+            if run and run[0] == n:
+                run[2] = r["r0_over_M"]
+            else:
+                run = [n, r["r0_over_M"], r["r0_over_M"]]
+                seq.append(run)
+        text = "; ".join(f"{n} at {a:g}" if a == b else f"{n} from {a:g} to {b:g}" for n, a, b in seq)
+        fig.suptitle("Which WH pole dominates the late response between the sampled throats (RESULTS.md section 14)",
+                     x=0.01, y=0.985, ha="left", fontsize=11.5, color=INK)
+        fig.text(0.01, 0.905, f"Dominant: {text}.", fontsize=8, color=MUTED)
+        _save(fig, out, "fig13_dominant_pole.png", manifest, "the dominant late component and its pole at 11 throats")
+
+
 def make_all(results: Path, out: Path = FIG_DIR) -> dict:
     import warnings
     warnings.filterwarnings("ignore")
@@ -1027,6 +1177,12 @@ def make_all(results: Path, out: Path = FIG_DIR) -> dict:
     if parity_file.exists():
         fig12(json.loads(parity_file.read_text(encoding="utf8")), out, manifest)
         pair_sha["parity_sha256"] = hashlib.sha256(parity_file.read_bytes()).hexdigest()
+    dominance_file = Path(results).parent / "dominance.json"     # fig13, from the dominance file and the parity file
+    pair_sha["dominance_sha256"] = None
+    if dominance_file.exists() and parity_file.exists():
+        fig13(json.loads(dominance_file.read_text(encoding="utf8")),
+              json.loads(parity_file.read_text(encoding="utf8")), out, manifest)
+        pair_sha["dominance_sha256"] = hashlib.sha256(dominance_file.read_bytes()).hexdigest()
     man = {"results_sha256": hashlib.sha256(Path(results).read_bytes()).hexdigest(),
            **pair_sha, "matplotlib": matplotlib.__version__, "figures": manifest}
     (out / "manifest.json").write_text(json.dumps(man, indent=1) + "\n", encoding="utf8")

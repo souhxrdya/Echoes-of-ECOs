@@ -1,4 +1,4 @@
-"""python -m eco_distinguish {run, analyse, figures, check, cstar, cstar-record, cstar-pair, parity}
+"""python -m eco_distinguish {run, analyse, figures, check, cstar, cstar-record, cstar-pair, parity, dominance}
 
   run      compute every comparison with its uncertainty, the method variants, the source controls and the
            unknown-mass fit with its uncertainty (needs the stage-3 raw control runs in signatures/runs for a
@@ -23,6 +23,12 @@
   parity   test the parity pattern of the four matched points at pole level, between and beyond the sampled WH
            throats, from the library's WH pole census and solver (results/parity.json; pole only; about
            20 minutes with --workers 8)
+  dominance  which WH pole dominates the late response at seven throats between the sampled ones: the library's E0
+           record at each, made with its own code (12 time-domain jobs, about 28 CPU-minutes, transfer validation,
+           modes, catalogue entry and export; results/dominance/, raw runs in distinguishability/runs/dominance/),
+           read with stage 3's analysis (results/dominance.json).  The chain is first validated on block B1's own
+           archives against the published WH 2.0005 entry; no throat is run unless that passes.  --validate runs only
+           the validation; --throat K makes one record (the command runs them side by side, two workers each)
 """
 from __future__ import annotations
 
@@ -81,6 +87,12 @@ def main(argv=None) -> int:
     pa = sub.add_parser("parity", help="the parity pattern at pole level (results/parity.json)")
     pa.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     pa.add_argument("--out", type=Path, default=None)
+    do = sub.add_parser("dominance", help="the dominant WH pole between the sampled throats (results/dominance.json)")
+    do.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    do.add_argument("--budget", type=float, default=14400., help="the library runner's budget per throat (s)")
+    g = do.add_mutually_exclusive_group()
+    g.add_argument("--validate", action="store_true", help="only the validation on block B1's WH 2.0005")
+    g.add_argument("--throat", type=int, default=None, help="only the record at the parity grid's index K")
     for p in (cs, cr, cp):
         p.add_argument("--target", choices=("2.005", "2.05", "2.0005", "2.02"), default="2.005",
                        help="the WH entry whose dominant late Q is matched: 2.005 (C*, default), 2.05, 2.0005 or "
@@ -127,6 +139,21 @@ def main(argv=None) -> int:
         from . import parity
         doc = parity.write(a.out, workers=a.workers)
         return 0 if all(v == "PASS" for v in doc["checks"].values()) else 1
+    if a.cmd == "dominance":
+        from . import dominance, whrecord
+        if not dominance.b1_available():
+            print("refused: " + dominance.NEEDS_B1, file=sys.stderr)
+            return 1
+        if a.throat is not None:
+            if a.throat not in whrecord.GRID_K:
+                ap.error(f"--throat takes one of {whrecord.GRID_K}")
+            dominance.require_validation()
+            whrecord.make_throat(a.throat, workers=a.workers, budget=a.budget)
+            return 0
+        if a.validate:
+            return 0 if whrecord.validate(workers=a.workers)["state"] == "PASS" else 1
+        dominance.write(workers=a.workers, budget=a.budget)
+        return 0
     return 2
 
 
