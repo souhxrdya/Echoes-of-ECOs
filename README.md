@@ -26,9 +26,10 @@ scope stated below; stages 6 to 8 have planning folders but no implementation ye
 which is not the junction condition of its perfect-fluid shell. Stage 2 now uses the coefficient that the perturbed
 Israel conditions give ([`response-library/docs/JUNCTION.md`](response-library/docs/JUNCTION.md)), and every wormhole
 result of stages 2 to 5 was recomputed from new raw runs, including stage 5's gravastar–wormhole matched point C*.
-Stage 1 was not changed and was not recomputed: its hash-pinned notebook and its wormhole outputs, including the r0
-scan, still use the printed coefficient and are kept as the record of the historical prescription (the notice at the
-top of [`baseline/README.md`](baseline/README.md) lists them). The independent check of the quantum-horizon entry at
+Stage 1 was not changed: its hash-pinned notebook and its wormhole outputs still use the printed coefficient and are
+kept as the record of the historical prescription (the notice at the top of
+[`baseline/README.md`](baseline/README.md) lists them). Its r0 scan was run again with the corrected coefficient, with
+the notebook's own code and outside stage 1 (JUNCTION.md, section 5, "Stage 1's r0 scan"). The independent check of the quantum-horizon entry at
 E_Pl M = 10^6 was explained and complemented by a like-for-like test
 ([`response-library/docs/VALIDATION.md`](response-library/docs/VALIDATION.md), section 6). Every rule or method
 changed in this pass after a result had been seen, CAV-3's convergence test among them, is listed with its effect
@@ -38,7 +39,7 @@ kept in `response-library/results/historical/`.
 
 | Stage | Folder | Content | Depends on | Status |
 |---|---|---|---|---|
-| 1 | [`baseline`](baseline) | the equations of all models implemented and validated in one notebook | — | done, frozen; its wormhole is the historical prescription, not recomputed (notice in its README) |
+| 1 | [`baseline`](baseline) | the equations of all models implemented and validated in one notebook | — | done, frozen; its wormhole is the historical prescription (notice in its README); its r0 scan was run again with the corrected coefficient in stage 2's studies |
 | 2 | [`response-library`](response-library) | converged, independently checked responses of each model at four parameter points | 1 | done, frozen |
 | 3 | [`signatures`](signatures) | per-entry measurements: residual floors, late ringing, cavity poles, packets, classes; targeted source/observer controls and a long QH record | 2 (exports, library code read-only) and the raw runs in `signatures/runs` | first version (E0 only) |
 | 4 | [`signature-atlas`](signature-atlas) | the atlas: 17 claims decided clause by clause, per-entry summary, figures | 3 (its results and the raw inputs they record) | first version (E0 only) |
@@ -118,6 +119,13 @@ to report.
 * **The like-for-like QH test** (stage 2, 2026-12-18). *Seen:* the original independent check at E_Pl M = 10^6 failed.
   *Change:* a second test was added; the entry's state still follows the original, predeclared rule. *Effect:* no
   state changed ([`response-library/docs/VALIDATION.md`](response-library/docs/VALIDATION.md), section 6).
+* **Stage 1's cavity criterion, for the scan run again with the corrected coefficient** (stage 1's rule, used by
+  `response-library/scripts/studies/wh_stage1_scan.py`, 2026-12-19). *Seen:* nothing of the corrected scan; it was
+  known from the code that the criterion's clause `Lambda > 0` is false for the corrected coefficient at every radius.
+  *Change:* none to the rule; declared before the run, the classification is reported by the rule as written and,
+  labelled as a variant, with the cavity criterion reduced to `r0 < 3M and x_peak > 0`. *Effect:* INCONCLUSIVE at all
+  four radii as written, TRAPPED_RESONANCE at all four with the variant
+  ([`response-library/docs/JUNCTION.md`](response-library/docs/JUNCTION.md), section 5).
 
 ## Reading order
 

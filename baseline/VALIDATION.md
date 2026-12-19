@@ -2,8 +2,9 @@
 > thin-shell wormhole uses the throat coefficient printed by Yang, Xia and Miao (2025), +2(r0 - M)/r0^2. That is not
 > the junction condition of its perfect-fluid shell, which gives -2(r0 - 2M)/r0^2
 > (`../response-library/docs/JUNCTION.md`). This record, the notebook and `eco_outputs_final/` are kept unchanged as
-> the record of the historical prescription; the stage-1 wormhole outputs and its r0 scan were NOT recomputed with
-> the corrected coefficient (the files are listed in the notice of `README.md`). From stage 2 on, the library passes
+> the record of the historical prescription; the stage-1 wormhole outputs were NOT recomputed with the corrected
+> coefficient (the files are listed in the notice of `README.md`). Its r0 scan was run again with the corrected
+> coefficient outside this folder (`../response-library/results/checks/wh-stage1-scan.json`). From stage 2 on, the library passes
 > the corrected coefficient to the notebook's solver. Statements below that do not describe the corrected wormhole:
 > - the WH row of the reconstruction table (6.43457e-07) and the extra checks of both sides of the wormhole and its
 >   spatial-reflection families;

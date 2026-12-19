@@ -261,6 +261,54 @@ published value. At these three radii the corrected model therefore rings, at la
 sixth column and not at the published ones. At the other 16 radii no time-domain run and no complete pole search
 were made, so the dominant pole of the corrected model there is not established.
 
+**Stage 1's r0 scan** (`scripts/studies/wh_stage1_scan.py`, `results/checks/wh-stage1-scan.json`). Stage 1 scans the
+wormhole at r0/M = 2.0005, 2.005, 2.02 and 2.1 (cell 33 of the frozen notebook): time-domain records at up to three
+grids and two observers, a loop delay and pole spacings from the frequency domain, and a classification. The scan
+was run again with Λ. The script executes the notebook's own declarations and its own scan loop, taken by name from
+the hash-checked notebook, and replaces four source lines for Λ: the coefficient in three functions, and the two
+even starting points of the pole continuation, which are roots of the printed coefficient, by the library's. As a
+control it first runs with no line replaced: the wormhole rows of stage 1's three stored scan tables and four pole
+tables are reproduced, every number to a relative 1.1 × 10⁻¹³ and every flag and label exactly. The notebook and
+`baseline/eco_outputs_final/` are not changed.
+
+| r0/M | Λ M | late residual peak / BH prompt peak, printed → Λ | loop group delay (M), printed → Λ | recurrence time (M), printed → Λ | pulses separated | spacing stable |
+|---|---|---|---|---|---|---|
+| 2.0005 | −2.5 × 10⁻⁴ | 0.0965 → 0.0750 | 56.6 → 83.0 | not resolved → 83.2 | no → yes | yes → yes |
+| 2.005 | −2.5 × 10⁻³ | 0.0894 → 0.0754 | 37.9 → 64.3 | not resolved → 66.9 | no → yes | no → no |
+| 2.02 | −9.8 × 10⁻³ | 0.0799 → 0.0719 | 36.1 → 54.6 | not resolved → not resolved | no → no | no → yes |
+| 2.1 | −4.5 × 10⁻² | 0.0515 → 0.0861 | 22.5 → 32.9 | not resolved → not resolved | no → no | no → no |
+
+All records are stable; records at adjacent grids differ by at most 7 × 10⁻⁵ in shape and the two observers by 2 %,
+as in stage 1. The point r0/M = 2.005 has one grid and one observer in stage 1's design. The poles of the corrected
+run agree with the two lowest poles per parity of the census to 1.6 × 10⁻¹³ at the three radii the census covers.
+
+* **At r0/M = 2.0005 the corrected wormhole has a resolved recurrence, which the historical one did not.** It is
+  83.2 M at all three grids and both observers, with separated pulses (trough ratio 0.12; the notebook requires less
+  than 0.45; historical 0.62) and a stable spacing (coefficient of variation 0.073; required less than 0.15), and it
+  agrees with the loop group delay, 83.03 M, to 0.2 %. The cause is the throat's reflectivity
+  |Λ|/|2iω − Λ|: 3 × 10⁻⁴ at Mω = 0.39 with Λ, against 0.54 with the printed coefficient. With Λ the throat is
+  nearly transparent near the horizon, the cavity is the region between the two barriers, and a pulse crosses it
+  once per recurrence; with the printed coefficient the throat reflected half of the amplitude and the returns
+  overlapped. This is close to the configuration of Cardoso, Franzin and Pani, who take Ψ and Ψ′ continuous at
+  r0 = 2.001M ("Relation to earlier work").
+* **Classification by the notebook's rule as written: INCONCLUSIVE at all four radii** (historical:
+  TRAPPED_RESONANCE at all four). The rule's cavity criterion is `r0 < 3M and x_peak > 0 and Lambda > 0`, and its
+  last clause is false for Λ at every radius, whatever the response. This was known before the corrected scan was
+  run, and declared then: the classification is also reported with the cavity criterion reduced to
+  `r0 < 3M and x_peak > 0`, the region between the two barriers. With that variant all four radii are
+  TRAPPED_RESONANCE, as stage 3 finds for the four library entries by its own criteria. No other criterion or
+  threshold was changed.
+* **The one other criterion that fails at r0/M = 2.0005 is the notebook's theory consistency.** Its second clause
+  compares the recurrence with the spacing time 2π/Δ(Re ω) of poles of the same parity: 39.1 M for the odd family;
+  the even spacing lies outside the packet band and is not used. Poles adjacent in Re ω, of alternating parity, are
+  spaced by 59, 71 and 87 M. The recurrence is about twice the same-parity time, as in a cavity that is open at
+  its centre, where even and odd poles interlace. The criterion was not changed; whether this point would be a
+  clean echo under a criterion built on adjacent poles is not decided here.
+* At r0/M = 2.02 and 2.1 neither model has a resolved recurrence.
+
+Stage 1's other wormhole outputs (its waveform bank, transfer and reconstruction checks, and the figures) were not
+run again; their counterparts for the corrected model are the stage-2 entries and the checks above.
+
 ## 6. Properties, signs, stability and the check against the code
 
 * **Sign and size.** Λ < 0 for every r0 > 2M: an attractive δ-function. Λ ≈ −(r0 − 2M)/(2M²) near 2M, has its
@@ -444,6 +492,8 @@ python scripts/studies/wh_smooth_throat.py --workers 4           # regularised t
 python scripts/studies/wh_td_poles.py                            # poles of the time-domain records (needs runs/)
 python scripts/studies/wh_junction_literature.py                 # relation to earlier work: 9 checks, seconds
 python scripts/studies/wh_published_table.py --workers 7         # the published table (section 5; about 4 min)
+python scripts/studies/wh_stage1_scan.py                         # stage 1's r0 scan, both coefficients (about 8 min;
+                                                                 # needs pandas, as the notebook does)
 python scripts/studies/wh_junction_impact.py --old-entries-from-git 6bc7590
                                                                  # section 7; 6bc7590 is the last historical commit
 python -m pytest tests/test_throat.py -q                         # coefficient, algebra, conventions, seeds

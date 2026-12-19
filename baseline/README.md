@@ -6,13 +6,16 @@
 > gives Λ = −2(r0 − 2M)/r0² ([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md)). The
 > notebook and `eco_outputs_final/` are hash-pinned (stage 2 loads the notebook's solver by its SHA-256), so they are
 > kept unchanged, as the record of the historical prescription. From stage 2 on, the library passes the corrected Λ
-> to the notebook's solver, and every wormhole result of stages 2 to 5 was recomputed. **The stage-1 wormhole outputs
-> and its r0 scan were not recomputed with the corrected coefficient**; whether to recompute them is an open decision.
-> The corrected model's counterparts are in the later stages: poles, records and classifications at r0/M = 2.0005, 2.005, 2.02 and 2.05 (stages 2 and 3), records at
-> seven more throats and poles at 42 throats up to r0/M = 2.5 (stage 5), and the corrected poles at the 19 radii of
-> the published table that stage 1 was checked against, r0/M = 2.12 to 20
-> ([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md), section 5, "The published
-> frequencies"). Stage 1's fourth scan point, r0/M = 2.1, has no corrected record.
+> to the notebook's solver, and every wormhole result of stages 2 to 5 was recomputed. **The files of this folder
+> were not recomputed.** Stage 1's r0 scan was run again with the corrected coefficient, with the notebook's own code
+> and outside this folder: `../response-library/scripts/studies/wh_stage1_scan.py` and
+> `../response-library/results/checks/wh-stage1-scan.json`, described in
+> [`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md), section 5, "Stage 1's r0 scan". Its
+> control run reproduces the wormhole rows of the scan tables stored here. The other wormhole outputs of stage 1
+> were not run again; the corrected model's counterparts are in the later stages: poles, records and
+> classifications at r0/M = 2.0005, 2.005, 2.02 and 2.05 (stages 2 and 3), records at seven more throats and poles
+> at 42 throats up to r0/M = 2.5 (stage 5), and the corrected poles at the 19 radii of the published table that
+> stage 1 was checked against, r0/M = 2.12 to 20 (JUNCTION.md, section 5, "The published frequencies").
 >
 > Files of `eco_outputs_final/` that hold the historical WH:
 > * wormhole only: `wormhole_complex_poles.csv`, `wormhole_complex_pole_continuation.csv`,
@@ -48,8 +51,11 @@
 >   "Relation to earlier work");
 > * the WH transfer error of 6.4e-7: measured on the historical model. The corrected entries pass stage 2's own
 >   transfer check (VALIDATED_AGAINST_TD at 0.13 to 0.56 of the numerical budget; JUNCTION.md, section 5);
-> * "GS, WH and QH are trapped resonances", for the WH: stage 1's classification was made on the historical model and
->   was not rerun. Stage 3 classifies all four corrected WH entries TRAPPED_RESONANCE by its own criteria;
+> * "GS, WH and QH are trapped resonances", for the WH: stage 1's classification was made on the historical model.
+>   Run again with the corrected coefficient, its rule as written gives INCONCLUSIVE at all four radii, because its
+>   cavity criterion requires a positive coefficient; with the cavity taken as the region between the two barriers
+>   it gives TRAPPED_RESONANCE at all four (JUNCTION.md, section 5). Stage 3 classifies all four corrected WH entries
+>   TRAPPED_RESONANCE by its own criteria;
 > * the WH checks among the 80 required checks of `validation_summary.csv`, and every WH number in `VALIDATION.md`.
 
 `eco-waveform-final.ipynb` is the frozen notebook that implements the equations of every model in this
