@@ -25,16 +25,16 @@ scope stated below; stages 6 to 8 have planning folders but no implementation ye
 **Correction (2026-12-18).** The thin-shell wormhole used the throat coefficient printed by Yang, Xia and Miao (2025),
 which is not the junction condition of its perfect-fluid shell. Stage 2 now uses the coefficient that the perturbed
 Israel conditions give ([`response-library/docs/JUNCTION.md`](response-library/docs/JUNCTION.md)), and every wormhole
-result of stages 2 to 5 was recomputed from new raw runs, including stage 5's gravastar–wormhole matched point C*. The
-independent check of the quantum-horizon entry at E_Pl M = 10^6 was explained and complemented by a like-for-like test
-([`response-library/docs/VALIDATION.md`](response-library/docs/VALIDATION.md), section 6). One stage-3 test was
-amended after a run of this pass and is declared as such: CAV-3's convergence test now reads the whole stall of a
-Newton continuation instead of one step, which leaves that claim undetermined
-([`signature-atlas/VALIDATION.md`](signature-atlas/VALIDATION.md), section 5). The earlier state of the repository is
-the tag `wh-junction-yxm-historical`; the earlier wormhole results are also kept in
-`response-library/results/historical/`. Stage 1 was not changed and was not recomputed: its hash-pinned notebook and
-its wormhole outputs, including the r0 scan, still use the printed coefficient and are kept as the record of the
-historical prescription (the notice at the top of [`baseline/README.md`](baseline/README.md) lists them).
+result of stages 2 to 5 was recomputed from new raw runs, including stage 5's gravastar–wormhole matched point C*.
+Stage 1 was not changed and was not recomputed: its hash-pinned notebook and its wormhole outputs, including the r0
+scan, still use the printed coefficient and are kept as the record of the historical prescription (the notice at the
+top of [`baseline/README.md`](baseline/README.md) lists them). The independent check of the quantum-horizon entry at
+E_Pl M = 10^6 was explained and complemented by a like-for-like test
+([`response-library/docs/VALIDATION.md`](response-library/docs/VALIDATION.md), section 6). Every rule or method
+changed in this pass after a result had been seen, CAV-3's convergence test among them, is listed with its effect
+under [Rules and methods changed after a result was seen](#rules-and-methods-changed-after-a-result-was-seen) below.
+The earlier state of the repository is the tag `wh-junction-yxm-historical`; the earlier wormhole results are also
+kept in `response-library/results/historical/`.
 
 | Stage | Folder | Content | Depends on | Status |
 |---|---|---|---|---|
@@ -59,6 +59,65 @@ variants, not rigorous bounds. There is no detector, noise or parameter estimati
 Advanced LIGO design noise spectrum only as a frequency weighting of waveform comparisons at four assumed masses: no
 signal amplitude, detection statistic, threshold or parameter estimation. No stage claims that a family can be
 identified uniquely from a signal.
+
+### Rules and methods changed after a result was seen
+
+This list covers the correction pass of 2026-12-18 and 19. Each item is also declared where it applies. No existing
+threshold value was changed; two values are new and were chosen after a result was seen, the parity test's τ = 0.5 %
+and the bound |Mω| ≤ 10. The list is meant to be complete for this pass, and anything missing from it is an omission
+to report.
+* **CAV-3's convergence test** (stage 3, `signature-rules/6`, 2026-12-18). *Seen:* the first stage-3 run with the
+  corrected library accepted GS M/a = 0.40's start-radius ×1.5 continuation on one Newton step that fell below the
+  1e-8 criterion (9.8e-9, after 4.3e-9), which made CAV-3 INTERNAL_CONSISTENCY; the earlier run had found that
+  continuation NOT_CONVERGED. *Change:* a continuation now converges only when each of its last six steps is below
+  1e-8; the criterion is unchanged. *Effect:* six low-Q continuations do not converge and CAV-3 is undetermined; under
+  the earlier test the five others had been accepted
+  ([`signature-atlas/VALIDATION.md`](signature-atlas/VALIDATION.md), section 5;
+  [`signatures/README.md`](signatures/README.md)).
+* **The dominant and slowest cavity pole, `classify._trapping`, and UNQUANTIFIED poles** (stage 3,
+  `signature-rules/6`, 2026-12-18). *Seen:* the corrected library lists WH 2.0005's slowest pole as UNQUANTIFIED, and
+  some components of unknown cavity status are larger or slower than every confirmed pole. *Change:* such a pole is
+  accepted with its spread unknown, never zero, so every comparison with it decides nothing; the dominant or slowest
+  cavity pole is UNDETERMINED when a component of unknown status is larger or slower than every confirmed one (before:
+  the largest or slowest confirmed one was reported). *Effect:* the slowest cavity pole is undetermined at WH 2.0005
+  and 2.02; all four WH entries stay TRAPPED_RESONANCE ([`signatures/README.md`](signatures/README.md)).
+* **The C* locator** (stage 5, `cstar.py`, 2026-12-18). *Seen:* the corrected WH moved the target outside the bracket
+  the locator searched (it tracked the GS pole only from M/a = 0.47 down to 0.465), and its branch check, a circle of
+  fixed radius 0.02, crossed the real axis at the less damped roots towards the new target. *Change:* the GS pole is
+  tracked from 0.47 towards the target's Q in either direction, and the circle's radius is min(0.02, 0.8 |Im ω|).
+  *Effect:* C* = 0.47716923 lies above 0.47 and could be located; extending the code to two and then four targets
+  changed none of the earlier results ([`distinguishability/METHOD.md`](distinguishability/METHOD.md);
+  [`distinguishability/RESULTS.md`](distinguishability/RESULTS.md), section 14).
+* **A rule for a dominant component that the catalogue does not list** (stage 5, 2026-12-18). *Seen:* WH 2.0005's
+  dominant late component (WH-even-4) is not a catalogue pole. *Change:* declared before C*(2.0005) was computed: such
+  a component is accepted if stage 3 confirms it as a cavity pole, COMPLETE and VERIFIED_BY_VARIATION, and the
+  library's solver finds it again within its numerical spread. *Effect:* C*(2.0005) is located on that pole (RESULTS,
+  section 14).
+* **The parity test's threshold τ = 0.5 %, and its rule R2** (stage 5, 2026-12-19). *Seen:* τ was chosen after the
+  four matched points, between their larger odd offset (0.120 %) and their smaller even one (2.66 %); R2 was added
+  because the pole census already showed an odd pole far from the GS branch. *Effect:* with the stored values R2 holds
+  for every τ with 0.4323221 % < τ ≤ 2.5317894 %: the lower end is WH-odd-1's largest offset, at r0/M = 2.5, where the
+  throat grid ends and its offset has risen to 0.4323 % (from 0.10–0.12 % up to r0/M = 2.05); the upper end is
+  WH-even-2's smallest, at r0/M = 2.00199. No τ makes R1 hold (RESULTS, section 14, "The parity pattern at pole
+  level").
+* **Two method changes of the parity test** (stage 5, 2026-12-19, before the production result was read). *Seen:* in a
+  reduced-grid trial the library's solver often failed to reach WH-even-0 below r0/M = 2.02; the first full run failed
+  a check where −arg Mω reached the default contour angle (Q = 0.658), and a repeat stopped on an overflow. *Change:*
+  a root the solver does not reach is solved again for (Re, ln|Im|) Mω; every root uses the pole census's contour
+  angle; a trial point whose residual overflows counts as not evaluable. *Effect:* the production run repeated the
+  whole calculation and the earlier outputs were set aside; how much they differ was not measured.
+* **The model-definition version in the dominance records** (stage 5, 2026-12-19, before any record at a new throat).
+  *Seen:* the first validation run on block B1's WH 2.0005 archives failed on five fields: the copied assembly wrote
+  definition version 1, the library writes 2 for WH. *Change:* the version is taken from the library. *Effect:* every
+  number was identical before and after; the validation passes.
+* **The bound |Mω| ≤ 10 on stage 3's root-check searches in the dominance study** (stage 5, 2026-12-19, after six of
+  the seven records). *Seen:* at r0/M = 2.001991 a search ran to |Mω| ≈ 8500 and the analysis had not finished after
+  37 minutes. *Change:* a search that evaluates the pole condition beyond |Mω| = 10 stops, and its component is not
+  named. *Effect:* one search stopped, of the seventh of eight components there (|a(190 M)| = 0.0021 A_ref); no
+  dominant or runner-up pole changed (RESULTS, section 14, "The dominant pole between the sampled throats").
+* **The like-for-like QH test** (stage 2, 2026-12-18). *Seen:* the original independent check at E_Pl M = 10^6 failed.
+  *Change:* a second test was added; the entry's state still follows the original, predeclared rule. *Effect:* no
+  state changed ([`response-library/docs/VALIDATION.md`](response-library/docs/VALIDATION.md), section 6).
 
 ## Reading order
 
