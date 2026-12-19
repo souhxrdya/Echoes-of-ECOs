@@ -34,7 +34,18 @@ L6  Pani et al. Eq. (3.29), [[h0]] = 0 and [[sqrt(h) h1]] = 0 with h = 1/g_rr, r
     d_t h0 = d_x h1 (docs/JUNCTION.md [A3]) it gives Psi continuous and [Psi'] = -(R'(0+) - R'(0-)) Psi(0)/r0:
     -(2 f0/r0) Psi(0) for the wormhole, 0 for a shell across which R' is continuous (their gravastar);
 L7  Lambda = -2(r0 - 2M)/r0^2 tends to 0 as r0 -> 2M (the continuity that Cardoso-Franzin-Pani assume after their
-    Eq. (3)); its value at their r0 = 2.001 M.
+    Eq. (3)); its value at their r0 = 2.001 M;
+L8  Pitre, Schneider and Poisson (arXiv:2604.05980v1) derive the odd-parity conditions of a perfect-fluid shell
+    between a Minkowski interior and a Schwarzschild exterior from the Israel conditions and the conservation of
+    the shell's stress-energy (their Eqs. 5.13, 5.14, 5.19).  In (t, r) components their Eqs. (5.13) and (5.19) are
+    [[h0]] = 0 and [[sqrt(h) h1]] = 0, the conditions of Pani et al. used in L6; their master-variable form,
+    Eq. (5.21), follows from their Eqs. (5.4) and (5.8); and the rule of docs/JUNCTION.md written for a shell with a
+    redshift jump, [[Psi/sqrt(h)]] = 0 and [[d(r Psi)/dr]] = 0 (g_tt continuous), is satisfied identically by it;
+L9  the two velocity choices of L2 are the two fluid states of the static axial problem: with the axial velocity of
+    Pani, Gualtieri, Abdelsalhin and Jimenez Forteza (arXiv:1810.01094v2, Eq. 3), their static state U = 0 is
+    delta u^phi = 0 and their Eq. (12), which holds for every nonzero frequency and gives the irrotational state as
+    omega -> 0, is delta u_phi = 0.  The two values of delta S_tphi in L2 are Eq. (5.5) of Landry and Poisson
+    (arXiv:1504.06606v1), [(lambda - 1) mu + lambda p] h_t, at lambda = 0 (static) and lambda = 1 (irrotational).
 """
 from __future__ import annotations
 
@@ -135,8 +146,11 @@ def main(argv=None):
     for name, ul in (("rest", u_low_rest), ("zamo", u_low_zamo)):
         Sab = (sig + p)*ul*ul.T + p*gam
         Stp[name] = sp.simplify(sp.series(Sab[0, 2], eps, 0, 2).removeO().coeff(eps, 1))
+    lam_lp = sp.Symbol("lambda")
+    lp55 = ((lam_lp - 1)*sig + lam_lp*p)*H*S                          # Landry-Poisson Eq. (5.5), mu -> sigma
     check("L2 delta S_tphi: -sigma h0 S for the fluid at rest (u^a ~ delta^a_t), +p h0 S for delta u_phi = 0",
-          is_zero(Stp["rest"] + sig*H*S) and is_zero(Stp["zamo"] - p*H*S) and is_zero(norm_zamo),
+          is_zero(Stp["rest"] + sig*H*S) and is_zero(Stp["zamo"] - p*H*S) and is_zero(norm_zamo)
+          and is_zero(Stp["rest"] - lp55.subs(lam_lp, 0)) and is_zero(Stp["zamo"] - lp55.subs(lam_lp, 1)),
           f"rest: {Stp['rest']}; delta u_phi = 0: {Stp['zamo']}")
 
     # the (t phi) Israel condition at first order: [delta X_tphi] = -8 pi delta S_tphi
@@ -187,6 +201,42 @@ def main(argv=None):
     check("L7 Lambda = -2(r0 - 2M)/r0^2 -> 0 as r0 -> 2M; Lambda M at r0 = 2.001 M",
           lim == 0, f"Lambda M(2.001) = {val} = {float(val):.6e}")
 
+    # L8: Pitre-Schneider-Poisson.  Exterior (u = t - r*): g_uA = r p_u X_A, g_rA = r p_r X_A (their 5.1), so in
+    # (t, r) components h0 = R p_u, h1 = R (p_r - p_u/F), with h = F = 1 - 2M/R.  Interior: metric -F du^2 -
+    # 2 sqrt(F) du dr, g_uA = sqrt(F) r p_u X_A, g_rA = r p_r X_A (their 5.5); with t = u + r/sqrt(F) the metric is
+    # -F dt^2 + dr^2 (h = 1) and h0 = sqrt(F) R p_u, h1 = R (p_r - p_u).
+    Rs, om = sp.symbols("R omega", positive=True)
+    Fs = sp.Symbol("F", positive=True)
+    pu_o, pr_o = sp.symbols("p_u_out p_r_out")
+    pu_i, pr_i = pu_o/sp.sqrt(Fs), sp.sqrt(Fs)*pr_o                   # their (5.13) and (5.19)
+    h0_o, h1_o = Rs*pu_o, Rs*(pr_o - pu_o/Fs)
+    h0_i, h1_i = sp.sqrt(Fs)*Rs*pu_i, Rs*(pr_i - pu_i)
+    wi = om/sp.sqrt(Fs)                                               # their w
+    psi_o, rdpsi_o = pu_o - Fs*pr_o, -pu_o + (sp.I*om*Rs + Fs)*pr_o   # their (5.4)
+    psi_i, rdpsi_i = pu_i - pr_i, -pu_i + (sp.I*wi*Rs + 1)*pr_i       # their (5.8)
+    # Psi of the common time t: psi e^{i omega r*} outside and psi e^{i w r} inside (u = t - r* and u = t - r/sqrt F)
+    drPsi_o = psi_o + rdpsi_o + sp.I*om*Rs*psi_o/Fs                   # d(r Psi)/dr at R, phase factor removed
+    drPsi_i = psi_i + rdpsi_i + sp.I*wi*Rs*psi_i
+    check("L8 Pitre-Schneider-Poisson Eqs. (5.13), (5.19) are [[h0]] = 0, [[sqrt(h) h1]] = 0; their Eq. (5.21) "
+          "follows; [[Psi/sqrt(h)]] = 0 and [[d(r Psi)/dr]] = 0 hold on it",
+          is_zero(h0_o - h0_i) and is_zero(sp.sqrt(Fs)*h1_o - h1_i)
+          and is_zero(psi_o - psi_i - (1 - 1/sp.sqrt(Fs))*psi_o)
+          and is_zero(rdpsi_o - rdpsi_i + (1 - 1/sp.sqrt(Fs))*psi_o)
+          and is_zero(psi_o/sp.sqrt(Fs) - psi_i) and is_zero(drPsi_o - drPsi_i),
+          "[psi] = (1 - F^(-1/2)) psi_out, [r psi'] = -(1 - F^(-1/2)) psi_out")
+
+    # L9: Pani et al. (2018) Eq. (3): delta u^phi = U S_phi/(4 pi e^(-nu/2) r^2 (rho + p) sin^2 theta), u^t = e^(-nu/2),
+    # h_tphi = h0 S_phi, g_phiphi = r^2 sin^2 theta.  delta u_phi = g_phiphi delta u^phi + h_tphi u^t.
+    nu, rho, pp, U, h0s, Sphi = sp.symbols("nu rho p U h_0 S_phi")
+    du_up = U*Sphi/(4*sp.pi*sp.exp(-nu/2)*r**2*(rho + pp)*sp.sin(th)**2)
+    du_low = r**2*sp.sin(th)**2*du_up + h0s*Sphi*sp.exp(-nu/2)
+    U12 = -4*sp.pi*(rho + pp)*sp.exp(-nu)*h0s                          # their Eq. (12)
+    check("L9 Pani et al. (2018): Eq. (12) is delta u_phi = 0 (the choice 'zamo' of L2, irrotational as omega -> 0); "
+          "the static state U = 0 is delta u^phi = 0 (the choice 'rest' of L2)",
+          is_zero(du_low.subs(U, U12)) and is_zero(du_up.subs(U, 0))
+          and not is_zero(du_low.subs(U, 0)) and not is_zero(du_up.subs(U, U12)),
+          f"delta u_phi at U = 0: {sp.simplify(du_low.subs(U, 0))}")
+
     out = {"what": __doc__.split("\n")[0],
            "sympy": sp.__version__,
            "background": {"sigma": text(sig_w), "p": text(p_w)},
@@ -198,7 +248,12 @@ def main(argv=None):
            "papers": {"Pani2009": "arXiv:0909.0287v2, Eqs. (2.1), (3.9), (3.29)",
                       "CardosoFranzinPani2016": "arXiv:1602.07309v4, Eq. (1) and the text after Eq. (3)",
                       "ChenTianZhang2026": "arXiv:2611.07341v1, Eqs. (1), (7), (23), (28)-(29), (B3), (B6), (B7), "
-                                           "footnote 2"},
+                                           "footnote 2",
+                      "CardosoDuque2020": "arXiv:1912.07616v2, Eqs. (62), (66), (68), (69)",
+                      "PitreSchneiderPoisson2026": "arXiv:2604.05980v1, Eqs. (5.1), (5.4), (5.5), (5.8), (5.13), "
+                                                   "(5.14), (5.19), (5.21)",
+                      "PaniGualtieriAbdelsalhinJimenezForteza2018": "arXiv:1810.01094v2, Eqs. (3), (9), (12), (13)",
+                      "LandryPoisson2015": "arXiv:1504.06606v1, Eqs. (5.3), (5.5)"},
            "checks": checks,
            "all_passed": all(c["passed"] for c in checks)}
     args.output.parent.mkdir(parents=True, exist_ok=True)

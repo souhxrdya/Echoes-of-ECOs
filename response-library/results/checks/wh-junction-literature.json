@@ -39,6 +39,16 @@
    "detail": "Lambda M(2.001) = -2000/4004001 = -4.995004e-04",
    "name": "L7 Lambda = -2(r0 - 2M)/r0^2 -> 0 as r0 -> 2M; Lambda M at r0 = 2.001 M",
    "passed": true
+  },
+  {
+   "detail": "[psi] = (1 - F^(-1/2)) psi_out, [r psi'] = -(1 - F^(-1/2)) psi_out",
+   "name": "L8 Pitre-Schneider-Poisson Eqs. (5.13), (5.19) are [[h0]] = 0, [[sqrt(h) h1]] = 0; their Eq. (5.21) follows; [[Psi/sqrt(h)]] = 0 and [[d(r Psi)/dr]] = 0 hold on it",
+   "passed": true
+  },
+  {
+   "detail": "delta u_phi at U = 0: S_phi*h_0*exp(-nu/2)",
+   "name": "L9 Pani et al. (2018): Eq. (12) is delta u_phi = 0 (the choice 'zamo' of L2, irrotational as omega -> 0); the static state U = 0 is delta u^phi = 0 (the choice 'rest' of L2)",
+   "passed": true
   }
  ],
  "delta_S_tphi": {
@@ -52,9 +62,13 @@
  },
  "lambda_M_at_r0_2.001M": -0.0004995003747501562,
  "papers": {
+  "CardosoDuque2020": "arXiv:1912.07616v2, Eqs. (62), (66), (68), (69)",
   "CardosoFranzinPani2016": "arXiv:1602.07309v4, Eq. (1) and the text after Eq. (3)",
   "ChenTianZhang2026": "arXiv:2611.07341v1, Eqs. (1), (7), (23), (28)-(29), (B3), (B6), (B7), footnote 2",
-  "Pani2009": "arXiv:0909.0287v2, Eqs. (2.1), (3.9), (3.29)"
+  "LandryPoisson2015": "arXiv:1504.06606v1, Eqs. (5.3), (5.5)",
+  "Pani2009": "arXiv:0909.0287v2, Eqs. (2.1), (3.9), (3.29)",
+  "PaniGualtieriAbdelsalhinJimenezForteza2018": "arXiv:1810.01094v2, Eqs. (3), (9), (12), (13)",
+  "PitreSchneiderPoisson2026": "arXiv:2604.05980v1, Eqs. (5.1), (5.4), (5.5), (5.8), (5.13), (5.14), (5.19), (5.21)"
  },
  "sympy": "1.13.3",
  "tphi_condition": {
