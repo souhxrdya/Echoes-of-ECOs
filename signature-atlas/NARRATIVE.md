@@ -151,8 +151,9 @@ within 3x the complete uncertainty (largest difference 2.1e-5, in Im of 0.5982).
 odd component) and the listed 0.4736516 − 0.0603588i (0.10 away): other poles of that parity, not roots at the
 components (recorded, not used). They continue the alternating sequence above the listed poles: at 2.0005 the poles
 run even 0.122, odd 0.228, even 0.317, odd 0.389, even 0.454, odd 0.523, even 0.598. All six unlisted GS and WH
-components are therefore roots of the library's pole conditions (UNL-1, internal consistency). No published poles
-exist for this throat: the library's comparison with Yang–Xia–Miao (2025) checks its exterior solver with their
+components are therefore roots of the library's pole conditions (UNL-1, internal consistency). We found no published
+poles for this throat (search of 2026-12-19, response-library/docs/JUNCTION.md, "Relation to earlier work"; a search
+is not proof of absence): the library's comparison with Yang–Xia–Miao (2025) checks its exterior solver with their
 coefficient only, and Damour–Solodukhin and Qian et al. describe a different wormhole and are not used.
 
 ## 4. Mini boson star: a stellar prompt response, after which the residual is the removed BH ringdown

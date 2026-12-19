@@ -298,6 +298,66 @@ and the throat displacement, and is not covered here. Test fields obey different
 field the delta coefficient has the opposite sign, +2(r0 − 2M)/r0² [E7]. `docs/SCALAR_THROAT_NOTE.md` treats that
 case as a separate literature note.
 
+## Relation to earlier work
+
+Each paper below was read for this comparison, in the version named. The reductions stated here are checked
+symbolically by `scripts/studies/wh_junction_literature.py` (seven named checks, L1 … L7, cited in brackets; stored
+in `results/checks/wh-junction-literature.json`). Yang, Xia and Miao are discussed in section 4.
+
+**Pani, Berti, Cardoso, Chen and Norte, arXiv:0909.0287v2 (PRD 80, 124047, 2009).** For the thin-shell gravastar,
+with the metric −f dt² + dr²/h + r² dΩ² (their Eq. 2.1), they give the axial junction conditions [[h0]] = 0 and
+[[√h h1]] = 0 (Eq. 3.29), state that axial perturbations do not couple to the motion of the shell matter, and relate
+h0 and h1 to the Regge–Wheeler function Ψ by Eq. (3.9) (h1 = rΨ/f). √h h1 is the component of the perturbation along
+the unit normal of the shell. Read along the normal common to both faces, the two conditions are [h0] = 0 and
+[h1] = 0 in the throat-crossing coordinate x of section 1, i.e. steps 1 and 2 of section 2.2. With the (θφ) field
+equation (step 3, ω ≠ 0) they give r0 [Ψ′] + [R′] Ψ(0) = 0 [L6]. For their gravastar R′ is continuous, so Ψ and Ψ′
+are continuous, as they state below Eq. (3.29). At the wormhole throat R′ changes sign, [R′] = 2 f0, and the same
+conditions give Ψ′(0+) − Ψ′(0−) = −(2 f0/r0) Ψ(0), the condition of this document. The junction itself therefore
+follows from their conditions applied to this geometry. The library's gravastar uses their Eq. (3.29) with f and h
+continuous (`docs/METHOD.md`, GS row).
+
+**Cardoso, Franzin and Pani, arXiv:1602.07309v4 (PRL 116, 171101, 2016).** Their wormhole is the same construction:
+two Schwarzschild exteriors of mass M joined at r0 > 2M, with the shell density and pressure of their Eq. (1), which
+equal those of section 2.1 [L1]. After their Eq. (3) they note that the junction conditions depend on the matter on
+the shell (citing Pani et al.) and assume, for simplicity, that the master function and its tortoise derivative are
+continuous at the throat, adding that the assumption does not change their qualitative results. Their quasinormal
+modes (their section IV) then obey ψ′(0) = 0 or ψ(0) = 0. Their master equation carries the Zerilli potential: polar
+perturbations, sourced by a radially infalling particle, a sector this document does not treat (section 8). For
+axial perturbations of a perfect-fluid shell the continuity they assume is the limit r0 → 2M of this condition:
+Λ M = −2(r0/M − 2)/(r0/M)² tends to 0 linearly in r0 − 2M, and is −4.995 × 10⁻⁴ at their r0 = 2.001 M [L7]. At the
+library's points Λ M runs from −2.5 × 10⁻⁴ to −2.4 × 10⁻² (section 6); how far the poles of Λ lie from those of
+Λ = 0 at these points was not computed.
+
+**Chen, Tian and Zhang, arXiv:2611.07341v1 (2026; listed as to appear in PRD).** They compute static tidal Love
+numbers of thin-shell wormholes and gravastars with perturbed junction conditions that they take from Cardoso and
+Duque (their Ref. [49], not read for this comparison). The shell is a perfect fluid whose four-velocity has only a
+time component (their Eq. 7), with the wormhole's σ and p of their Eq. (23), equal to those of section 2.1 [L1].
+Their axial conditions are [[h0]] = 0 (Eqs. 28 and B3), [[h1/√g]] = 0 (Eq. B6; h1 = 0 for static perturbations) and
+Eq. (29), which is Eq. (B7) with their footnote 2 (the jump of a wormhole read as a sum of the two faces). **In the
+static limit their axial condition does not agree with this one** (checked, [L2–L5]):
+* Their Eq. (B7) is identically the (tφ) Israel condition with the shell fluid at rest in the static coordinates,
+  δu^φ = 0, for which δS_tφ = −σ h0 S_l [L2, L3]. It gives h0′_out + h0′_in = 4M h0/(r0 (r0 − 2M)), with r-derivatives
+  taken on each face.
+* The limit ω → 0 of this document's condition (section 2.2, step 4, [C4]) is the same Israel condition with
+  δu_φ = 0, which the dynamical conditions force for r0 ≠ 3M [C5], so that δS_tφ = p h0 S_l. It gives
+  h0′_out + h0′_in = 4 h0/r0, i.e. [∂_x h0] = 4 f0 h0/r0 [L4].
+* The two differ by 4(r0 − 3M) h0/(r0 (r0 − 2M)) and agree only at r0 = 3M, where σ + p = 0 [L5]. The difference is
+  the shell's velocity perturbation, not the Israel conditions: at ω = 0 the (xφ) field equation no longer forces
+  δu_φ = 0, and a static calculation has to choose it.
+At ω = 0 the master variable Ψ = h1/R vanishes, so the comparison is made on h0. Which choice is right for the tidal
+problem is not decided here; this library computes no static response. They also report that the simplified
+conditions [[h0]] = 0, [[dh0/dr*]] = 0 (their Eq. 24, used in their Ref. [48]) are incorrect for wormholes; this
+library does not use them.
+
+**Literature search (2026-12-19).** We searched for published poles of axial perturbations of this wormhole with the
+perfect-fluid junction, and for earlier statements of the condition Ψ′(0+) − Ψ′(0−) = −2(r0 − 2M)/r0² Ψ(0): general
+web searches for the thin-shell Schwarzschild wormhole with axial gravitational quasinormal modes, the perturbed
+Israel junction, a perfect-fluid shell, a delta-function potential at the throat and the coefficient of Yang, Xia and
+Miao, followed by the three papers above and the reference list of Chen, Tian and Zhang. We found no published poles
+for this junction and no paper that states this jump of Ψ′ for the wormhole; the papers above are the closest. A
+search is not proof of absence: the queries were few, used one general search engine, and did not cover journal
+full texts, INSPIRE or ADS systematically. Nothing in this library is claimed as new beyond that.
+
 ## 9. Reproduction
 
 ```
@@ -306,6 +366,7 @@ python scripts/studies/wh_junction_derivation.py                 # sections 2-4 
 python scripts/studies/wh_pole_census.py --workers 8             # pole census, both coefficients (about 25 min)
 python scripts/studies/wh_smooth_throat.py --workers 4           # regularised throat (section 3; about 40 min)
 python scripts/studies/wh_td_poles.py                            # poles of the time-domain records (needs runs/)
+python scripts/studies/wh_junction_literature.py                 # relation to earlier work: 7 checks, seconds
 python scripts/studies/wh_junction_impact.py --old-entries-from-git 6bc7590
                                                                  # section 7; 6bc7590 is the last historical commit
 python -m pytest tests/test_throat.py -q                         # coefficient, algebra, conventions, seeds

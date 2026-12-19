@@ -141,7 +141,7 @@ trapped resonance or a weak delayed correction is stage 3 of the project.
 | Model | Comparison | Result |
 |---|---|---|
 | BH | Schwarzschild l = 2 quasinormal frequencies (Leaver) | n = 0, 1, 2 within 1.6e-8 (relative); the time-domain extraction of n = 0 within 0.96% |
-| WH | Yang–Xia–Miao, EPJC 85, 742 (2025), Table 6, at r0/M = 2.12 and 2.2 (outside this library's points), computed with the paper's own printed throat coefficient (the historical prescription) | even-parity poles within 1.1e-4 and 6.2e-5: a check of the exterior solver and the matching code, not of the production model, for which no published poles exist (JUNCTION.md) |
+| WH | Yang–Xia–Miao, EPJC 85, 742 (2025), Table 6, at r0/M = 2.12 and 2.2 (outside this library's points), computed with the paper's own printed throat coefficient (the historical prescription) | even-parity poles within 1.1e-4 and 6.2e-5: a check of the exterior solver and the matching code, not of the production model, for which we found no published poles (JUNCTION.md, "Relation to earlier work") |
 | BS background | Macedo et al., PRD 88, 064046 (2013), Table I, mini BS I | mass 0.633001 (0.633), ω_s/μ 0.8530868 (0.853087), R99 μ 7.86158 (7.86149) |
 | GS | Pani et al., arXiv:0909.0287, axial junction | equations matched; no tabulated values compared |
 | QH | Oshita–Wang–Afshordi, arXiv:1905.00464v3, Eqs. 2.13–2.16 | formula matched; hierarchy identity to 1e-12 |

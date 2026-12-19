@@ -155,10 +155,11 @@ models.
 * Axial thin-shell gravastar modes become long-lived as the shell approaches the would-be horizon (Pani et al. 2009).
   The agreement is qualitative; no tabulated value was compared.
 * The thin-shell wormhole poles are the library's, with the throat junction of a perfect-fluid shell
-  ([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md)). No published poles exist for that
-  model: the library's comparison with Yang, Xia and Miao (2025) checks its exterior solver with their printed
-  coefficient only. Damour–Solodukhin wormholes (Damour and Solodukhin 2007; Qian et al. 2024) are a different
-  geometry and are not used.
+  ([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md)). We found no published poles for
+  that model (search of 2026-12-19, JUNCTION.md, "Relation to earlier work"; a search is not proof of absence): the
+  library's comparison with Yang, Xia and Miao (2025) checks its exterior solver with their printed coefficient only.
+  Damour–Solodukhin wormholes (Damour and Solodukhin 2007; Qian et al. 2024) are a different geometry and are not
+  used.
 * Mark et al. (2017, arXiv:1706.06155) treat a reflecting boundary in a Schwarzschild exterior. There the early
   waveform is the BH waveform, ringing at the BH frequencies until the reflections return (their §III D), and the BH
   frequencies are not poles of the full Green's function (§IV A). The GS and WH residuals behave consistently with that
