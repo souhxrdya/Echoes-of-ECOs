@@ -124,6 +124,20 @@ correction (MEASURED) against the original difference of 5.206%, a residual of 1
 like-for-like difference: the entry is ORIGINAL_TEST_FAILED_BY_DESIGN. At 10^8 to 10^12 both tests pass
 (BOTH_TESTS_PASS).
 
+**An open term at 10^6 (2026-12-19).** The like-for-like late difference at 10^6 does not fall to zero
+with the step. Per entry it is 1.3295e-3, 3.9351e-4 and 2.3238e-4 at the PDE steps 0.05, 0.025 and 0.0125
+M, against 1.3140e-3, 3.2853e-4 and 8.2118e-5 at 10^10 (fourfold per halving, the same at 10^8 and 10^12,
+whose extrapolated limits lie within 5e-8 of zero). Extrapolated to a zero step, the part that the step
+does not remove is 1.79e-4 if the two finest steps are fitted with c0 + c2 h^2, and 1.99e-4 if all three
+are fitted with c0 + c2 h^p (observed order p = 2.54). The coarsest step does not follow the first fit (it
+predicts 1.04e-3 there), so the term's size depends on the model of the step dependence: it is about 2e-4
+of the late correction, with no error bound. Its origin was not identified, and no test was run for it:
+the record does not separate the candidates, among them the length of the truncated wall kernel and the
+Fourier period of the frequency-domain side. Of the four entries, 10^6 is the only one whose leading edge
+is resolved above the FFT floor (table below); that is an observation, not a cause. The term is 43 times
+below the 1% gate, and it changes no state or classification: the like-for-like test passes on its
+predeclared rule, and the residual of the decomposition (1.3e-5) lies within the like-for-like difference.
+
 **Conventions, contour and stability.** These checks are in `results/checks/qh-kernel-study.json`
 (`scripts/studies/qh_kernel_study.py`):
 
@@ -161,6 +175,22 @@ it:
 | 10^12 | 2.52e-9 | 3.52e-5 (upper limit) | 4.34e-6 (upper limit) |
 
 The values 4.3e-6 at 10^10 and 10^12 in the original study were these floors, not measured fractions.
+
+**What `state` means in these two catalogue fields.** In `like_for_like_validation.by_level` and
+`leading_edge.finest_level`, `"state": "MEASURED"` says only that the number was computed (its opposite
+there is INCOMPLETE, or UNQUANTIFIED when the record is too short; `offfiducial.qh_leading_edge`). It does
+not say that the number is a resolved measurement. Two kinds of rows carry it although they are not
+measurements. (1) The prompt and ringdown ratios of both fields are 2.8e3 to 9.1e5 at every QH entry: they
+are normalised by the PDE correction in those windows (100–190 M and 150–190 M), which is thousands of
+times smaller than the difference. They are not acceptance windows (`ACCEPTANCE_WINDOWS` = late and full),
+and no gate, classification or later stage reads them. (2) At 10^8, 10^10 and 10^12 the leading edge is
+not resolved above its FFT floor, and at 10^10 and 10^12 below the decomposition residual (late window:
+1.25e-5 against 7.05e-5 at 10^10, 7.45e-6 against 7.50e-5 at 10^12); those rows carry `value_state`
+UPPER_LIMIT_NUMERICAL_FLOOR, which is the field that says whether the edge is resolved, and the
+classification (`validation_assessment`, from `catalogue.qh_assessment`) reads `value_state`, not `state`.
+`value_state` is the kernel's label for the whole entry, copied to every window. The catalogue is left
+unchanged: renaming the field would change the frozen library code and its hashed outputs, and with them
+every later stage, for no change of any decision.
 
 ## 7. Robustness
 
