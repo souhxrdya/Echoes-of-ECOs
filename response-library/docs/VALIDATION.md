@@ -260,7 +260,8 @@ output with blocks written from it by hand; the scripts say which. The wormhole-
 | `wh-smooth-throat-limit.json` | thin limit of a smooth throat | `scripts/studies/wh_smooth_throat.py` |
 | `wh-td-poles.json` | poles extracted from the WH time-domain records | `scripts/studies/wh_td_poles.py` |
 | `wh-junction-impact.json` | the results before and after the throat correction, entry by entry | `scripts/studies/wh_junction_impact.py` |
-| `wh-junction-literature.json` | the junction against Pani et al. (2009), Cardoso-Franzin-Pani (2016) and Chen-Tian-Zhang (2026), symbolically (7 checks; JUNCTION.md, "Relation to earlier work") | `scripts/studies/wh_junction_literature.py` |
+| `wh-junction-literature.json` | the junction against Pani et al. (2009), Cardoso-Franzin-Pani (2016), Chen-Tian-Zhang (2026), Pitre-Schneider-Poisson (2026) and Pani et al. (2018), symbolically (9 checks; JUNCTION.md, "Relation to earlier work") | `scripts/studies/wh_junction_literature.py` |
+| `wh-published-table.json` | the 19 published axial frequencies of Yang, Xia and Miao (Table 6) against the even poles of the printed coefficient, those poles continued to the corrected coefficient, and time-domain records with both coefficients at three of the radii (JUNCTION.md, section 5) | `scripts/studies/wh_published_table.py` |
 
 `results/historical/` keeps the superseded results unchanged, with their SHA-256 (its README): the
 catalogue, wormhole entries and study files made with the earlier throat coefficient, and the original QH

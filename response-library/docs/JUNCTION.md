@@ -213,6 +213,54 @@ spread describes the extraction and is not a bound. The jump that the time-domai
 therefore implements the same coefficient as the pole condition, and the regenerated records carry the poles of Λ, not
 those of the printed coefficient.
 
+**The published frequencies** (`scripts/studies/wh_published_table.py`, `results/checks/wh-published-table.json`).
+YXM's Table 6 lists one axial l = 2 frequency for each of 19 throat radii from a/2M = 1.06 to 10 (r0/M = 2.12 to 20),
+obtained with the Prony method from time-domain evolutions (their section 3.2) with their printed coefficient. Newton
+iteration from each published value on the even mode condition of the printed coefficient converges for all 19 rows.
+For the 17 rows with a/2M ≤ 8 the root lies within 2.7 × 10⁻⁵ to 2.9 × 10⁻³ of the published value, relative to its
+modulus (15 of them within 5 × 10⁻⁴). The black-hole row of the same table lies 2.7 × 10⁻⁴ from the known
+Schwarzschild frequency, which measures the accuracy of their method where the answer is known. At a/2M = 9 and 10 the
+root lies 7.5 % and 22 % from the published value; the cause was not examined. No published value is an odd root: the
+odd iteration ends 18 % to 112 % away (6 rows) or does not converge (13 rows). The published frequencies are
+therefore even-parity poles of the printed coefficient, found here by another method, which also checks the frozen
+exterior solution at these radii. Continued in the coefficient from the printed value to Λ in 40 equal steps (largest
+step 0.004), every one of these poles moves by 17 % to 41 % of its modulus: the real part falls by 15 % to 25 %, and
+the damping rate by a factor of 2.9 to 4.4.
+
+| a/2M | r0/M | published 2Mω | even pole of the printed coefficient, 2Mω | relative distance | the same pole with Λ, 2Mω | shift | Q, printed → Λ |
+|---|---|---|---|---|---|---|---|
+| 1.06 | 2.12 | 0.782781 − 0.039926 i | 0.782814 − 0.040002 i | 1.1e-04 | 0.650817 − 0.009024 i | 17.3 % | 9.78 → 36.06 |
+| 1.1 | 2.2 | 0.825691 − 0.072068 i | 0.825641 − 0.072057 i | 6.2e-05 | 0.696246 − 0.020300 i | 16.8 % | 5.73 → 17.15 |
+| 1.2 | 2.4 | 0.862155 − 0.137343 i | 0.862024 − 0.137338 i | 1.5e-04 | 0.732445 − 0.045884 i | 18.2 % | 3.14 → 7.98 |
+| 1.3 | 2.6 | 0.862515 − 0.183560 i | 0.862206 − 0.183626 i | 3.6e-04 | 0.730983 − 0.063580 i | 20.2 % | 2.35 → 5.75 |
+| 1.4 | 2.8 | 0.849047 − 0.216146 i | 0.848708 − 0.216136 i | 3.9e-04 | 0.716087 − 0.075054 i | 22.1 % | 1.96 → 4.77 |
+| 1.5 | 3 | 0.831069 − 0.238674 i | 0.829097 − 0.238775 i | 2.3e-03 | 0.695584 − 0.082293 i | 23.8 % | 1.74 → 4.23 |
+| 1.6 | 3.2 | 0.807071 − 0.254348 i | 0.806731 − 0.254273 i | 4.1e-04 | 0.672853 − 0.086686 i | 25.4 % | 1.59 → 3.88 |
+| 1.7 | 3.4 | 0.783574 − 0.264669 i | 0.783301 − 0.264561 i | 3.6e-04 | 0.649546 − 0.089154 i | 26.7 % | 1.48 → 3.64 |
+| 1.8 | 3.6 | 0.759802 − 0.271159 i | 0.759721 − 0.271015 i | 2.1e-04 | 0.626513 − 0.090304 i | 27.8 % | 1.40 → 3.47 |
+| 1.9 | 3.8 | 0.736425 − 0.274804 i | 0.736502 − 0.274633 i | 2.4e-04 | 0.604197 − 0.090547 i | 28.8 % | 1.34 → 3.34 |
+| 2 | 4 | 0.713806 − 0.276322 i | 0.713931 − 0.276144 i | 2.8e-04 | 0.582819 − 0.090161 i | 29.7 % | 1.29 → 3.23 |
+| 3 | 6 | 0.535648 − 0.247569 i | 0.535357 − 0.247558 i | 4.9e-04 | 0.422492 − 0.075929 i | 34.8 % | 1.08 → 2.78 |
+| 4 | 8 | 0.423559 − 0.208944 i | 0.423513 − 0.208974 i | 1.2e-04 | 0.328312 − 0.062198 i | 37.0 % | 1.01 → 2.64 |
+| 5 | 10 | 0.349308 − 0.178177 i | 0.349304 − 0.178241 i | 1.6e-04 | 0.267879 − 0.052134 i | 38.3 % | 0.98 → 2.57 |
+| 6 | 12 | 0.296877 − 0.154676 i | 0.296895 − 0.154639 i | 1.2e-04 | 0.226056 − 0.044719 i | 39.1 % | 0.96 → 2.53 |
+| 7 | 14 | 0.257297 − 0.136713 i | 0.258028 − 0.136269 i | 2.9e-03 | 0.195459 − 0.039093 i | 39.6 % | 0.95 → 2.50 |
+| 8 | 16 | 0.228097 − 0.121663 i | 0.228098 − 0.121670 i | 2.8e-05 | 0.172125 − 0.034698 i | 40.0 % | 0.94 → 2.48 |
+| 9 | 18 | 0.200610 − 0.093740 i | 0.204358 − 0.109830 i | 7.5e-02 | 0.153752 − 0.031179 i | 40.3 % | 0.93 → 2.47 |
+| 10 | 20 | 0.171488 − 0.062760 i | 0.185076 − 0.100054 i | 2.2e-01 | 0.138915 − 0.028300 i | 40.6 % | 0.92 → 2.45 |
+
+Q = Re ω/(2|Im ω|). The largest numerical spread of a root in this table is 8 × 10⁻¹² (an estimate, not a bound).
+The continuation identifies a pole of the corrected model with a published one by continuity. Whether that pole is
+the one a time-domain record rings at was tested at the three smallest radii (a/2M = 1.06, 1.1 and 1.2), with the
+published method and another estimator: the frozen solver evolved experiment E0 with each coefficient at dx = 0.1 and
+0.05 M, and the record in [250, 505] M was decomposed by the matrix-pencil method with the settings of
+`wh_td_poles.py`, without using any pole value. With the printed coefficient the least-damped extracted frequency
+lies within 5.2 × 10⁻⁸ of the printed even pole (in Mω) and 2.6 × 10⁻⁵ to 6.6 × 10⁻⁵ from the published value in all
+six records. With Λ it lies within 6.7 × 10⁻⁸ of the continued pole of the table and 0.068 to 0.079 from the
+published value. At these three radii the corrected model therefore rings, at late times, at the frequencies of the
+sixth column and not at the published ones. At the other 16 radii no time-domain run and no complete pole search
+were made, so the dominant pole of the corrected model there is not established.
+
 ## 6. Properties, signs, stability and the check against the code
 
 * **Sign and size.** Λ < 0 for every r0 > 2M: an attractive δ-function. Λ ≈ −(r0 − 2M)/(2M²) near 2M, has its
@@ -301,7 +349,7 @@ case as a separate literature note.
 ## Relation to earlier work
 
 Each paper below was read for this comparison, in the version named. The reductions stated here are checked
-symbolically by `scripts/studies/wh_junction_literature.py` (seven named checks, L1 … L7, cited in brackets; stored
+symbolically by `scripts/studies/wh_junction_literature.py` (nine named checks, L1 … L9, cited in brackets; stored
 in `results/checks/wh-junction-literature.json`). Yang, Xia and Miao are discussed in section 4.
 
 **Pani, Berti, Cardoso, Chen and Norte, arXiv:0909.0287v2 (PRD 80, 124047, 2009).** For the thin-shell gravastar,
@@ -315,6 +363,17 @@ are continuous, as they state below Eq. (3.29). At the wormhole throat R′ chan
 conditions give Ψ′(0+) − Ψ′(0−) = −(2 f0/r0) Ψ(0), the condition of this document. The junction itself therefore
 follows from their conditions applied to this geometry. The library's gravastar uses their Eq. (3.29) with f and h
 continuous (`docs/METHOD.md`, GS row).
+
+**Pitre, Schneider and Poisson, arXiv:2604.05980v1 (2026).** They derive the perturbed junction conditions of a thin
+shell of perfect fluid, with a Minkowski interior and a Schwarzschild exterior, from the Israel conditions in both
+parities. In the odd-parity sector the fluid has no variable of its own: the conservation of the shell's
+stress-energy fixes the displacement of the fluid elements in terms of the metric (their Eq. 5.14), which is the
+content of δu_φ = 0 in section 2.2 [C5]. Their matching conditions, Eqs. (5.13) and (5.19), written in (t, r)
+components, are [[h0]] = 0 and [[√h h1]] = 0, the conditions of Pani et al. Their master-variable form, Eq. (5.21),
+[rψ′] = −(1 − F^(−1/2)) ψ_out and [ψ] = (1 − F^(−1/2)) ψ_out with F = 1 − 2M/R, is what steps 1 to 3 of section 2.2
+give for that geometry: Ψ/√h and d(rΨ)/dr continuous [L8]. This is an independent derivation of the two conditions
+for a perfect-fluid shell. It does not treat a wormhole, where the same two conditions give the jump of this document
+because R′ changes sign.
 
 **Cardoso, Franzin and Pani, arXiv:1602.07309v4 (PRL 116, 171101, 2016).** Their wormhole is the same construction:
 two Schwarzschild exteriors of mass M joined at r0 > 2M, with the shell density and pressure of their Eq. (1), which
@@ -330,8 +389,9 @@ library's points Λ M runs from −2.5 × 10⁻⁴ to −2.4 × 10⁻² (section
 
 **Chen, Tian and Zhang, arXiv:2611.07341v1 (2026; listed as to appear in PRD).** They compute static tidal Love
 numbers of thin-shell wormholes and gravastars with perturbed junction conditions that they take from Cardoso and
-Duque (their Ref. [49], not read for this comparison). The shell is a perfect fluid whose four-velocity has only a
-time component (their Eq. 7), with the wormhole's σ and p of their Eq. (23), equal to those of section 2.1 [L1].
+Duque (their Ref. [49]; arXiv:1912.07616v2, whose Eqs. 62, 68 and 69 are their B3, the first of B6, and B7). The
+shell is a perfect fluid whose four-velocity has only a time component (their Eq. 7), with the wormhole's σ and p of
+their Eq. (23), equal to those of section 2.1 [L1].
 Their axial conditions are [[h0]] = 0 (Eqs. 28 and B3), [[h1/√g]] = 0 (Eq. B6; h1 = 0 for static perturbations) and
 Eq. (29), which is Eq. (B7) with their footnote 2 (the jump of a wormhole read as a sum of the two faces). **In the
 static limit their axial condition does not agree with this one** (checked, [L2–L5]):
@@ -344,17 +404,33 @@ static limit their axial condition does not agree with this one** (checked, [L2�
 * The two differ by 4(r0 − 3M) h0/(r0 (r0 − 2M)) and agree only at r0 = 3M, where σ + p = 0 [L5]. The difference is
   the shell's velocity perturbation, not the Israel conditions: at ω = 0 the (xφ) field equation no longer forces
   δu_φ = 0, and a static calculation has to choose it.
-At ω = 0 the master variable Ψ = h1/R vanishes, so the comparison is made on h0. Which choice is right for the tidal
-problem is not decided here; this library computes no static response. They also report that the simplified
-conditions [[h0]] = 0, [[dh0/dr*]] = 0 (their Eq. 24, used in their Ref. [48]) are incorrect for wormholes; this
-library does not use them.
+At ω = 0 the master variable Ψ = h1/R vanishes, so the comparison is made on h0.
+
+Cardoso and Duque perturb the velocity of the shell fluid in its time component only, fixed by the normalisation and
+stationarity (their Eq. 66), so their Eq. (69) describes a strictly static fluid. The two choices are the two fluid
+states known from the magnetic tidal Love numbers of stars. Pani, Gualtieri, Abdelsalhin and Jiménez Forteza
+(arXiv:1810.01094v2) show that the zero-frequency limit of the Regge–Wheeler equation forces the irrotational state,
+in which the axial velocity obeys their Eq. (12), i.e. δu_φ = 0, and that the strictly static state, U = 0, i.e.
+δu^φ = 0, is an isolated point of the solution space [L9]. The distinction is due to Landry and Poisson
+(arXiv:1504.06606v1), whose Eq. (5.5), δT_tA = [(λ − 1)μ + λp] h_t X_A with λ = 0 for strict hydrostatic equilibrium
+and λ = 1 for the irrotational state, contains the two stress perturbations of [L2], −σ h0 and +p h0. The difference
+found above is therefore the known difference between the static and the irrotational tidal response, not a
+disagreement about the junction: for ω ≠ 0 the conservation law leaves no choice [C5], and the condition of this
+document follows. This library computes no static response.
+
+Chen, Tian and Zhang also report that the simplified conditions [[h0]] = 0, [[dh0/dr*]] = 0 (their Eq. 24, used in
+their Ref. [48]) are incorrect for wormholes; this library does not use them.
 
 **Literature search (2026-12-19).** We searched for published poles of axial perturbations of this wormhole with the
 perfect-fluid junction, and for earlier statements of the condition Ψ′(0+) − Ψ′(0−) = −2(r0 − 2M)/r0² Ψ(0): general
 web searches for the thin-shell Schwarzschild wormhole with axial gravitational quasinormal modes, the perturbed
 Israel junction, a perfect-fluid shell, a delta-function potential at the throat and the coefficient of Yang, Xia and
-Miao, followed by the three papers above and the reference list of Chen, Tian and Zhang. We found no published poles
-for this junction and no paper that states this jump of Ψ′ for the wormhole; the papers above are the closest. A
+Miao, followed by the three papers above and the reference list of Chen, Tian and Zhang. A second search the same
+day, for junction conditions of axial perturbations at perfect-fluid shells, found Pitre, Schneider and Poisson
+(above) and Laeuger, Weller, Li and Chen (arXiv:2506.00367v3), who apply Eq. (3.29) of Pani et al. to a shell around a
+black hole (their Eq. 20). Their Eq. (21a) follows from it as in [L8]; the last term of their Eq. (21b) was not
+obtained here, and the difference was not resolved. We found no published poles for this junction and no paper that
+states this jump of Ψ′ for the wormhole; the papers above are the closest. A
 search is not proof of absence: the queries were few, used one general search engine, and did not cover journal
 full texts, INSPIRE or ADS systematically. Nothing in this library is claimed as new beyond that.
 
@@ -366,7 +442,8 @@ python scripts/studies/wh_junction_derivation.py                 # sections 2-4 
 python scripts/studies/wh_pole_census.py --workers 8             # pole census, both coefficients (about 25 min)
 python scripts/studies/wh_smooth_throat.py --workers 4           # regularised throat (section 3; about 40 min)
 python scripts/studies/wh_td_poles.py                            # poles of the time-domain records (needs runs/)
-python scripts/studies/wh_junction_literature.py                 # relation to earlier work: 7 checks, seconds
+python scripts/studies/wh_junction_literature.py                 # relation to earlier work: 9 checks, seconds
+python scripts/studies/wh_published_table.py --workers 7         # the published table (section 5; about 4 min)
 python scripts/studies/wh_junction_impact.py --old-entries-from-git 6bc7590
                                                                  # section 7; 6bc7590 is the last historical commit
 python -m pytest tests/test_throat.py -q                         # coefficient, algebra, conventions, seeds

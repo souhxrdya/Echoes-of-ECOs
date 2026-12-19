@@ -8,6 +8,11 @@
 > kept unchanged, as the record of the historical prescription. From stage 2 on, the library passes the corrected Λ
 > to the notebook's solver, and every wormhole result of stages 2 to 5 was recomputed. **The stage-1 wormhole outputs
 > and its r0 scan were not recomputed with the corrected coefficient**; whether to recompute them is an open decision.
+> The corrected model's counterparts are in the later stages: poles, records and classifications at r0/M = 2.0005, 2.005, 2.02 and 2.05 (stages 2 and 3), records at
+> seven more throats and poles at 42 throats up to r0/M = 2.5 (stage 5), and the corrected poles at the 19 radii of
+> the published table that stage 1 was checked against, r0/M = 2.12 to 20
+> ([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md), section 5, "The published
+> frequencies"). Stage 1's fourth scan point, r0/M = 2.1, has no corrected record.
 >
 > Files of `eco_outputs_final/` that hold the historical WH:
 > * wormhole only: `wormhole_complex_poles.csv`, `wormhole_complex_pole_continuation.csv`,
