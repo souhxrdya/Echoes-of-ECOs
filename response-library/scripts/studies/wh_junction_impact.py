@@ -1,10 +1,9 @@
-"""What the throat correction changed: the regenerated library against the historical one (docs/JUNCTION.md
-section 7, docs/RESULTS.md "Wormhole: corrected throat junction").
+"""What the throat correction changed: this library against the first version (CORRECTIONS.md in the repository root).
 
-The historical library is the one built with the printed throat coefficient Lambda_old = +2(r0 - M)/r0^2
-(results/historical/wh-yxm-printed: its catalogue, the four WH entry files and the check files that depended on the
-WH records).  The regenerated library uses the perfect-fluid shell, Lambda = -2(r0 - 2M)/r0^2.  This script compares
-the two and writes results/checks/wh-junction-impact.json:
+The first version was built with the printed throat coefficient Lambda_old = +2(r0 - M)/r0^2.  Its catalogue and entry
+files are read from Git (commit OLD_COMMIT; branch historical, tag wh-junction-yxm-historical).  This library uses the
+perfect-fluid shell, Lambda = -2(r0 - 2M)/r0^2.  The script compares the two and writes
+results/checks/wh-junction-impact.json:
 
 * every entry: the state, the reasons, the window norms of the observable, the error budgets and the observed orders,
   old and new;
@@ -13,15 +12,14 @@ the two and writes results/checks/wh-junction-impact.json:
   interface reflection (largest change of R_interface and of |R_interface|, the barrier reflection unchanged), the
   transfer gate and the record-length numbers;
 * the GS, BS and QH entries: the largest relative difference over every number of the catalogue entry that is not
-  provenance (file names, checksums, identities, timestamps), and, with --old-entries-from-git COMMIT, the largest
-  difference of every stored array against the entry files of that commit.  The throat coefficient enters no GS, BS
-  or QH computation, so these differences show what regenerating the library changes by itself; the historical
-  results were computed on another computer (Linux, CPython 3.10.12) than the current ones (docs/VALIDATION.md,
-  section 8).
+  provenance (file names, checksums, identities, timestamps), and the largest difference of every stored array
+  against the entry files of that commit.  The throat coefficient enters no GS, BS or QH computation, so these
+  differences show what regenerating the library changes by itself; the first version's results were computed on
+  another computer (Linux, CPython 3.10.12) than the current ones (docs/VALIDATION.md, section 8).
 
 Nothing here is an error bound: the numbers are differences between two computations.
 
-  python scripts/studies/wh_junction_impact.py [--old-entries-from-git 6bc7590] [--output results/checks/wh-junction-impact.json]
+  python scripts/studies/wh_junction_impact.py [--output results/checks/wh-junction-impact.json]
 """
 from __future__ import annotations
 
@@ -37,7 +35,7 @@ import h5py
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-HIST = ROOT/"results"/"historical"/"wh-yxm-printed"
+OLD_COMMIT = "6bc7590406e8c8be10e3c715d395295f30d1eacb"
 NEW = ROOT/"results"
 WINDOWS = {"prompt": (100., 190.), "ringdown": (150., 190.), "late": (190., 500.), "full": (100., 500.)}
 PROVENANCE_WORDS = ("sha256", "file", "identity", "archive", "commit", "utc", "timestamp", "path", "hash", "producer",
@@ -46,6 +44,19 @@ PROVENANCE_WORDS = ("sha256", "file", "identity", "archive", "commit", "utc", "t
 
 def _sha(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _old_file(rel: str, folder: Path) -> Path:
+    """results/<rel> of the first version, written to folder."""
+    blob = subprocess.run(["git", "show", f"{OLD_COMMIT}:response-library/results/{rel}"], cwd=ROOT,
+                          capture_output=True, check=True).stdout
+    path = folder/Path(rel).name
+    path.write_bytes(blob)
+    return path
+
+
+def _old_name(rel: str) -> str:
+    return f"git {OLD_COMMIT[:7]}:response-library/results/{rel}"
 
 
 def _rel(path: Path) -> str:
@@ -174,33 +185,32 @@ def array_difference(old_h5: Path, new_h5: Path) -> dict:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--old-entries-from-git", metavar="COMMIT",
-                    help="also compare the GS, BS and QH entry files with those of this commit (git show)")
     ap.add_argument("--output", type=Path, default=ROOT/"results"/"checks"/"wh-junction-impact.json")
     args = ap.parse_args(argv)
-    old_cat = json.loads((HIST/"catalogue.json").read_text(encoding="utf8"))
+    tmp = Path(tempfile.mkdtemp(prefix="wh-impact-"))
+    old_catalogue = _old_file("catalogue.json", tmp)
+    old_cat = json.loads(old_catalogue.read_text(encoding="utf8"))
     new_cat = json.loads((NEW/"catalogue.json").read_text(encoding="utf8"))
     old = {e["entry_id"]: e for e in old_cat["entries"]}
     new = {e["entry_id"]: e for e in new_cat["entries"]}
     if set(old) != set(new):
         raise SystemExit(f"the catalogues hold different entries: {sorted(set(old) ^ set(new))}")
     out = {"study": "wh-junction-impact", "version": 1, "is_error_bound": False,
-           "old": {"catalogue": _rel(HIST/"catalogue.json"), "sha256": _sha(HIST/"catalogue.json"),
+           "old": {"catalogue": _old_name("catalogue.json"), "sha256": _sha(old_catalogue),
                    "throat": "Lambda_old = +2(r0 - M)/r0^2 (prescription yxm-printed)"},
            "new": {"catalogue": _rel(NEW/"catalogue.json"), "sha256": _sha(NEW/"catalogue.json"),
                    "throat": "Lambda = -2(r0 - 2M)/r0^2 (perfect-fluid shell, production)"},
            "windows_M": {k: list(v) for k, v in WINDOWS.items()}, "entries": {}}
-    tmp = Path(tempfile.mkdtemp(prefix="wh-impact-")) if args.old_entries_from_git else None
     for eid in sorted(new):
         o, n = old[eid], new[eid]
+        old_file = _old_file(f"entries/{eid}.h5", tmp)
         row = {"model": n["model"], "state": {"old": o["state"], "new": n["state"]},
                "reasons": {"old": o.get("reasons"), "new": n.get("reasons")},
                "window_norms": {"old": window_norms(o), "new": window_norms(n)},
                "observed_orders": {"old": orders(o), "new": orders(n)}}
         if n["model"] == "WH":
             new_file = NEW/"entries"/f"{eid}.h5"
-            old_file = HIST/"entries"/f"{eid}.h5"
-            row["arrays"] = {"old_file": _rel(old_file), "old_sha256": _sha(old_file),
+            row["arrays"] = {"old_file": _old_name(f"entries/{eid}.h5"), "old_sha256": _sha(old_file),
                              "new_file": _rel(new_file), "new_sha256": _sha(new_file),
                              **residual_change(old_file, new_file)}
             row["modes"] = {"old": mode_rows(o), "new": mode_rows(n)}
@@ -214,15 +224,8 @@ def main(argv=None):
             row["not_covered"] = {"old": o.get("not_covered"), "new": n.get("not_covered")}
         else:
             row["catalogue_entry_difference"] = numeric_difference(o, n)
-            if tmp is not None:
-                rel = f"response-library/results/entries/{eid}.h5"
-                blob = subprocess.run(["git", "show", f"{args.old_entries_from_git}:{rel}"], cwd=ROOT,
-                                      capture_output=True, check=True).stdout
-                old_file = tmp/f"{eid}.h5"
-                old_file.write_bytes(blob)
-                row["entry_file_difference"] = {"old": f"git {args.old_entries_from_git}:{rel}",
-                                                "old_sha256": hashlib.sha256(blob).hexdigest(),
-                                                **array_difference(old_file, NEW/"entries"/f"{eid}.h5")}
+            row["entry_file_difference"] = {"old": _old_name(f"entries/{eid}.h5"), "old_sha256": _sha(old_file),
+                                            **array_difference(old_file, NEW/"entries"/f"{eid}.h5")}
         out["entries"][eid] = row
         print(eid, row["state"], flush=True)
     others = [r for r in out["entries"].values() if r["model"] != "WH"]
@@ -230,15 +233,15 @@ def main(argv=None):
         "states_changed": {k: v["state"] for k, v in out["entries"].items() if v["state"]["old"] != v["state"]["new"]},
         "non_wh_catalogue_max_relative_difference": max(r["catalogue_entry_difference"]["max_relative_difference"]
                                                         for r in others),
-        "non_wh_entry_file_max_relative_difference": (max(r["entry_file_difference"]["max_relative_difference"] or 0.
-                                                          for r in others) if tmp is not None else None),
+        "non_wh_entry_file_max_relative_difference": max(r["entry_file_difference"]["max_relative_difference"] or 0.
+                                                         for r in others),
         "wh_late_residual_relative_change": {k: v["arrays"]["residual_fine"]["late"]["relative_difference"]
                                              for k, v in out["entries"].items() if v["model"] == "WH"},
         "wh_bh_reference_max_abs_difference": max(v["arrays"]["bh_reference_max_abs_difference"]["native"]
                                                   for v in out["entries"].values() if v["model"] == "WH")}
     src = Path(__file__).read_bytes()
     out["producer"] = {"script": "scripts/studies/wh_junction_impact.py", "sha256": hashlib.sha256(src).hexdigest(),
-                       "old_entries_from_git": args.old_entries_from_git}
+                       "old_commit": OLD_COMMIT}
     args.output.write_text(json.dumps(out, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf8", newline="\n")
     print(json.dumps(out["summary"], indent=1))
     return 0

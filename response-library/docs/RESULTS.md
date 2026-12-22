@@ -7,11 +7,6 @@ coefficients are in `results/entries/`.
 
 **14 entries are accepted and 2 are inconclusive. None is rejected.**
 
-**Correction (2026-12-18).** The wormhole entries now use the throat coefficient of their perfect-fluid shell,
-Λ = −2(r0 − 2M)/r0², instead of the printed +2(r0 − M)/r0² ([JUNCTION.md](JUNCTION.md)); section 7 sets the earlier
-and the corrected wormhole results side by side. The QH entry at E_Pl M = 10^6 keeps its state; its failed
-independent test is explained, and a like-for-like test was added (section 1).
-
 ## 1. Entries
 
 | Model | Parameter | Role | State | p (late) | Budget/norm late | full | Independent check | Modes |
@@ -76,7 +71,7 @@ Values are Mω (Im < 0: damped). All but one are `VERIFIED_BY_VARIATION` (numeri
 1.2e-12). The longest-lived WH 2.0005 pole is `UNQUANTIFIED`: its variants agree to roundoff (within 1e-13 of
 |ω|), so no spread can be measured, and none is inferred. The lists are the branches followed from seeds: the
 baseline notebook's modes, except the even wormhole family, whose seeds are the two lowest even roots of the pole
-census of the corrected throat (JUNCTION.md, section 5). They are not complete, and no branch is identified with a
+census (JUNCTION.md, section 5). They are not complete, and no branch is identified with a
 BH overtone. For comparison, the BH (Schwarzschild, l = 2) quasinormal
 frequencies are 0.37367 − 0.08896i, 0.34671 − 0.27391i and 0.30105 − 0.47828i.
 
@@ -111,12 +106,11 @@ Every array is `VERIFIED_BY_VARIATION`: its variants and an independent solver a
 the round-trip delay of the cavity, τ_loop = τ_barrier + τ_interface, is about 9–16 M for the
 gravastars. The GS 0.47 barrier coefficient passes close to zero near Mω ≈ 0.585.
 
-For the wormholes, R_interface is the throat together with the exterior on its other side. The throat itself now
+For the wormholes, R_interface is the throat together with the exterior on its other side. The throat itself
 reflects little: its own reflection coefficient, |r| = |Λ|/(4ω² + Λ²)^{1/2}, is 0.001 to 0.04 at the lowest mode of
-each point (0.58 to 0.80 with the earlier coefficient). Waves cross it, and the cavity spans both sides, between the
-two potential barriers: its round-trip delay τ_loop at low frequency is about 20–50 M (12–29 M before). The modes
-are the resonances of this one cavity, roughly evenly spaced and alternating in parity; with the earlier
-coefficient they came in even/odd pairs on either side of the peaks of τ_loop. At high frequency, where
+each point. Waves cross it, and the cavity spans both sides, between the
+two potential barriers: its round-trip delay τ_loop at low frequency is about 20–50 M. The modes
+are the resonances of this one cavity, roughly evenly spaced and alternating in parity. At high frequency, where
 |R_interface| becomes small, its delay is also unresolved or its phase ill-conditioned at some points (table).
 
 ## 4. What the signals look like
@@ -125,7 +119,7 @@ coefficient they came in even/odd pairs on either side of the peaks of τ_loop. 
   and 285 M for M/a = 0.40, 0.44, 0.47 and 0.49; the most compact star rings beyond the record.
 * **WH:** waves cross the nearly transparent throat and are trapped between the potential barriers on its two
   sides; the longest-lived poles decay on 1240 M (r0/M = 2.05) up to 4.1 × 10^6 M (2.0005), far longer than the
-  520 M record (with the earlier coefficient: 170 M to 1.5 × 10^5 M).
+  520 M record.
 * **BS:** the residual is a short, quickly damped stellar response: about 3% of the BH prompt peak at the
   start of the late window, smaller by eight orders of magnitude by 400 M, and nearly the same for all
   four stars.
@@ -141,7 +135,7 @@ trapped resonance or a weak delayed correction is stage 3 of the project.
 | Model | Comparison | Result |
 |---|---|---|
 | BH | Schwarzschild l = 2 quasinormal frequencies (Leaver) | n = 0, 1, 2 within 1.6e-8 (relative); the time-domain extraction of n = 0 within 0.96% |
-| WH | Yang–Xia–Miao, EPJC 85, 742 (2025), Table 6, at r0/M = 2.12 and 2.2 (outside this library's points), computed with the paper's own printed throat coefficient (the historical prescription) | even-parity poles within 1.1e-4 and 6.2e-5: a check of the exterior solver and the matching code, not of the production model, for which we found no published poles (JUNCTION.md, "Relation to earlier work") |
+| WH | Yang–Xia–Miao, EPJC 85, 742 (2025), Table 6, at r0/M = 2.12 and 2.2 (outside this library's points), computed with the paper's own printed throat coefficient | even-parity poles within 1.1e-4 and 6.2e-5: a check of the exterior solver and the matching code, not of the production model, for which we found no published poles (JUNCTION.md, "Relation to earlier work") |
 | BS background | Macedo et al., PRD 88, 064046 (2013), Table I, mini BS I | mass 0.633001 (0.633), ω_s/μ 0.8530868 (0.853087), R99 μ 7.86158 (7.86149) |
 | GS | Pani et al., arXiv:0909.0287, axial junction | equations matched; no tabulated values compared |
 | QH | Oshita–Wang–Afshordi, arXiv:1905.00464v3, Eqs. 2.13–2.16 | formula matched; hierarchy identity to 1e-12 |
@@ -163,40 +157,20 @@ perturbations, rotation, BS modes, QH modes, QH below E_Pl M = 10^8, dynamics af
 WH decay, the GS 0.49 ringing and later QH packets), the completeness of the mode lists, and wormholes with other
 throat matter (a shell with shear stress, for example) or another geometry (Damour–Solodukhin).
 
-## 7. Wormhole: corrected throat junction
+## 7. The wormhole in summary
 
-Up to the tag `wh-junction-yxm-historical` the wormhole entries used the throat coefficient printed by Yang, Xia and
-Miao, Λ_old = +2(r0 − M)/r0². The perturbed Israel conditions of the model's perfect-fluid shell give
-Λ = −2(r0 − 2M)/r0² instead ([JUNCTION.md](JUNCTION.md): derivation, assumptions, regularised limit, numerical
-checks). The four WH entries were recomputed with it; the other twelve entries do not involve the throat. What
-changed, entry by entry, is in `results/checks/wh-junction-impact.json`
-(`scripts/studies/wh_junction_impact.py`); the earlier results are kept in `results/historical/wh-yxm-printed/` and at
-the tag.
+The throat is that of a perfect-fluid shell, Λ = −2(r0 − 2M)/r0² ([JUNCTION.md](JUNCTION.md): derivation, assumptions,
+regularised limit, numerical checks): a weak, attractive δ-function.
 
-* **Poles.** The odd poles are unchanged: their condition, Ψ(0) = 0, does not contain the coefficient. Every even pole
-  moved to a lower frequency and a slower decay. The lowest went from 0.186918, 0.250230, 0.306042 and 0.349460 to
-  0.121868, 0.178070, 0.233264 and 0.279585 (r0/M = 2.0005, 2.005, 2.02 and 2.05), and the slowest decay time from
-  1.5e5, 7.2e3, 754 and 170 M to 4.1e6, 1.3e5, 8.9e3 and 1.2e3 M, 7.3 to 27 times longer. The slowest 2.0005 pole is
-  UNQUANTIFIED (section 2); the slowest verified one there is the odd 0.228126 − 4.76e-5 i (2.1e4 M), unchanged.
-* **Throat and cavity.** The throat now reflects little (section 3): the smallest |R_interface| on the reflection grid
-  fell from 0.13–0.16 to 6.5e-5–8.5e-3. The cavity runs between the two barriers, and its round trip from barrier peak
-  to barrier peak is 31–68 M, twice the one-sided value used before (15–34 M;
-  `results/checks/record-length-requirements.json`).
-* **Signals.** Before 190 M the residual is 0.001 to 0.44 of its earlier size: the nearly transparent throat returns
-  little of the incoming pulse early. The late residual (190–500 M) changed by 0.51 to 1.32 of its earlier norm, so it
-  is a different signal, not a perturbed one. Between the arrival of the prompt signal and the end of the 520 M record
-  the slowest verified pole decays by 0.003 to 0.30 e-folds (0.002 to 2.2 before).
-* **States and checks.** All four entries remain ACCEPTED_V1 with no reason; the observed orders still confirm the
-  declared one (late window 4.04–4.07); the transfer checks remain VALIDATED_AGAINST_TD, at 0.26–0.56 of the combined
-  budget (0.40–0.69 before). The GS, BS and QH entries keep every state and reason ([VALIDATION.md](VALIDATION.md),
-  section 8, says what a regeneration on another computer changes).
+* **One cavity.** Waves cross the throat, and the resonances are those of one cavity between the two barriers,
+  alternating in parity. The smallest |R_interface| on the reflection grid is 6.5e-5–8.5e-3, and the round trip from
+  barrier peak to barrier peak is 31–68 M (`results/checks/record-length-requirements.json`).
+* **Slow poles.** The slowest pole of each entry is even and decays on 4.1e6, 1.3e5, 8.9e3 and 1.2e3 M (r0/M = 2.0005,
+  2.005, 2.02 and 2.05). The one at 2.0005 is UNQUANTIFIED (section 2); the slowest verified one there is the odd
+  0.228126 − 4.76e-5 i (2.1e4 M). The 520 M record shows the frequencies and damping rates of the slowest poles, but at
+  most 0.30 e-folds of their decay.
+* **States and checks.** All four entries are ACCEPTED_V1 with no reason; the observed orders confirm the declared one
+  (late window 4.04–4.07); the transfer checks are VALIDATED_AGAINST_TD, at 0.26–0.56 of the combined budget.
 
-**What it means for the wormhole statements.** The earlier statements about this wormhole described a throat that
-reflected strongly: two half-cavities, each between the throat and one barrier, whose resonances came in even/odd
-pairs. With the junction of the shell that this geometry requires, the throat is a weak, attractive δ-function. Waves
-cross it, and the resonances are those of one cavity between the two barriers: alternating in parity, lower in
-frequency and, at the slowest pole, longer-lived. The 520 M record shows the frequencies and damping rates of the
-slowest poles, but at most 0.30 e-folds of their decay. Stages 3 to 5 were recomputed from this library; their
-documents say what changed in the wormhole classifications, the atlas and the gravastar–wormhole comparisons. The
-comparison with Yang, Xia and Miao (section 5) checks the exterior solver with the historical coefficient only; we
-found no published poles for the corrected model (JUNCTION.md, "Relation to earlier work").
+The comparison with Yang, Xia and Miao (section 5) checks the exterior solver with their printed coefficient only; we
+found no published poles for this model (JUNCTION.md, "Relation to earlier work").

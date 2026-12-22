@@ -1,15 +1,15 @@
 # The throat junction of the thin-shell wormhole (axial perturbations)
 
 This document derives the condition that axial perturbations obey at the throat of the library's thin-shell
-Schwarzschild wormhole, states its assumptions and conventions, and lists the checks that tie it to the code. It
-replaces the coefficient Λ = +2(r0 − M)/r0² printed by Yang, Xia and Miao (EPJC 85, 742; "YXM" below) and used up to
-the tag `wh-junction-yxm-historical`. The correct coefficient for this shell is
+Schwarzschild wormhole, states its assumptions and conventions, and lists the checks that tie it to the code. The coefficient is
 
   **Λ = −2(r0 − 2M)/r0² = 4π √(1 − 2M/r0) σ**,  in  **Ψ′(0+) − Ψ′(0−) = Λ Ψ(0),  [Ψ] = 0**.
 
 Every algebraic step below is carried out symbolically by `scripts/studies/wh_junction_derivation.py`. Its 41
 named checks are stored in `results/checks/wh-junction-derivation.json`, and the check names (A1 … E7) are cited in
-brackets. Section 5 gives the numerical validation and section 7 the old results, which are kept.
+brackets. Section 5 gives the numerical validation. Yang, Xia and Miao (EPJC 85, 742; "YXM" below) print another
+coefficient for this wormhole, +2(r0 − M)/r0² ("the printed coefficient" below). Section 4 shows why it does not hold for
+this shell, and sections 5 to 7 use it for comparison.
 
 ## 1. Model, assumptions and conventions
 
@@ -158,25 +158,25 @@ The derivation is checked against four computations that share only the Regge–
 exterior solution. All numbers are numerical estimates, not bounds.
 
 **Pole census** (`scripts/studies/wh_pole_census.py`, `results/checks/wh-pole-census.json`). For each throat radius,
-each coefficient (the corrected one and the historical one) and each parity, every pole in the library's search region
+each coefficient (Λ and the printed one) and each parity, every pole in the library's search region
 0.05 ≤ Re Mω ≤ 1, −0.6 ≤ Im Mω < 0 is counted with the argument principle on a 4 × 3 partition of the region and then
 located by Newton iteration. The exterior is the frozen outgoing solution on a complex contour (angle rule in the
 file), and the count of every box equals the number of poles located in it. Every pole is VERIFIED_BY_VARIATION under
 four changed numerical settings (largest spread 5.7e-12, largest residual 4.7e-12), and the count does not depend on
-the contour angle (relative change at the region's corners at most 1.6e-5). With the corrected coefficient the region
+the contour angle (relative change at the region's corners at most 1.6e-5). With Λ the region
 holds 6, 5, 4 and 3 even poles and 5, 4, 4 and 3 odd poles at r0/M = 2.0005, 2.005, 2.02 and 2.05, the same numbers as
-with the historical one. The odd poles are identical under both coefficients, as section 6 requires. The even poles
-move to lower frequency and live much longer:
+with the printed one. The odd poles are identical under both coefficients, as section 6 requires. With Λ the even poles
+lie at lower frequency and live much longer:
 
-| r0/M | even n = 0, corrected | even n = 1, corrected | even n = 0, historical | odd n = 0 (both) |
+| r0/M | even n = 0, Λ | even n = 1, Λ | even n = 0, printed | odd n = 0 (both) |
 |---|---|---|---|---|
 | 2.0005 | 0.121868 − 2.46e-7 i | 0.316686 − 1.32e-3 i | 0.186918 − 6.62e-6 i | 0.228126 − 4.76e-5 i |
 | 2.005 | 0.178070 − 7.52e-6 i | 0.398902 − 1.67e-2 i | 0.250230 − 1.38e-4 i | 0.309047 − 1.35e-3 i |
 | 2.02 | 0.233264 − 1.13e-4 i | 0.452244 − 5.61e-2 i | 0.306042 − 1.33e-3 i | 0.370614 − 1.00e-2 i |
 | 2.05 | 0.279585 − 8.05e-4 i | 0.481549 − 1.10e-1 i | 0.349460 − 5.89e-3 i | 0.411297 − 2.96e-2 i |
 
-The decay time 1/|Im ω| of the slowest even pole grows from 1.5 × 10^5 M to 4.1 × 10^6 M at r0/M = 2.0005, and from
-170 M to 1240 M at 2.05.
+The decay time 1/|Im ω| of the slowest even pole is 4.1 × 10^6 M at r0/M = 2.0005 (1.5 × 10^5 M with the printed
+coefficient) and 1240 M at 2.05 (170 M).
 
 **Smooth throat** (`scripts/studies/wh_smooth_throat.py`, `results/checks/wh-smooth-throat-limit.json`). The
 regularised throat of section 3 was followed from w = 0.4 M down to w = 0.4 M/2⁹ ≈ 7.8 × 10⁻⁴ M at the four throat
@@ -192,7 +192,7 @@ precision floor of the integration across a layer that thin. They are recorded, 
 there uses the smallest converged width (0.4 M/2⁷ for the fluid's second even pole, otherwise 0.4 M/2⁹).
 
 **Time domain.** The time-domain records impose the junction through the frozen solver's interface jump with the
-corrected Λ (section 6 checks the solver's sign convention on a flat line). For all four entries the frequency-domain
+Λ (section 6 checks the solver's sign convention on a flat line). For all four entries the frequency-domain
 reconstruction, built from the BH source run, the barrier reflection and the throat algebra of `eco_library.throat`,
 agrees with the direct evolution in the late and full windows: across both windows of the four entries the difference
 is 0.13 to 0.56 of the combined numerical budget (state VALIDATED_AGAINST_TD; `results/catalogue.json`,
@@ -204,13 +204,13 @@ records and the pole census share only the potential and the coefficient. Damped
 fine-level residual WH − BH on [250, 505] M by the matrix-pencil method (every 16th output sample, 0.56 M; the method
 was fixed before the production records were analysed) without using any pole value, and every census pole with |Im
 Mω| ≤ 0.06 was compared with the nearest extracted frequency. In the four production records each of the 8 even and 5
-odd poles of Λ lies within 3.1 × 10⁻⁷ of an extracted frequency, while the even poles of the historical coefficient
-lie 0.023 to 0.066 from every extracted frequency. The historical records give the mirror image: the printed
-coefficient's 7 even poles are found within 1.3 × 10⁻⁶, and those of Λ lie 0.023 to 0.073 away. The odd poles, the
+odd poles of Λ lies within 3.1 × 10⁻⁷ of an extracted frequency, while the even poles of the printed coefficient
+lie 0.023 to 0.066 from every extracted frequency. Records made with the printed coefficient give the mirror image: its
+7 even poles are found within 1.3 × 10⁻⁶, and those of Λ lie 0.023 to 0.073 away. The odd poles, the
 same for both coefficients, are found in both sets within 1.1 × 10⁻⁸. Two variants of the extraction (window start 300
-M; every 8th sample) move the found frequencies by at most 2.1 × 10⁻⁶ (5.3 × 10⁻⁵ in the historical records); this
+M; every 8th sample) move the found frequencies by at most 2.1 × 10⁻⁶ (5.3 × 10⁻⁵ in the records with the printed coefficient); this
 spread describes the extraction and is not a bound. The jump that the time-domain solver applies at the throat
-therefore implements the same coefficient as the pole condition, and the regenerated records carry the poles of Λ, not
+therefore implements the same coefficient as the pole condition, and the library's records carry the poles of Λ, not
 those of the printed coefficient.
 
 **The published frequencies** (`scripts/studies/wh_published_table.py`, `results/checks/wh-published-table.json`).
@@ -250,31 +250,23 @@ the damping rate by a factor of 2.9 to 4.4.
 | 10 | 20 | 0.171488 − 0.062760 i | 0.185076 − 0.100054 i | 2.2e-01 | 0.138915 − 0.028300 i | 40.6 % | 0.92 → 2.45 |
 
 Q = Re ω/(2|Im ω|). The largest numerical spread of a root in this table is 8 × 10⁻¹² (an estimate, not a bound).
-The continuation identifies a pole of the corrected model with a published one by continuity. Whether that pole is
+The continuation identifies a pole of this model with a published one by continuity. Whether that pole is
 the one a time-domain record rings at was tested at the three smallest radii (a/2M = 1.06, 1.1 and 1.2), with the
 published method and another estimator: the frozen solver evolved experiment E0 with each coefficient at dx = 0.1 and
 0.05 M, and the record in [250, 505] M was decomposed by the matrix-pencil method with the settings of
 `wh_td_poles.py`, without using any pole value. With the printed coefficient the least-damped extracted frequency
 lies within 5.2 × 10⁻⁸ of the printed even pole (in Mω) and 2.6 × 10⁻⁵ to 6.6 × 10⁻⁵ from the published value in all
 six records. With Λ it lies within 6.7 × 10⁻⁸ of the continued pole of the table and 0.068 to 0.079 from the
-published value. At these three radii the corrected model therefore rings, at late times, at the frequencies of the
+published value. At these three radii the model therefore rings, at late times, at the frequencies of the
 sixth column and not at the published ones. At the other 16 radii no time-domain run and no complete pole search
-were made, so the dominant pole of the corrected model there is not established.
+were made, so the dominant pole of the model there is not established.
 
 **Stage 1's r0 scan** (`scripts/studies/wh_stage1_scan.py`, `results/checks/wh-stage1-scan.json`). Stage 1 scans the
 wormhole at r0/M = 2.0005, 2.005, 2.02 and 2.1 (cell 33 of the notebook): time-domain records at up to three grids
-and two observers, a loop delay and pole spacings from the frequency domain, and a classification. The scan was run
-again with Λ before the notebook was corrected. The script executes the historical notebook's own declarations and
-its own scan loop, taken by name from that notebook (read from Git at the tag `wh-junction-yxm-historical` and
-checked by its SHA-256), and replaces four source lines for Λ: the coefficient in three functions, and the two even
-starting points of the pole continuation, which are roots of the printed coefficient, by the library's. As a control
-it first runs with no line replaced: the wormhole rows of the historical stage 1's three scan tables and four pole
-tables are reproduced, every number to a relative 1.1 × 10⁻¹³ and every flag and label exactly. The corrected
-notebook (2026-12-22) makes the same four changes, drops one clause of the scan's cavity criterion (below), makes
-others that the scan does not use (the notice of `baseline/README.md`), and runs the scan itself. Its tables in
-`baseline/eco_outputs_final/` agree with this script's corrected run to a relative 7.3 × 10⁻¹⁴ in every number, and
-exactly in the four pole tables and in every flag and label of the classification without that clause
-(`classification_with_two_barrier_cavity` in the record).
+and two observers, a loop delay and pole spacings from the frequency domain, and a classification. The script runs the
+same scan outside the notebook with both coefficients. Its run with Λ agrees with the notebook's tables in
+`baseline/eco_outputs_final/` to a relative 7.3 × 10⁻¹⁴ in every number, and exactly in the four pole tables and in every
+flag and label of the classification (`classification_with_two_barrier_cavity` in the record).
 
 | r0/M | Λ M | late residual peak / BH prompt peak, printed → Λ | loop group delay (M), printed → Λ | recurrence time (M), printed → Λ | pulses separated | spacing stable |
 |---|---|---|---|---|---|---|
@@ -283,39 +275,31 @@ exactly in the four pole tables and in every flag and label of the classificatio
 | 2.02 | −9.8 × 10⁻³ | 0.0799 → 0.0719 | 36.1 → 54.6 | not resolved → not resolved | no → no | no → yes |
 | 2.1 | −4.5 × 10⁻² | 0.0515 → 0.0861 | 22.5 → 32.9 | not resolved → not resolved | no → no | no → no |
 
-All records are stable; records at adjacent grids differ by at most 7 × 10⁻⁵ in shape and the two observers by 2 %,
-as in stage 1. The point r0/M = 2.005 has one grid and one observer in stage 1's design. The poles of the corrected
-run agree with the two lowest poles per parity of the census to 1.6 × 10⁻¹³ at the three radii the census covers.
+All records are stable; records at adjacent grids differ by at most 7 × 10⁻⁵ in shape and the two observers by 2 %. The
+point r0/M = 2.005 has one grid and one observer in stage 1's design. The poles agree with the two lowest poles per
+parity of the census to 1.6 × 10⁻¹³ at the three radii the census covers.
 
-* **At r0/M = 2.0005 the corrected wormhole has a resolved recurrence, which the historical one did not.** It is
-  83.2 M at all three grids and both observers, with separated pulses (trough ratio 0.12; the notebook requires less
-  than 0.45; historical 0.62) and a stable spacing (coefficient of variation 0.073; required less than 0.15), and it
-  agrees with the loop group delay, 83.03 M, to 0.2 %. The cause is the throat's reflectivity
-  |Λ|/|2iω − Λ|: 3 × 10⁻⁴ at Mω = 0.39 with Λ, against 0.54 with the printed coefficient. With Λ the throat is
-  nearly transparent near the horizon, the cavity is the region between the two barriers, and a pulse crosses it
-  once per recurrence; with the printed coefficient the throat reflected half of the amplitude and the returns
-  overlapped. This is close to the configuration of Cardoso, Franzin and Pani, who take Ψ and Ψ′ continuous at
-  r0 = 2.001M ("Relation to earlier work").
-* **Classification: TRAPPED_RESONANCE at all four radii**, as in the historical scan and as stage 3 finds for the four
-  library entries by its own criteria. The cavity criterion is `r0 < 3M and x_peak > 0`: the cavity is the region
-  between the two barriers, which exists for either sign of the throat coefficient. The historical notebook also
-  required `Lambda > 0`, which is false for Λ at every radius, whatever the response; with that clause all four radii
-  are INCONCLUSIVE. This was known before the corrected scan was run, and declared then: the record gives the
-  classification by the historical rule and, as a variant, without the clause. The corrected notebook at first kept
-  the clause; it was dropped on 2026-12-22, after both results had been seen (the main README, "Rules and methods
-  changed after a result was seen"). No other criterion or threshold was changed.
+* **At r0/M = 2.0005 the wormhole has a resolved recurrence.** It is 83.2 M at all three grids and both observers, with
+  separated pulses (trough ratio 0.12; the notebook requires less than 0.45) and a stable spacing (coefficient of
+  variation 0.073; required less than 0.15), and it agrees with the loop group delay, 83.03 M, to 0.2 %. The cause is
+  the throat's small reflectivity |Λ|/|2iω − Λ|, 3 × 10⁻⁴ at Mω = 0.39: the throat is nearly transparent near the
+  horizon, the cavity is the region between the two barriers, and a pulse crosses it once per recurrence. With the
+  printed coefficient the throat would reflect 0.54 of the amplitude, and the returns would overlap. This is close to
+  the configuration of Cardoso, Franzin and Pani, who take Ψ and Ψ′ continuous at r0 = 2.001M ("Relation to earlier
+  work").
+* **Classification: TRAPPED_RESONANCE at all four radii**, as stage 3 finds for the four library entries by its own
+  criteria. The cavity criterion is `r0 < 3M and x_peak > 0`: the cavity is the region between the two barriers, which
+  exists for either sign of the throat coefficient. This form was adopted after the results had been seen
+  ([`../../CORRECTIONS.md`](../../CORRECTIONS.md)).
 * **The one criterion that fails at r0/M = 2.0005 is the notebook's theory consistency.** Its second clause
   compares the recurrence with the spacing time 2π/Δ(Re ω) of poles of the same parity: 39.1 M for the odd family;
   the even spacing lies outside the packet band and is not used. Poles adjacent in Re ω, of alternating parity, are
   spaced by 59, 71 and 87 M. The recurrence is about twice the same-parity time, as in a cavity that is open at
   its centre, where even and odd poles interlace. The criterion was not changed; whether this point would be a
   clean echo under a criterion built on adjacent poles is not decided here.
-* At r0/M = 2.02 and 2.1 neither model has a resolved recurrence.
+* At r0/M = 2.02 and 2.1 no recurrence is resolved.
 
-Stage 1's other wormhole outputs (its waveform bank, transfer and reconstruction checks, and the figures) were
-regenerated with the corrected notebook on 2026-12-22, and all 80 of its required checks pass; the notice of
-`baseline/README.md` lists what changed. Its fiducial experiment at r0/M = 2.0005 is classified separately, by a rule
-whose cavity criterion never had a clause on the sign of the coefficient, and remains TRAPPED_RESONANCE.
+Stage 1 classifies its fiducial experiment at r0/M = 2.0005 separately, also as TRAPPED_RESONANCE.
 
 ## 6. Properties, signs, stability and the check against the code
 
@@ -324,8 +308,8 @@ whose cavity criterion never had a clause on the sign of the coefficient, and re
 
   | r0/M | 2.0005 | 2.005 | 2.02 | 2.05 |
   |---|---|---|---|---|
-  | Λ M (corrected) | −2.49875e-4 | −2.48755e-3 | −9.80296e-3 | −2.37954e-2 |
-  | historical +2(r0 − M)/r0² | +0.499999 | +0.499997 | +0.499951 | +0.499703 |
+  | Λ M | −2.49875e-4 | −2.48755e-3 | −9.80296e-3 | −2.37954e-2 |
+  | printed +2(r0 − M)/r0² | +0.499999 | +0.499997 | +0.499951 | +0.499703 |
 
 * **Stability.** −∂_x² + R(1/R)″ = D†D with D = ∂_x + R′/R [E1]. The l ≥ 2 operator is the sum of this
   non-negative operator and A(l − 1)(l + 2)/R² > 0, distributional part included, so the wormhole has no bound
@@ -346,51 +330,19 @@ whose cavity criterion never had a clause on the sign of the coefficient, and re
   reproduces the notebook's `wh_pole_residual` bit for bit, and its `wh_seam_transfer`, which keeps the factor
   1/(2iz − Λ), to rounding: the largest relative difference of any of its quantities at the four radii is 2.1e-15
   with Λ and 3.7e-15 with the printed coefficient, for 0.02 ≤ Re z M ≤ 1.5 and Im z M = 0.006 (the rounding of a
-  different order of operations; tests/test_throat.py). Before the correction of 2026-12-22 the notebook's
-  `wh_seam_transfer` refused Λ < 0; it now takes either sign, as the pole of r and t at z = −iΛ/2 cancels in the
-  effective reflection and in both parity channels.
+  different order of operations; tests/test_throat.py). The pole of r and t at z = −iΛ/2 cancels in the effective
+  reflection and in both parity channels.
 
-## 7. The historical coefficient and the preserved results
+## 7. The printed coefficient in the code
 
-Up to the annotated tag `wh-junction-yxm-historical` (commit 6bc7590) the library and the stage-1 notebook used
-Λ_old = +2(r0 − M)/r0², the coefficient printed by YXM. At the library's points it is about +0.5/M: of the opposite
-sign to Λ, and 21 to 2000 times larger in magnitude (section 6). Every number that involves a wormhole depends on the
-coefficient and was recomputed: after stage 1 with the library (in stage 5 including the gravastar–wormhole
-comparisons and the matched point C*), and in stage 1 by running the corrected notebook (2026-12-22; the notice of
-`baseline/README.md`). No other number depends on it. The earlier results are kept as a labelled comparison, not
-overwritten:
+The printed coefficient, +2(r0 − M)/r0², is kept in the code as a named prescription, `"yxm-printed"` (status HISTORICAL
+in `eco_library/throat.py`), for two uses: the comparison with the published frequencies (section 5), which checks the
+exterior solver and the matching code, and the comparisons of section 5 that show which coefficient a calculation
+selects. No library entry and no later stage uses it. `tests/test_throat.py` checks the prescription against the formula
+and against the notebook's own mode condition and seam transfer.
 
-* `results/historical/wh-yxm-printed/`: the earlier catalogue, the four WH entry files and the six study files that
-  contain WH numbers, each with its SHA-256 (`results/historical/README.md`);
-* the tag `wh-junction-yxm-historical`: the complete earlier repository, including the stage-1 notebook and its
-  outputs and stages 3 to 5 as published with the earlier coefficient;
-* the earlier stage-3 raw runs, moved unchanged to `signatures/runs/historical-yxm-printed/` (untracked, like every
-  raw run);
-* the historical prescription in the code (`"yxm-printed"`, section 6), so that the earlier numbers can be recomputed
-  with the current code. `tests/test_throat.py` checks that it reproduces the historical notebook's coefficient and
-  the notebook's mode condition bit for bit, and its seam transfer to rounding (section 6).
-
-What changed in the library (`results/checks/wh-junction-impact.json`, written by
-`scripts/studies/wh_junction_impact.py`; the four catalogue poles of each entry, which are not exhaustive):
-
-| r0/M | even poles, earlier | even poles, now | odd poles (unchanged) | slowest decay time, earlier → now | late residual change | smallest \|R_interface\|, earlier → now | transfer check, earlier → now |
-|---|---|---|---|---|---|---|---|
-| 2.0005 | 0.186918 − 6.62e-6 i, 0.347123 − 3.25e-3 i | 0.121868 − 2.46e-7 i (UNQUANTIFIED), 0.316686 − 1.32e-3 i | 0.228126 − 4.76e-5 i, 0.388968 − 1.05e-2 i | 1.5e5 → 4.1e6 M (slowest verified 2.1e4 M) | 1.00 | 0.16 → 6.5e-5 | 0.40 → 0.33 |
-| 2.005 | 0.250230 − 1.38e-4 i, 0.425369 − 2.69e-2 i | 0.178070 − 7.52e-6 i, 0.398902 − 1.67e-2 i | 0.309047 − 1.35e-3 i, 0.473652 − 6.04e-2 i | 7.2e3 → 1.3e5 M | 1.32 | 0.16 → 8.9e-4 | 0.56 → 0.30 |
-| 2.02 | 0.306042 − 1.33e-3 i, 0.479064 − 7.60e-2 i | 0.233264 − 1.13e-4 i, 0.452244 − 5.61e-2 i | 0.370614 − 1.00e-2 i, 0.531922 − 1.41e-1 i | 754 → 8.9e3 M | 0.51 | 0.16 → 3.5e-3 | 0.54 → 0.26 |
-| 2.05 | 0.349460 − 5.89e-3 i, 0.511723 − 1.37e-1 i | 0.279585 − 8.05e-4 i, 0.481549 − 1.10e-1 i | 0.411297 − 2.96e-2 i, 0.560957 − 2.30e-1 i | 170 → 1.2e3 M | 1.09 | 0.13 → 8.5e-3 | 0.69 → 0.56 |
-
-The decay time is 1/|Im Mω| of the slowest pole listed. The late residual change is ‖r_now − r_earlier‖ / ‖r_earlier‖
-for the fine-level residual r = WH − BH on 190–500 M: values near 1 mean a different signal, not a perturbed one. The
-smallest |R_interface| is taken over the reflection grid (`docs/RESULTS.md`, section 3). The transfer check is the
-larger of the late- and full-window disagreements between the frequency- and the time-domain constructions, as a share
-of their combined numerical budget (`docs/VALIDATION.md`, section 3). The odd poles do not involve the coefficient
-(section 6) and agree to 4e-15 in absolute value; every even pole moved to a lower frequency and a slower decay. All
-four entries remain ACCEPTED_V1 with no reason added, and each transfer check remains VALIDATED_AGAINST_TD. Nothing
-that does not involve the throat changed beyond the floating-point floor: the barrier reflection R_barrier agrees with
-the earlier one to 1.8e-14 and the BH reference records to 1.0e-14 (absolute differences), and the GS, BS and QH
-entries keep every state and reason, their numbers differing only as a regeneration on another computer does
-(`docs/VALIDATION.md`, section 8).
+The first version of this repository used the printed coefficient for its wormhole results. What that changed, entry by
+entry, and where that version is kept is in [`../../CORRECTIONS.md`](../../CORRECTIONS.md).
 
 ## 8. Scope: not a universal coefficient
 
@@ -508,8 +460,6 @@ python scripts/studies/wh_junction_literature.py                 # relation to e
 python scripts/studies/wh_published_table.py --workers 7         # the published table (section 5; about 4 min)
 python scripts/studies/wh_stage1_scan.py                         # stage 1's r0 scan, both coefficients (about 8 min;
                                                                  # needs pandas, as the notebook does, and Git: it
-                                                                 # reads the historical notebook from commit 6bc7590)
-python scripts/studies/wh_junction_impact.py --old-entries-from-git 6bc7590
-                                                                 # section 7; 6bc7590 is the last historical commit
+                                                                 # takes the scan loop from the notebook at 6bc7590)
 python -m pytest tests/test_throat.py -q                         # coefficient, algebra, conventions, seeds
 ```

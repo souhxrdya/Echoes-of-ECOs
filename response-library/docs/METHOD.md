@@ -42,8 +42,7 @@ l = 2; G = c = 1 and the ADM mass M = 1 (BS backgrounds are solved in units of t
 rescaled by r/M = r_mu/M_mu, t/M = t_mu/M_mu, V M^2 = V_mu M_mu^2); time dependence e^{-i omega t},
 damped modes Im omega < 0; physical spectrum X(omega) = int x(t) e^{+i omega t} dt; f = 1 - 2M/r,
 Schwarzschild tortoise r* = r + 2M ln(r/2M - 1). "Notebook" is the frozen `../baseline/eco-waveform-final.ipynb`
-(SHA-256 `527e95e8...3a762`, since 2026-12-22, when its wormhole was corrected; before that `64e873da...6513b9`), whose
-declarations the library loads by hash.
+(SHA-256 `527e95e8...3a762`), whose declarations the library loads by hash.
 
 | Model | Equations implemented | Code | Parameter meaning | Literature or external check | Not included |
 |---|---|---|---|---|---|
@@ -137,7 +136,7 @@ check, its variants and the conditioning of the transforms are stored per entry.
 `eco_library/modes.py`: modes are searched in 0.05 ≤ Re(Mω) ≤ 1.0, −0.6 ≤ Im(Mω) < 0. The frozen
 notebook's modes at its own parameter point are used only as starting values (the even WH family
 starts instead from the two lowest even roots of the pole census at r0/M = 2.0005, which the notebook
-also selects since its correction of 2026-12-22; `docs/JUNCTION.md`, section 5); each root is
+also selects; `docs/JUNCTION.md`, section 5); each root is
 solved again from the exact outgoing condition and the interior matching and continued step by step in
 the parameter to the entry's point (a step is accepted only if the residual stays below tolerance and the
 root moves less than a third of the distance to the nearest other root). The spread of the root under
@@ -243,7 +242,7 @@ and its catalogue entry.
 | `offfiducial.py` | plans and runs a block, analyses refinement and controls, writes its report |
 | `convergence.py` | observed order and error estimate |
 | `transfer.py`, `modes.py`, `reflection.py` | frequency-domain check, complex modes, reflection coefficients |
-| `throat.py` | wormhole throat coefficient and throat algebra (`docs/JUNCTION.md`); the historical coefficient by name |
+| `throat.py` | wormhole throat coefficient and throat algebra (`docs/JUNCTION.md`); the printed coefficient by name, for comparisons |
 | `catalogue_base.py`, `catalogue.py` | assemble the catalogue; `status_audit` re-derives every state |
 | `interface_export.py` | write, index and audit the per-entry result files |
 | `pipeline.py` | `reproduce` and `compare` |

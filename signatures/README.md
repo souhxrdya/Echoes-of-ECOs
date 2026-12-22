@@ -7,32 +7,21 @@ from. Nothing here re-computes or edits the library or the frozen baseline, and 
 (`paths.assert_writable` accepts only `results/` and the raw runs in `runs/`). The findings are stated in the atlas;
 this folder holds the measurements and how they are made.
 
-*(Correction, 2026-12-18.)* The library's thin-shell wormhole now uses the throat junction of its perfect-fluid shell,
-Λ = −2(r0 − 2M)/r0², in place of the coefficient printed by Yang, Xia and Miao
-([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md)). The four results here were
-recomputed from raw runs made with the corrected library, and the cavity tests take the corrected interface reflection
-from it. No threshold was changed. The rules are now `signature-rules/6` (`eco_signatures/__init__.py`), because the
-corrected library raised two cases the earlier rules had not met. It lists one pole, the slowest of WH r0/M = 2.0005,
-as UNQUANTIFIED (its four variants agree with it to roundoff, so its numerical spread is not known): the adapter now
-accepts such a pole with its spread unknown, never zero, so every comparison with it decides nothing
-(SEEN_UNQUANTIFIED), and a component matched to it names its evidence. And a component whose cavity-pole status is
-unknown can now be larger or slower than every confirmed pole: the dominant or slowest cavity pole is then
-UNDETERMINED (`classify._trapping`), where the earlier code would have reported the largest or slowest confirmed one.
-The WH cavity basis now describes the nearly transparent throat. In the spectral rows, `verified_mode` and
-`n_peaks_associated_with_verified_modes` associate a line by frequency with any listed library pole, the UNQUANTIFIED
-one included. The earlier results are kept at the tag `wh-junction-yxm-historical`, and the raw runs they were
-computed from in `runs/historical-yxm-printed/` (untracked, moved there unchanged).
+The rules are `signature-rules/6` (`eco_signatures/__init__.py`, `eco_signatures/rules.py`). Three points of them:
 
-*(Amendment, 2026-12-18, declared in `eco_signatures/rules.py`.)* One convergence test was changed after the first run
-with the corrected library, without changing its criterion. The exact loop root of a cavity pole is found by Newton
-steps on three continuations (`cavity.exact_roots`). Up to /5 a continuation counted as converged at the first step
-below 1e-8 that no longer halved. In that run this accepted GS M/a = 0.40's start-radius ×1.5 continuation on one step
-that fell below 1e-8 by roundoff, although its steps scatter around 1.6e-8; the /5 run had found it NOT_CONVERGED, and
-GS 0.40's inputs differed from /5 only at roundoff. A continuation that does not reach tol now runs 16 steps and has
-converged only when each of its last six lies below 1e-8 (`cavity.newton_stall`); every continuation's steps and
-decision are recorded. Under this test the ×1.5 continuation does not converge at six poles, GS 0.40 and 0.44 and the
-three lowest-Q poles of WH 2.05 and the lowest-Q pole of WH 2.005, so their exact loop condition is untested (CAV-3 in
-the atlas).
+* **A library pole without a known spread.** The library lists one pole, the slowest of WH r0/M = 2.0005, as
+  UNQUANTIFIED (its four variants agree with it to roundoff, so its numerical spread is not known). The adapter accepts
+  such a pole with its spread unknown, never zero, so every comparison with it decides nothing (SEEN_UNQUANTIFIED), and
+  a component matched to it names its evidence. In the spectral rows, `verified_mode` and
+  `n_peaks_associated_with_verified_modes` associate a line by frequency with any listed library pole, this one included.
+* **The dominant and the slowest cavity pole.** When a component whose cavity-pole status is unknown is larger or slower
+  than every confirmed pole, the dominant or slowest cavity pole is UNDETERMINED (`classify._trapping`).
+* **Convergence of the exact loop root.** The exact loop root of a cavity pole is found by Newton steps on three
+  continuations (`cavity.exact_roots`). A continuation that does not reach tol runs 16 steps and has converged only when
+  each of its last six lies below 1e-8 (`cavity.newton_stall`); every continuation's steps and decision are recorded.
+  Under this test the start-radius ×1.5 continuation does not converge at six poles, GS 0.40 and 0.44, the three
+  lowest-Q poles of WH 2.05 and the lowest-Q pole of WH 2.005, so their exact loop condition is untested (CAV-3 in the
+  atlas). This test was adopted after a result had been seen ([`../CORRECTIONS.md`](../CORRECTIONS.md)).
 
 ## Methods in brief
 
@@ -179,13 +168,12 @@ runner archive stores its producer's environment and wall time, a long-QH contro
 reports it as "readable but not the recorded file" and the published folder refuses it; compute from regenerated runs
 with `all --output DIR` and `compare DIR` (above).
 
-*(2026-12-18.)* The seven runner roots behind the current results were not made by `runs make`. They are the response
-library's own runs of the same declared plans, made with the corrected throat by the block steps of its `reproduce`
+The seven runner roots behind the published results were not made by `runs make`. They are the response
+library's own runs of the same declared plans, made by the block steps of its `reproduce`
 (B0 to B3) and by `offfiducial run` (the σ = 3, σ = 5 and observer experiments), and copied here: each root's
 `plan.json` equals the declared plan, every one of the 44 declared archives was read back with the library's archive
 checks, and the root's `COPIED_FROM.json` names its source and every file's SHA-256. `runs make --yes --only ROOT`
-recomputes any of them independently. The 22 long-QH records were made here by `runs make`. The raw runs of the
-earlier results are kept, unchanged, in `runs/historical-yxm-printed/`, which no current command reads.
+recomputes any of them independently. The 22 long-QH records were made here by `runs make`.
 
 **E0 controls** (`E0-B0` to `E0-B3`; `--block B1` to `--block B3`, B0 takes no option). The library's systematic
 controls of every E0 entry, re-run together with the production sequences they are differenced against, one root per

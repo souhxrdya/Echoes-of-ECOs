@@ -5,28 +5,19 @@ Every number below is read from `results/distinguishability.json`. That file com
 and of [METHOD.md](METHOD.md); `python -m eco_distinguish check` verifies these. Definitions are in METHOD.md. The
 figures in `figures/` are drawn from the same file, and [walkthrough.ipynb](walkthrough.ipynb) explains each one.
 
-*(Correction, 2026-12-18.)* The response library's thin-shell wormhole was recomputed with the throat junction of its
-perfect-fluid shell (`../response-library/docs/JUNCTION.md`), and this study was rerun, as METHOD.md stands, on the
-new stage-3 inputs. Every number below that involves a WH entry or C* comes from that rerun. The WH entries now differ
-from the BH mostly after 190 M (85–100 % of ‖T − B‖²_F lies in L), their residual onsets are later (158–205 M), the
-closest GS–WH pair is a different one (section 4), and C* moved from 0.4694 to 0.4772, because WH 2.005's dominant
-late component, still labelled WH-even-2, now has Q = 11.96 instead of 7.90 (section 14). Statements that quote the
-earlier records are marked *(earlier WH records)*. The earlier results are kept at the tag
-`wh-junction-yxm-historical`.
-
-*(Addition, 2026-12-18.)* Section 14 now also matches a GS point to each of the other three sampled WH points, each
-with its E0 record and its pair: C*(2.05) = 0.46634595 for WH 2.05, which the corrected records made the WH member of
+Section 14 matches a GS point to WH 2.005 (C* = 0.47716923), and to each of the other three sampled WH points, each
+with its E0 record and its pair: C*(2.05) = 0.46634595 for WH 2.05, the WH member of
 the closest GS–WH pairs (finding 12, fig9), and C*(2.0005) = 0.46441492 and C*(2.02) = 0.48275811 for WH 2.0005 and WH
 2.02 (finding 13, fig10, fig11). For WH 2.0005, whose dominant late component is not a catalogued pole, a rule is
 declared there.
 
-*(Addition, 2026-12-19.)* Section 14 now also tests at pole level, between r0/M = 2.00005 and 2.5, the pattern that
+Section 14 also tests at pole level, between r0/M = 2.00005 and 2.5, the pattern that
 the four matched points show in the dominant frequencies at equal mass (`results/parity.json`, fig12). It follows one
 WH pole, not the parity: WH-odd-1 lies 0.102–0.433 % from the GS-axial-0 pole with its Q at every throat where it can
 be matched, and every other WH pole, the odd ones included, 2.53 % or more. The test makes no record and changes no
 published result.
 
-*(Addition, 2026-12-19.)* Section 14 then measures which WH pole dominates the late E0 response at seven throats
+Section 14 then measures which WH pole dominates the late E0 response at seven throats
 between the sampled ones, from records made with the library's own code and read with stage 3's analysis
 (`results/dominance.json`, fig13). The dominant pole steps down one rank at a time as the throat moves out: WH-even-4
 at r0/M = 2.0005, WH-odd-3 from 2.000998 to 2.003155, WH-even-2 from 2.005 to 2.015811 and WH-odd-1 from 2.02 to
@@ -130,8 +121,7 @@ component. No published result changed.
 11. **At C*, a GS point added where the dominant GS pole has WH 2.005's quality factor, the pair with WH 2.005
     separates at equal mass. With the mass fitted, aligning the dominant poles barely changes the late-window
     mismatch, and a mismatch remains under every question tested** (section 14).
-    * C* = 0.47716923 lies between GS 0.47 and GS 0.49 *(0.4694, between GS 0.44 and GS 0.47, in the earlier WH
-      records)*. A new E0 record there, made with the response library's own code, confirms the match in the
+    * C* = 0.47716923 lies between GS 0.47 and GS 0.49. A new E0 record there, made with the response library's own code, confirms the match in the
       waveform: its dominant Q, 11.96392 ± 4.9×10^-4, is WITHIN WH 2.005's 11.963600 ± 1.3×10^-5. The mass ratio
       that aligns the dominant frequencies, μ_f = 1.026650, therefore also aligns the damping rates within these
       uncertainties. That is an agreement within uncertainty, not an exact equality of the complex poles.
@@ -446,15 +436,11 @@ Changing the statistic within the whole record, white or noise-weighted, changes
 
 ## 7. Unknown mass (fig7)
 
-The published fit rescales and delays the complete record before applying a fixed observation window. Earlier
-development fits that moved the gate with the signal are superseded; their numerical tables are not part of this
-release. METHOD.md section 5 preserves the protocol's amendment history. All values below use the final definition.
-
-**Withdrawn values** *(earlier WH records)*. All values of the two earlier versions of this fit are withdrawn, among
-them GS 0.4–BH's 6.49×10^-3 at μ* = 0.8912, and the C* pair's 0.1228 at μ* = 1.0527 and 0.1298 at the pole-aligning
-ratio. Nothing below uses them. The commit c12cf9b, quoted below and in METHOD.md, is the development version of
-2026-12-12 that first used the final definition, before the comparison-grid term was added. It was not published, so it
-is not in this repository's history.
+The published fit rescales and delays the complete record before applying a fixed observation window. METHOD.md section 5
+preserves the protocol's amendment history, and `../CORRECTIONS.md` lists the values of earlier versions of this fit that
+are withdrawn. The commit c12cf9b, quoted below and in METHOD.md, is the development version of 2026-12-12 that first used
+the final definition, before the comparison-grid term was added. It was not published, so it is not in this repository's
+history.
 
 **What is computed** (METHOD.md section 5).
 * μ = M_b/M_a ∈ [0.8, 1.25]. b is read on a's clock as b((t − τ)/μ): its whole record, through a cubic spline, about
@@ -543,11 +529,8 @@ variants; they carry no uncertainty of their own.
 and identified, and 15 are held at a bound: τ* at ±5 M, and in the three BS–BH fits μ* at 0.8 as well. Under at least
 one question variant every optimum lies more than one grid step from label 0, and for 24 fits more than 2 % in μ or
 1 M in τ (report 5).
-*The pair set after the throat correction.* The 12 ECO–ECO fits are chosen at equal mass, so the corrected WH records
-changed two of them: GS 0.47–WH 2.05 and GS 0.49–QH 10^12 replace GS 0.47–QH 10^8 and GS 0.49–WH 2.05. The 17 fits
-without a WH entry that the previous release also ran agree with it to 3×10^-10 of M_1, with no decision or state
-changed. Against c12cf9b, before the comparison-grid term, none of their decisions changed and every u(M_fit) grew, by
-a median factor of 16 (below). The eight fits with a WH entry are new: they use the corrected records.
+The 12 ECO–ECO fits are chosen at equal mass. Against c12cf9b, before the comparison-grid term, no decision of a fit
+without a WH entry changed and every u(M_fit) grew, by a median factor of 16 (below).
 
 **Report 1: the minimum.**
 * All 78 values of M_1, M_fit and dM_1 are RESOLVED, on every grid level. The uncertainty of M_fit is at most
@@ -581,8 +564,7 @@ a median factor of 16 (below). The eight fits with a WH entry are new: they use 
   identified:** none. **Held at a bound (15):** the fits of report 4.
 * μ* is COMPLETE in the 23 fits that do not hold it at 0.8, with u(μ*) ≤ 6.0×10^-6, and τ* in the 11 interior fits. A
   coordinate held at its bound carries no uncertainty: the bound is a constraint of the question, not a determined
-  mass ratio or delay. *(At c12cf9b, on the earlier WH records, a fit at a bound could be called identified; 25
-  were.)*
+  mass ratio or delay.
 * Two descriptive records are UNQUANTIFIED, because their refinement ladders give no estimate: the gaps to label 11 of
   GS 0.4–QH 10^10 and to label 2 of GS 0.47–WH 2.02. They enter no decision. Four more were UNQUANTIFIED at c12cf9b
   (τ* and φ at μ = 1 of QH 10^8–BH, φ of GS 0.4–BS 0.18, A of QH 10^12–BH). Their ladders were set by where the
@@ -897,8 +879,7 @@ all need the matched BH waveform.
 * **The interface position is model-internal.** Its values are −0.27 to −5.7 M for GS, −5.3 to −14.6 M for WH and
   −40 M for QH. It is the most different quantity between the models, yet no waveform comparison measures it.
 * **A coincidence that only an unquantified observable could address:** GS 0.4 and the BS points have late residual
-  peak times 0.4 M apart (UNQUANTIFIED). *(In the earlier WH records WH 2.02 and QH 10^8 had packet spacings 1.3 M
-  apart; the corrected WH 2.02 has none.)*
+  peak times 0.4 M apart (UNQUANTIFIED).
 * **Missing, not zero.** Comparisons involving BS or QH lack the dominant-mode observables, because stage 3 identifies
     no dominant late component for those classes (INCONCLUSIVE). Only WH 2.0005 (84.8 M) and QH 10^8 (160.5 M) have a
   packet spacing, so every compared pair lacks one on at least one side. These are reported as MISSING and enter no
@@ -976,10 +957,8 @@ The data answer the question at the sampled points.
 
 The data do not answer whether a GS–WH pair at unsampled parameters could share the dominant late component. The mass
 makes the frequency free, and the GS quality factor rises with compactness through every WH dominant value (section
-5). The follow-up keeps the target it took from the earlier WH records, WH 2.005: in those records it was the WH
-member of the closest GS–WH pair and of the pair closest in Q *(earlier WH records)*. In the corrected records WH
-2.005's dominant late component is still the WH-even-2 pole, now with Q = 11.96, between GS 0.47 (8.11) and GS 0.49
-(48.0). The closest GS–WH pairs now involve WH 2.05 (sections 4 and 5), whose dominant Q of 6.95 lies between GS 0.44
+5). The follow-up starts from WH 2.005, whose dominant late component, the WH-even-2 pole, has Q = 11.96, between GS 0.47
+(8.11) and GS 0.49 (48.0). The closest GS–WH pairs involve WH 2.05 (sections 4 and 5), whose dominant Q of 6.95 lies between GS 0.44
 and GS 0.47. The same four steps were then carried out for the other three sampled WH points: for WH 2.05 at C*(2.05),
 and for WH 2.0005 and WH 2.02 at C*(2.0005) and C*(2.02) (the subsections below). The last two subsections test,
 at pole level, the pattern that the four matched points show in the dominant frequencies (fig12), and measure which
@@ -998,13 +977,12 @@ At C* the dominant pole's frequency and Q both match after mass rescaling. The p
 features and the waveform comparisons still separate this GS–WH pair. The results below distinguish equal-mass
 separation from the mass-rescaled comparison; neither is a detector-level identification.
 
-The four steps were carried out again on the corrected records (below). The E0 record is kept in this stage's
+The E0 record is kept in this stage's
 results, in the library's format. The C* steps changed no published library result. The library's two code changes
-found on the way in the first pass, a fix to `gs_modes` and a check in its variation rule, are described under step
+found on the way, a fix to `gs_modes` and a check in its variation rule, are described under step
 3. Step 4 answers the question at C*. The pair separates at equal mass. With the mass fitted, aligning the dominant
 frequencies lowers the late-window mismatch by only 0.028 % of its μ = 1 value, the lowest mismatch lies 1.3 % below
-that value at a nearby mass ratio, and a mismatch of 0.106–0.193 remains under every question tested. *(In the
-earlier WH records, at C* = 0.4694, the alignment lowered it by 15.5 % and the fit by 29.4 %.)*
+that value at a nearby mass ratio, and a mismatch of 0.106–0.193 remains under every question tested.
 
 ### C*: steps 1 and 2
 
@@ -1013,8 +991,7 @@ is a pole calculation with the frozen library's own GS solver and seed (`eco_lib
 library file changes.
 
 * **Target.** Q_T = 11.963600 ± 1.3×10^-5 (COMPLETE): the stage-3 quality factor of WH 2.005's dominant late
-  component, the WH-even-2 pole, Mω = 0.3989017 − 0.0166715i. *(In the earlier WH records: Q_T = 7.901809, from
-  Mω = 0.4253690 − 0.0269159i.)*
+  component, the WH-even-2 pole, Mω = 0.3989017 − 0.0166715i.
 * **Result.** C* = 0.477169227, with the interval 0.477169211–0.477169243 from the target's uncertainty. The
   library's own WH-even-2 pole at r0 = 2.005 gives the same value to 1.0×10^-10. The shell lies at a = 2.0957 M.
 * **The GS pole at C*** is Mω = 0.3885481 − 0.0162388i, with a residual of 3.6×10^-15 and a spread of 3.1×10^-13
@@ -1091,10 +1068,8 @@ and driven from stage 5 (`eco_distinguish/cstar_record.py`). No library file cha
   * The library's own catalogue_base.assemble and catalogue.assemble_pair run unchanged on all 44 archives of that
     run. Their GS entry equals the driver's bit for bit: the 1.0 entry, the 1.1 entry and the 1.1 top-level fields.
   * Against the published entry, under the library's comparison rule (every number and array within 10^-12
-    relative), nothing differs, and the time-domain records agree bit for bit. The published entry was remade for
-    the throat correction on the machine and interpreter of the rebuild (Windows, python 3.11.9). *(The earlier
-    published entry was made on Linux with python 3.10; against it the time-domain records agreed to 1.9×10^-14,
-    derived numbers to 8.4×10^-7 relative, and two group-delay states flipped outside the packet band.)*
+    relative), nothing differs, and the time-domain records agree bit for bit. The published entry was made on
+    the machine and interpreter of the rebuild (Windows, python 3.11.9).
 
 **Solver validation.** The library continuation now takes at least one step whenever the requested compactness
 is different from the fiducial value, including points closer than half the nominal continuation step. Its variation
@@ -1279,7 +1254,7 @@ every M is RESOLVED; a coordinate held at its bound has none):
     last sample, 189.98 M, as its residual sets on. The dilation alone ends the mapped window at 185.1 M (μ_f) or
     186.3 M (μ*), and the peak falls to 0.00066; the fitted alignment ends it at 189.2 M.
   * No control term was computed, so these values are descriptive.
-* **Packet spacing.** It is missing for GS C*, as for every GS point, and for the corrected WH 2.005, so it compares
+* **Packet spacing.** It is missing for GS C*, as for every GS point, and for WH 2.005, so it compares
   nothing.
 * **Late components** (stage 3; listed, not decided).
   * At C*, stage 3 finds the GS pole (0.197 A_ref), a BH-like component (0.030 A_ref) and an unlabelled one at
@@ -1336,9 +1311,8 @@ remains under every question tested. The comparison does not say which parts of 
 
 ### C*(2.05): the same steps for WH 2.05
 
-The corrected records made WH 2.05 the WH member of the closest GS–WH pairs (sections 4 and 5). Its dominant late
-component is the odd pole WH-odd-1, which the throat correction does not change
-(`../response-library/docs/JUNCTION.md`), and its Q of 6.95 lies between GS 0.44 (3.46) and GS 0.47 (8.11). The four
+WH 2.05 is the WH member of the closest GS–WH pairs (sections 4 and 5). Its dominant late component is the odd pole
+WH-odd-1, and its Q of 6.95 lies between GS 0.44 (3.46) and GS 0.47 (8.11). The four
 steps above were repeated for it with the same code and rules. Each command takes `--target 2.05`, and every rule
 above applies with WH 2.05 and its record in place of WH 2.005 and C*'s. The outputs are `results/cstar-wh2.05.json`,
 `results/cstar-record-wh2.05/`, `results/cstar_pair-wh2.05.json` and fig9.
@@ -2216,9 +2190,9 @@ the library's E0 record of WH is made at seven throats between them and read wit
   0.5 %. It is descriptive, with no further threshold.
 
 **Change, made before any record at a new throat.** The first validation failed, on two fields of the entry's
-identity. It assembled the 1.1 entry with `cstar_record`'s copy of the library's per-entry assembly, written for GS
-before the throat correction. That copy writes the library's default model-definition version,
-`eco-model-definitions/1`. Since the correction the library writes version 2 for WH (`catalogue.definition_version`).
+identity. It assembled the 1.1 entry with `cstar_record`'s copy of the library's per-entry assembly, written for GS.
+That copy writes the library's default model-definition version, `eco-model-definitions/1`. The library writes version 2
+for WH (`catalogue.definition_version`).
 So the version in the entry's identity payload and the payload's hash differed from the published ones, in the entry
 and in the export header: five differences in all. Every number and array was identical, as were the base entry and
 the stage-3 components. GS keeps version 1, so the four C* records are unaffected. The record steps now use their own

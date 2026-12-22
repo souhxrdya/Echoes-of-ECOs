@@ -128,9 +128,7 @@ like-for-like difference: the entry is ORIGINAL_TEST_FAILED_BY_DESIGN. At 10^8 t
 **The step-independent part at 10^6.** The late difference at 10^6, 1.3295e-3, 3.9351e-4 and 2.3238e-4 at
 the PDE steps 0.05, 0.025 and 0.0125 M, consists of the second-order part of the other hierarchies
 (1.3140e-3, 3.2853e-4 and 8.2118e-5 at 10^10) and a part that does not depend on the step. The two are
-uncorrelated, so their norms add in quadrature, and the second is 2.17e-4 of the late correction. Until
-2026-12-22 this section gave it as an open term of about 2e-4 (1.79e-4 or 1.99e-4, from fits that add the
-norms linearly), with an unidentified origin.
+uncorrelated, so their norms add in quadrature, and the second is 2.17e-4 of the late correction.
 
 It comes from the outer end of the barrier integration (`results/checks/qh-outer-end.json`). The
 frequency-domain side takes the barrier's coefficients from a plane wave started at x_R = 200 M, which cuts
@@ -225,8 +223,7 @@ every later stage, for no change of any decision.
   decay times and the later QH packets are outside the 520 M records. At WH 2.0005 the longest-lived pole
   (decay time 4.1e6 M) has an unquantified spread and is not used, so the length given there (1.1e5 M) is
   a lower limit. The WH round trip is taken from barrier peak to barrier peak through the throat and back
-  (31–68 M), because the corrected throat transmits almost completely; with the earlier coefficient it
-  was taken to the throat and back.
+  (31–68 M), because the throat transmits almost completely.
 
 ## 8. Reproduction
 
@@ -236,12 +233,11 @@ must agree to 1e-12 (relative); only provenance fields
 (file names, checksums, the producing commit, and the number of archive files hashed) are excluded,
 listed in `eco_library/pipeline.py`.
 
-The committed results were produced by such a reproduction with the code in this repository, after the
-wormhole throat correction (`docs/JUNCTION.md`), on Windows (CPython 3.11.9, numpy 1.26.4, scipy 1.15.3,
+The committed results were produced by such a reproduction with the code in this repository, on Windows (CPython 3.11.9, numpy 1.26.4, scipy 1.15.3,
 h5py 3.13.0). `compare` passes against that reproduction, and the walkthrough re-runs the jobs of WH
 2.005 and finds its entry bitwise identical.
 
-The results before the correction were produced on Linux (CPython 3.10.12, the same numpy, scipy and
+The first version of this library was produced on Linux (CPython 3.10.12, the same numpy, scipy and
 h5py). That is the one comparison between two computers available, and it shows that the 1e-12 rule holds
 there only for the quantities that are not themselves at the floating-point floor
 (`results/checks/wh-junction-impact.json`). Between the two, the GS, BS and QH entries keep every state
@@ -249,13 +245,12 @@ and reason; their signals and reflection coefficients agree to 3.1e-14 of their 
 2.1e-8. Quantities that are differences at the floating-point floor differ by more: the relative
 differences between a production run and a control run, of order 1e-11 to 1e-8, by up to 23% of
 themselves; the delay uncertainties σ_τ by up to 39%; the mode spreads σ_num by up to 0.3%; observed
-orders and budget fractions by up to 4e-4. At BS 0.22 two controls (BS_BVP_TOL, BS_HALF_TIMESTEP) now
+orders and budget fractions by up to 4e-4. At BS 0.22 two controls (BS_BVP_TOL, BS_HALF_TIMESTEP)
 exceed a tenth of the refinement estimate of their own sequence, so the late budget lists them as not
 subdominant; they move its fraction of the norm from 4.9726e-8 to 4.9731e-8. At a few frequencies where a
 barrier delay is ill-conditioned its state changes (GS 0.47 and 0.49, WH 2.02 and 2.05; RESULTS.md,
 section 3). On another computer `compare` therefore reports differences of this kind; they are expected,
-and the states do not depend on them. The earlier wormhole results are kept in `results/historical/`
-(section 9).
+and the states do not depend on them.
 
 ## 9. The supporting studies
 
@@ -280,12 +275,11 @@ output with blocks written from it by hand; the scripts say which. The wormhole-
 | `wh-pole-census.json` | every WH pole of both throat coefficients in the search region | `scripts/studies/wh_pole_census.py` |
 | `wh-smooth-throat-limit.json` | thin limit of a smooth throat | `scripts/studies/wh_smooth_throat.py` |
 | `wh-td-poles.json` | poles extracted from the WH time-domain records | `scripts/studies/wh_td_poles.py` |
-| `wh-junction-impact.json` | the results before and after the throat correction, entry by entry | `scripts/studies/wh_junction_impact.py` |
+| `wh-junction-impact.json` | the first version of this library against the current one, entry by entry (`CORRECTIONS.md` in the repository root) | `scripts/studies/wh_junction_impact.py` |
 | `wh-junction-literature.json` | the junction against Pani et al. (2009), Cardoso-Franzin-Pani (2016), Chen-Tian-Zhang (2026), Pitre-Schneider-Poisson (2026) and Pani et al. (2018), symbolically (9 checks; JUNCTION.md, "Relation to earlier work") | `scripts/studies/wh_junction_literature.py` |
-| `wh-published-table.json` | the 19 published axial frequencies of Yang, Xia and Miao (Table 6) against the even poles of the printed coefficient, those poles continued to the corrected coefficient, and time-domain records with both coefficients at three of the radii (JUNCTION.md, section 5) | `scripts/studies/wh_published_table.py` |
-| `wh-stage1-scan.json` | stage 1's wormhole r0 scan run with the corrected coefficient and the code of the historical notebook (read from Git), made before the notebook was corrected, with a control run that reproduces the historical stage-1 tables (JUNCTION.md, section 5) | `scripts/studies/wh_stage1_scan.py` |
+| `wh-published-table.json` | the 19 published axial frequencies of Yang, Xia and Miao (Table 6) against the even poles of the printed coefficient, those poles continued to the library's coefficient, and time-domain records with both coefficients at three of the radii (JUNCTION.md, section 5) | `scripts/studies/wh_published_table.py` |
+| `wh-stage1-scan.json` | stage 1's wormhole r0 scan, run outside the notebook with the library's and the printed coefficient (JUNCTION.md, section 5) | `scripts/studies/wh_stage1_scan.py` |
 
-`results/historical/` keeps the superseded results unchanged, with their SHA-256 (its README): the
-catalogue, wormhole entries and study files made with the earlier throat coefficient, and the original QH
-study at E_Pl M = 10^6 (`qh-1e6-study.json`, made by `scripts/studies/qh_kernel_screen.py` and
-`scripts/studies/qh_pde_wall.py`).
+`results/historical/` keeps the original QH study at E_Pl M = 10^6 unchanged (`qh-1e6-study.json`, made by
+`scripts/studies/qh_kernel_screen.py` and `scripts/studies/qh_pde_wall.py`; section 6). Its README also says where the
+files are that some recorded results name under `results/historical/wh-yxm-printed/`.

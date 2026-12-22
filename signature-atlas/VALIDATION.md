@@ -3,9 +3,6 @@
 How the published stage-3 results (`signatures/results`) and atlas outputs (this folder) were produced and checked,
 what a fresh clone can check without the raw runs, what needs them, and what blocks each undetermined claim. The
 findings and the claim statuses are in [README.md](README.md), [NARRATIVE.md](NARRATIVE.md) and [CLAIMS.md](CLAIMS.md).
-The record of the review passes that led to this version (each correction, how the conclusions changed, the first
-version and the earlier branch it was compared with) is kept in the Git history:
-`git show e45e290:signature-atlas/docs/HANDOFF.md`.
 
 ## 1. The published outputs and their inputs
 
@@ -16,11 +13,9 @@ version and the earlier branch it was compared with) is kept in the Git history:
 * **Environment.** Produced on Windows with Python 3.11.9 and the versions pinned in `pyproject.toml` (NumPy 1.26.4,
   SciPy 1.15.3, h5py 3.13.0, Matplotlib 3.10.3), on an 8-core x86-64 machine with NumPy's bundled OpenBLAS 0.3.23 at
   its default threading (8 threads; kernels selected for the CPU, SkylakeX).
-* **Frozen inputs.** The version-1 response library with the corrected wormhole throat junction (stage 2,
+* **Frozen inputs.** The version-1 response library (stage 2; its wormhole throat junction:
   [`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md)) at catalogue SHA-256 `c1a589de…099e`
-  (`python -m eco_library audit`: PASS). Stages 3 and 4 modify neither `baseline/` nor `response-library/`; the
-  library's earlier version, with the coefficient printed by Yang, Xia and Miao, and the results computed from it are
-  kept at the tag `wh-junction-yxm-historical`.
+  (`python -m eco_library audit`: PASS). Stages 3 and 4 modify neither `baseline/` nor `response-library/`.
 * **Outputs.** Four stage-3 results (`signatures.json`, `unlisted_poles.json`, `controls.json`,
   `qh_long_packets.json`) and thirteen stage-4 outputs (`atlas.json`, `atlas_entries.csv`, `CLAIMS.md`,
   `figures/figures_status.json` and the nine figures).
@@ -67,8 +62,7 @@ version and the earlier branch it was compared with) is kept in the Git history:
   `BH_LEFT_DOMAIN`. Three notes and one reason quote numbers that change in their last printed digits. Eight of the
   nine figures are byte-identical; in `fig8_controls.png` 54 pixels differ, at the edge of one WH marker of the
   observer control, whose plotted comparison moves by 1% at about 8e-5. These numbers were measured in the
-  junction-correction pass (§8). The earlier version's, measured in the publication pass (§7), were smaller: poles
-  moved by about 1e-13 relative, and no label or figure changed. The atlas itself does not depend on the threading
+  checks of §7. The atlas itself does not depend on the threading
   (`eco_atlas verify` with one BLAS thread: all thirteen outputs identical). Because the 1e-9 tolerance is tighter
   than this sensitivity, `verify` reproduces the published numbers only under the BLAS configuration above; other
   thread counts or CPUs were not tested. The command line therefore runs the analysis in the caller's environment: its
@@ -115,8 +109,8 @@ prescription's construction: the independent causal solver used as one of its te
 
 ## 5. What blocks each undetermined claim (calculations attempted)
 
-No threshold, tolerance or criterion value was changed to decide any of these; the one test amended in this pass,
-CAV-3's convergence test, is described below.
+No threshold, tolerance or criterion value was changed to decide any of these. CAV-3's convergence test is described
+below.
 
 * **WH-1 and WH-2.** At r0/M = 2.0005 the lowest even pole, Mω = 0.1218677 − 2.458e-7i (Q = 2.5e5, decay time
   4.1e6 M), is UNQUANTIFIED in the library: its numerical variants agree with it to roundoff (within 1e-13 |ω|), so
@@ -138,17 +132,13 @@ CAV-3's convergence test, is described below.
   9.2e-9; WH 2.005 at 0.399: 8.8e-9; WH 2.02 at 0.452 and 0.532: 9.4e-9 and 8.8e-9). At these ten poles the outcome
   can change with roundoff; the claim's status cannot, because three of the six (GS 0.40, GS 0.44, WH 2.05 at 0.482)
   stall at a median level above the criterion.
-* **The convergence test (amendment, signature-rules/6).** Up to /5 a continuation counted as converged at the first
-  step below 1e-8 that no longer halved, with that step as its iteration uncertainty. GS 0.40's ×1.5 continuation was
-  NOT_CONVERGED in the /5 run (12 steps). The first run with the corrected library, in which GS 0.40's library pole
-  and exports differed from /5 only at roundoff (pole to 5e-16, exports to 1e-14), accepted it on its sixth step,
-  9.8e-9, after a step of 4.3e-9, and CAV-3 became INTERNAL_CONSISTENCY. One BLAS thread gave the same outcome. Since
-  that outcome was decided by one step, the test was amended to read the whole stall: a continuation that does not
-  reach tol runs 16 steps and has converged only when each of its last six is below 1e-8, the largest of them being
-  its iteration uncertainty (`cavity.newton_stall`; every continuation's steps and decision are recorded in
-  `signatures.json` under `exact.newton_by_variant`). The criterion's value is unchanged. The amendment was made after
-  seeing that run, and it makes CAV-3 undetermined; under the earlier test the ×1.5 continuations of the other five
-  poles above had been accepted on their second to fourth step, with iteration uncertainties of 2.4e-9 to 8.1e-9.
+* **The convergence test.** A continuation that does not reach tol runs 16 steps and has converged only when each of its
+  last six is below 1e-8, the largest of them being its iteration uncertainty (`cavity.newton_stall`; every
+  continuation's steps and decision are recorded in `signatures.json` under `exact.newton_by_variant`). A test that
+  accepted the first step below 1e-8 would be decided by roundoff at these poles: GS 0.40's ×1.5 continuation passes it
+  on one step of 9.8e-9 in one run and not in another whose inputs differ only at roundoff. The test was adopted for
+  this reason after both outcomes had been seen, and it makes CAV-3 undetermined
+  ([`../CORRECTIONS.md`](../CORRECTIONS.md)).
 * **BHQ-1 at GS 0.49 and the four WH points.** The residual's n = 0 amplitude is −1 times the BH's within 3.1e-5, but
   its uncertainty, 3.7e-4 to 2.9e-3 of |a_BH| (largest at WH 2.0005, smallest at WH 2.05), is too large: three times
   it exceeds the 1e-3 tolerance, at WH 2.05 by 10%. It is the method term: the spread of the residual's BH-mode
@@ -205,47 +195,9 @@ CAV-3's convergence test, is described below.
   to 1e-9 on the producing machine and BLAS configuration only (§2); no other platform, CPU or thread count was
   tested, so agreement elsewhere is to be measured with `compare`, not assumed.
 
-## 7. Recorded checks of the publication pass (52a3056)
+## 7. Recorded checks
 
-Run on 2026-12-05 on the machine that produced the published outputs (§1), with no thread variable set.
-
-With the local raw runs (all 337 declared files present, the 323 recorded ones with their recorded SHA-256):
-
-| Command | Outcome |
-|---|---|
-| `python -m eco_signatures verify --workers 8` | the four results reproduce (16 min) |
-| `python -m eco_signatures all --output DIR --workers 8`, then `python -m eco_signatures compare DIR` | every value agrees; the 323 raw-run files recorded by both have the recorded bytes |
-| `python -m eco_atlas compare DIR` | the thirteen outputs built from `DIR/results` agree with the committed ones |
-| `python -m eco_atlas verify` | the thirteen outputs reproduce from the stage-3 results |
-| `python -m eco_atlas audit` | PASS; `RAW_INPUTS_VERIFIED` (323 of 323) |
-| `python -m pytest` | 2586 passed, 53 subtests passed, none skipped |
-
-Without the raw runs, on this version's tracked files as a clone checks them out (294 files, about 49 MB) and in a
-fresh environment: `python -m eco_library audit` PASS; `python -m eco_signatures check` reads every export;
-`python -m eco_atlas audit` PASS with `RAW_INPUTS_NOT_VERIFIED` (323 of 323 recorded raw-run files absent; 12 of the
-13 outputs compared, fig9 not redrawn; 22 s); `python -m pytest` 2581 passed, 5 skipped (each naming the raw runs it
-lacks), 53 subtests passed; `python -m eco_signatures runs` reports all 337 files missing (exit status 1) and
-`runs make` lists the 36 production commands without running them (exit status 2 in that recorded run; subsequently
-corrected to status 0 for a successful dry run); `analyse`, `controls`, `all`
-(also with `--output DIR`) and `verify`, and `python -m eco_atlas check`, `atlas`, `figures`, `all` and `verify`,
-refuse with exit status 1 and write nothing; the walkthrough notebook runs without error; no committed file changes.
-
-Against the previous version (e45e290): the four stage-3 results and the thirteen atlas outputs are byte-identical,
-and with them the 17 claim statuses, every clause, number and caveat, the tables and the pixels of the nine figures;
-the analysis code is unchanged (`code_sha256` `a21e1a3e…`: of `signatures/eco_signatures/` only the command line and
-`compare.py`, which it excludes, changed); `baseline/` and `response-library/` are byte-identical.
-
-The threading sensitivity of §2 was found in this pass. A first run of `python -m eco_signatures verify` with the new
-raw-run check inside the analysis process failed (three of the four results differed beyond 1e-9): importing the
-library's runner there had restricted BLAS to one thread. No published output was changed. The check now runs in a
-process of its own, and `signatures/tests/test_rawruns.py` tests that the analysis process keeps the caller's thread
-settings.
-
-## 8. Recorded checks of the junction-correction pass
-
-Run on 2026-12-18 on the machine that produced the published outputs (§1), with no thread variable set unless stated,
-after the library's wormhole throat junction was corrected (stage 2) and stages 3 and 4 were regenerated from new WH
-raw runs. The earlier results are kept at the tag `wh-junction-yxm-historical`.
+Run on 2026-12-18 on the machine that produced the published outputs (§1), with no thread variable set unless stated.
 
 With the local raw runs (all 337 declared files present, the 323 recorded ones with their recorded SHA-256):
 

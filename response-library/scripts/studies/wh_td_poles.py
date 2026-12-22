@@ -9,7 +9,8 @@ using any pole value, and asks which census poles they contain.
 
 Records.  Production: the fine-level WH and BH records of the library blocks B0-B3 (runs/blocks, the corrected
 coefficient), read with the archive checks of eco_library.offfiducial.load_job.  Control: the fine-level records of
-the historical entry files (results/historical/wh-yxm-printed/entries, the printed coefficient).
+the entry files made with the printed coefficient, those of the first version of this library, read from Git (commit
+OLD_COMMIT; branch historical, tag wh-junction-yxm-historical).
 
 Method (fixed before the production records were analysed).  The residual WH_fine - BH_fine on [250, 505] M is
 taken at every 16th output sample (0.56 M; no interpolation) and decomposed by the matrix-pencil method: pencil
@@ -23,7 +24,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -36,7 +39,7 @@ sys.path.insert(0, str(ROOT))
 from eco_library import offfiducial as off  # noqa: E402
 
 BLOCKS = {"B0": 2.005, "B1": 2.0005, "B2": 2.05, "B3": 2.02}     # eco_library.catalogue_base.BLOCKS
-HISTORICAL = ROOT/"results"/"historical"/"wh-yxm-printed"/"entries"
+OLD_COMMIT = "6bc7590406e8c8be10e3c715d395295f30d1eacb"
 CENSUS = ROOT/"results"/"checks"/"wh-pole-census.json"
 WINDOW = (250., 505.)
 STRIDE = 16
@@ -94,12 +97,13 @@ def production_records(runs):
 def historical_records():
     out = {}
     for r0 in BLOCKS.values():
-        path = HISTORICAL/f"wh-r0_over_M-{r0:g}-E0.h5"
-        with h5py.File(path, "r") as f:
+        name = f"response-library/results/entries/wh-r0_over_M-{r0:g}-E0.h5"
+        raw = subprocess.run(["git", "show", f"{OLD_COMMIT}:{name}"], cwd=ROOT, capture_output=True, check=True).stdout
+        with h5py.File(io.BytesIO(raw), "r") as f:
             recs = {"WH_fine": (f["arrays/native/eco_fine/t"][:], f["arrays/native/eco_fine/psi"][:]),
                     "BH_fine": (f["arrays/native/bh_fine/t"][:], f["arrays/native/bh_fine/psi"][:])}
-        out[r0] = {"records": recs, "source": {"file": path.relative_to(ROOT).as_posix(),
-                                               "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}}
+        out[r0] = {"records": recs, "source": {"file": f"git {OLD_COMMIT[:7]}:{name}",
+                                               "sha256": hashlib.sha256(raw).hexdigest()}}
     return out
 
 

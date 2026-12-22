@@ -1667,7 +1667,7 @@
     },
     "new_file": "results/entries/wh-r0_over_M-2.0005-E0.h5",
     "new_sha256": "363d66e96aeca4fa3b4d36a2cdf0f58279e3423ac3ed54cff1bb8d6f0fa3fdf4",
-    "old_file": "results/historical/wh-yxm-printed/entries/wh-r0_over_M-2.0005-E0.h5",
+    "old_file": "git 6bc7590:response-library/results/entries/wh-r0_over_M-2.0005-E0.h5",
     "old_sha256": "be6aba83e0d36a5f8da4ca88d726aa9d3a229fee257e7ac6c9afdfec40ac8eb7",
     "reflection": {
      "R_barrier_max_abs_change": 1.0935009384103671e-14,
@@ -1908,7 +1908,7 @@
     },
     "new_file": "results/entries/wh-r0_over_M-2.005-E0.h5",
     "new_sha256": "3365d2de43ee6900c1fd9d470b5efbc18f9efcd11a2d428e728b6546c9b05ee8",
-    "old_file": "results/historical/wh-yxm-printed/entries/wh-r0_over_M-2.005-E0.h5",
+    "old_file": "git 6bc7590:response-library/results/entries/wh-r0_over_M-2.005-E0.h5",
     "old_sha256": "a23f0dfb980030e75f4bd4154270be3d889af53b751ce0b65f065f3ebb5ecd30",
     "reflection": {
      "R_barrier_max_abs_change": 1.0768989374733069e-14,
@@ -2149,7 +2149,7 @@
     },
     "new_file": "results/entries/wh-r0_over_M-2.02-E0.h5",
     "new_sha256": "4ac7c320059cb58adc7c5864fc54d3cef75a8b0c8974b697f3a15ca9bfd9241b",
-    "old_file": "results/historical/wh-yxm-printed/entries/wh-r0_over_M-2.02-E0.h5",
+    "old_file": "git 6bc7590:response-library/results/entries/wh-r0_over_M-2.02-E0.h5",
     "old_sha256": "1ccabb314dd189edca295d7f1ad9c2f218219701809c9754d8fb570ea51fe433",
     "reflection": {
      "R_barrier_max_abs_change": 1.844029012874807e-14,
@@ -2390,7 +2390,7 @@
     },
     "new_file": "results/entries/wh-r0_over_M-2.05-E0.h5",
     "new_sha256": "b972a6f06e36aa4d05f79878a119acf8eee7a11597366d5527b24c834946e9fb",
-    "old_file": "results/historical/wh-yxm-printed/entries/wh-r0_over_M-2.05-E0.h5",
+    "old_file": "git 6bc7590:response-library/results/entries/wh-r0_over_M-2.05-E0.h5",
     "old_sha256": "c66fcaa73baaccb5b053f2ec552d8679dd7d97a37ac6a34dd8537271a8e8d857",
     "reflection": {
      "R_barrier_max_abs_change": 8.087178889356394e-15,
@@ -2631,14 +2631,14 @@
   "throat": "Lambda = -2(r0 - 2M)/r0^2 (perfect-fluid shell, production)"
  },
  "old": {
-  "catalogue": "results/historical/wh-yxm-printed/catalogue.json",
+  "catalogue": "git 6bc7590:response-library/results/catalogue.json",
   "sha256": "c62d01fd0b2cbadb68d443173ecf3e7b8eb640cb22794202538a71eaa92c3995",
   "throat": "Lambda_old = +2(r0 - M)/r0^2 (prescription yxm-printed)"
  },
  "producer": {
-  "old_entries_from_git": "6bc7590",
+  "old_commit": "6bc7590406e8c8be10e3c715d395295f30d1eacb",
   "script": "scripts/studies/wh_junction_impact.py",
-  "sha256": "59a7909b68b4296de11c125f27dc237e82e6a00e99d444f6fe126b79dc692ab0"
+  "sha256": "90a7b75a73d3d869d4a472fbf73764dcd5f22749f630f8e315190392e59e0bdc"
  },
  "study": "wh-junction-impact",
  "summary": {

@@ -1,32 +1,8 @@
-> **Notice (2026-12-22): updated for the corrected wormhole.** This document was written for the historical release of
-> the notebook. It now describes the corrected notebook and its run of 2026-12-22, whose outputs are in
-> `eco_outputs_final/`. The historical release used the throat coefficient printed by Yang, Xia and Miao (2025),
-> +2(r0 - M)/r0^2, which is not the junction condition of its perfect-fluid shell, -2(r0 - 2M)/r0^2
-> (`../response-library/docs/JUNCTION.md`). That release and its own validation record are kept at the tag
-> `wh-junction-yxm-historical`. What changed in this document:
-> - the WH row of the reconstruction table: 6.43457e-07 then, 3.67531e-07 now; over both parities and both observers
->   7.97e-07 then, 4.13e-07 now (limit 1e-2);
-> - the source of the throat matching, which is now the perfect-fluid shell's junction condition. The three Table 6
->   frequencies are still computed with the coefficient printed there, so they give the same number as before
->   (0.000150444) and check the exterior solver and the matching code, not the junction condition;
-> - the approach to the BH waveform as the WH throat offset decreases, where the differences are now smaller
->   ("Source and limiting-case tests" below);
-> - items 7 and 8 of "Corrections that materially changed this release": the coefficient, and one clause of the r0
->   scan's cavity criterion.
->
-> The other numbers are the same in both runs at the digits given. The notice of `README.md` lists every effect of the
-> correction on the outputs.
->
-> The historical release also came with an executed copy of the notebook and a separate replay script,
-> `verify_freeze_release.py`. Neither is part of this repository, and the script was not run on the corrected outputs:
-> for the corrected run, the checks it repeated are those that the notebook makes itself and stores in the tables named
-> below.
-
 # ECO axial waveform release - validation and freeze record
 
 ## Decision
 
-Ready to freeze this tested linear-axial release. The corrected notebook was
+Ready to freeze this tested linear-axial release. The notebook was
 executed from a fresh kernel, in order. All 80 required regression checks passed
 (`validation_summary.csv`). No fitted time, amplitude or phase adjustment enters
 the transfer-reconstruction acceptance criteria. In addition, 13 limiting-case
@@ -34,8 +10,8 @@ checks (`finite_time_BH_approach_checks.csv` and
 `qh_hierarchy_depth_not_absorption.csv`), 9 independently regenerated baseline
 comparisons (`controlled_bank_baseline_replay.csv`), 20 controlled-geometry checks
 (`controlled_bank_geometry.csv`) and 408 extra-bank matrix/input replay checks
-(`controlled_bank_readback.csv`) passed. For the historical release the separate
-verifier also recalculated these from the saved records.
+(`controlled_bank_readback.csv`) passed. The
+notebook makes these checks itself and stores them in the tables named here.
 
 The scope is the five explicitly specified linear axial models and the recorded
 parameter ranges. This is not a certificate for arbitrary parameters, polar or
@@ -124,17 +100,14 @@ one reference, not two independent confirmations.
    A known-tone leakage calibration and Parseval identity accompany the PSDs.
    See [Martel and Poisson](https://doi.org/10.1103/PhysRevD.71.104003).
 7. The wormhole's throat coefficient is the one that the perturbed Israel
-   conditions give for its perfect-fluid shell; it replaces the coefficient printed
-   by Yang, Xia and Miao (2026-12-22). At r0/M = 2.0005 the even poles
-   0.186918 - 6.62e-6 i and 0.347123 - 3.25e-3 i become 0.121868 - 2.46e-7 i and
-   0.316686 - 1.32e-3 i. The odd poles do not involve the coefficient and are bitwise
-   unchanged.
-8. The r0 scan's cavity criterion for the wormhole no longer requires a positive throat
-   coefficient (2026-12-22). It is r0 < 3M with the barrier peak outside the throat, as in
-   the fiducial classification. The clause was dropped after the corrected scan had been
-   seen: it is false for the corrected coefficient at every radius, whatever the response.
-   The four scan radii are TRAPPED_RESONANCE; with the clause they were INCONCLUSIVE. No
-   number, no other criterion and no required check changed.
+   conditions give for its perfect-fluid shell, not the one printed by Yang, Xia
+   and Miao.
+8. The r0 scan's cavity criterion for the wormhole is r0 < 3M with the barrier peak
+   outside the throat, as in the fiducial classification. It does not ask for a
+   positive throat coefficient.
+
+The last two were made after the first release; `../CORRECTIONS.md` says what they
+changed.
 
 ## Source and limiting-case tests
 
@@ -151,7 +124,7 @@ Increasing GS compactness and decreasing WH throat offset yield a resolved
 approach to the BH waveform in the fixed early observation window, tested at
 two resolutions near the limit. For the WH the relative L2 difference from the BH
 is 1.6e-3, 2.9e-5 and 8.2e-8 at r0/M - 2 = 0.01, 0.001 and 0.0001 with grid step
-0.2 M (historical release: 3.6e-2, 5.7e-3 and 4.6e-4). At 0.0001 the 0.1 M grid
+0.2 M. At 0.0001 the 0.1 M grid
 gives 4.9e-8, and the waveform itself changes by 1.5e-6 between the two grids: there
 the difference lies below the resolution, and its size is not measured. Later-time
 differences remain. These checks

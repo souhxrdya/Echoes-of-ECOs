@@ -17,14 +17,6 @@ family (nothing is claimed between them), for one source and one observer plus t
 address detector observability or parameter estimation, and it does not show that a family can be identified uniquely
 from a signal.
 
-*(Correction, 2026-12-18.)* The library's thin-shell wormhole now uses the throat junction of its perfect-fluid shell,
-Λ = −2(r0 − 2M)/r0², in place of the coefficient printed by Yang, Xia and Miao
-([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md)). Every WH result here was recomputed
-from raw runs made with the corrected library; [NARRATIVE.md](NARRATIVE.md) §3 describes the corrected wormhole. In
-the same pass the convergence test of the exact loop condition (CAV-3) was amended, without changing its criterion,
-after it had accepted one continuation on a single step that roundoff put below the criterion
-([VALIDATION.md](VALIDATION.md) §5). The earlier atlas is kept at the tag `wh-junction-yxm-historical`.
-
 ## Reading order
 
 1. This README: question, findings, status of the claims, limitations and open questions, figures. The optional
@@ -61,8 +53,8 @@ Strongest first; the status of each claim is in the next table.
    cavity pole between the de Sitter centre and the photon-sphere barrier. It equals the library's verified pole within
    3σ, separately in Re and Im. Toward M/a = 1/2 it moves down in frequency (Mω = 0.450 → 0.337) and its decay time
    grows from 9.0 to 285 M (25 times the BH n = 0 decay time), each step resolved.
-2. **Wormhole: one cavity across a nearly transparent throat** (CAV-1, CAV-2; WH-1 and WH-2 undetermined). With the
-   corrected throat junction the throat reflects little, and the late residual rings at cavity poles trapped between
+2. **Wormhole: one cavity across a nearly transparent throat** (CAV-1, CAV-2; WH-1 and WH-2 undetermined). The
+   throat reflects little, and the late residual rings at cavity poles trapped between
    the barriers on its two sides, alternating in parity. The 13 pole–component matches that decide agree within 3σ;
    the two matches of the lowest even pole at r0/M = 2.0005 (a pole the library could not quantify) and 2.02 (a match
    that changes with resolution) decide nothing, so WH-1 and the slowest-pole trend WH-2 are undetermined. In the
@@ -123,9 +115,8 @@ attempted.
 * **CAV-3 at six low-Q poles** (GS M/a = 0.40 and 0.44; WH r0/M = 2.005 at Mω = 0.474; WH 2.05 at 0.411, 0.482 and
   0.561; Q = 1.2–7.0). The continuation of the loop function that starts 1.5 times further out reaches only a noise
   level near the 1e-8 convergence criterion (the largest of its last six Newton steps is 1.2e-8 to 4.0e-8), so these
-  poles' exact loop condition is untested. The test was amended after the first run with the corrected library
-  (signature-rules/6): the earlier one accepted a single step below the criterion, which GS 0.40's continuation passed
-  in one run and failed in another, by roundoff.
+  poles' exact loop condition is untested. The test reads the last six steps because a single one is
+  decided by roundoff at these poles ([VALIDATION.md](VALIDATION.md) §5).
 * **WH-1 and WH-2.** At r0/M = 2.0005 the lowest even pole (Q = 2.5e5) is UNQUANTIFIED in the library: its variants
   agree with it to roundoff, so its numerical spread is unknown, and its match (3.7e-9 away) decides nothing. At 2.02
   the match of the lowest even pole changes with resolution. The slowest cavity pole is therefore undetermined at

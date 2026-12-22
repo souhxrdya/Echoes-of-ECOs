@@ -3,12 +3,6 @@
 **Status: frozen for the sampled E0 responses.** This release contains the final computation, numerical evidence,
 figures and walkthrough. Detector observability is not established here and remains stage 6.
 
-**Correction, 2026-12-18.** The response library's thin-shell wormhole was recomputed with the throat junction of its
-perfect-fluid shell (`../response-library/docs/JUNCTION.md`), and this study was rerun on the new stage-3 inputs.
-Every number below that involves a WH entry or C* comes from that rerun. The WH entries now differ from the BH mostly
-after 190 M, the closest GS–WH pair is a different one, and C* moved from 0.4694 to 0.4772. RESULTS.md marks the
-statements that quote the earlier records; the earlier results are kept at the tag `wh-junction-yxm-historical`.
-
 **Question.** At the sampled parameters, which responses resemble the Schwarzschild black hole (BH) or another exotic
 compact object (ECO)? Under which comparison assumptions? Which available signatures separate them?
 
@@ -114,7 +108,7 @@ Details and numbers are in [RESULTS.md](RESULTS.md).
    This is one sampled pair, at E0 only. Whether the remaining mismatch separates the pair in detector data is stage
    6's question.
 9. **At C*(2.05), matched to WH 2.05, the dominant poles nearly coincide even at equal mass, and the pair still
-   separates.** WH 2.05 forms the closest GS–WH pairs of the corrected records. At C*(2.05) = 0.46634595, between GS
+   separates.** WH 2.05 forms the closest GS–WH pairs. At C*(2.05) = 0.46634595, between GS
    0.44 and GS 0.47, the GS dominant late pole has its quality factor: the new E0 record measures
    Q = 6.95304 ± 2.9×10^-4, against WH 2.05's 6.952852 ± 2.2×10^-6 (WITHIN). The aligning mass ratio is
    μ_f = 0.998798, so at equal mass the two dominant poles already differ by only 0.12 %.
@@ -280,15 +274,7 @@ parity test, the dominance reading, the bounded root check and the C* locator on
 results, including tampered copies that the checker must reject. One test, of the systematic control waveforms, needs
 stage 3's raw runs (`signatures/runs`) and is skipped without them, with that reason.
 
-The tests were written with stage 5 (development branch `distinguishability-v1`, not published, up to 4428d0c) and were left out when the stage
-was published to `main` (6bc7590, whose README said they were kept locally). They were restored on 2026-12-19
-unchanged except for four tests. Three described the earlier WH: C* now lies above 0.47, so its track runs towards
-larger M/a, its winding radius is reduced below 0.02, its path check lists every library step, and the pair of GS 0.47
-and GS C* has 0.47 first (`test_cstar.py`, `test_cstar_record.py`). The fourth, a regression test for the Kendall
-rankings, forbade any 105 in a paragraph that mentions them; it now forbids only the error it was written for, giving
-the number of ranked pairs as 105, since a quality-factor difference of 105 % now appears in such a paragraph
-(`test_results.py`). `test_wh_studies.py` was added for `parity.py`, `dominance.py`, `whrecord.py` and the
-two-direction C* locator. The supported verification of the published outputs remains `check`, with `--raw` when the
+The supported verification of the published outputs remains `check`, with `--raw` when the
 raw runs are available.
 
 **A missing control never silently downgrades a COMPLETE result.** Three guards enforce this:
@@ -356,8 +342,8 @@ counted and listed in the results.
 ## Follow-up
 
 The smallest useful next calculation (RESULTS section 14) started from one observation: the GS quality factor passes
-WH 2.005's value of 11.96 between the sampled GS 0.47 and GS 0.49. It has been carried out on the corrected records,
-and then repeated for each of the other three sampled WH points: WH 2.05, which the corrected records made the WH
+WH 2.005's value of 11.96 between the sampled GS 0.47 and GS 0.49. It has been carried out,
+and then repeated for each of the other three sampled WH points: WH 2.05, the WH
 member of the closest GS–WH pairs (dominant Q 6.95, between GS 0.44 and GS 0.47), WH 2.0005 (6.47, also between
 GS 0.44 and GS 0.47) and WH 2.02 (18.5, between GS 0.47 and GS 0.49). The C* steps changed no published library
 result:

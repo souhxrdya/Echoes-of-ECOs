@@ -20,8 +20,8 @@ These papers treat different models, so they are not interchangeable implementat
 
 **The wormhole's throat coefficient** is that of the perfect-fluid shell. It is derived in
 [`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md), which also discusses the earlier
-literature on it. The coefficient printed by Yang, Xia and Miao, which the project used before its correction of
-December 2026, is kept only as the historical prescription and for the comparison with their published frequencies.
+literature on it. The coefficient printed by Yang, Xia and Miao is used only for comparisons, among them the one with their published
+frequencies.
 
 The exact equations taken from each paper are cited where they are used in
 [`../baseline/eco-waveform-final.ipynb`](../baseline/eco-waveform-final.ipynb). The literature the results are compared

@@ -11,8 +11,6 @@ finite-resolution comparison, never an uncertainty, and the quantity is decided 
 error bound is claimed. "Not recovered above A_thr" means the extraction did not find the component and
 an injected one of amplitude A_thr would have been recovered in the same window; it never means "absent". Claim ids
 refer to [CLAIMS.md](CLAIMS.md) (rules `signature-rules/6`); their statuses are in [README.md](README.md).
-The wormhole entries use the corrected throat junction of 2026-12-18 (§3); the atlas made with the earlier one is
-kept at the tag `wh-junction-yxm-historical`.
 
 ## 1. After the prompt response, the BH ringing enters the GS, WH and BS residuals as subtracted reference signal
 
@@ -79,10 +77,7 @@ within 3x the pole's sigma plus the continuation spread; CAV-3, with the wormhol
 and 142 M) lets start errors grow by up to e^18, and its Newton steps settle at a noise level around the 1e-8 below
 which an iteration counts as converged: the largest of its last six steps is 4.0e-8 at 0.40 and 2.6e-8 at 0.44, while
 the other two continuations stall below 1.1e-10. At 0.47 the same continuation converges, with its largest step at
-9.2e-9. Until this pass the test accepted the first step below 1e-8 that no longer halved, so at 0.40 one step
-decided: the run before the wormhole correction found that continuation NOT_CONVERGED, and the first run after it,
-with GS 0.40's inputs equal to roundoff, accepted a step of 9.8e-9. The amended test (signature-rules/6) requires each
-of the last 6 of 16 steps to lie below the criterion, whose value is unchanged.
+9.2e-9. The test (signature-rules/6) requires each of the last 6 of 16 steps to lie below the criterion.
 
 This is the axial behaviour Pani et al. (2009) describe for thin-shell gravastars, whose axial modes become long-lived
 as the shell approaches the would-be horizon; no tabulated value of that paper was compared (as in the library). The
@@ -96,12 +91,10 @@ second, strongly damped gravastar poles (Q ≈ 1.35 and 2.9).
 
 The throat (r0 = 2.0005–2.05 M) lies deep inside the photon-sphere barrier of each side. The library's throat junction
 is that of a perfect-fluid shell, Λ = −2(r0 − 2M)/r0² (`../response-library/docs/JUNCTION.md`, which states its
-assumptions and conventions; the earlier records used +2(r0 − M)/r0² and are kept at the tag
-`wh-junction-yxm-historical`). This throat reflects little (|r| = 0.001–0.04 at the lowest pole), so waves cross it
+assumptions and conventions). This throat reflects little (|r| = 0.001–0.04 at the lowest pole), so waves cross it
 and are trapped between the barriers on its two sides: one cavity, whose poles alternate in parity (even, odd, even,
 …) instead of forming the even/odd doublets of a strongly reflecting throat. Odd perturbations vanish at the throat
-and do not involve Λ, so the odd poles are those of the earlier records (to 4e-15); every even pole moved, the lowest
-to lower frequency and a longer life.
+and do not involve Λ.
 
 The late residual is a superposition of several stable poles. Every verified pole matched one-to-one to a stable late
 component whose comparison decides (13 matches) agrees with its complex-plane root within 3x the combined uncertainty
@@ -121,16 +114,12 @@ No clean echo train forms. At r0/M = 2.0005, where several poles of comparable a
 (242, 327 and 419 M, FWHM 59–76 M), which are not pulse-like. At 2.005, 2.02 and 2.05 it finds one separated maximum
 (200–224 M, FWHM 51–85 M). Under our criteria there is no clean separated echo train in these sampled E0 records
 (NEG-1). The first resolved residual (1e-3 A_ref) comes at 158–205 M, after the throat's causal onset t_c(8)
-(128.7–147.2 M) and later than with the earlier, strongly reflecting throat (151–170 M), as expected when the strong
-reflection comes from the barrier on the far side instead of from the throat.
+(128.7–147.2 M), as expected when the strong reflection comes from the barrier on the far side and not from the
+throat.
 
 For every verified WH pole with Q ≥ 10 (nine; the lowest even pole of 2.0005, UNQUANTIFIED, is not among them) the
 damping equals the leakage per round trip, ln|L|/τ_loop with τ_loop = 30–86 M, to 3.3% (CAV-1), and the resonance
-phase is a multiple of 2π, with a largest residual of −0.021 rad (CAV-2). The earlier CAV-2 failure, at WH 2.0005, Mω = 0.389, Q = 18.5 (phase
-residual −0.159 rad against the 0.1 rad tolerance), was at an odd pole that the correction leaves unchanged. That pole
-now passes (−0.0044 rad) because the loop function it is tested with changed: with the throat nearly transparent, the
-estimate of the neglected higher-order terms there fell from 0.14 rad to 3.3e-5 rad. The exact loop condition holds at
-11 of the 15 verified WH poles. At the four others, all of low Q (WH 2.005 at Mω = 0.474, Q = 3.9; WH 2.05 at 0.411,
+phase is a multiple of 2π, with a largest residual of −0.021 rad (CAV-2). The exact loop condition holds at 11 of the 15 verified WH poles. At the four others, all of low Q (WH 2.005 at Mω = 0.474, Q = 3.9; WH 2.05 at 0.411,
 0.482 and 0.561, Q = 7.0, 2.2 and 1.2), the continuation that starts 1.5 times further out reaches only a noise level
 near the convergence criterion, so the condition is untested there (CAV-3, §2).
 

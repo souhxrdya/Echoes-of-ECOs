@@ -30,7 +30,7 @@
  },
  "producer": {
   "script": "scripts/studies/wh_td_poles.py",
-  "sha256": "4f4d1731f0929452480766a12a5b8ae7bf5606f5e0e519c96a4f8286f436a1ea"
+  "sha256": "96406fd9d74b7c11015724b3be97f7a8c105b6ff38109b593293fbfb32cbd7f2"
  },
  "records": {
   "historical (yxm-printed)": {
@@ -561,7 +561,7 @@
      }
     },
     "source": {
-     "file": "results/historical/wh-yxm-printed/entries/wh-r0_over_M-2.0005-E0.h5",
+     "file": "git 6bc7590:response-library/results/entries/wh-r0_over_M-2.0005-E0.h5",
      "sha256": "be6aba83e0d36a5f8da4ca88d726aa9d3a229fee257e7ac6c9afdfec40ac8eb7"
     }
    },
@@ -921,7 +921,7 @@
      }
     },
     "source": {
-     "file": "results/historical/wh-yxm-printed/entries/wh-r0_over_M-2.005-E0.h5",
+     "file": "git 6bc7590:response-library/results/entries/wh-r0_over_M-2.005-E0.h5",
      "sha256": "a23f0dfb980030e75f4bd4154270be3d889af53b751ce0b65f065f3ebb5ecd30"
     }
    },
@@ -1226,7 +1226,7 @@
      }
     },
     "source": {
-     "file": "results/historical/wh-yxm-printed/entries/wh-r0_over_M-2.02-E0.h5",
+     "file": "git 6bc7590:response-library/results/entries/wh-r0_over_M-2.02-E0.h5",
      "sha256": "1ccabb314dd189edca295d7f1ad9c2f218219701809c9754d8fb570ea51fe433"
     }
    },
@@ -1476,7 +1476,7 @@
      }
     },
     "source": {
-     "file": "results/historical/wh-yxm-printed/entries/wh-r0_over_M-2.05-E0.h5",
+     "file": "git 6bc7590:response-library/results/entries/wh-r0_over_M-2.05-E0.h5",
      "sha256": "c66fcaa73baaccb5b053f2ec552d8679dd7d97a37ac6a34dd8537271a8e8d857"
     }
    }

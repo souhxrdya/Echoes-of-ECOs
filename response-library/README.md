@@ -6,15 +6,6 @@ points spanning a declared domain; each entry is the axial l = 2 response to one
 Gaussian pulse of width 4 M from r* = 55 M, observed at r* = 95 M for 520 M), computed at three
 resolutions together with a matched black-hole reference.
 
-**Correction (2026-12-18).** The wormhole's throat condition was replaced. The library first used the coefficient
-printed by Yang, Xia and Miao (2025), +2(r0 − M)/r0²; the perturbed Israel conditions of a perfect-fluid shell give
-Λ = −2(r0 − 2M)/r0² ([docs/JUNCTION.md](docs/JUNCTION.md)). The four WH entries, their modes and reflection
-coefficients, and every check that uses them were recomputed, and the whole library was regenerated with the
-corrected code on another computer than the earlier results. The other twelve entries keep every state; their
-signals agree with the earlier ones to 3e-14 of their size, and only quantities that are themselves differences at
-the floating-point floor differ by more ([docs/VALIDATION.md](docs/VALIDATION.md), section 8). The earlier results
-are kept for comparison in `results/historical/` and at the Git tag `wh-junction-yxm-historical`.
-
 ## Start here
 
 * **[walkthrough.ipynb](walkthrough.ipynb)**: a guided tour with the code, the numbers and the figures:
@@ -24,7 +15,7 @@ are kept for comparison in `results/historical/` and at the Git tag `wh-junction
 * [docs/METHOD.md](docs/METHOD.md): the equations, the computation and the acceptance rule.
 * [docs/VALIDATION.md](docs/VALIDATION.md): every check and its outcome.
 * [docs/JUNCTION.md](docs/JUNCTION.md): the wormhole's throat condition: model, assumptions, derivation from the
-  Israel conditions, validation, and what the correction changed.
+  Israel conditions, validation, and relation to earlier work.
 
 ## Results
 
@@ -94,7 +85,7 @@ floor (differences between nearly equal runs, delay uncertainties) differ by mor
 | `results/entries/` | one HDF5 file per entry: ECO and BH signals at three resolutions, residual, reflection coefficients and delays, modes, with checksums |
 | `results/entries-index.json` | index of the entry files |
 | `results/checks/` | the supporting studies (robustness, QH and BS studies, transfer review, record lengths, the throat derivation and its validation) |
-| `results/historical/` | earlier results kept for comparison: the library with the printed throat coefficient, and the first QH 10^6 study |
+| `results/historical/` | the original QH study at E_Pl M = 10^6, the record of the test that decides that entry's state |
 | `results/figures/` | the walkthrough's figures as PNG files |
 | `eco_library/` | the code (`python -m eco_library` lists the commands) |
 | `scripts/` | scripts the runs import, and the supporting studies in `scripts/studies/` |

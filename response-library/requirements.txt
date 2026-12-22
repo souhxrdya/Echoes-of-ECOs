@@ -1,5 +1,4 @@
-# Versions used to compute and check the committed results (Windows, CPython 3.11.9; the results before the
-# wormhole throat correction, kept in results/historical/: Linux, CPython 3.10.12).
+# Versions used to compute and check the committed results (Windows, CPython 3.11.9).
 numpy==1.26.4
 scipy==1.15.3
 h5py==3.13.0
