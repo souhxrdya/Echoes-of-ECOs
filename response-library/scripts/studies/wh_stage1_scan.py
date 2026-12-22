@@ -34,13 +34,15 @@ What is taken as it stands and what is substituted (both runs):
   cell 11 and does not involve the wormhole; its stored value (boundary_tests.csv) is used.
 * run_wh_pole_audit (the comparison with published frequencies, cell 22) is not run; it only adds columns and files.
 
-The notebook's cavity criterion is `r0 < 3M and x_peak > 0 and Lambda > 0`.  Its last clause is true for the printed
-coefficient and false for the corrected one at every radius, so under the rule as written the corrected wormhole has
-cavity = False whatever its response.  This was known before the corrected run was made.  Declared then: the
+The historical notebook's cavity criterion is `r0 < 3M and x_peak > 0 and Lambda > 0`.  Its last clause is true for
+the printed coefficient and false for the corrected one at every radius, so under the rule as written the corrected
+wormhole has cavity = False whatever its response.  This was known before the corrected run was made.  Declared then: the
 classification is reported (a) by the rule as written and (b) with the cavity criterion reduced to
 `r0 < 3M and x_peak > 0`, i.e. the region between the two potential barriers, which exists for either sign of
 Lambda; the resonance flag of the notebook, `cavity and a finite pole spacing`, is recomputed with that cavity.  No
-other criterion or threshold is changed, and (b) is labelled as a variant, not as stage 1's result.
+other criterion or threshold is changed, and (b) is labelled as a variant, not as stage 1's result.  The corrected
+notebook first kept the clause and dropped it on 2026-12-22, after both results had been seen, so its own scan now
+uses (b).
 
 Two descriptive quantities are added to the notebook's own, without entering any criterion: the times
 2 pi/(difference of Re omega) between poles adjacent in Re omega whatever their parity, and the distance of the

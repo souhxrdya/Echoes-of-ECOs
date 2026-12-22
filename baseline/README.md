@@ -8,12 +8,15 @@
 > `wormhole_grid`, `wh_pole_residual` and `wormhole_transfer_chain`; its pole continuation starts the even family from
 > the two lowest even roots for Λ (the pole census of JUNCTION.md, section 5) instead of roots for Λ_old; and
 > `wh_seam_transfer` accepts Λ < 0 (the pole of the isolated-throat amplitudes at ω = i|Λ|/2 cancels in every composed
-> response). No criterion, threshold, grid, source or observer was changed. The check against published frequencies
-> (three values of Table 6 of Yang, Xia and Miao) is kept as a check of the exterior solver and the matching code: it is
-> computed with the coefficient printed there, as before, and gives the same numbers.
+> response). The correction changed no criterion, threshold, grid, source or observer. The check against published
+> frequencies (three values of Table 6 of Yang, Xia and Miao) is kept as a check of the exterior solver and the matching
+> code: it is computed with the coefficient printed there, as before, and gives the same numbers.
+>
+> One criterion was changed afterwards, on the same day: the r0 scan no longer requires a positive throat coefficient
+> before it calls the region between the two barriers a cavity (the item on the r0 scan below).
 >
 > `eco_outputs_final/` holds the outputs of one run of the corrected notebook (2026-12-22, on Windows with Python 3.11.9
-> and the versions of `requirements.txt`, 33 minutes; all 80 required checks pass, as do the 13 limiting-case checks,
+> and the versions of `requirements.txt`, 42 minutes; all 80 required checks pass, as do the 13 limiting-case checks,
 > the 13 correction groups, the 9 regenerated baseline comparisons, the 20 geometry checks and the 408 replay checks).
 > Its tables are stored with LF line endings, as the earlier ones were: the run wrote CRLF, only the line endings were
 > converted, and every table reads back identically. The one exception is `corrections3_coverage.csv`, a text-only table
@@ -46,20 +49,27 @@
 >   that the barrier peak lies outside the throat) stays TRAPPED_RESONANCE. Its matched-packet recurrence time is
 >   46.1 M (historical 30.9 M), and the same five criteria fail as before: separated pulses, stable spacing,
 >   resolution, and agreement with the group delay and with the QNM spacing;
-> * the r0 scan (`waveform_parameter_map.csv`, r0/M = 2.0005, 2.005, 2.02, 2.1) classifies every radius INCONCLUSIVE
->   (historical TRAPPED_RESONANCE): its cavity criterion, unlike the fiducial one, requires a positive coefficient
->   (`Lambda > 0`), which Λ is not for any r0 > 2M, and the rule was not changed. At r0/M = 2.0005 and 2.005 the scan
->   now resolves a recurrence, 83.2 M and 66.9 M, against loop group delays of 83.03 M and 64.33 M (the historical
->   scan resolved none at any radius). These tables agree with the scan made earlier with the
->   historical notebook's code and Λ (`../response-library/results/checks/wh-stage1-scan.json`) to 7.3e-14 relative
->   in every number and exactly in every label and flag; JUNCTION.md, section 5, "Stage 1's r0 scan", discusses them.
+> * the r0 scan (`waveform_parameter_map.csv`, r0/M = 2.0005, 2.005, 2.02, 2.1) classifies every radius
+>   TRAPPED_RESONANCE, as the historical one did. Its cavity criterion is now the fiducial one: r0 < 3M, with the barrier
+>   peak outside the throat. Until 2026-12-22 it also required a positive coefficient (`Lambda > 0`), which Λ is not for
+>   any r0 > 2M, so the first run of the corrected notebook gave INCONCLUSIVE at every radius whatever the response. The
+>   clause was dropped after this had been seen (listed in the main README under "Rules and methods changed after a
+>   result was seen"); in the outputs only the scan's cavity flag, its label and its list of failed criteria changed. At
+>   r0/M = 2.0005 and 2.005 the scan now resolves a recurrence, 83.2 M and 66.9 M, against loop group delays of 83.03 M
+>   and 64.33 M (the historical scan resolved none at any radius); no radius passes as a clean echo. These tables agree
+>   with the scan made earlier with the historical notebook's code and Λ
+>   (`../response-library/results/checks/wh-stage1-scan.json`) to 7.3e-14 relative in every number, and exactly in every
+>   label and flag of its classification with this cavity criterion; JUNCTION.md, section 5, "Stage 1's r0 scan",
+>   discusses them.
 >
 > `VALIDATION.md` describes the validation of the corrected run; its notice lists what changed in it.
 
 `eco-waveform-final.ipynb` is the notebook that implements the equations of every model in this
-project and was validated before any later stage was built on it. It was edited once after it was frozen, for the
-correction above. Later stages load its declarations directly from this file and check its SHA-256
-(`6e96a713a480f98cf34b40e4cac64d4a1d6a47fb83e7db37894098f732b5bbb9`; before the correction
+project and was validated before any later stage was built on it. It was edited twice after it was frozen, both on
+2026-12-22: for the correction above, and to drop one clause of the r0 scan's cavity criterion. Later stages load its
+declarations directly from this file and check its SHA-256
+(`527e95e8c35b2af3b07fde6668d8b4a9a400a3838e0d340d0d21148bae93a762`; between the two edits
+`6e96a713a480f98cf34b40e4cac64d4a1d6a47fb83e7db37894098f732b5bbb9`, before the correction
 `64e873da4b7afbb0f2abec91e4aa077a0493e998854582374af0a7a46c6513b9`) before using it.
 
 ## What the notebook does
@@ -102,7 +112,7 @@ mismatch; parameter scan; resolution and time-step convergence; structured outpu
   limit of 1e-2. The figure below shows the two signals on top of each other.
 * No model shows a clean echo train in this experiment: GS, WH and QH are trapped resonances, BS is
   inconclusive, and the BH has none. For the WH this is the fiducial experiment at r0/M = 2.0005; the r0 scan
-  classifies its four radii INCONCLUSIVE (notice above).
+  classifies its four radii as trapped resonances too (notice above).
 
 ![Directly evolved ECO correction and its frequency-domain reconstruction](eco_outputs_final/transfer_vs_direct_waveforms.png)
 
@@ -126,7 +136,7 @@ directly on GitHub as well. Useful starting points: `validation_summary.csv`, `s
 ## How to run it
 
 The notebook needs no downloaded data. Either upload it to Kaggle and use Run All on a CPU session, or run
-it locally (the stored run used Python 3.11.9 and took 33 minutes):
+it locally (the stored run used Python 3.11.9 and took 42 minutes):
 
 ```
 cd baseline

@@ -270,10 +270,11 @@ checked by its SHA-256), and replaces four source lines for Λ: the coefficient 
 starting points of the pole continuation, which are roots of the printed coefficient, by the library's. As a control
 it first runs with no line replaced: the wormhole rows of the historical stage 1's three scan tables and four pole
 tables are reproduced, every number to a relative 1.1 × 10⁻¹³ and every flag and label exactly. The corrected
-notebook (2026-12-22) makes the same four changes, and others that the scan does not use (the notice of
-`baseline/README.md`), and runs the scan itself: its tables in
+notebook (2026-12-22) makes the same four changes, drops one clause of the scan's cavity criterion (below), makes
+others that the scan does not use (the notice of `baseline/README.md`), and runs the scan itself. Its tables in
 `baseline/eco_outputs_final/` agree with this script's corrected run to a relative 7.3 × 10⁻¹⁴ in every number, and
-exactly in every flag and label and in the four pole tables.
+exactly in the four pole tables and in every flag and label of the classification without that clause
+(`classification_with_two_barrier_cavity` in the record).
 
 | r0/M | Λ M | late residual peak / BH prompt peak, printed → Λ | loop group delay (M), printed → Λ | recurrence time (M), printed → Λ | pulses separated | spacing stable |
 |---|---|---|---|---|---|---|
@@ -295,14 +296,15 @@ run agree with the two lowest poles per parity of the census to 1.6 × 10⁻¹³
   once per recurrence; with the printed coefficient the throat reflected half of the amplitude and the returns
   overlapped. This is close to the configuration of Cardoso, Franzin and Pani, who take Ψ and Ψ′ continuous at
   r0 = 2.001M ("Relation to earlier work").
-* **Classification by the notebook's rule as written: INCONCLUSIVE at all four radii** (historical:
-  TRAPPED_RESONANCE at all four). The rule's cavity criterion is `r0 < 3M and x_peak > 0 and Lambda > 0`, and its
-  last clause is false for Λ at every radius, whatever the response. This was known before the corrected scan was
-  run, and declared then: the classification is also reported with the cavity criterion reduced to
-  `r0 < 3M and x_peak > 0`, the region between the two barriers. With that variant all four radii are
-  TRAPPED_RESONANCE, as stage 3 finds for the four library entries by its own criteria. No other criterion or
-  threshold was changed.
-* **The one other criterion that fails at r0/M = 2.0005 is the notebook's theory consistency.** Its second clause
+* **Classification: TRAPPED_RESONANCE at all four radii**, as in the historical scan and as stage 3 finds for the four
+  library entries by its own criteria. The cavity criterion is `r0 < 3M and x_peak > 0`: the cavity is the region
+  between the two barriers, which exists for either sign of the throat coefficient. The historical notebook also
+  required `Lambda > 0`, which is false for Λ at every radius, whatever the response; with that clause all four radii
+  are INCONCLUSIVE. This was known before the corrected scan was run, and declared then: the record gives the
+  classification by the historical rule and, as a variant, without the clause. The corrected notebook at first kept
+  the clause; it was dropped on 2026-12-22, after both results had been seen (the main README, "Rules and methods
+  changed after a result was seen"). No other criterion or threshold was changed.
+* **The one criterion that fails at r0/M = 2.0005 is the notebook's theory consistency.** Its second clause
   compares the recurrence with the spacing time 2π/Δ(Re ω) of poles of the same parity: 39.1 M for the odd family;
   the even spacing lies outside the packet band and is not used. Poles adjacent in Re ω, of alternating parity, are
   spaced by 59, 71 and 87 M. The recurrence is about twice the same-parity time, as in a cavity that is open at
@@ -312,8 +314,8 @@ run agree with the two lowest poles per parity of the census to 1.6 × 10⁻¹³
 
 Stage 1's other wormhole outputs (its waveform bank, transfer and reconstruction checks, and the figures) were
 regenerated with the corrected notebook on 2026-12-22, and all 80 of its required checks pass; the notice of
-`baseline/README.md` lists what changed. Its fiducial experiment at r0/M = 2.0005 is classified by another rule, whose
-cavity criterion has no clause on the sign of the coefficient, and remains TRAPPED_RESONANCE.
+`baseline/README.md` lists what changed. Its fiducial experiment at r0/M = 2.0005 is classified separately, by a rule
+whose cavity criterion never had a clause on the sign of the coefficient, and remains TRAPPED_RESONANCE.
 
 ## 6. Properties, signs, stability and the check against the code
 

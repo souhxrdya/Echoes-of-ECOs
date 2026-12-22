@@ -34,7 +34,7 @@ from .schema import RunSpec, canonical_json
 from .solvers import refinement_spacings, run_td
 from .storage import assert_output_path, read_record, runtime_provenance, write_json, write_record
 
-BASELINE_H5_SHA256 = "1740a83e6c5f2a722317f24dbe496a4ad511aff411c6b20fc6c6cf216836c14b"
+BASELINE_H5_SHA256 = "7c1fb32ce21bcc286139fb8f74e80a7559620ddd8ebca86e9eabc1e3342e5eb6"
 
 
 def build_pilot(*, t_end=520., with_controls=False):

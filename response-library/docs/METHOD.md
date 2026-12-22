@@ -42,7 +42,7 @@ l = 2; G = c = 1 and the ADM mass M = 1 (BS backgrounds are solved in units of t
 rescaled by r/M = r_mu/M_mu, t/M = t_mu/M_mu, V M^2 = V_mu M_mu^2); time dependence e^{-i omega t},
 damped modes Im omega < 0; physical spectrum X(omega) = int x(t) e^{+i omega t} dt; f = 1 - 2M/r,
 Schwarzschild tortoise r* = r + 2M ln(r/2M - 1). "Notebook" is the frozen `../baseline/eco-waveform-final.ipynb`
-(SHA-256 `6e96a713...5bbb9`, since its wormhole correction of 2026-12-22; before it `64e873da...6513b9`), whose
+(SHA-256 `527e95e8...3a762`, since 2026-12-22, when its wormhole was corrected; before that `64e873da...6513b9`), whose
 declarations the library loads by hash.
 
 | Model | Equations implemented | Code | Parameter meaning | Literature or external check | Not included |

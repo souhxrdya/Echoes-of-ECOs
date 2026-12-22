@@ -10,7 +10,9 @@
 >   frequencies are still computed with the coefficient printed there, so they give the same number as before
 >   (0.000150444) and check the exterior solver and the matching code, not the junction condition;
 > - the approach to the BH waveform as the WH throat offset decreases, where the differences are now smaller
->   ("Source and limiting-case tests" below).
+>   ("Source and limiting-case tests" below);
+> - items 7 and 8 of "Corrections that materially changed this release": the coefficient, and one clause of the r0
+>   scan's cavity criterion.
 >
 > The other numbers are the same in both runs at the digits given. The notice of `README.md` lists every effect of the
 > correction on the outputs.
@@ -127,6 +129,12 @@ one reference, not two independent confirmations.
    0.186918 - 6.62e-6 i and 0.347123 - 3.25e-3 i become 0.121868 - 2.46e-7 i and
    0.316686 - 1.32e-3 i. The odd poles do not involve the coefficient and are bitwise
    unchanged.
+8. The r0 scan's cavity criterion for the wormhole no longer requires a positive throat
+   coefficient (2026-12-22). It is r0 < 3M with the barrier peak outside the throat, as in
+   the fiducial classification. The clause was dropped after the corrected scan had been
+   seen: it is false for the corrected coefficient at every radius, whatever the response.
+   The four scan radii are TRAPPED_RESONANCE; with the clause they were INCONCLUSIVE. No
+   number, no other criterion and no required check changed.
 
 ## Source and limiting-case tests
 

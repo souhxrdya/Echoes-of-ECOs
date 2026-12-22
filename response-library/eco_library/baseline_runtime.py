@@ -23,7 +23,7 @@ from typing import Any
 import numpy as np
 from scipy.special import lambertw
 
-NOTEBOOK_SHA256 = "6e96a713a480f98cf34b40e4cac64d4a1d6a47fb83e7db37894098f732b5bbb9"
+NOTEBOOK_SHA256 = "527e95e8c35b2af3b07fde6668d8b4a9a400a3838e0d340d0d21148bae93a762"
 DECLARATIONS = {
     4: ("Config",),
     6: (
