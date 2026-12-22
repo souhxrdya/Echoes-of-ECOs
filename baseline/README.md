@@ -86,7 +86,7 @@ The notebook is kept as validated, so these points are not repeated in it:
 
 Open `eco-waveform-final-executed.ipynb` on GitHub to read the code and the explanations with every figure and table
 in place. It is the run that produced `eco_outputs_final/`; the only edits are that two printed folder paths are
-shortened to `eco_outputs_final` and that its metadata say it was executed. Its code is that of
+shortened to `eco_outputs_final` and that its metadata say it was executed and no longer name a local source file. Its code is that of
 `eco-waveform-final.ipynb`, which stays without outputs because later stages check that file byte for byte.
 The figures and tables are also files in `eco_outputs_final/`, which open
 directly on GitHub as well. Useful starting points: `validation_summary.csv`, `schwarzschild_qnms.csv`,
