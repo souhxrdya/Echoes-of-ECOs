@@ -123,7 +123,9 @@ to report.
   dominant or runner-up pole changed (RESULTS, section 14, "The dominant pole between the sampled throats").
 * **The like-for-like QH test** (stage 2, 2026-12-18). *Seen:* the original independent check at E_Pl M = 10^6 failed.
   *Change:* a second test was added; the entry's state still follows the original, predeclared rule. *Effect:* no
-  state changed ([`response-library/docs/VALIDATION.md`](response-library/docs/VALIDATION.md), section 6).
+  state changed. A study of 2026-12-22 explains the part of the second test's difference that does not fall with the
+  step, after it had been seen; it changes no rule or setting
+  ([`response-library/docs/VALIDATION.md`](response-library/docs/VALIDATION.md), section 6).
 * **Stage 1's cavity criterion, for the scan run again with the corrected coefficient** (stage 1's rule, used by
   `response-library/scripts/studies/wh_stage1_scan.py`, 2026-12-19). *Seen:* nothing of the corrected scan; it was
   known from the code that the criterion's clause `Lambda > 0` is false for the corrected coefficient at every radius.

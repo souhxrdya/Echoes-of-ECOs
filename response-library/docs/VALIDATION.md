@@ -103,12 +103,13 @@ at 10^7, and 0.036–0.062% at 10^8, below the gate.
 the frequency-domain construction is rebuilt with the kernel at lags ≥ 0 at the wall plane, and compared
 with the wall PDE, for every QH entry inside its library block (catalogue field
 `like_for_like_validation`). It passes at every hierarchy and plane studied. In the study's plane scan
-(production step 0.05 M, PDE step 0.025 M) the difference is 3.3e-4 to 3.9e-4 of the correction,
-independent of plane and hierarchy. Per entry, at the PDE steps 0.05, 0.025 and 0.0125 M, the late
-difference at 10^8, 10^10 and 10^12 is 1.31e-3, 3.29e-4 and 8.21e-5, falling fourfold per halving of the
-step: it is the second-order discretisation error of the wall PDE. At 10^6 it is 1.33e-3, 3.94e-4 and
-2.32e-4: the last halving lowers it only 1.7-fold, so a part of order 1e-4 is not resolved away at these
-steps. It stays 43 times below the 1% gate, and it is not studied further here. The like-for-like
+(production step 0.05 M, PDE step 0.025 M) the difference is 3.3e-4 of the correction at 10^7 and above,
+3.5e-4 at 3 × 10^6 and 3.9e-4 at 10^6, and it varies by about 1% between the planes. Per entry, at the PDE
+steps 0.05, 0.025 and 0.0125 M, the late difference at 10^8, 10^10 and 10^12 is 1.31e-3, 3.29e-4 and
+8.21e-5, falling fourfold per halving of the step: it is the second-order discretisation error of the wall
+PDE. At 10^6 it is 1.33e-3, 3.94e-4 and 2.32e-4: the last halving lowers it only 1.7-fold. The part that
+the step does not remove, 2.2e-4, is an error of the frequency-domain side and is explained below. The
+difference stays 43 times below the 1% gate. The like-for-like
 comparison quoted in the review of the original study (0.16–0.18% at its coarsest resolution) is of the
 same size as the 0.13% found here at the coarsest PDE step. This test was designed after the original one
 failed; it changes no entry's state. The original difference is the leading edge plus this numerical
@@ -124,19 +125,38 @@ correction (MEASURED) against the original difference of 5.206%, a residual of 1
 like-for-like difference: the entry is ORIGINAL_TEST_FAILED_BY_DESIGN. At 10^8 to 10^12 both tests pass
 (BOTH_TESTS_PASS).
 
-**An open term at 10^6 (2026-12-19).** The like-for-like late difference at 10^6 does not fall to zero
-with the step. Per entry it is 1.3295e-3, 3.9351e-4 and 2.3238e-4 at the PDE steps 0.05, 0.025 and 0.0125
-M, against 1.3140e-3, 3.2853e-4 and 8.2118e-5 at 10^10 (fourfold per halving, the same at 10^8 and 10^12,
-whose extrapolated limits lie within 5e-8 of zero). Extrapolated to a zero step, the part that the step
-does not remove is 1.79e-4 if the two finest steps are fitted with c0 + c2 h^2, and 1.99e-4 if all three
-are fitted with c0 + c2 h^p (observed order p = 2.54). The coarsest step does not follow the first fit (it
-predicts 1.04e-3 there), so the term's size depends on the model of the step dependence: it is about 2e-4
-of the late correction, with no error bound. Its origin was not identified, and no test was run for it:
-the record does not separate the candidates, among them the length of the truncated wall kernel and the
-Fourier period of the frequency-domain side. Of the four entries, 10^6 is the only one whose leading edge
-is resolved above the FFT floor (table below); that is an observation, not a cause. The term is 43 times
-below the 1% gate, and it changes no state or classification: the like-for-like test passes on its
-predeclared rule, and the residual of the decomposition (1.3e-5) lies within the like-for-like difference.
+**The step-independent part at 10^6.** The late difference at 10^6, 1.3295e-3, 3.9351e-4 and 2.3238e-4 at
+the PDE steps 0.05, 0.025 and 0.0125 M, consists of the second-order part of the other hierarchies
+(1.3140e-3, 3.2853e-4 and 8.2118e-5 at 10^10) and a part that does not depend on the step. The two are
+uncorrelated, so their norms add in quadrature, and the second is 2.17e-4 of the late correction. Until
+2026-12-22 this section gave it as an open term of about 2e-4 (1.79e-4 or 1.99e-4, from fits that add the
+norms linearly), with an unidentified origin.
+
+It comes from the outer end of the barrier integration (`results/checks/qh-outer-end.json`). The
+frequency-domain side takes the barrier's coefficients from a plane wave started at x_R = 200 M, which cuts
+the potential off there. The cut reflects the fraction V(x_R)/(4ω²) of an outgoing wave, 2.9e-4 at the late
+response's mean frequency, and this copy reaches the observer at x_o = 95 M a time 2(x_R − x_o) = 210 M
+after the wave itself. At 10^6 the first return crests at 285 M, so its copy should crest at 495 M, at the
+end of the late window (190–500 M). The step-independent part crests there, with 3.1e-4 of the first
+return's crest, and all but 5e-6 of its squared norm lies after 430 M. At 10^8 and above the copy's crest
+falls after the window. With x_R moved to 300, 400 or 600 M and nothing else changed, the step-independent
+part falls to at most 4e-7, and the late difference becomes 1.31e-3, 3.28e-4 and 8.19e-5, fourfold per
+halving as at the other hierarchies. The comparison is therefore limited by the PDE step alone once the
+copy is moved out of the window.
+
+The effect was already in the entry's error budget. The library's own control with x_R = 300 M, made for
+every entry, had recorded the same change in the production response, 2.15e-4 of the late correction at
+10^6 and at most 1.8e-6 at the other hierarchies (catalogue field
+`observable_resolution.late.non_subdominant_controls_relative`), and it makes up nearly all of the 2.2e-4
+that RESULTS.md, section 1, lists as that entry's late budget. Stage 3 met the same copies in its long
+record at 10^8 and uses x_R = 600 M there (`signatures/README.md`). The production value stays at 200 M:
+in the validated domain, 10^8 to 10^12, the copy changes the late correction by at most 1.8e-6. The
+stored waveform at 10^6 contains it. In the like-for-like response the copy is 0.29 of the correction at
+470–490 M and 1.7 times the correction at 490–510 M (rms), so the end of that record, after about 470 M,
+should not be read as signal. The entry is INCONCLUSIVE and supports no claim. No gate, state or
+classification changes: the like-for-like test passes on its predeclared rule, and the residual of the
+decomposition (1.3e-5) lies within the like-for-like difference. The study was made after the term had
+been seen, and its numbers are estimates, not bounds.
 
 **Conventions, contour and stability.** These checks are in `results/checks/qh-kernel-study.json`
 (`scripts/studies/qh_kernel_study.py`):
@@ -250,6 +270,7 @@ output with blocks written from it by hand; the scripts say which. The wormhole-
 | `transfer-gate-review.json` | margins and independence of the GS/WH frequency-domain check | `scripts/studies/transfer_gate_review.py` |
 | `bs-mode-matching-study.json` | BS poles against the matching radius | `scripts/studies/bs_mode_matching_study.py` |
 | `qh-kernel-study.json` | QH conventions, poles and kernels, the original and like-for-like tests across planes and hierarchies, negative-lag fractions with their floor labels (section 6) | `scripts/studies/qh_kernel_study.py` |
+| `qh-outer-end.json` | the part of the like-for-like difference at E_Pl M = 10^6 that does not fall with the PDE step, against the outer end of the barrier integration (section 6) | `scripts/studies/qh_outer_end.py` |
 | `waveform-audit.json` | gates on the waveforms of all entries | `scripts/studies/waveform_audit.py` |
 | `edge-robustness-o120.json` | observer moved at the edge points | `scripts/studies/edge_robustness_report.py` |
 | `record-length-requirements.json` | record length per entry | `scripts/studies/record_length_requirements.py` |
