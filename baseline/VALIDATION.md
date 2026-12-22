@@ -1,43 +1,39 @@
-> **Notice (2026-12-22): this is the record of the historical release; the wormhole was corrected afterwards.** In
-> that release the notebook's thin-shell wormhole used the throat coefficient printed by Yang, Xia and Miao (2025),
+> **Notice (2026-12-22): updated for the corrected wormhole.** This document was written for the historical release of
+> the notebook. It now describes the corrected notebook and its run of 2026-12-22, whose outputs are in
+> `eco_outputs_final/`. The historical release used the throat coefficient printed by Yang, Xia and Miao (2025),
 > +2(r0 - M)/r0^2, which is not the junction condition of its perfect-fluid shell, -2(r0 - 2M)/r0^2
-> (`../response-library/docs/JUNCTION.md`). On 2026-12-22 the notebook was corrected and `eco_outputs_final/` was
-> regenerated (the notice of `README.md` says what changed in the code and in which files); the historical release is
-> the tag `wh-junction-yxm-historical`. The record below is kept as written. Its wormhole statements, against the
-> corrected run:
-> - the WH row of the reconstruction table: 6.43457e-07 then, 3.67531e-07 now; the check of both parities and both
->   observers: 7.97e-07 then, 4.13e-07 now (limit 1e-2 for both);
-> - "three published Table 6 frequencies reproduced", maximum discrepancy 0.000150444: the same number now, because
->   it is computed with the coefficient printed there. It checks the exterior solver and the matching code, not the
->   corrected junction;
-> - corrections 2 and 4 (WH scan branch identity, wormhole timing refinement): the corrected run's pole continuation
->   converges (largest change 1.99e-12, limit 2e-6) and its timing checks pass;
-> - the resolved approach to the BH waveform as the WH throat offset decreases holds for the corrected wormhole, with
->   smaller differences (early-window relative L2 8.2e-8 at r0/M - 2 = 1e-4, against 4.6e-4 then);
-> - all 80 required checks pass in the corrected run, and so do the notebook's tables behind the verifier's extra
->   checks (13 correction groups, 9 regenerated baseline comparisons, 20 geometry checks, 408 replay checks). The
->   verifier itself (`verify_freeze_release.py`) is not part of this repository and was not run again;
-> - Yang, Xia and Miao are no longer the source of the throat matching, which is the perfect-fluid shell's; their
->   Table 6 remains the solver check.
-> The odd-parity wormhole poles do not involve the coefficient (JUNCTION.md, section 6) and are bitwise unchanged.
-
-> Validation record written when the notebook was frozen. It refers to the executed copy of the notebook
-> and to the replay script `verify_freeze_release.py` used at the time; neither is part of this repository,
-> which keeps only the frozen notebook and its outputs.
+> (`../response-library/docs/JUNCTION.md`). That release and its own validation record are kept at the tag
+> `wh-junction-yxm-historical`. What changed in this document:
+> - the WH row of the reconstruction table: 6.43457e-07 then, 3.67531e-07 now; over both parities and both observers
+>   7.97e-07 then, 4.13e-07 now (limit 1e-2);
+> - the source of the throat matching, which is now the perfect-fluid shell's junction condition. The three Table 6
+>   frequencies are still computed with the coefficient printed there, so they give the same number as before
+>   (0.000150444) and check the exterior solver and the matching code, not the junction condition;
+> - the approach to the BH waveform as the WH throat offset decreases, where the differences are now smaller
+>   ("Source and limiting-case tests" below).
+>
+> The other numbers are the same in both runs at the digits given. The notice of `README.md` lists every effect of the
+> correction on the outputs.
+>
+> The historical release also came with an executed copy of the notebook and a separate replay script,
+> `verify_freeze_release.py`. Neither is part of this repository, and the script was not run on the corrected outputs:
+> for the corrected run, the checks it repeated are those that the notebook makes itself and stores in the tables named
+> below.
 
 # ECO axial waveform release - validation and freeze record
 
 ## Decision
 
-Ready to freeze this tested linear-axial release. The notebook was executed from
-a fresh kernel, in order, and the separate verifier replayed exported data.
-All 80 required regression checks passed. No fitted time, amplitude or
-phase adjustment enters the transfer-reconstruction acceptance criteria.
-In addition, 13 limiting-case checks,
-9 independently regenerated baseline comparisons,
-20 controlled-geometry checks, and 408 extra-bank
-matrix/input replay checks passed. The separate verifier recalculates these
-from the saved records; it does not merely trust the pass flags.
+Ready to freeze this tested linear-axial release. The corrected notebook was
+executed from a fresh kernel, in order. All 80 required regression checks passed
+(`validation_summary.csv`). No fitted time, amplitude or phase adjustment enters
+the transfer-reconstruction acceptance criteria. In addition, 13 limiting-case
+checks (`finite_time_BH_approach_checks.csv` and
+`qh_hierarchy_depth_not_absorption.csv`), 9 independently regenerated baseline
+comparisons (`controlled_bank_baseline_replay.csv`), 20 controlled-geometry checks
+(`controlled_bank_geometry.csv`) and 408 extra-bank matrix/input replay checks
+(`controlled_bank_readback.csv`) passed. For the historical release the separate
+verifier also recalculated these from the saved records.
 
 The scope is the five explicitly specified linear axial models and the recorded
 parameter ranges. This is not a certificate for arbitrary parameters, polar or
@@ -51,7 +47,7 @@ Raw relative L2 on 190 <= t/M <= 500, divided by the direct correction norm:
 | model   |   raw_relative_L2 |
 |:--------|------------------:|
 | GS      |       0.000322501 |
-| WH      |       6.43457e-07 |
+| WH      |       3.67531e-07 |
 | QH      |       0.00141394  |
 
 The acceptance threshold is 1%. Both sides of the wormhole and its separate
@@ -70,7 +66,10 @@ All 44 analytic characteristic controls and 36 one-factor trials are retained.
   shell subclass, not every gravastar family.
 - Schwarzschild thin-shell axial wormhole: three published Table 6 frequencies
   reproduced with maximum relative complex discrepancy
-  0.000150444. Complex outgoing zeros replace phase
+  0.000150444, computed with the throat coefficient printed in that paper. They
+  check the exterior solver and the matching code. The junction condition the
+  notebook uses is derived and checked in `../response-library/docs/JUNCTION.md`;
+  we found no published frequencies for it. Complex outgoing zeros replace phase
   crossings. The parameter scan follows identified branches continuously and
   logs exclusions; it does not relabel a converged wrong overtone.
 - Mini-boson star I: both published axial frequencies reproduced with maximum
@@ -85,7 +84,7 @@ All 44 analytic characteristic controls and 36 one-factor trials are retained.
   benchmarks.
 
 Primary references: [Pani et al.](https://arxiv.org/abs/0909.0287),
-[Yang, Xia and Miao](https://doi.org/10.1140/epjc/s10052-025-14446-w),
+[Yang, Xia and Miao](https://doi.org/10.1140/epjc/s10052-025-14446-w) (for the solver check),
 [Macedo et al.](https://arxiv.org/html/1307.4812),
 [Oshita, Wang and Afshordi](https://arxiv.org/html/1905.00464), and
 [Mark et al.](https://arxiv.org/abs/1706.06155).
@@ -122,6 +121,12 @@ one reference, not two independent confirmations.
    the detector band. Intrinsic mismatches compare the unconverted RW fields.
    A known-tone leakage calibration and Parseval identity accompany the PSDs.
    See [Martel and Poisson](https://doi.org/10.1103/PhysRevD.71.104003).
+7. The wormhole's throat coefficient is the one that the perturbed Israel
+   conditions give for its perfect-fluid shell; it replaces the coefficient printed
+   by Yang, Xia and Miao (2026-12-22). At r0/M = 2.0005 the even poles
+   0.186918 - 6.62e-6 i and 0.347123 - 3.25e-3 i become 0.121868 - 2.46e-7 i and
+   0.316686 - 1.32e-3 i. The odd poles do not involve the coefficient and are bitwise
+   unchanged.
 
 ## Source and limiting-case tests
 
@@ -136,7 +141,12 @@ identification or universal mismatch rankings.
 
 Increasing GS compactness and decreasing WH throat offset yield a resolved
 approach to the BH waveform in the fixed early observation window, tested at
-two resolutions near the limit. Later-time differences remain. These checks
+two resolutions near the limit. For the WH the relative L2 difference from the BH
+is 1.6e-3, 2.9e-5 and 8.2e-8 at r0/M - 2 = 0.01, 0.001 and 0.0001 with grid step
+0.2 M (historical release: 3.6e-2, 5.7e-3 and 4.6e-4). At 0.0001 the 0.1 M grid
+gives 4.9e-8, and the waveform itself changes by 1.5e-6 between the two grids: there
+the difference lies below the resolution, and its size is not measured. Later-time
+differences remain. These checks
 therefore do not imply that the ECO spectra converge to the BH spectrum.
 Increasing the QH Planck hierarchy changes phase and delay, not the reflection
 magnitude at fixed dimensionless frequency. The chosen mini-boson-star family
@@ -144,17 +154,12 @@ has no BH limit; none is manufactured for the comparison.
 
 ## Reproducibility
 
-Upload `eco-waveform-final.ipynb` to Kaggle and Run All on CPU. Standard NumPy,
-SciPy, Matplotlib, Pandas, h5py and mpmath are required; no data downloads occur.
-The executed copy contains the local results. The HDF5 database includes both
-native and controlled waveform records and the selected complex-mode inventory.
+Run `eco-waveform-final.ipynb` as `README.md` describes, locally or on Kaggle with
+Run All on CPU. Standard NumPy, SciPy, Matplotlib, Pandas, h5py and mpmath are
+required; no data downloads occur. The HDF5 database includes both native and
+controlled waveform records and the selected complex-mode inventory. The SHA-256
+in `README.md`, which the later stages check, identifies the notebook.
 
-For independent replay, extract this archive and run:
-
-`python verify_freeze_release.py --output-root .`
-
-`verified_results.json` contains machine-readable measured checks. The archive's
-SHA-256 manifest identifies the exact delivered notebook and evidence files.
 Scientific claims should cite the stated model, mode subset, pulse, time window
 and numerical/systematic error separately. Failure to identify clean repeated
 echoes is a valid physical result, not a reason to insert or tune echo trains.

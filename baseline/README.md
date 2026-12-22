@@ -1,23 +1,23 @@
 # Baseline: the validated equation code
 
 > **Notice (2026-12-22): the wormhole of stage 1 was corrected, and its outputs were regenerated.** Until then (and so
-> at the tag `wh-junction-yxm-historical`, commit 6bc7590) the notebook's thin-shell wormhole (WH) used the throat coefficient
-> printed by Yang, Xia and Miao (2025), Λ_old = +2(r0 − M)/r0², in the jump Ψ′(0+) − Ψ′(0−) = Λ Ψ(0). That is not the
-> junction condition of the perfect-fluid shell the model describes, which gives Λ = −2(r0 − 2M)/r0²
+> at the tag `wh-junction-yxm-historical`, commit 6bc7590) the notebook's thin-shell wormhole (WH) used the throat
+> coefficient printed by Yang, Xia and Miao (2025), Λ_old = +2(r0 − M)/r0², in the jump Ψ′(0+) − Ψ′(0−) = Λ Ψ(0). That
+> is not the junction condition of the perfect-fluid shell the model describes, which gives Λ = −2(r0 − 2M)/r0²
 > ([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md)). The notebook now uses Λ in
 > `wormhole_grid`, `wh_pole_residual` and `wormhole_transfer_chain`; its pole continuation starts the even family from
 > the two lowest even roots for Λ (the pole census of JUNCTION.md, section 5) instead of roots for Λ_old; and
 > `wh_seam_transfer` accepts Λ < 0 (the pole of the isolated-throat amplitudes at ω = i|Λ|/2 cancels in every composed
 > response). No criterion, threshold, grid, source or observer was changed. The check against published frequencies
-> (three values of Table 6 of Yang, Xia and Miao) is kept as a check of the exterior solver and the matching code: it
-> is computed with the coefficient printed there, as before, and gives the same numbers.
+> (three values of Table 6 of Yang, Xia and Miao) is kept as a check of the exterior solver and the matching code: it is
+> computed with the coefficient printed there, as before, and gives the same numbers.
 >
-> `eco_outputs_final/` holds the outputs of one run of the corrected notebook (2026-12-22, on Windows with Python
-> 3.11.9 and the versions of `requirements.txt`, 33 minutes; all 80 required checks pass, as do the 13 correction
-> groups, the 9 regenerated baseline comparisons, the 20 geometry checks and the 408 replay checks). Its tables are
-> stored with LF line endings, as the earlier ones were: the run wrote CRLF, only the line endings were converted, and
-> every table reads back identically. The one exception is `corrections3_coverage.csv`, a text-only table of an
-> earlier release that the notebook does not write; it is kept unchanged. Against the historical outputs:
+> `eco_outputs_final/` holds the outputs of one run of the corrected notebook (2026-12-22, on Windows with Python 3.11.9
+> and the versions of `requirements.txt`, 33 minutes; all 80 required checks pass, as do the 13 limiting-case checks,
+> the 13 correction groups, the 9 regenerated baseline comparisons, the 20 geometry checks and the 408 replay checks).
+> Its tables are stored with LF line endings, as the earlier ones were: the run wrote CRLF, only the line endings were
+> converted, and every table reads back identically. The one exception is `corrections3_coverage.csv`, a text-only table
+> of an earlier release that the notebook does not write; it is kept unchanged. Against the historical outputs:
 > * 59 files contain wormhole results and changed: every `wormhole_*` and `wh_*` file, the WH groups of the three
 >   `.h5` files, the WH rows and columns of the multi-model tables, `echo_time_uncertainty.csv` (the WH's echo-time
 >   budget) and the figures that show the WH;
@@ -39,8 +39,9 @@
 > * the transfer reconstruction error (raw late-window L2): 6.4e-7 → 3.7e-7; over both parities and observers:
 >   8.0e-7 → 4.1e-7;
 > * the approach to the BH waveform as the throat offset decreases (`finite_time_BH_approach*.csv`): early-window
->   L2 1.6e-3, 2.9e-5 and 8.2e-8 at r0/M − 2 = 0.01, 0.001 and 0.0001 (historical 3.6e-2, 5.7e-3 and 4.6e-4); all
->   five checks pass, as before;
+>   L2 1.6e-3, 2.9e-5 and 8.2e-8 at r0/M − 2 = 0.01, 0.001 and 0.0001 with grid step 0.2 M (historical 3.6e-2, 5.7e-3
+>   and 4.6e-4). At 0.0001 the 0.1 M grid gives 4.9e-8 and the waveform itself changes by 1.5e-6 between the two grids,
+>   so this last difference lies below the resolution and its size is not measured. All five checks pass, as before;
 > * the classification of the fiducial experiment (`standard_echo_validity_report.csv`, whose cavity criterion is
 >   that the barrier peak lies outside the throat) stays TRAPPED_RESONANCE. Its matched-packet recurrence time is
 >   46.1 M (historical 30.9 M), and the same five criteria fail as before: separated pulses, stable spacing,
@@ -53,7 +54,7 @@
 >   historical notebook's code and Λ (`../response-library/results/checks/wh-stage1-scan.json`) to 7.3e-14 relative
 >   in every number and exactly in every label and flag; JUNCTION.md, section 5, "Stage 1's r0 scan", discusses them.
 >
-> `VALIDATION.md` is the record of the historical release; its notice lists what changed in it.
+> `VALIDATION.md` describes the validation of the corrected run; its notice lists what changed in it.
 
 `eco-waveform-final.ipynb` is the notebook that implements the equations of every model in this
 project and was validated before any later stage was built on it. It was edited once after it was frozen, for the
@@ -111,7 +112,7 @@ mismatch; parameter scan; resolution and time-step convergence; structured outpu
 |---|---|
 | `eco-waveform-final.ipynb` | the notebook (code and explanations; it stores no outputs) |
 | `eco_outputs_final/` | everything the notebook writes: figures (`.png`), tables (`.csv`), waveforms and validation data (`.h5`, `.npz`); and `corrections3_coverage.csv`, a table of an earlier release (notice above) |
-| `VALIDATION.md` | the validation record written when the notebook was frozen, with a notice on the correction |
+| `VALIDATION.md` | the validation of the notebook: written when it was frozen, updated for the corrected run |
 | `requirements.txt` | the package versions of the validated run |
 
 ## How to view it
@@ -125,7 +126,7 @@ directly on GitHub as well. Useful starting points: `validation_summary.csv`, `s
 ## How to run it
 
 The notebook needs no downloaded data. Either upload it to Kaggle and use Run All on a CPU session, or run
-it locally (the validated run used Python 3.11.9 and took about 70 minutes):
+it locally (the stored run used Python 3.11.9 and took 33 minutes):
 
 ```
 cd baseline

@@ -136,8 +136,8 @@ check, its variants and the conditioning of the transforms are stored per entry.
 
 `eco_library/modes.py`: modes are searched in 0.05 ≤ Re(Mω) ≤ 1.0, −0.6 ≤ Im(Mω) < 0. The frozen
 notebook's modes at its own parameter point are used only as starting values (the even WH family
-starts instead from the two lowest even roots of the pole census at r0/M = 2.0005, because the
-notebook's even modes belong to the superseded throat coefficient; `docs/JUNCTION.md`); each root is
+starts instead from the two lowest even roots of the pole census at r0/M = 2.0005, which the notebook
+also selects since its correction of 2026-12-22; `docs/JUNCTION.md`, section 5); each root is
 solved again from the exact outgoing condition and the interior matching and continued step by step in
 the parameter to the entry's point (a step is accepted only if the residual stays below tolerance and the
 root moves less than a third of the distance to the nearest other root). The spread of the root under

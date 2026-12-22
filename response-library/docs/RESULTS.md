@@ -198,5 +198,5 @@ cross it, and the resonances are those of one cavity between the two barriers: a
 frequency and, at the slowest pole, longer-lived. The 520 M record shows the frequencies and damping rates of the
 slowest poles, but at most 0.30 e-folds of their decay. Stages 3 to 5 were recomputed from this library; their
 documents say what changed in the wormhole classifications, the atlas and the gravastar–wormhole comparisons. The
-comparison with Yang, Xia and Miao (section 5) checks the exterior solver with the historical coefficient only; no
-published poles exist for the corrected model.
+comparison with Yang, Xia and Miao (section 5) checks the exterior solver with the historical coefficient only; we
+found no published poles for the corrected model (JUNCTION.md, "Relation to earlier work").
