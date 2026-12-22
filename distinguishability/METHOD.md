@@ -9,18 +9,11 @@ the production run, following an independent review, are marked *(correction, da
 value it defines was computed; RESULTS.md says which earlier values it withdraws. Amendments made while piloting a
 correction on a few pairs, before its production run, say so and what was seen.
 
-*(Correction, 2026-12-18.)* The response library's thin-shell wormhole was recomputed with the throat junction of its
-perfect-fluid shell, Λ = −2(r0 − 2M)/r0² (`../response-library/docs/JUNCTION.md`), which replaces the coefficient
-printed by Yang, Xia and Miao. Every stage-3 input of the four WH entries changed, and with them C* (RESULTS.md
-section 14). No rule, constant or threshold of this protocol was changed for it, and the protocol was rerun as it
-stands. The C* locator (`eco_distinguish/cstar.py`, outside this protocol) was generalized: it tracked the GS pole
-only from M/a = 0.47 to 0.465, which bracketed the earlier target; it now tracks it from 0.47 towards the target's
-quality factor, in either direction (RESULTS.md section 14). Its branch check now counts the roots inside a circle of
-radius 0.02 or 0.8 |Im ω|, whichever is smaller: the fixed radius 0.02 crossed the real axis, where the library's
-exterior solution is not defined, at the less damped roots towards the new target. Statements below that quote values
-seen in earlier pilot or production runs that involve a WH entry or C* describe the records of that time and are
-marked *(earlier WH records)*: they record why a rule was adopted and are not results. The earlier results are kept at
-the tag `wh-junction-yxm-historical`.
+Some statements below quote values seen in pilot or early production runs, to say why a rule was adopted. Those marked
+*(earlier WH records)* involve a WH entry or C* and were seen on records made with another throat coefficient
+([`../CORRECTIONS.md`](../CORRECTIONS.md)); they are not results. The commit c12cf9b, quoted below, is a development
+version of 2026-12-12 that is not in this repository's history (RESULTS.md section 7). The matched compactness C* is
+located outside this protocol, by `eco_distinguish/cstar.py` (RESULTS.md section 14).
 
 ## 1. Question and inputs
 
