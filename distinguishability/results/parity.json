@@ -1,19 +1,19 @@
 {
  "what": "the parity pattern of the four matched points tested at pole level: for each WH pole of the library's production throat between and beyond the four sampled throats, the GS-axial-0 pole with its Q and their distance at equal mass (RESULTS.md section 14; pole only, no time evolution)",
  "version": "0.5.0",
- "computed_utc": "2026-12-22T08:22:59Z",
+ "computed_utc": "2026-12-22T10:16:55Z",
  "inputs": {
   "wh_pole_census_json_sha256": "f4764835b49b16418c6610460bbd550386849e2c21db551bff259685a2a08460",
   "baseline_seeds_csv_sha256": "e406f0bee642533be73ac91cd5e481bd20c332df2a51714cadb2c70a96e27db4",
-  "baseline_notebook_sha256": "6e96a713a480f98cf34b40e4cac64d4a1d6a47fb83e7db37894098f732b5bbb9",
+  "baseline_notebook_sha256": "527e95e8c35b2af3b07fde6668d8b4a9a400a3838e0d340d0d21148bae93a762",
   "library_modes_py_sha256_lf": "cb7cc6daeaeca08228c04647a3f364afb7fc8b9a7391a220d87c1f9049753f4f",
   "library_throat_py_sha256_lf": "cbea213254ac864dd585433851c30a5d1334b6d79eaffb2a513c77f90226fc60",
   "cstar_py_sha256_lf": "b19318f9dea483c14c70ce76b0fb89ffe2376830ba28f7a770af9ea8ffbff4c9",
   "parity_py_sha256_lf": "1575326d6ed11c9568355431d49036a453d82df860e45fbe4ac22c1b7952b39e",
-  "cstar.json_sha256": "72d16c4a8e1b8680f1c98144baa36294abe466e8afb239004c34e82cb4ef6822",
-  "cstar-wh2.05.json_sha256": "81202d558e1fbbdb07710b84ca6ead6860e8a3a566aa4ac0147d3ac4a7f7057d",
-  "cstar-wh2.0005.json_sha256": "4013eefa19bdb84c25b9b468044462cc96bc9602492ed2b008043142fbbf4bc9",
-  "cstar-wh2.02.json_sha256": "9147601811b93cba119cd1042ea30684565a9c3460af529139b40778a3db3bd3"
+  "cstar.json_sha256": "294e6350a2e24fa3345589c95778e79be1b27616bca2b639b6c6ff1d361b2505",
+  "cstar-wh2.05.json_sha256": "af59994c0846ecee93aea1c2c47441a93025ba3d6e8b4025721e2aa7244f9274",
+  "cstar-wh2.0005.json_sha256": "679d0e3a4171f1532586c0b8a018319613a475db9994db728c14924ae92c46f7",
+  "cstar-wh2.02.json_sha256": "ed1d2e1869de0522118b086291d36a20dcda3ff8f8f851bdf9b8ef465f0f93e5"
  },
  "rule": {
   "declared": "2026-12-19, before any pole other than the four targets' dominant poles was matched (module docstring; RESULTS.md section 14)",
@@ -34492,5 +34492,5 @@
   "poles that enter the region below r0/M = 2.0005 or above 2.05",
   "other GS branches than GS-axial-0, and Q outside the GS track's range"
  ],
- "wall_seconds": 2140.28147482872
+ "wall_seconds": 1897.9426002502441
 }

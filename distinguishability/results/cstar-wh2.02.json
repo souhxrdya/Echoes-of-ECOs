@@ -1,12 +1,12 @@
 {
  "what": "C*(2.02): the GS compactness M/a at which the GS-axial-0 pole has the quality factor of WH 2.02's dominant late component (RESULTS.md section 14, steps 1 and 2; pole only, no time evolution)",
  "version": "0.5.0",
- "computed_utc": "2026-12-22T07:46:53Z",
+ "computed_utc": "2026-12-22T09:45:00Z",
  "inputs": {
   "signatures_json_sha256": "080a0dd8557552d809c75603f5d68b96006772b63609f6e75d53248205e43dc8",
   "library_catalogue_sha256": "c1a589de98957e9a731684c3d8ea21538b1b1277db98b676885c1a474fa2099e",
   "baseline_seeds_csv_sha256": "e406f0bee642533be73ac91cd5e481bd20c332df2a51714cadb2c70a96e27db4",
-  "baseline_notebook_sha256": "6e96a713a480f98cf34b40e4cac64d4a1d6a47fb83e7db37894098f732b5bbb9",
+  "baseline_notebook_sha256": "527e95e8c35b2af3b07fde6668d8b4a9a400a3838e0d340d0d21148bae93a762",
   "library_modes_py_sha256_lf": "cb7cc6daeaeca08228c04647a3f364afb7fc8b9a7391a220d87c1f9049753f4f",
   "cstar_py_sha256_lf": "b19318f9dea483c14c70ce76b0fb89ffe2376830ba28f7a770af9ea8ffbff4c9"
  },
