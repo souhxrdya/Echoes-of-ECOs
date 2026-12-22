@@ -262,14 +262,18 @@ sixth column and not at the published ones. At the other 16 radii no time-domain
 were made, so the dominant pole of the corrected model there is not established.
 
 **Stage 1's r0 scan** (`scripts/studies/wh_stage1_scan.py`, `results/checks/wh-stage1-scan.json`). Stage 1 scans the
-wormhole at r0/M = 2.0005, 2.005, 2.02 and 2.1 (cell 33 of the frozen notebook): time-domain records at up to three
-grids and two observers, a loop delay and pole spacings from the frequency domain, and a classification. The scan
-was run again with Λ. The script executes the notebook's own declarations and its own scan loop, taken by name from
-the hash-checked notebook, and replaces four source lines for Λ: the coefficient in three functions, and the two
-even starting points of the pole continuation, which are roots of the printed coefficient, by the library's. As a
-control it first runs with no line replaced: the wormhole rows of stage 1's three stored scan tables and four pole
-tables are reproduced, every number to a relative 1.1 × 10⁻¹³ and every flag and label exactly. The notebook and
-`baseline/eco_outputs_final/` are not changed.
+wormhole at r0/M = 2.0005, 2.005, 2.02 and 2.1 (cell 33 of the notebook): time-domain records at up to three grids
+and two observers, a loop delay and pole spacings from the frequency domain, and a classification. The scan was run
+again with Λ before the notebook was corrected. The script executes the historical notebook's own declarations and
+its own scan loop, taken by name from that notebook (read from Git at the tag `wh-junction-yxm-historical` and
+checked by its SHA-256), and replaces four source lines for Λ: the coefficient in three functions, and the two even
+starting points of the pole continuation, which are roots of the printed coefficient, by the library's. As a control
+it first runs with no line replaced: the wormhole rows of the historical stage 1's three scan tables and four pole
+tables are reproduced, every number to a relative 1.1 × 10⁻¹³ and every flag and label exactly. The corrected
+notebook (2026-12-22) makes the same four changes, and others that the scan does not use (the notice of
+`baseline/README.md`), and runs the scan itself: its tables in
+`baseline/eco_outputs_final/` agree with this script's corrected run to a relative 7.3 × 10⁻¹⁴ in every number, and
+exactly in every flag and label and in the four pole tables.
 
 | r0/M | Λ M | late residual peak / BH prompt peak, printed → Λ | loop group delay (M), printed → Λ | recurrence time (M), printed → Λ | pulses separated | spacing stable |
 |---|---|---|---|---|---|---|
@@ -306,8 +310,10 @@ run agree with the two lowest poles per parity of the census to 1.6 × 10⁻¹³
   clean echo under a criterion built on adjacent poles is not decided here.
 * At r0/M = 2.02 and 2.1 neither model has a resolved recurrence.
 
-Stage 1's other wormhole outputs (its waveform bank, transfer and reconstruction checks, and the figures) were not
-run again; their counterparts for the corrected model are the stage-2 entries and the checks above.
+Stage 1's other wormhole outputs (its waveform bank, transfer and reconstruction checks, and the figures) were
+regenerated with the corrected notebook on 2026-12-22, and all 80 of its required checks pass; the notice of
+`baseline/README.md` lists what changed. Its fiducial experiment at r0/M = 2.0005 is classified by another rule, whose
+cavity criterion has no clause on the sign of the coefficient, and remains TRAPPED_RESONANCE.
 
 ## 6. Properties, signs, stability and the check against the code
 
@@ -328,33 +334,39 @@ run again; their counterparts for the corrected model are the stage-2 entries an
 * **Plane-wave coefficients** of the throat alone: r = Λ/(2iω − Λ), t = 2iω/(2iω − Λ), |r|² + |t|² = 1 on the real
   axis [E4]. **Reflection parity** about x = 0: even solutions obey Ψ′(0+) = (Λ/2) Ψ(0), odd ones Ψ(0) = 0, which
   does not involve Λ [E6]. The odd poles are therefore the same under either coefficient.
-* **The code applies the condition with this sign.** The frozen stage-1 solver (`evolve_wave` with
+* **The code applies the condition with this sign.** The stage-1 solver (`evolve_wave` with
   `interface_jump`) imposes Ψ_x(0+) − Ψ_x(0−) = Λ Ψ(0) through the one-sided fourth-order stencil residual
   dp − dm − Λ a[i], where dp is the derivative on the + side. `tests/test_throat.py` (TimeDomainConventionTests)
   runs it on a flat line with Λ = ±0.3 and compares it with the analytic solution of g′ = −(Λ/2)(f + g) for an
   incoming pulse f. The two agree to better than 2e-5, the isolated attractive junction grows at |Λ|/2 = 0.15
   (the fitted rate agrees to three decimals), and the opposite sign convention is excluded. The frequency-domain
-  throat algebra (`eco_library.throat`) uses the same r, t and even condition. For the historical coefficient it
-  reproduces the frozen notebook's `wh_pole_residual` bit for bit, and its `wh_seam_transfer` to 8e-15 of each
-  quantity at the four radii (the rounding of a different order of operations; tests/test_throat.py).
+  throat algebra (`eco_library.throat`) uses the same r, t and even condition. With either coefficient it
+  reproduces the notebook's `wh_pole_residual` bit for bit, and its `wh_seam_transfer`, which keeps the factor
+  1/(2iz − Λ), to rounding: the largest relative difference of any of its quantities at the four radii is 2.1e-15
+  with Λ and 3.7e-15 with the printed coefficient, for 0.02 ≤ Re z M ≤ 1.5 and Im z M = 0.006 (the rounding of a
+  different order of operations; tests/test_throat.py). Before the correction of 2026-12-22 the notebook's
+  `wh_seam_transfer` refused Λ < 0; it now takes either sign, as the pole of r and t at z = −iΛ/2 cancels in the
+  effective reflection and in both parity channels.
 
 ## 7. The historical coefficient and the preserved results
 
-Up to the annotated tag `wh-junction-yxm-historical` (commit 6bc7590) the library used Λ_old = +2(r0 − M)/r0², the
-coefficient printed by YXM. At the library's points it is about +0.5/M: of the opposite sign to Λ, and 21 to 2000
-times larger in magnitude (section 6). Every number after stage 1 that involves a wormhole depends on the
-coefficient and was recomputed, in stage 5 including the gravastar–wormhole comparisons and the matched point C*;
-no other number depends on it. The earlier results are kept as a labelled comparison, not overwritten:
+Up to the annotated tag `wh-junction-yxm-historical` (commit 6bc7590) the library and the stage-1 notebook used
+Λ_old = +2(r0 − M)/r0², the coefficient printed by YXM. At the library's points it is about +0.5/M: of the opposite
+sign to Λ, and 21 to 2000 times larger in magnitude (section 6). Every number that involves a wormhole depends on the
+coefficient and was recomputed: after stage 1 with the library (in stage 5 including the gravastar–wormhole
+comparisons and the matched point C*), and in stage 1 by running the corrected notebook (2026-12-22; the notice of
+`baseline/README.md`). No other number depends on it. The earlier results are kept as a labelled comparison, not
+overwritten:
 
 * `results/historical/wh-yxm-printed/`: the earlier catalogue, the four WH entry files and the six study files that
   contain WH numbers, each with its SHA-256 (`results/historical/README.md`);
-* the tag `wh-junction-yxm-historical`: the complete earlier repository, including stages 3 to 5 as published with the
-  earlier coefficient;
+* the tag `wh-junction-yxm-historical`: the complete earlier repository, including the stage-1 notebook and its
+  outputs and stages 3 to 5 as published with the earlier coefficient;
 * the earlier stage-3 raw runs, moved unchanged to `signatures/runs/historical-yxm-printed/` (untracked, like every
   raw run);
 * the historical prescription in the code (`"yxm-printed"`, section 6), so that the earlier numbers can be recomputed
-  with the current code. `tests/test_throat.py` checks that it reproduces the frozen notebook's coefficient and mode
-  condition bit for bit, and its seam transfer to rounding (section 6).
+  with the current code. `tests/test_throat.py` checks that it reproduces the historical notebook's coefficient and
+  the notebook's mode condition bit for bit, and its seam transfer to rounding (section 6).
 
 What changed in the library (`results/checks/wh-junction-impact.json`, written by
 `scripts/studies/wh_junction_impact.py`; the four catalogue poles of each entry, which are not exhaustive):
@@ -493,7 +505,8 @@ python scripts/studies/wh_td_poles.py                            # poles of the 
 python scripts/studies/wh_junction_literature.py                 # relation to earlier work: 9 checks, seconds
 python scripts/studies/wh_published_table.py --workers 7         # the published table (section 5; about 4 min)
 python scripts/studies/wh_stage1_scan.py                         # stage 1's r0 scan, both coefficients (about 8 min;
-                                                                 # needs pandas, as the notebook does)
+                                                                 # needs pandas, as the notebook does, and Git: it
+                                                                 # reads the historical notebook from commit 6bc7590)
 python scripts/studies/wh_junction_impact.py --old-entries-from-git 6bc7590
                                                                  # section 7; 6bc7590 is the last historical commit
 python -m pytest tests/test_throat.py -q                         # coefficient, algebra, conventions, seeds

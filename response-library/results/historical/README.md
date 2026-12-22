@@ -10,7 +10,9 @@ Before the correction, the wormhole throat used Λ = +2(r0 − M)/r0², the coef
 (EPJC 85, 742). The perturbed Israel conditions of the perfect-fluid shell that this geometry requires give
 Λ = −2(r0 − 2M)/r0² (`docs/JUNCTION.md`). The earlier value is neither that result nor the 2/r0 that setting the
 shell's (xφ) stress to zero (δT₁₃ = 0) would give. It equals half of the shell-pressure term alone, 8π√(1 − 2M/r0) p.
-Every wormhole number after stage 1 changed, and the current results use the corrected coefficient.
+Every wormhole number changed, and the current results use the corrected coefficient: after stage 1 from
+2026-12-18, in stage 1 from 2026-12-22, when its notebook was corrected and its outputs regenerated. Stage 1's
+earlier notebook and outputs are at the tag.
 
 | File | What it is | SHA-256 |
 |---|---|---|
@@ -33,9 +35,9 @@ section 8).
 You can reproduce the earlier coefficient with the current code. Pass `throat_prescription="yxm-printed"` to
 `eco_library.solvers.run_td` and `eco_library.transfer.chain`, or `prescription="yxm-printed"` to
 `eco_library.modes.wh_modes` and `eco_library.reflection.interface`. For that prescription,
-`tests/test_throat.py` checks that the coefficient and the mode condition equal the frozen notebook's functions
-bit for bit, and that the seam transfer agrees with the notebook's to rounding (at most 8e-15 of each quantity at
-the four radii). The section "Wormhole: corrected throat junction" of `docs/RESULTS.md` sets the two
+`tests/test_throat.py` checks that the coefficient is the one the historical notebook hard-coded, that the mode
+condition equals the notebook's function given that coefficient bit for bit, and that the seam transfer agrees with
+the notebook's to rounding (at most 8e-15 of each quantity at the four radii). The section "Wormhole: corrected throat junction" of `docs/RESULTS.md` sets the two
 sets of results side by side.
 
 ## `qh-1e6-study/`: the original quantum-horizon E_Pl M = 10^6 study

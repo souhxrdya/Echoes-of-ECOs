@@ -262,7 +262,7 @@ output with blocks written from it by hand; the scripts say which. The wormhole-
 | `wh-junction-impact.json` | the results before and after the throat correction, entry by entry | `scripts/studies/wh_junction_impact.py` |
 | `wh-junction-literature.json` | the junction against Pani et al. (2009), Cardoso-Franzin-Pani (2016), Chen-Tian-Zhang (2026), Pitre-Schneider-Poisson (2026) and Pani et al. (2018), symbolically (9 checks; JUNCTION.md, "Relation to earlier work") | `scripts/studies/wh_junction_literature.py` |
 | `wh-published-table.json` | the 19 published axial frequencies of Yang, Xia and Miao (Table 6) against the even poles of the printed coefficient, those poles continued to the corrected coefficient, and time-domain records with both coefficients at three of the radii (JUNCTION.md, section 5) | `scripts/studies/wh_published_table.py` |
-| `wh-stage1-scan.json` | stage 1's wormhole r0 scan run with the notebook's own code and the corrected coefficient, with a control run that reproduces the stored stage-1 tables (JUNCTION.md, section 5) | `scripts/studies/wh_stage1_scan.py` |
+| `wh-stage1-scan.json` | stage 1's wormhole r0 scan run with the corrected coefficient and the code of the historical notebook (read from Git), made before the notebook was corrected, with a control run that reproduces the historical stage-1 tables (JUNCTION.md, section 5) | `scripts/studies/wh_stage1_scan.py` |
 
 `results/historical/` keeps the superseded results unchanged, with their SHA-256 (its README): the
 catalogue, wormhole entries and study files made with the earlier throat coefficient, and the original QH
