@@ -116,6 +116,23 @@ mismatch; parameter scan; resolution and time-step convergence; structured outpu
 
 ![Directly evolved ECO correction and its frequency-domain reconstruction](eco_outputs_final/transfer_vs_direct_waveforms.png)
 
+## What later stages withdrew or qualified
+
+The notebook is kept as validated, so these points are not repeated in it:
+
+* **Boson-star modes: withdrawn in stage 2.** The boson-star poles listed here move by 19–29% when the radius at which
+  the interior and exterior solutions are matched changes. They are numerical artefacts of the matching, not modes of
+  the star ([`../response-library/docs/VALIDATION.md`](../response-library/docs/VALIDATION.md), section 5). The
+  boson-star waveform is unaffected.
+* **Quantum-horizon poles: not used later.** The library gives no modes for this model
+  ([`../response-library/docs/METHOD.md`](../response-library/docs/METHOD.md) says why).
+* **Barrier coefficients: replaced in stage 2.** The notebook starts the outer solution as a plane wave, which costs up
+  to 9.7e-5 in the barrier's reflection and transmission coefficients; the library starts from the asymptotic outgoing
+  series.
+* **Quantum-horizon class: undecided in stage 3.** This notebook calls its fiducial quantum-horizon response a trapped
+  resonance. Stage 3 applies its own criteria to the library's entries and finds them INCONCLUSIVE
+  ([`../signature-atlas/README.md`](../signature-atlas/README.md)).
+
 ## Files
 
 | Path | Content |

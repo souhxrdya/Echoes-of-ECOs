@@ -450,6 +450,12 @@ The published fit rescales and delays the complete record before applying a fixe
 development fits that moved the gate with the signal are superseded; their numerical tables are not part of this
 release. METHOD.md section 5 preserves the protocol's amendment history. All values below use the final definition.
 
+**Withdrawn values** *(earlier WH records)*. All values of the two earlier versions of this fit are withdrawn, among
+them GS 0.4–BH's 6.49×10^-3 at μ* = 0.8912, and the C* pair's 0.1228 at μ* = 1.0527 and 0.1298 at the pole-aligning
+ratio. Nothing below uses them. The commit c12cf9b, quoted below and in METHOD.md, is the development version of
+2026-12-12 that first used the final definition, before the comparison-grid term was added. It was not published, so it
+is not in this repository's history.
+
 **What is computed** (METHOD.md section 5).
 * μ = M_b/M_a ∈ [0.8, 1.25]. b is read on a's clock as b((t − τ)/μ): its whole record, through a cubic spline, about
   the common source time t = 0, with a delay of b's source |τ| ≤ 5 M (positive τ delays b). The declared scaling
@@ -997,7 +1003,7 @@ results, in the library's format. The C* steps changed no published library resu
 found on the way in the first pass, a fix to `gs_modes` and a check in its variation rule, are described under step
 3. Step 4 answers the question at C*. The pair separates at equal mass. With the mass fitted, aligning the dominant
 frequencies lowers the late-window mismatch by only 0.028 % of its μ = 1 value, the lowest mismatch lies 1.3 % below
-that value at a nearby mass ratio, and a mismatch of 0.106–0.192 remains under every question tested. *(In the
+that value at a nearby mass ratio, and a mismatch of 0.106–0.193 remains under every question tested. *(In the
 earlier WH records, at C* = 0.4694, the alignment lowered it by 15.5 % and the fit by 29.4 %.)*
 
 ### C*: steps 1 and 2
@@ -1303,7 +1309,7 @@ the mass rescaling by μ_f = 1.026650 that aligns their frequencies. Under the s
   is descriptive, and because its window is fixed in t/M, its value can move with the mass ratio.
 
 Matching the dominant pole leaves the late-window mismatch of this pair almost where it was: aligning the dominant
-frequencies lowers it by 0.028 % of its μ = 1 value, the best mass ratio by 1.3 %, and a mismatch of 0.106–0.192
+frequencies lowers it by 0.028 % of its μ = 1 value, the best mass ratio by 1.3 %, and a mismatch of 0.106–0.193
 remains under every question tested. The comparison does not say which parts of the waveform carry that mismatch.
 
 **What remains unresolved.**

@@ -105,7 +105,7 @@ to lower frequency and a longer life.
 
 The late residual is a superposition of several stable poles. Every verified pole matched one-to-one to a stable late
 component whose comparison decides (13 matches) agrees with its complex-plane root within 3x the combined uncertainty
-in Re and in Im (largest difference 2.4e-6, for the odd 0.5319 − 0.1411i at r0/M = 2.02; for Im of the even
+in Re and in Im (largest difference 2.3e-6, in Re, for the odd 0.5319 − 0.1411i at r0/M = 2.02; for Im of the even
 0.1781 − 7.5e-6i at 2.005 and Re of the even 0.4815 − 0.1097i at 2.05 on each refinement level against the other
 terms, those ladders being NON_ASYMPTOTIC). Two more matches decide nothing, so WH-1 is UNDETERMINED. At r0/M = 2.0005
 the lowest even pole, 0.1218677 − 2.46e-7i (Q = 2.5e5), is matched by a component 3.7e-9 away, but the pole's
@@ -126,7 +126,7 @@ reflection comes from the barrier on the far side instead of from the throat.
 
 For every verified WH pole with Q ≥ 10 (nine; the lowest even pole of 2.0005, UNQUANTIFIED, is not among them) the
 damping equals the leakage per round trip, ln|L|/τ_loop with τ_loop = 30–86 M, to 3.3% (CAV-1), and the resonance
-phase is a multiple of 2π to 0.022 rad (CAV-2). The earlier CAV-2 failure, at WH 2.0005, Mω = 0.389, Q = 18.5 (phase
+phase is a multiple of 2π, with a largest residual of −0.021 rad (CAV-2). The earlier CAV-2 failure, at WH 2.0005, Mω = 0.389, Q = 18.5 (phase
 residual −0.159 rad against the 0.1 rad tolerance), was at an odd pole that the correction leaves unchanged. That pole
 now passes (−0.0044 rad) because the loop function it is tested with changed: with the throat nearly transparent, the
 estimate of the neglected higher-order terms there fell from 0.14 rad to 3.3e-5 rad. The exact loop condition holds at
@@ -292,7 +292,7 @@ All three were recomputed with the library's own production code and are kept ap
   and observer r* = 120 M (compared at retarded time t − 25 M) were re-run, each with the library's 26 systematic
   control jobs, so every control record has complete late-window floors. The GS pole is unchanged in all three
   (relative change ≤ 3.8e-9); the five WH object poles of r0/M = 2.005 (its four listed poles and the unlisted
-  0.5543 − 0.1240i) are unchanged within 3x the combined uncertainty in Re and Im (relative change ≤ 1.8e-7; 4.9e-5
+  0.5543 − 0.1240i) are unchanged within 3x the combined uncertainty in Re and Im (relative change ≤ 1.9e-7; 4.9e-5
   for the strongly damped 0.5543 − 0.1240i at σ = 5; for Im of the slowest, 0.1781 − 7.5e-6i, on each refinement level
   against the other terms, its ladders being NON_ASYMPTOTIC). At σ = 3 one new WH object component appears,
   0.6439 − 0.1948i. Whether E0 would have recovered it is not decided: its expected E0 amplitude needs the excitation

@@ -94,11 +94,11 @@ residual is formed level by level.
 **Convergence order and error estimate.** For a quantity measured at the three levels (coarse c,
 medium m, fine f) in a window, with L2 norms over the window,
 
-  p = log2( ‖c − m‖ / ‖m − f‖ ),  error estimate of the fine level = ‖m − f‖ / (2^p − 1),
+  p = log2( ‖c − m‖ / ‖m − f‖ ),  error estimate of the fine level = 1.25 ‖m − f‖ / (2^p − 1),
 
 and the declared order must be confirmed: p within ±0.5 of 4 (2 for GS, whose shell junction limits
 the order). The error estimate is a Richardson-type estimate that holds when the sequence is in its
-asymptotic range; it is not a rigorous bound.
+asymptotic range, with a safety factor of 1.25; it is not a rigorous bound.
 
 **Controls.** Besides refinement, every sequence has controls that change one numerical setting at
 a time: the time step halved, the boundaries of the computational domain moved, and model-specific

@@ -40,7 +40,7 @@ E_Pl M = 10^6 was explained and complemented by a like-for-like test
 ([`response-library/docs/VALIDATION.md`](response-library/docs/VALIDATION.md), section 6). Every rule or method changed
 in this pass after a result had been seen, CAV-3's convergence test among them, is listed with its effect under [Rules
 and methods changed after a result was seen](#rules-and-methods-changed-after-a-result-was-seen) below. The earlier
-state of the repository is the tag `wh-junction-yxm-historical`; the earlier wormhole results are also kept in
+state of the repository is commit 6bc7590 (tag `wh-junction-yxm-historical`); the earlier wormhole results are also kept in
 `response-library/results/historical/`.
 
 | Stage | Folder | Content | Depends on | Status |
@@ -67,7 +67,37 @@ Advanced LIGO design noise spectrum only as a frequency weighting of waveform co
 signal amplitude, detection statistic, threshold or parameter estimation. No stage claims that a family can be
 identified uniquely from a signal.
 
-### Rules and methods changed after a result was seen
+## Reading order
+
+Read the stages in order, 1 to 5. Each stage takes its inputs from the ones before it, and each folder's README says
+what it takes and what it adds.
+
+1. **Stage 1, the equations.** [`baseline/README.md`](baseline/README.md): the five models, what was validated, and
+   which stage-1 statements later stages withdrew or qualified. Its opening notice records the wormhole correction and
+   can be skipped at first. Then the notebook
+   [`baseline/eco-waveform-final.ipynb`](baseline/eco-waveform-final.ipynb) and
+   [`baseline/VALIDATION.md`](baseline/VALIDATION.md).
+2. **Stage 2, the responses.** [`response-library/README.md`](response-library/README.md) and its
+   [walkthrough](response-library/walkthrough.ipynb); then [METHOD](response-library/docs/METHOD.md),
+   [RESULTS](response-library/docs/RESULTS.md), [VALIDATION](response-library/docs/VALIDATION.md) and, for the
+   wormhole's throat condition, [JUNCTION](response-library/docs/JUNCTION.md).
+3. **Stage 3, the measurements.** [`signatures/README.md`](signatures/README.md): how each quantity is measured, its
+   uncertainty terms and the outputs. What the measurements show is stated in stage 4.
+4. **Stage 4, the findings.** [`signature-atlas/README.md`](signature-atlas/README.md): the findings, the status of the
+   17 claims, the open questions and the figures, with a [walkthrough](signature-atlas/walkthrough.ipynb) of the
+   committed results. Then [NARRATIVE](signature-atlas/NARRATIVE.md) (the mechanisms family by family, and the
+   literature), [CLAIMS](signature-atlas/CLAIMS.md) (every claim with its evidence basis and caveats) and
+   [VALIDATION](signature-atlas/VALIDATION.md) (how the results were produced and checked, what a clone can check and
+   what needs the raw runs, and what blocks each undetermined claim; the record of the review passes is kept in the Git
+   history, and it says where).
+5. **Stage 5, the comparisons.** [`distinguishability/README.md`](distinguishability/README.md): which sampled responses
+   resemble the BH or one another, under which assumptions, and which signatures separate them, with a
+   [walkthrough](distinguishability/walkthrough.ipynb) of the figures. Then [RESULTS](distinguishability/RESULTS.md) and
+   [METHOD](distinguishability/METHOD.md).
+
+For the findings alone, read the READMEs of stages 4 and 5.
+
+## Rules and methods changed after a result was seen
 
 This list covers the correction passes of 2026-12-18, 19 and 22. Each item is also declared where it applies. No existing
 threshold value was changed. One condition was dropped (`Lambda > 0`, in stage 1's r0 scan). Two values are new and were
@@ -146,33 +176,15 @@ for this pass, and anything missing from it is an omission to report.
   [`baseline/README.md`](baseline/README.md); all 80 required checks pass, and the scan's numbers agree with the scan
   above to 7.3e-14.
 
-## Reading order
-
-1. [`signature-atlas/README.md`](signature-atlas/README.md): the findings, the status of the 17 claims, the open
-   questions and the figures. [`signature-atlas/walkthrough.ipynb`](signature-atlas/walkthrough.ipynb) tours the
-   committed results without running simulations or writing files.
-2. [`signature-atlas/NARRATIVE.md`](signature-atlas/NARRATIVE.md): the mechanisms family by family and the literature;
-   [`signature-atlas/CLAIMS.md`](signature-atlas/CLAIMS.md): every claim with its evidence basis and caveats.
-3. [`signatures/README.md`](signatures/README.md): how each quantity is measured, its uncertainty terms and the
-   stage-3 outputs.
-4. [`response-library/README.md`](response-library/README.md) and its walkthrough: the inputs, and
-   [`baseline/README.md`](baseline/README.md): the validated equations.
-5. [`distinguishability/README.md`](distinguishability/README.md) and
-   [`distinguishability/RESULTS.md`](distinguishability/RESULTS.md): which sampled responses resemble the BH or one
-   another, under which assumptions, and which signatures separate them (stage 5; method in
-   [`distinguishability/METHOD.md`](distinguishability/METHOD.md)).
-
-How the published results were produced and checked, what a clone can check and what needs the raw runs, and what
-blocks each undetermined claim: [`signature-atlas/VALIDATION.md`](signature-atlas/VALIDATION.md). The record of the
-review passes is kept in the Git history (VALIDATION.md says where).
-
 ## Quick path: install and check the published outputs (no raw runs)
 
-Python 3.10 or 3.11. In PowerShell:
+Python 3.10 or 3.11. The corrected version described here is on the branch `wh-junction-correction`; a clone starts on
+`main`, which holds the historical version until that branch is merged into it. In PowerShell:
 
 ```powershell
 git clone https://github.com/souhxrdya/Echoes-of-ECOs.git
 cd Echoes-of-ECOs
+git switch wh-junction-correction     # the corrected version (not needed once it is merged into main)
 python -m venv .venv                  # or: py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1            # if scripts are disabled: Set-ExecutionPolicy -Scope Process RemoteSigned
 python -m pip install -e ".[test]"
@@ -188,6 +200,7 @@ In a Unix shell (bash, zsh):
 ```sh
 git clone https://github.com/souhxrdya/Echoes-of-ECOs.git
 cd Echoes-of-ECOs
+git switch wh-junction-correction
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[test]"
@@ -201,11 +214,18 @@ python -m pytest
 The install puts the pinned NumPy 1.26.4, SciPy 1.15.3, h5py 3.13.0, Matplotlib 3.10.3 and pytest 9.2.0 and the
 four packages in editable mode into the environment (they find the repository's data relative to their own source
 files, so a non-editable install is not supported). The `python -m eco_…` commands then run from any folder;
-`python -m pytest` runs from the repository root.
+`python -m pytest` runs from the repository root, and there it runs the tests of stages 3 and 4 only. Stages 2 and 5
+have their own:
 
-Stage 5 publishes its final code, method, results, thirteen figures and read-only walkthrough. Its public verification
-command is `python -m eco_distinguish check`; the development-only synthetic and regression test suite is retained
-locally, not shipped with this release. Raw simulations, scratch work and exploratory insight studies are not included.
+```
+python -m pytest distinguishability/tests -q    # stage 5, from the repository root (about 3.5 minutes)
+cd response-library
+python -m pytest tests -q                       # stage 2, from its folder
+```
+
+Stage 5 publishes its final code, method, results, thirteen figures, read-only walkthrough and tests. Its published
+outputs are verified by `python -m eco_distinguish check`. Raw simulations, scratch work and exploratory studies are
+not included.
 
 Optional diagnostic, separate from the successful quick-check sequence:
 
@@ -274,7 +294,7 @@ and the figures stay the same ([VALIDATION.md](signature-atlas/VALIDATION.md) §
 |---|---|---|
 | `python -m eco_library audit`, `python -m eco_signatures check` | complete | the same |
 | `python -m eco_atlas audit` | the committed outputs checked as above, figure 9 not redrawn; `RAW_INPUTS_NOT_VERIFIED` | also re-hashes the 323 recorded raw-run files and redraws figure 9; `RAW_INPUTS_VERIFIED` |
-| `python -m pytest` | every published test but five, which skip and name the raw runs they lack | every published test |
+| `python -m pytest` | every published test of stages 3 and 4 but five, which skip and name the raw runs they lack | every published test |
 | `python -m eco_signatures runs`, `python -m eco_atlas check` | report the raw runs missing (exit status 1) | each raw-run file's state; each result's identity and recorded inputs |
 | `python -m eco_signatures analyse`, `controls`, `all`, `verify`; `python -m eco_atlas atlas`, `figures`, `all`, `verify`, `compare` | refuse and write nothing | regenerate and compare (`verify`, and writing the published folders: only with the recorded runs) |
 | `python -m eco_distinguish check` | inputs, code, every stored nominal value, the derived findings and the figures; the uncertainty records and source controls are reported SKIPPED | with `--raw` also recomputes a sample of uncertainty records and every source-control value |
@@ -284,4 +304,4 @@ and the figures stay the same ([VALIDATION.md](signature-atlas/VALIDATION.md) §
 
 ## References
 
-The papers the models are based on are listed, with links, in [`references/README.md`](references/README.md).
+The papers the models are based on are listed, with links and what each is used for, in [`references/README.md`](references/README.md).

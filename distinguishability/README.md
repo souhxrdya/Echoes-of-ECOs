@@ -280,7 +280,7 @@ parity test, the dominance reading, the bounded root check and the C* locator on
 results, including tampered copies that the checker must reject. One test, of the systematic control waveforms, needs
 stage 3's raw runs (`signatures/runs`) and is skipped without them, with that reason.
 
-The tests were written with stage 5 (branch `distinguishability-v1`, up to 4428d0c) and were left out when the stage
+The tests were written with stage 5 (development branch `distinguishability-v1`, not published, up to 4428d0c) and were left out when the stage
 was published to `main` (6bc7590, whose README said they were kept locally). They were restored on 2026-12-19
 unchanged except for four tests. Three described the earlier WH: C* now lies above 0.47, so its track runs towards
 larger M/a, its winding radius is reduced below 0.02, its path check lists every library step, and the pair of GS 0.47

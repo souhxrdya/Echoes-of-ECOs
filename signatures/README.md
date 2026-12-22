@@ -240,7 +240,8 @@ of these scripts or of the library's `quantum_horizon.py` / `reflection.py`.
 
 ## Relation to the earlier signature-analysis branch
 
-The design ideas of `claude/signature-analysis` (e9090e0) were reviewed module by module; its code was not
+The design ideas of an earlier development branch, `claude/signature-analysis` (e9090e0, not part of this repository),
+were reviewed module by module; its code was not
 copied. Its suite passes (190) only under NumPy 2; under this repository's NumPy 1.26.4 it gives 31 failed
 and 7 errors, all from `numpy.trapezoid`. Kept: the evidence ladder and its roundoff refusals, the
 no-cancellation rule, causal onset, the plane/loop conventions, the BH-deficit idea, "no index pairing".
