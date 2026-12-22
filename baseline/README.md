@@ -76,15 +76,19 @@ The notebook is kept as validated, so these points are not repeated in it:
 
 | Path | Content |
 |---|---|
-| `eco-waveform-final.ipynb` | the notebook (code and explanations; it stores no outputs) |
+| `eco-waveform-final-executed.ipynb` | **the notebook to read**: the same cells with the figures, tables and printed results of the stored run |
+| `eco-waveform-final.ipynb` | the notebook without outputs: the file that later stages load and check by its SHA-256 |
 | `eco_outputs_final/` | everything the notebook writes: figures (`.png`), tables (`.csv`), waveforms and validation data (`.h5`, `.npz`); and `corrections3_coverage.csv`, a table of an earlier release |
 | `VALIDATION.md` | the validation of the notebook and of its stored run |
 | `requirements.txt` | the package versions of the validated run |
 
 ## How to view it
 
-Open `eco-waveform-final.ipynb` on GitHub to read the code and the explanations. The notebook was frozen
-without stored outputs, so its figures and tables are the files in `eco_outputs_final/`, which open
+Open `eco-waveform-final-executed.ipynb` on GitHub to read the code and the explanations with every figure and table
+in place. It is the run that produced `eco_outputs_final/`; the only edits are that two printed folder paths are
+shortened to `eco_outputs_final` and that its metadata say it was executed. Its code is that of
+`eco-waveform-final.ipynb`, which stays without outputs because later stages check that file byte for byte.
+The figures and tables are also files in `eco_outputs_final/`, which open
 directly on GitHub as well. Useful starting points: `validation_summary.csv`, `schwarzschild_qnms.csv`,
 `selected_complex_modes_all_models.csv`, `transfer_vs_direct_waveforms.png`,
 `unified_eco_reflection_response.png` and `all_models_complex_modes.png`.

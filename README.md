@@ -53,7 +53,7 @@ what it takes and what it adds.
 
 1. **Stage 1, the equations.** [`baseline/README.md`](baseline/README.md): the five models, what was validated, and
    which stage-1 statements later stages withdrew or qualified. Then the notebook
-   [`baseline/eco-waveform-final.ipynb`](baseline/eco-waveform-final.ipynb) and
+   with its results, [`baseline/eco-waveform-final-executed.ipynb`](baseline/eco-waveform-final-executed.ipynb), and
    [`baseline/VALIDATION.md`](baseline/VALIDATION.md).
 2. **Stage 2, the responses.** [`response-library/README.md`](response-library/README.md) and its
    [walkthrough](response-library/walkthrough.ipynb); then [METHOD](response-library/docs/METHOD.md),

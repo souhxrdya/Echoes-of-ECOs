@@ -90,7 +90,8 @@ What changed for the WH (at r0/M = 2.0005 unless stated):
 In [`baseline/VALIDATION.md`](baseline/VALIDATION.md) the wormhole row of the reconstruction table changed from
 6.43457e-07 to 3.67531e-07 (over both parities and both observers 7.97e-07 to 4.13e-07; limit 1e-2). The earlier
 version also came with an executed copy of the notebook and a separate replay script, `verify_freeze_release.py`.
-Neither is part of this repository, and the script was not run on the corrected outputs.
+Neither is part of this repository, and the script was not run on the corrected outputs. The executed copy in `baseline`
+is of the corrected notebook.
 
 ### Stage 2
 
