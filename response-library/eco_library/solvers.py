@@ -158,7 +158,7 @@ def run_td(model: str, params: Mapping[str, float], *, dx: float,
                                                 x_left=left, x_right=x_right)
         lam = throat.throat_lambda(p["r0_over_M"], throat_prescription)
         described = throat.describe(throat_prescription)
-        grid_meta = {**grid_meta, "frozen_notebook_throat_Lambda_superseded": grid_meta["throat_Lambda"],
+        grid_meta = {**grid_meta, "notebook_throat_Lambda": grid_meta["throat_Lambda"],
                      "throat_Lambda": lam, "throat_prescription": throat_prescription,
                      "throat_formula": described["formula"],
                      "throat_reference": f"docs/JUNCTION.md; {described['model']}; {described['derivation']}"}

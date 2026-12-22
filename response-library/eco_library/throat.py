@@ -68,7 +68,7 @@ def throat_lambda(r0_over_M, prescription=PRODUCTION, M=1.):
     if prescription == "perfect-fluid-shell":
         return -2*(r0-2*M)/r0**2
     if prescription == "yxm-printed":
-        return 2*(r0-M)/r0**2          # the operation order of the frozen notebook (wormhole_grid, wh_pole_residual)
+        return 2*(r0-M)/r0**2          # operation order of the historical notebook (tag wh-junction-yxm-historical)
     raise ValueError(f"unknown throat prescription {prescription!r}; known: {sorted(PRESCRIPTIONS)}")
 
 
@@ -114,9 +114,9 @@ def even_residual(u, p, lam):
 def seam_transfer(sc, lam, scattering_return):
     """The delta throat with the opposite (identical) exterior, then the near-side returns; all ports at X = 0.
 
-    Same outputs as the frozen notebook's ``wh_seam_transfer(sc, sc, Lambda)`` (cell 26), which refuses Lambda < 0;
-    the throat-plus-far-exterior coefficient and the even channel are evaluated without the factor 1/(2 i z -
-    Lambda), so the contour z = omega + i eps of the damped Laplace inversion may pass near 2 i z = Lambda.
+    Same outputs as the frozen notebook's ``wh_seam_transfer(sc, sc, Lambda)`` (cell 26), which keeps the factor
+    1/(2 i z - Lambda); here the throat-plus-far-exterior coefficient and the even channel are evaluated without it,
+    so the contour z = omega + i eps of the damped Laplace inversion may pass near 2 i z = Lambda.
     ``scattering_return`` is the frozen ``_scattering_return``.
     """
     z = np.asarray(sc.omega, complex)

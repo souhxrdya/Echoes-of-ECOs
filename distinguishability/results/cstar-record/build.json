@@ -75,7 +75,7 @@
  "export": "gs-compactness-0.477169-E0.h5",
  "export_audit": [],
  "inputs": {
-  "cstar_json_sha256": "7c2b58bae573528f502de4c54e7991121b48109aa9aa1b135b7995cbc702ccea",
+  "cstar_json_sha256": "72d16c4a8e1b8680f1c98144baa36294abe466e8afb239004c34e82cb4ef6822",
   "cstar_record_py_sha256_lf": "c2070faf80c072a2bc4c519c388e514544359a76bcf5b48bb6f152391e8c1ce0",
   "library_catalogue_sha256": "c1a589de98957e9a731684c3d8ea21538b1b1277db98b676885c1a474fa2099e"
  },

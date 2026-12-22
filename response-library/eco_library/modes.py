@@ -276,7 +276,8 @@ def wh_literature_check():
     """Solver check: Yang-Xia-Miao EPJC 85, 742 Table 6 (Prony estimates, 2M omega) versus fresh complex poles of
     the same (historical, yxm-printed) throat coefficient.  It tests the exterior solver and the matching code
     against an independent calculation of that paper's model; it is not a benchmark of the production
-    perfect-fluid-shell model, for which no published poles exist (docs/JUNCTION.md)."""
+    perfect-fluid-shell model, for which we found no published poles (docs/JUNCTION.md, "Relation to earlier
+    work")."""
     rows = []
     for abar, published in ((1.06, .782781-.039926j), (1.1, .825691-.072068j)):
         r0 = 2.*abar

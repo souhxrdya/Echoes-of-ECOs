@@ -27,7 +27,7 @@
   "rules_version": "signature-rules/6",
   "version": "0.6.0",
   "code_sha256": "92558ec214e224beca5a665c8ee85c8f2d18975c65f54398f949bc0b0c86e3b8",
-  "modes_sha256": "d7ddebdb56b31bb17dc0b97bb7a538e5cc94407823f690b4073b18d84cbc60bc",
+  "modes_sha256": "cb7cc6daeaeca08228c04647a3f364afb7fc8b9a7391a220d87c1f9049753f4f",
   "modes_sha256_hash": "sha256 of the LF-normalized source (CRLF replaced by LF before hashing; line-ending independent, paths.source_sha256): on a CRLF checkout the file's raw-bytes sha256 differs"
  },
  "runs": {
