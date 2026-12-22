@@ -49,8 +49,8 @@ class FrozenRangeTests(unittest.TestCase):
 
 
 class CoefficientTests(unittest.TestCase):
-    def test_wh_interface_formula_equals_the_frozen_wh_seam_transfer(self):
-        """Historical prescription: the frozen wh_seam_transfer exactly (it refuses the production Lambda < 0)."""
+    def test_wh_interface_formula_equals_the_notebook_wh_seam_transfer(self):
+        """Both prescriptions: the notebook's wh_seam_transfer (which takes either sign of Lambda)."""
         rt = runtime()
         p = {"r0_over_M": 2.005}
         seam = seam_of("WH", p)
@@ -63,8 +63,8 @@ class CoefficientTests(unittest.TestCase):
         _, _, production = rf.throat_coefficients(w, 2.005)
         self.assertEqual(production, throat.throat_lambda(2.005))
         self.assertLess(production, 0.)
-        with self.assertRaises(ValueError):
-            rt["wh_seam_transfer"](sc, sc, production)
+        np.testing.assert_allclose(rf.interface("WH", p, w.real, sc.Rbar), rt["wh_seam_transfer"](sc, sc, production)
+                                   ["R_eff"], rtol=0, atol=1e-15)
 
     def test_wh_production_interface_is_the_throat_algebra(self):
         rt = runtime()

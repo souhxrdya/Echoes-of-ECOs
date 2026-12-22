@@ -5,9 +5,11 @@
 Stage 1 (baseline/eco-waveform-final.ipynb, cell 33) scans the wormhole at r0/M = 2.0005, 2.005, 2.02 and 2.1: it
 evolves a Gaussian pulse, measures the late response against the black hole at the same observer, predicts a loop
 delay and the pole spacings in the frequency domain, and classifies each point (waveform_parameter_map.csv,
-scan_measurements.csv, scan_resolution_and_extraction.csv in baseline/eco_outputs_final/).  The notebook hard-codes
-the printed coefficient of Yang, Xia and Miao, Lambda = +2(r0 - M)/r0^2.  The notebook and its outputs are frozen and
-are not changed here.
+scan_measurements.csv, scan_resolution_and_extraction.csv in baseline/eco_outputs_final/).  This scan was made before
+the notebook was corrected, from the historical stage 1, which hard-codes the printed coefficient of Yang, Xia and
+Miao, Lambda = +2(r0 - M)/r0^2.  The script reads that notebook and its stored tables from Git (HISTORICAL_COMMIT, the
+commit of git tag wh-junction-yxm-historical; the notebook is checked by its SHA-256).  The corrected notebook in
+baseline/ now runs the scan itself; docs/JUNCTION.md compares its tables with this file's corrected run.
 
 This script executes the notebook's own declarations and its own scan loop, taken from the hash-checked notebook by
 name, in a fresh namespace, once for each throat prescription:
@@ -74,12 +76,30 @@ import scipy
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from eco_library import baseline_runtime, modes, throat  # noqa: E402
+from eco_library import modes, throat  # noqa: E402
 
 OUT = ROOT/"results"/"checks"/"wh-stage1-scan.json"
 CENSUS = ROOT/"results"/"checks"/"wh-pole-census.json"
-STAGE1 = ROOT.parent/"baseline"/"eco_outputs_final"
 PRESCRIPTIONS = ("yxm-printed", "perfect-fluid-shell")
+# The historical stage 1 (the notebook and its outputs before the correction), read from Git
+HISTORICAL_COMMIT = "6bc7590406e8c8be10e3c715d395295f30d1eacb"
+HISTORICAL_NOTEBOOK_SHA256 = "64e873da4b7afbb0f2abec91e4aa077a0493e998854582374af0a7a46c6513b9"
+
+
+def historical(relpath):
+    """The bytes of a file of the historical stage 1 (path from the repository root), or None if it has none."""
+    import subprocess
+    out = subprocess.run(["git", "show", f"{HISTORICAL_COMMIT}:{relpath}"], cwd=ROOT.parent, capture_output=True)
+    return out.stdout if out.returncode == 0 else None
+
+
+def stage1_table(name):
+    """A stored table of the historical stage 1 (baseline/eco_outputs_final/<name>), or None."""
+    import io
+
+    import pandas as pd
+    raw = historical(f"baseline/eco_outputs_final/{name}")
+    return None if raw is None else pd.read_csv(io.BytesIO(raw))
 
 # cell -> (function and class names, tuples of assignment targets), executed in the notebook's order
 DECLARATIONS = {
@@ -151,11 +171,11 @@ def build(prescription, artifact_dir):
     from scipy.signal.windows import tukey
     from scipy.special import lambertw
 
-    path = baseline_runtime.default_notebook_path()
-    raw = path.read_bytes()
-    actual = hashlib.sha256(raw).hexdigest()
-    if actual != baseline_runtime.NOTEBOOK_SHA256:
-        raise ValueError(f"frozen notebook SHA-256 mismatch: {actual}")
+    path = Path("baseline/eco-waveform-final.ipynb")     # in HISTORICAL_COMMIT; names the compiled cells
+    raw = historical(path.as_posix())
+    actual = hashlib.sha256(raw or b"").hexdigest()
+    if actual != HISTORICAL_NOTEBOOK_SHA256:
+        raise ValueError(f"historical notebook SHA-256 mismatch: {actual}")
     cells = json.loads(raw)["cells"]
     name = "_eco_stage1_scan_" + uuid.uuid4().hex
     module = types.ModuleType(name)
@@ -170,7 +190,7 @@ def build(prescription, artifact_dir):
         ns["THROAT_LAMBDA"] = lambda r0_over_M: throat.throat_lambda(r0_over_M, prescription)
         ns["WH_ANCHOR_SEEDS"] = {"even": (seeds["WH-even-0"], seeds["WH-even-2"]),
                                  "odd": (.228-.000048j, .389-.01054j)}
-    boundary = pd.read_csv(STAGE1/"boundary_tests.csv")
+    boundary = stage1_table("boundary_tests.csv")
     ns["boundary_error"] = float(boundary.epsilon_boundary.max())
     manifest, loop = [], None
     sys.modules[name] = module
@@ -361,23 +381,22 @@ def compare(new_rows, stored, keys):
 
 
 def control(result):
-    import pandas as pd
     out = {}
-    stored = pd.read_csv(STAGE1/"waveform_parameter_map.csv")
+    stored = stage1_table("waveform_parameter_map.csv")
     out["waveform_parameter_map"] = compare(result["waveform_parameter_map"],
                                             stored[stored.model == "wormhole"],
                                             ("parameter",))
-    stored = pd.read_csv(STAGE1/"scan_measurements.csv")
+    stored = stage1_table("scan_measurements.csv")
     out["scan_measurements"] = compare(result["scan_measurements"], stored[stored.model == "wormhole"],
                                        ("parameter", "dx_requested", "radius"))
-    stored = pd.read_csv(STAGE1/"scan_resolution_and_extraction.csv")
+    stored = stage1_table("scan_resolution_and_extraction.csv")
     out["scan_resolution_and_extraction"] = compare(result["scan_resolution_and_extraction"],
                                                     stored[stored.model == "wormhole"],
                                                     ("parameter", "comparison", "dx_a", "radius_a", "dx_b",
                                                      "radius_b"))
     for name, rows in result["wormhole_complex_branches"].items():
-        file = STAGE1/name
-        out[name] = (compare(rows, pd.read_csv(file), ("parity", "overtone")) if file.exists()
+        stored = stage1_table(name)
+        out[name] = (compare(rows, stored, ("parity", "overtone")) if stored is not None
                      else {"state": "NO_STORED_FILE"})
     return out
 

@@ -1,6 +1,6 @@
 source,delta_T
-extraction radius,0.017500000000026716
+extraction radius,0.017499999999998295
 "resolution (grid spread, sampling floor)",0.13999999999998636
-template window,2.126376025071771
-finite packet bandwidth,24.782917897453608
-peak/delay method,29.946263407113605
+template window,18.998596220071992
+finite packet bandwidth,3.6391809764571006
+peak/delay method,19.953104329320524

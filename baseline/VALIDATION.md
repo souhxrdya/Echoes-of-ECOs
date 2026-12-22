@@ -1,21 +1,25 @@
-> **Notice (2026-12-19): every wormhole statement in this record concerns the historical model.** The notebook's
-> thin-shell wormhole uses the throat coefficient printed by Yang, Xia and Miao (2025), +2(r0 - M)/r0^2. That is not
-> the junction condition of its perfect-fluid shell, which gives -2(r0 - 2M)/r0^2
-> (`../response-library/docs/JUNCTION.md`). This record, the notebook and `eco_outputs_final/` are kept unchanged as
-> the record of the historical prescription; the stage-1 wormhole outputs were NOT recomputed with the corrected
-> coefficient (the files are listed in the notice of `README.md`). Its r0 scan was run again with the corrected
-> coefficient outside this folder (`../response-library/results/checks/wh-stage1-scan.json`). From stage 2 on, the library passes
-> the corrected coefficient to the notebook's solver. Statements below that do not describe the corrected wormhole:
-> - the WH row of the reconstruction table (6.43457e-07) and the extra checks of both sides of the wormhole and its
->   spatial-reflection families;
-> - "Schwarzschild thin-shell axial wormhole: three published Table 6 frequencies reproduced": those frequencies were
->   computed with the printed coefficient, so they check the exterior solver and the matching code, not the
+> **Notice (2026-12-22): this is the record of the historical release; the wormhole was corrected afterwards.** In
+> that release the notebook's thin-shell wormhole used the throat coefficient printed by Yang, Xia and Miao (2025),
+> +2(r0 - M)/r0^2, which is not the junction condition of its perfect-fluid shell, -2(r0 - 2M)/r0^2
+> (`../response-library/docs/JUNCTION.md`). On 2026-12-22 the notebook was corrected and `eco_outputs_final/` was
+> regenerated (the notice of `README.md` says what changed in the code and in which files); the historical release is
+> the tag `wh-junction-yxm-historical`. The record below is kept as written. Its wormhole statements, against the
+> corrected run:
+> - the WH row of the reconstruction table: 6.43457e-07 then, 3.67531e-07 now; the check of both parities and both
+>   observers: 7.97e-07 then, 4.13e-07 now (limit 1e-2 for both);
+> - "three published Table 6 frequencies reproduced", maximum discrepancy 0.000150444: the same number now, because
+>   it is computed with the coefficient printed there. It checks the exterior solver and the matching code, not the
 >   corrected junction;
-> - corrections 2 and 4 (WH scan branch identity, wormhole timing refinement) and the WH parts of the
->   controlled-bank, source and limiting-case tests, including the resolved approach to the BH waveform as the WH
->   throat offset decreases, which was not tested for the corrected wormhole;
-> - the citation of Yang, Xia and Miao as the source of the wormhole's throat matching.
-> The odd-parity wormhole poles do not involve the coefficient (JUNCTION.md, section 6) and are unaffected.
+> - corrections 2 and 4 (WH scan branch identity, wormhole timing refinement): the corrected run's pole continuation
+>   converges (largest change 1.99e-12, limit 2e-6) and its timing checks pass;
+> - the resolved approach to the BH waveform as the WH throat offset decreases holds for the corrected wormhole, with
+>   smaller differences (early-window relative L2 8.2e-8 at r0/M - 2 = 1e-4, against 4.6e-4 then);
+> - all 80 required checks pass in the corrected run, and so do the notebook's tables behind the verifier's extra
+>   checks (13 correction groups, 9 regenerated baseline comparisons, 20 geometry checks, 408 replay checks). The
+>   verifier itself (`verify_freeze_release.py`) is not part of this repository and was not run again;
+> - Yang, Xia and Miao are no longer the source of the throat matching, which is the perfect-fluid shell's; their
+>   Table 6 remains the solver check.
+> The odd-parity wormhole poles do not involve the coefficient (JUNCTION.md, section 6) and are bitwise unchanged.
 
 > Validation record written when the notebook was frozen. It refers to the executed copy of the notebook
 > and to the replay script `verify_freeze_release.py` used at the time; neither is part of this repository,

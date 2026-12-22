@@ -9,8 +9,8 @@ BS,0.0001,190<=t/M<=500,own global analytic-envelope peak,4428,4329,0.9776422764
 BS,0.001,190<=t/M<=500,own global analytic-envelope peak,4428,3470,0.7836495031616982
 BS,0.01,190<=t/M<=500,own global analytic-envelope peak,4428,244,0.05510388437217705
 WH,0.0001,190<=t/M<=500,own global analytic-envelope peak,4428,4428,1.0
-WH,0.001,190<=t/M<=500,own global analytic-envelope peak,4428,4428,1.0
-WH,0.01,190<=t/M<=500,own global analytic-envelope peak,4428,4134,0.9336043360433605
+WH,0.001,190<=t/M<=500,own global analytic-envelope peak,4428,4419,0.9979674796747967
+WH,0.01,190<=t/M<=500,own global analytic-envelope peak,4428,3657,0.825880758807588
 QH,0.0001,190<=t/M<=500,own global analytic-envelope peak,4428,4353,0.9830623306233063
 QH,0.001,190<=t/M<=500,own global analytic-envelope peak,4428,3528,0.7967479674796748
 QH,0.01,190<=t/M<=500,own global analytic-envelope peak,4428,594,0.13414634146341464

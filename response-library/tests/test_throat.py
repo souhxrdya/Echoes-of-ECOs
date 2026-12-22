@@ -1,8 +1,8 @@
 """The wormhole throat junction (eco_library.throat, docs/JUNCTION.md): coefficient, limits, algebra, conventions.
 
-Analytic properties of the perfect-fluid-shell coefficient, identity of the historical prescription with the frozen
-notebook, the throat algebra in its pole-free form against the frozen wh_seam_transfer, and the sign convention of
-the jump checked against the frozen time-domain solver on a flat line.
+Analytic properties of the perfect-fluid-shell coefficient, identity of both prescriptions with the notebook's code,
+the throat algebra in its pole-free form against the notebook's wh_seam_transfer, and the sign convention of the jump
+checked against the frozen time-domain solver on a flat line.
 """
 import json
 import math
@@ -102,33 +102,38 @@ class AlgebraTests(unittest.TestCase):
 
 
 class FrozenEquivalenceTests(unittest.TestCase):
-    def test_historical_prescription_is_the_frozen_notebook_coefficient(self):
+    def test_production_prescription_is_the_notebook_coefficient(self):
         rt = load_frozen_runtime()
         cfg = rt["Config"](dx=.2)
         for r0 in RADII:
             *_, meta = rt["wormhole_grid"](r0, cfg=cfg, dx=.2, x_left=-20., x_right=20.)
-            self.assertEqual(meta["throat_Lambda"], throat.throat_lambda(r0, "yxm-printed"))
+            self.assertEqual(meta["throat_Lambda"], throat.throat_lambda(r0))
 
-    def test_historical_residual_is_the_frozen_residual(self):
+    def test_both_residuals_are_the_notebook_residual(self):
+        """The notebook's residual uses the production coefficient by default and the printed one when given it (its
+        check against the published table)."""
         frozen = modes.runtime()["wh_pole_residual"]
         for w in (.25-.0001j, .4254-.0269j, .7-.2j):
             for parity in ("even", "odd"):
+                self.assertEqual(modes.wh_residual(w, 2.005, parity), frozen(complex(w), 2.005, parity, 2, 1.))
                 self.assertEqual(modes.wh_residual(w, 2.005, parity, "yxm-printed"),
-                                 frozen(complex(w), 2.005, parity, 2, 1.))
+                                 frozen(complex(w), 2.005, parity, 2, 1., throat.throat_lambda(2.005, "yxm-printed")))
 
-    def test_seam_transfer_reproduces_the_frozen_one_for_the_historical_coefficient(self):
+    def test_seam_transfer_reproduces_the_notebook_one_for_both_coefficients(self):
+        """Away from z = -i Lambda/2 the notebook's form (with the factor 1/(2iz - Lambda)) and the library's pole-free
+        form agree for either sign of Lambda."""
         rt = transfer.runtime()
         z = np.linspace(.02, 1.5, 120)+1j*.006
         seam = transfer.seam_of("WH", {"r0_over_M": 2.005})
         sc = rt["make_seam_scattering"](z, seam, 95.-seam, -65., step=.025, outer_X=400.)
-        lam = throat.throat_lambda(2.005, "yxm-printed")
-        frozen = rt["wh_seam_transfer"](sc, sc, lam)
-        ours = throat.seam_transfer(sc, lam, rt["_scattering_return"])
-        for key in ("K", "R_eff", "loop", "first", "K_even", "K_odd", "loop_even", "loop_odd", "even_pole_denominator",
-                    "odd_pole_denominator", "r_delta", "t_delta", "opposite_first"):
-            np.testing.assert_allclose(ours[key], frozen[key], rtol=1e-10, atol=1e-14, err_msg=key)
-        with self.assertRaises(ValueError):
-            rt["wh_seam_transfer"](sc, sc, throat.throat_lambda(2.005))        # why the library has its own
+        for prescription in (throat.PRODUCTION, "yxm-printed"):
+            lam = throat.throat_lambda(2.005, prescription)
+            frozen = rt["wh_seam_transfer"](sc, sc, lam)
+            ours = throat.seam_transfer(sc, lam, rt["_scattering_return"])
+            for key in ("K", "R_eff", "loop", "first", "K_even", "K_odd", "loop_even", "loop_odd",
+                        "even_pole_denominator", "odd_pole_denominator", "r_delta", "t_delta", "opposite_first"):
+                np.testing.assert_allclose(ours[key], frozen[key], rtol=1e-10, atol=1e-14,
+                                           err_msg=f"{prescription} {key}")
 
     def test_parity_decomposition_of_the_production_transfer(self):
         """The one-sided source is the half-sum of the even and odd parity solutions: K = (K_even + K_odd)/2."""
@@ -217,7 +222,7 @@ class CensusSeedTests(unittest.TestCase):
         for key, w in zip(("WH-even-0", "WH-even-2"), fluid):
             self.assertLess(abs(modes.WH_PRODUCTION_EVEN_SEEDS[key]-w), 1e-9*abs(w), msg=key)
 
-    def test_frozen_seeds_are_the_census_selection_of_their_prescription(self):
+    def test_historical_seeds_are_the_census_selection_of_their_prescription(self):
         lowest = json.loads(CENSUS.read_text(encoding="utf8"))["lowest_two_per_parity"]
         frozen = modes.wh_seeds("yxm-printed")
         for key, parity, n in (("WH-even-0", "even", 0), ("WH-odd-1", "odd", 0), ("WH-even-2", "even", 1),
@@ -225,6 +230,15 @@ class CensusSeedTests(unittest.TestCase):
             self.assertLess(abs(frozen[key]-complex(*lowest["yxm-printed"]["2.0005"][parity][n])), 1e-9, msg=key)
         for key, n in (("WH-odd-1", 0), ("WH-odd-3", 1)):     # the odd condition does not contain Lambda
             self.assertLess(abs(frozen[key]-complex(*lowest[throat.PRODUCTION]["2.0005"]["odd"][n])), 1e-9, msg=key)
+
+    def test_baseline_selection_is_the_production_census_selection(self):
+        """The corrected stage-1 notebook selects the census's two lowest roots per parity (its own solver, rtol 1e-9)."""
+        lowest = json.loads(CENSUS.read_text(encoding="utf8"))["lowest_two_per_parity"][throat.PRODUCTION]["2.0005"]
+        baseline = {f"WH-{s['family']}-{s['index']}": s["omega"] for s in modes.frozen_seeds("WH")}
+        for key, parity, n in (("WH-even-0", "even", 0), ("WH-odd-1", "odd", 0), ("WH-even-2", "even", 1),
+                               ("WH-odd-3", "odd", 1)):
+            w = complex(*lowest[parity][n])
+            self.assertLess(abs(baseline[key]-w), 1e-9*abs(w), msg=key)
 
     def test_production_seeds_solve_the_production_condition(self):
         for key, w in modes.wh_seeds().items():

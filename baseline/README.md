@@ -1,67 +1,65 @@
 # Baseline: the validated equation code
 
-> **Notice (2026-12-19): the wormhole of stage 1 is the historical model.** The notebook's thin-shell wormhole (WH)
-> uses the throat coefficient printed by Yang, Xia and Miao (2025), Λ_old = +2(r0 − M)/r0², in the jump
-> Ψ′(0+) − Ψ′(0−) = Λ Ψ(0). That is not the junction condition of the perfect-fluid shell the model describes, which
-> gives Λ = −2(r0 − 2M)/r0² ([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md)). The
-> notebook and `eco_outputs_final/` are hash-pinned (stage 2 loads the notebook's solver by its SHA-256), so they are
-> kept unchanged, as the record of the historical prescription. From stage 2 on, the library passes the corrected Λ
-> to the notebook's solver, and every wormhole result of stages 2 to 5 was recomputed. **The files of this folder
-> were not recomputed.** Stage 1's r0 scan was run again with the corrected coefficient, with the notebook's own code
-> and outside this folder: `../response-library/scripts/studies/wh_stage1_scan.py` and
-> `../response-library/results/checks/wh-stage1-scan.json`, described in
-> [`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md), section 5, "Stage 1's r0 scan". Its
-> control run reproduces the wormhole rows of the scan tables stored here. The other wormhole outputs of stage 1
-> were not run again; the corrected model's counterparts are in the later stages: poles, records and
-> classifications at r0/M = 2.0005, 2.005, 2.02 and 2.05 (stages 2 and 3), records at seven more throats and poles
-> at 42 throats up to r0/M = 2.5 (stage 5), and the corrected poles at the 19 radii of the published table that
-> stage 1 was checked against, r0/M = 2.12 to 20 (JUNCTION.md, section 5, "The published frequencies").
+> **Notice (2026-12-22): the wormhole of stage 1 was corrected, and its outputs were regenerated.** Until then (and so
+> at the tag `wh-junction-yxm-historical`, commit 6bc7590) the notebook's thin-shell wormhole (WH) used the throat coefficient
+> printed by Yang, Xia and Miao (2025), Λ_old = +2(r0 − M)/r0², in the jump Ψ′(0+) − Ψ′(0−) = Λ Ψ(0). That is not the
+> junction condition of the perfect-fluid shell the model describes, which gives Λ = −2(r0 − 2M)/r0²
+> ([`../response-library/docs/JUNCTION.md`](../response-library/docs/JUNCTION.md)). The notebook now uses Λ in
+> `wormhole_grid`, `wh_pole_residual` and `wormhole_transfer_chain`; its pole continuation starts the even family from
+> the two lowest even roots for Λ (the pole census of JUNCTION.md, section 5) instead of roots for Λ_old; and
+> `wh_seam_transfer` accepts Λ < 0 (the pole of the isolated-throat amplitudes at ω = i|Λ|/2 cancels in every composed
+> response). No criterion, threshold, grid, source or observer was changed. The check against published frequencies
+> (three values of Table 6 of Yang, Xia and Miao) is kept as a check of the exterior solver and the matching code: it
+> is computed with the coefficient printed there, as before, and gives the same numbers.
 >
-> Files of `eco_outputs_final/` that hold the historical WH:
-> * wormhole only: `wormhole_complex_poles.csv`, `wormhole_complex_pole_continuation.csv`,
->   `wormhole_complex_pole_convergence.csv`, `wormhole_complex_branches_r0_*.csv` (r0/M = 2.0005, 2.005, 2.02, 2.1),
->   `wormhole_qnm_map.csv`, `wormhole_qnm_spacing.png`, `wormhole_published_QNM_benchmark.csv`,
->   `wormhole_pulse_convergence.csv`, `wormhole_timing_audit.csv`, `wormhole_timing_discrepancy_audit.png`,
->   `wormhole_wigner_uncertainty.png`, `wormhole_window_sensitivity.csv`, `wh_observer_domain_convergence.csv`,
->   `wh_scattering_checks.csv`, `wh_transfer_parity.csv` and `wh_transfer_parity.png`;
-> * the WH groups, rows or columns of the multi-model files: `ECO_waveforms.h5` (among them
->   `schwarzschild_thin_shell_wormhole_axial_matching` and `controlled_comparison/WH`),
->   `controlled_bank_exercises.h5`,
->   `finite_time_BH_approach.h5`, `finite_time_BH_approach.csv`, `finite_time_BH_approach_checks.csv`,
->   `characteristic_convergence.csv`, `characteristic_convergence_waveforms.npz`,
->   `characteristic_real_axis_diagnostic.csv`, `controlled_bank_baseline_replay.csv`, `controlled_bank_geometry.csv`,
->   `controlled_bank_matrices.csv`, `controlled_bank_observed_variability.csv`, `controlled_bank_readback.csv`,
->   `controlled_comparison_geometry.csv`, `controlled_comparison_readback.csv`, `controlled_distances.csv`,
->   `controlled_late_spectra.npz`, `controlled_spectral_windows.csv`, `corrections3_coverage.csv`,
->   `early_late_residual_metrics.csv`, `eco_central_reflection_comparison.csv`, `energy_by_window.csv`,
->   `hilbert_mask_counts.csv`, `instantaneous_frequency_threshold_sensitivity.csv`,
->   `reconstruction_numerical_sensitivity.csv`, `reconstruction_records.npz`, `reconstruction_reference_planes.csv`,
->   `scan_measurements.csv` and `scan_resolution_and_extraction.csv` (the r0 scan: r0/M = 2.0005, 2.005, 2.02, 2.1),
->   `selected_complex_modes_all_models.csv`, `standard_echo_validity_report.csv`,
->   `transfer_reconstruction_comparison.csv`, `validation_summary.csv` (its WH checks), `waveform_parameter_map.csv`,
->   and the WH curves and panels of the figures drawn from these files.
+> `eco_outputs_final/` holds the outputs of one run of the corrected notebook (2026-12-22, on Windows with Python
+> 3.11.9 and the versions of `requirements.txt`, 33 minutes; all 80 required checks pass, as do the 13 correction
+> groups, the 9 regenerated baseline comparisons, the 20 geometry checks and the 408 replay checks). Its tables are
+> stored with LF line endings, as the earlier ones were: the run wrote CRLF, only the line endings were converted, and
+> every table reads back identically. The one exception is `corrections3_coverage.csv`, a text-only table of an
+> earlier release that the notebook does not write; it is kept unchanged. Against the historical outputs:
+> * 59 files contain wormhole results and changed: every `wormhole_*` and `wh_*` file, the WH groups of the three
+>   `.h5` files, the WH rows and columns of the multi-model tables, `echo_time_uncertainty.csv` (the WH's echo-time
+>   budget) and the figures that show the WH;
+> * 6 files without wormhole content differ, because the historical outputs were made on another machine (a Linux
+>   one, by their line endings): four GS, QH and analytic-signal controls by at most 1.2e-15 relative, the size of
+>   rounding (`characteristic_controls.csv`, `gs_first_return_narrowband.csv`,
+>   `qh_fixed_physics_interface_invariance.csv`, `qh_independent_td_checks.csv`); and two fits by more, the gravastar
+>   TD/FD distance by 2.8e-10 relative (`gravastar_qnm_root_clusters.csv`) and the error of the BH free time-domain
+>   linear-prediction fit by 1.6e-5 relative (`schwarzschild_td_modes.csv`; 9.5753e-3 → 9.5754e-3, against a limit of
+>   8e-2). These two are computed in cells 11 and 13, which precede every edited cell and have the same code and
+>   bitwise the same input waveforms, so they are not effects of the correction;
+> * the other 38 files are byte for byte the historical ones. In the `.h5` files the BH, GS, BS and QH data are
+>   bitwise the historical ones; their metadata differ only in the recorded run time.
 >
-> The odd-parity poles obey Ψ(0) = 0 and do not involve the coefficient (JUNCTION.md, section 6), so the odd rows of
-> the pole tables are unaffected. The even rows, every WH waveform and everything derived from one are not the
-> corrected model's. Statements below that describe the historical WH and not the corrected one:
-> * the table row "axial throat matching of Yang, Xia and Miao (2025)": that is the historical prescription;
-> * its check against "published quasinormal frequencies": the three frequencies of their Table 6 (Prony estimates
->   at r0/M = 2.12, 2.2 and 2.4) were computed with the printed coefficient, so reproducing them checks the exterior
->   solver and the matching code, not the corrected junction, for which we found no published poles (JUNCTION.md,
->   "Relation to earlier work");
-> * the WH transfer error of 6.4e-7: measured on the historical model. The corrected entries pass stage 2's own
->   transfer check (VALIDATED_AGAINST_TD at 0.13 to 0.56 of the numerical budget; JUNCTION.md, section 5);
-> * "GS, WH and QH are trapped resonances", for the WH: stage 1's classification was made on the historical model.
->   Run again with the corrected coefficient, its rule as written gives INCONCLUSIVE at all four radii, because its
->   cavity criterion requires a positive coefficient; with the cavity taken as the region between the two barriers
->   it gives TRAPPED_RESONANCE at all four (JUNCTION.md, section 5). Stage 3 classifies all four corrected WH entries
->   TRAPPED_RESONANCE by its own criteria;
-> * the WH checks among the 80 required checks of `validation_summary.csv`, and every WH number in `VALIDATION.md`.
+> What changed for the WH (at r0/M = 2.0005 unless stated):
+> * the even poles, 0.186918 − 6.62e-6 i and 0.347123 − 3.25e-3 i, are now 0.121868 − 2.46e-7 i and
+>   0.316686 − 1.32e-3 i. The odd poles obey Ψ(0) = 0, which does not involve the coefficient, and are bitwise
+>   unchanged in every pole table;
+> * the transfer reconstruction error (raw late-window L2): 6.4e-7 → 3.7e-7; over both parities and observers:
+>   8.0e-7 → 4.1e-7;
+> * the approach to the BH waveform as the throat offset decreases (`finite_time_BH_approach*.csv`): early-window
+>   L2 1.6e-3, 2.9e-5 and 8.2e-8 at r0/M − 2 = 0.01, 0.001 and 0.0001 (historical 3.6e-2, 5.7e-3 and 4.6e-4); all
+>   five checks pass, as before;
+> * the classification of the fiducial experiment (`standard_echo_validity_report.csv`, whose cavity criterion is
+>   that the barrier peak lies outside the throat) stays TRAPPED_RESONANCE. Its matched-packet recurrence time is
+>   46.1 M (historical 30.9 M), and the same five criteria fail as before: separated pulses, stable spacing,
+>   resolution, and agreement with the group delay and with the QNM spacing;
+> * the r0 scan (`waveform_parameter_map.csv`, r0/M = 2.0005, 2.005, 2.02, 2.1) classifies every radius INCONCLUSIVE
+>   (historical TRAPPED_RESONANCE): its cavity criterion, unlike the fiducial one, requires a positive coefficient
+>   (`Lambda > 0`), which Λ is not for any r0 > 2M, and the rule was not changed. At r0/M = 2.0005 and 2.005 the scan
+>   now resolves a recurrence, 83.2 M and 66.9 M, against loop group delays of 83.03 M and 64.33 M (the historical
+>   scan resolved none at any radius). These tables agree with the scan made earlier with the
+>   historical notebook's code and Λ (`../response-library/results/checks/wh-stage1-scan.json`) to 7.3e-14 relative
+>   in every number and exactly in every label and flag; JUNCTION.md, section 5, "Stage 1's r0 scan", discusses them.
+>
+> `VALIDATION.md` is the record of the historical release; its notice lists what changed in it.
 
-`eco-waveform-final.ipynb` is the frozen notebook that implements the equations of every model in this
-project and was validated before any later stage was built on it. It is not edited; later stages load
-its declarations directly from this file and check its SHA-256
-(`64e873da4b7afbb0f2abec91e4aa077a0493e998854582374af0a7a46c6513b9`) before using it.
+`eco-waveform-final.ipynb` is the notebook that implements the equations of every model in this
+project and was validated before any later stage was built on it. It was edited once after it was frozen, for the
+correction above. Later stages load its declarations directly from this file and check its SHA-256
+(`6e96a713a480f98cf34b40e4cac64d4a1d6a47fb83e7db37894098f732b5bbb9`; before the correction
+`64e873da4b7afbb0f2abec91e4aa077a0493e998854582374af0a7a46c6513b9`) before using it.
 
 ## What the notebook does
 
@@ -72,7 +70,7 @@ G = c = M = 1 and time dependence e^{-iωt}.
 |---|---|---|
 | Black hole (BH) | Schwarzschild, Regge–Wheeler equation | quasinormal modes from Leaver's continued fraction |
 | Gravastar (GS) | thin-shell gravastar: de Sitter interior, Schwarzschild exterior, zero surface energy (Pani et al. 2009) | frequency-domain resonances against the time-domain evolution |
-| Wormhole (WH) | thin-shell Schwarzschild wormhole with the axial throat matching of Yang, Xia and Miao (2025) | published quasinormal frequencies |
+| Wormhole (WH) | thin-shell Schwarzschild wormhole: a perfect-fluid shell, with the axial throat jump that the perturbed Israel conditions give (`../response-library/docs/JUNCTION.md`) | the solver against published quasinormal frequencies (Yang, Xia and Miao 2025), computed with the throat coefficient printed there |
 | Boson star (BS) | mini boson star (Macedo et al. 2013): equilibrium solved afresh, axial perturbation on the fixed background | published equilibrium table |
 | Quantum horizon (QH) | Schwarzschild with the Oshita–Wang–Afshordi horizon reflectivity; a reflection prescription, not a spacetime | independent time-domain checks of the reflected signal |
 
@@ -99,10 +97,11 @@ mismatch; parameter scan; resolution and time-step convergence; structured outpu
   408 replay checks; see `VALIDATION.md`.
 * BH quasinormal frequencies (n = 0, 1, 2) agree with Leaver's values to 1.6e-8 (relative).
 * The transfer reconstruction reproduces the directly evolved ECO signal without any fitted time,
-  amplitude or phase: relative error in the late window 3.2e-4 (GS), 6.4e-7 (WH), 1.41e-3 (QH), against a
+  amplitude or phase: relative error in the late window 3.2e-4 (GS), 3.7e-7 (WH), 1.41e-3 (QH), against a
   limit of 1e-2. The figure below shows the two signals on top of each other.
 * No model shows a clean echo train in this experiment: GS, WH and QH are trapped resonances, BS is
-  inconclusive, and the BH has none.
+  inconclusive, and the BH has none. For the WH this is the fiducial experiment at r0/M = 2.0005; the r0 scan
+  classifies its four radii INCONCLUSIVE (notice above).
 
 ![Directly evolved ECO correction and its frequency-domain reconstruction](eco_outputs_final/transfer_vs_direct_waveforms.png)
 
@@ -110,9 +109,9 @@ mismatch; parameter scan; resolution and time-step convergence; structured outpu
 
 | Path | Content |
 |---|---|
-| `eco-waveform-final.ipynb` | the frozen notebook (code and explanations; it stores no outputs) |
-| `eco_outputs_final/` | everything the notebook writes: figures (`.png`), tables (`.csv`), waveforms and validation data (`.h5`, `.npz`) |
-| `VALIDATION.md` | the validation record written when the notebook was frozen |
+| `eco-waveform-final.ipynb` | the notebook (code and explanations; it stores no outputs) |
+| `eco_outputs_final/` | everything the notebook writes: figures (`.png`), tables (`.csv`), waveforms and validation data (`.h5`, `.npz`); and `corrections3_coverage.csv`, a table of an earlier release (notice above) |
+| `VALIDATION.md` | the validation record written when the notebook was frozen, with a notice on the correction |
 | `requirements.txt` | the package versions of the validated run |
 
 ## How to view it

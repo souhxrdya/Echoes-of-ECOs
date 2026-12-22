@@ -21,8 +21,8 @@ Seam scattering and the GS shell reflectivity are the frozen notebook's reviewed
 (cells 26-27), loaded by hash.  The WH throat algebra is eco_library.throat: the perfect-fluid-shell
 junction Lambda = -2(r0-2M)/r0^2 (docs/JUNCTION.md), in a form without the factor 1/(2iz - Lambda),
 which for Lambda < 0 has a pole at z = i|Lambda|/2 that cancels in every physical combination; the
-frozen wh_seam_transfer (yxm-printed coefficient, which it requires to be >= 0) is no longer used for
-WH outputs.  The inverse transform is
+notebook's wh_seam_transfer, which keeps that factor, is not used for WH outputs (the two agree away
+from the pole, tests/test_throat.py).  The inverse transform is
 evaluated on z = omega + i eps (eps = ln(1e8)/T_fft) and multiplied by e^{eps t}, so
 long-lived GS trapped modes do not wrap around the FFT period.  No output is fitted,
 aligned or normalised.  Transfer outputs carry their variants; a variant spread is a

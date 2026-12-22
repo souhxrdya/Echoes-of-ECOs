@@ -3,8 +3,10 @@
 Search region (predeclared, docs/METHOD.md): 0.05 <= Re(M omega) <= 1.0,
 -0.6 <= Im(M omega) < 0, ell=2 axial.  Seeds are the frozen baseline's selected modes at
 the fiducial parameters (baseline/eco_outputs_final/selected_complex_modes_all_models.csv),
-except the even WH family of the corrected throat (docs/JUNCTION.md), whose fiducial seeds are
-the two lowest-frequency even roots of the pole census (results/checks/wh-pole-census.json); seeds are
+except the even WH family, whose fiducial seeds are fixed below for each throat prescription
+(docs/JUNCTION.md): the two lowest-frequency even roots of the pole census
+(results/checks/wh-pole-census.json) for the corrected throat, which the corrected baseline
+also selects, and the historical baseline's even rows for the printed coefficient; seeds are
 used only as starting points: every root is solved anew from the exact outgoing
 condition (complex-contour exterior shooting) and the model's interior matching, then
 continued in the model parameter to the target point.  A step is accepted only if the
@@ -86,8 +88,8 @@ def gs_residual(w, compactness, **numeric):
 def wh_residual(w, r0, parity, prescription=None, **numeric):
     """Normalised WH mode condition of one reflection parity: even Psi'(0+) - (Lambda/2) Psi(0), odd Psi(0), with
     the frozen outgoing exterior data (wh_outgoing_cauchy) and the throat coefficient of the named prescription
-    (eco_library.throat; production perfect-fluid shell by default).  With "yxm-printed" it is the frozen
-    wh_pole_residual exactly (tests/test_throat.py)."""
+    (eco_library.throat; production perfect-fluid shell by default).  It is the notebook's wh_pole_residual exactly,
+    which uses the production coefficient unless given another (tests/test_throat.py)."""
     if parity not in ("even", "odd"):
         raise ValueError("reflection parity must be even or odd")
     u, p = runtime()["wh_outgoing_cauchy"](complex(w), r0, 2, 1., **numeric)
@@ -96,28 +98,29 @@ def wh_residual(w, r0, parity, prescription=None, **numeric):
     return value/(abs(u)+abs(p)+1e-300)
 
 
-# Fiducial (r0/M = 2.0005) starting points of the production even family: the two lowest-Re even roots in the
+# Fiducial (r0/M = 2.0005) starting points of the even family.  Production: the two lowest-Re even roots in the
 # predeclared region of the pole census (scripts/studies/wh_pole_census.py, results/checks/wh-pole-census.json),
-# rounded; tests/test_throat.py checks them against the census.  The odd family does not contain Lambda, so the
-# frozen odd seeds are roots of the same condition under either prescription.
+# rounded; the corrected baseline selects the same roots.  Historical (yxm-printed): the even rows of the historical
+# baseline's selection (git tag wh-junction-yxm-historical), exactly as stored there.  tests/test_throat.py checks
+# both against the census and the baseline against the production pair.  The odd family does not contain Lambda, so
+# the baseline's odd seeds are roots of the same condition under either prescription.
 WH_FIDUCIAL = 2.0005
 WH_PRODUCTION_EVEN_SEEDS = {"WH-even-0": complex(.1218676524, -2.458228634e-07),
                             "WH-even-2": complex(.3166864187, -1.324749234e-03)}
+WH_YXM_PRINTED_EVEN_SEEDS = {"WH-even-0": complex(0.1869179277556438, -6.623812629229945e-06),
+                             "WH-even-2": complex(0.347123176105406, -0.003248599661190979)}
 
 
 def wh_seeds(prescription=None):
     """Fiducial starting points {branch: omega} of the named prescription, in the frozen selection order."""
     prescription = prescription or throat.PRODUCTION
     seeds = {f"WH-{s['family']}-{s['index']}": s["omega"] for s in frozen_seeds("WH")}
-    if prescription == "yxm-printed":
-        return seeds
-    if prescription != throat.PRODUCTION:
+    even = {throat.PRODUCTION: WH_PRODUCTION_EVEN_SEEDS, "yxm-printed": WH_YXM_PRINTED_EVEN_SEEDS}.get(prescription)
+    if even is None:
         raise ValueError(f"no WH seeds for prescription {prescription!r}")
-    if set(WH_PRODUCTION_EVEN_SEEDS) != {k for k in seeds if k.startswith("WH-even-")}:
-        raise ValueError("production even seeds do not match the frozen selection labels")
-    if any(v is None for v in WH_PRODUCTION_EVEN_SEEDS.values()):
-        raise ValueError("production even seeds are not set (run scripts/studies/wh_pole_census.py)")
-    return {k: (WH_PRODUCTION_EVEN_SEEDS[k] if k in WH_PRODUCTION_EVEN_SEEDS else w) for k, w in seeds.items()}
+    if set(even) != {k for k in seeds if k.startswith("WH-even-")}:
+        raise ValueError("even seeds do not match the frozen selection labels")
+    return {k: (even[k] if k in even else w) for k, w in seeds.items()}
 
 
 def solve(residual, guess, tol):
