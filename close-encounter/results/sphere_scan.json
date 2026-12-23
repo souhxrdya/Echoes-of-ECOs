@@ -1,0 +1,1471 @@
+{
+ "l=2 polar GS 0.2 0.5": {
+  "edge": 5.0,
+  "B": 450.0826657788848,
+  "r_B": 3.556810581382894,
+  "N": 71161.18821007186,
+  "I": 48595.82062580367,
+  "delta": 10.027210243797319,
+  "no growing mode": true,
+  "orbits": {
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.06362264811238451,
+    "estimated difference": 0.6531823794076825,
+    "R/Psi": 0.25474338856625084,
+    "difference": 0.9069891864294233
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.015692186582951073,
+    "estimated difference": 0.4471137936492224,
+    "R/Psi": 0.042622803387607766,
+    "difference": 0.7958270298817012
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.0017296171051535637,
+    "estimated difference": 0.17489554243277342,
+    "R/Psi": 0.002139293146923982,
+    "difference": 0.2635638000648095
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 4.1991015833535646e-05,
+    "estimated difference": 0.02466398454603271,
+    "R/Psi": 4.290880035921101e-05,
+    "difference": 0.025389022138646154
+   }
+  }
+ },
+ "l=2 polar GS 0.2 1": {
+  "edge": 5.0,
+  "B": -281.9155839427218,
+  "r_B": 3.320175328468835,
+  "N": 17680.05174667276,
+  "I": 16962.279120345145,
+  "delta": -0.5092110313940288,
+  "no growing mode": true,
+  "orbits": {
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.040740938375041835,
+    "estimated difference": 0.03409147380341372,
+    "R/Psi": 0.039760471284164906,
+    "difference": 0.026868382845253846
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.00998810956900617,
+    "estimated difference": 0.022830417293742574,
+    "R/Psi": 0.00981582181048534,
+    "difference": 0.019240534492949223
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.0010967580716159924,
+    "estimated difference": 0.0089137955759929,
+    "R/Psi": 0.001088758692460699,
+    "difference": 0.00839805806221115
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 2.636120321226942e-05,
+    "estimated difference": 0.0012547508331666984,
+    "R/Psi": 2.6333275385076796e-05,
+    "difference": 0.0012461919423730013
+   }
+  }
+ },
+ "l=2 polar GS 0.2 1.6": {
+  "edge": 5.0,
+  "B": -519.7738364293649,
+  "r_B": 3.6786365576400692,
+  "N": 12725.758140988159,
+  "I": 11235.324623214425,
+  "delta": -0.573493089999453,
+  "no growing mode": true,
+  "orbits": {
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.06292079978075793,
+    "estimated difference": 0.035915390671422166,
+    "R/Psi": 0.06151854691467111,
+    "difference": 0.02416104787095742
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.016466434219825826,
+    "estimated difference": 0.024087006291702816,
+    "R/Psi": 0.016191315532333935,
+    "difference": 0.018265037502838213
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.001942025839961367,
+    "estimated difference": 0.009723365133679404,
+    "R/Psi": 0.0019271168953878992,
+    "difference": 0.008736256579451613
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 4.834109317087765e-05,
+    "estimated difference": 0.001406731062036774,
+    "R/Psi": 4.8283979563352604e-05,
+    "difference": 0.0013869493994394873
+   }
+  }
+ },
+ "l=2 polar GS 0.3 0.5": {
+  "edge": 3.3333333333333335,
+  "B": 104.58604609408675,
+  "r_B": 2.8930302013475506,
+  "N": 10952.436969739341,
+  "I": 3924.4891213385545,
+  "delta": 13.439551662711041,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.08017246851999542,
+    "estimated difference": 1.0456116873117378,
+    "R/Psi": 0.8418396684559705,
+    "difference": 0.9962657278689675
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.04654999319518368,
+    "estimated difference": 1.1784578625557136,
+    "R/Psi": 0.4086842953838257,
+    "difference": 1.0045963864095104
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.0208392994487048,
+    "estimated difference": 1.0779038686972366,
+    "R/Psi": 0.1710883189508498,
+    "difference": 0.9955368188330304
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.004371194478649414,
+    "estimated difference": 0.7021164327340829,
+    "R/Psi": 0.025219146469516607,
+    "difference": 0.9561551415045014
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.00042517572366903254,
+    "estimated difference": 0.2454848219039693,
+    "R/Psi": 0.0006034482708649778,
+    "difference": 0.4439045305668059
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 9.831691964704641e-06,
+    "estimated difference": 0.03326741759161473,
+    "R/Psi": 1.0122514049841003e-05,
+    "difference": 0.034095567004836104
+   }
+  }
+ },
+ "l=2 polar GS 0.3 0.75": {
+  "edge": 3.3333333333333335,
+  "B": 10.793284771869878,
+  "r_B": 2.2962080328484284,
+  "N": 3292.7195842440583,
+  "I": 3438.919193901926,
+  "delta": -2.7090846345294652,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.029870383571584013,
+    "estimated difference": 0.2606925436232492,
+    "R/Psi": 0.027006353455208368,
+    "difference": 0.12813736048581686
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.02571491755856427,
+    "estimated difference": 0.3338992359115859,
+    "R/Psi": 0.023317733328473794,
+    "difference": 0.1432200341552195
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.010298017953647235,
+    "estimated difference": 0.3322679132218861,
+    "R/Psi": 0.009359860950921773,
+    "difference": 0.1413090392554212
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0011408150539814008,
+    "estimated difference": 0.26366070089804833,
+    "R/Psi": 0.0010389415407533991,
+    "difference": 0.12608327580153814
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 5.1291753820954674e-05,
+    "estimated difference": 0.060872146919386895,
+    "R/Psi": 4.9142673172287944e-05,
+    "difference": 0.05193563859791296
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 1.0297180513318292e-06,
+    "estimated difference": 0.006794824807783701,
+    "R/Psi": 1.0238434251890344e-06,
+    "difference": 0.006771762919150093
+   }
+  }
+ },
+ "l=2 polar GS 0.3 0.9": {
+  "edge": 3.3333333333333335,
+  "B": -13.6738323079051,
+  "r_B": 2.2218310074778884,
+  "N": 2125.826199229161,
+  "I": 1997.499051583575,
+  "delta": -1.8769741321370101,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.022902860190073693,
+    "estimated difference": 0.15635581830574863,
+    "R/Psi": 0.020730042539672974,
+    "difference": 0.1604779870514837
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.014043420602722607,
+    "estimated difference": 0.1858023465197324,
+    "R/Psi": 0.012872352405808047,
+    "difference": 0.21780482418324396
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.0059463806777616465,
+    "estimated difference": 0.1774174410619792,
+    "R/Psi": 0.005468035980312208,
+    "difference": 0.21515805009866226
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0009885978115864189,
+    "estimated difference": 0.12325564299573573,
+    "R/Psi": 0.0009153936171210519,
+    "difference": 0.12895427261222278
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 6.771478228432164e-05,
+    "estimated difference": 0.039790705952977824,
+    "R/Psi": 6.563325676128027e-05,
+    "difference": 0.03800783108605337
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 1.3188787561902533e-06,
+    "estimated difference": 0.004747256867754802,
+    "R/Psi": 1.3136273501682408e-06,
+    "difference": 0.0047127810021279195
+   }
+  }
+ },
+ "l=2 polar GS 0.3 1.5": {
+  "edge": 3.3333333333333335,
+  "B": -55.4113209720215,
+  "r_B": 2.604247217149327,
+  "N": 929.0951056348147,
+  "I": 896.8402948974915,
+  "delta": -0.11641956976123849,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.053112275974169496,
+    "estimated difference": 0.00904862862388989,
+    "R/Psi": 0.05280767355815521,
+    "difference": 0.006176325143872362
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.03032296283052236,
+    "estimated difference": 0.010099952033158057,
+    "R/Psi": 0.030149005099528472,
+    "difference": 0.006635350375156578
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.013496489843837448,
+    "estimated difference": 0.009309289722350683,
+    "R/Psi": 0.013423655166704395,
+    "difference": 0.0062393585979599875
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0027374286858333633,
+    "estimated difference": 0.00629503338122293,
+    "R/Psi": 0.0027261060883086944,
+    "difference": 0.004607523020689949
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.0002418280842033662,
+    "estimated difference": 0.002233814914978433,
+    "R/Psi": 0.00024140825104148413,
+    "difference": 0.0019803195780607784
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 5.259440987377551e-06,
+    "estimated difference": 0.0002905092410315195,
+    "R/Psi": 5.258159386409991e-06,
+    "difference": 0.00028613873266454185
+   }
+  }
+ },
+ "l=2 polar GS 0.3 2.5": {
+  "edge": 3.3333333333333335,
+  "B": -76.74355488358913,
+  "r_B": 2.7225601692073336,
+  "N": 703.9569200165955,
+  "I": 609.26973345955,
+  "delta": -0.24676257622069953,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.06543906780440402,
+    "estimated difference": 0.01889642187818722,
+    "R/Psi": 0.06467954804841997,
+    "difference": 0.01235061333503336
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.037024696008174575,
+    "estimated difference": 0.020806855469836565,
+    "R/Psi": 0.03659787717945098,
+    "difference": 0.012939645793564734
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.016691256655919515,
+    "estimated difference": 0.019039873238333976,
+    "R/Psi": 0.016510620486408275,
+    "difference": 0.0121417697727153
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.003524389489496098,
+    "estimated difference": 0.012825720863153025,
+    "R/Psi": 0.003495072803889429,
+    "difference": 0.00914812132110335
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.00032671302525468307,
+    "estimated difference": 0.004642069448128126,
+    "R/Psi": 0.00032554122797546846,
+    "difference": 0.0040813352778786
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 7.260984024306849e-06,
+    "estimated difference": 0.0006141084372579206,
+    "R/Psi": 7.257247357188773e-06,
+    "difference": 0.0006041212423609223
+   }
+  }
+ },
+ "l=2 polar GS 0.4 0.7": {
+  "edge": 2.5,
+  "B": 23.70357401226796,
+  "r_B": 2.4525320600808205,
+  "N": 3326.055335001898,
+  "I": 194.7764428541687,
+  "delta": 26.42031020745743,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.034645110933356794,
+    "estimated difference": 2.3520054713709526,
+    "R/Psi": 0.8055603650677157,
+    "difference": 1.0060211611072034
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.024744850460625304,
+    "estimated difference": 2.969220240305918,
+    "R/Psi": 0.4183435208340264,
+    "difference": 1.0069089477273643
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.010185891495634722,
+    "estimated difference": 2.890237565913547,
+    "R/Psi": 0.20557353625123506,
+    "difference": 1.0046754804582054
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0014634403046671746,
+    "estimated difference": 1.9946846066378223,
+    "R/Psi": 0.04302958529940025,
+    "difference": 1.001000019278257
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.0001035897435821813,
+    "estimated difference": 0.5252571506508141,
+    "R/Psi": 0.0009233464680852541,
+    "difference": 0.9837065545165227
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 2.2458617503789574e-06,
+    "estimated difference": 0.06584701016417108,
+    "R/Psi": 2.381340871511514e-06,
+    "difference": 0.06776612447245017
+   }
+  }
+ },
+ "l=2 polar GS 0.4 0.95": {
+  "edge": 2.5,
+  "B": 2.9278719796272195,
+  "r_B": 2.1297988414957576,
+  "N": 811.4098659883635,
+  "I": 727.8674802901603,
+  "delta": 5.706696623316159,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.053794489691096285,
+    "estimated difference": 0.6276820000556341,
+    "R/Psi": 0.12383106088010112,
+    "difference": 0.9996129328128242
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.05328016241366091,
+    "estimated difference": 0.691638815778823,
+    "R/Psi": 0.08861052562648677,
+    "difference": 1.1344890994998769
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.02057446561306444,
+    "estimated difference": 0.6908293839766377,
+    "R/Psi": 0.03414001401866398,
+    "difference": 1.1286712412238842
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0019156914400241907,
+    "estimated difference": 0.6574295645634269,
+    "R/Psi": 0.0034873947082463596,
+    "difference": 1.0609844684653713
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 2.2664299834383797e-05,
+    "estimated difference": 0.22112054127369382,
+    "R/Psi": 2.7383076098698464e-05,
+    "difference": 0.4342780580834091
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 2.919412644961726e-07,
+    "estimated difference": 0.014894376844063278,
+    "R/Psi": 2.954860540057196e-07,
+    "difference": 0.014528065602672495
+   }
+  }
+ },
+ "l=2 polar GS 0.4 1.2": {
+  "edge": 2.5,
+  "B": -3.8037457490499214,
+  "r_B": 2.041151260160485,
+  "N": 380.3653996527426,
+  "I": 358.4883991760986,
+  "delta": -1.1502872126565415,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.01485736847633082,
+    "estimated difference": 0.11219701649337056,
+    "R/Psi": 0.015505953634633269,
+    "difference": 0.26821151184107656
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.012511834781966772,
+    "estimated difference": 0.14632057569347312,
+    "R/Psi": 0.015314297961856828,
+    "difference": 0.4835580346878387
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.005104454778546768,
+    "estimated difference": 0.14729331017099115,
+    "R/Psi": 0.006205118431117767,
+    "difference": 0.5026849543785813
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0005625311354080067,
+    "estimated difference": 0.11276720771305135,
+    "R/Psi": 0.0006179311127712074,
+    "difference": 0.35224100553667403
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 2.2462730544390528e-05,
+    "estimated difference": 0.028587822586215696,
+    "R/Psi": 2.2084459909941433e-05,
+    "difference": 0.031005038880815305
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 3.7443799994348523e-07,
+    "estimated difference": 0.0029597647087239824,
+    "R/Psi": 3.735245278999039e-07,
+    "difference": 0.0029364274144565283
+   }
+  }
+ },
+ "l=2 polar GS 0.4 2": {
+  "edge": 2.5,
+  "B": -10.65451564962922,
+  "r_B": 2.1740741429825405,
+  "N": 134.5239440334281,
+  "I": 127.7927436527594,
+  "delta": -0.12635394422463414,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.02007546226801954,
+    "estimated difference": 0.010692838457304461,
+    "R/Psi": 0.019960540863275665,
+    "difference": 0.00954220519026338
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.012599544696701354,
+    "estimated difference": 0.012882899592509194,
+    "R/Psi": 0.012538666922826422,
+    "difference": 0.013087866260712271
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.0052910236590367555,
+    "estimated difference": 0.012401467491091512,
+    "R/Psi": 0.005266113588379088,
+    "difference": 0.013112065582269062
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0008404509264244776,
+    "estimated difference": 0.008673844380537078,
+    "R/Psi": 0.0008365488846188839,
+    "difference": 0.00806652551022178
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 5.422091432468147e-05,
+    "estimated difference": 0.0027377383464582726,
+    "R/Psi": 5.410978110362716e-05,
+    "difference": 0.002474185448822207
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 1.0311429663525395e-06,
+    "estimated difference": 0.0003204826410001198,
+    "R/Psi": 1.03086679447458e-06,
+    "difference": 0.0003156470810685828
+   }
+  }
+ },
+ "l=2 polar GS 0.4 5": {
+  "edge": 2.5,
+  "B": -14.840326323903652,
+  "r_B": 2.2388231228993227,
+  "N": 80.05211402854356,
+  "I": 69.7399494671516,
+  "delta": -0.13897490306236615,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.023959923809861138,
+    "estimated difference": 0.011522174591151119,
+    "R/Psi": 0.023816538920940877,
+    "difference": 0.008050416161309706
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.014596383560118201,
+    "estimated difference": 0.013634697207476574,
+    "R/Psi": 0.014515044123299068,
+    "difference": 0.009752132827096917
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.006197525513324766,
+    "estimated difference": 0.012987585622284132,
+    "R/Psi": 0.006163885646477462,
+    "difference": 0.00947217060839533
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0010446616084122254,
+    "estimated difference": 0.009004291795092352,
+    "R/Psi": 0.001039612233537477,
+    "difference": 0.006550184741505033
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 7.286602256454967e-05,
+    "estimated difference": 0.0029262898476943885,
+    "R/Psi": 7.270981174167768e-05,
+    "difference": 0.0024973175884647316
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 1.4298589159881673e-06,
+    "estimated difference": 0.00035118150477046826,
+    "R/Psi": 1.4294406271206477e-06,
+    "difference": 0.00034375416012713246
+   }
+  }
+ },
+ "l=2 polar GS 0.4273 1.4": {
+  "edge": 2.340276152586005,
+  "B": -2.747913913151152,
+  "r_B": 2.0201827525956584,
+  "N": 265.4420189865292,
+  "I": 245.9808136936779,
+  "delta": -1.416434859892266,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.017919278271843,
+    "estimated difference": 0.1469756218966911,
+    "R/Psi": 0.02422416308269423,
+    "difference": 0.5119655761607527
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.02196480786263715,
+    "estimated difference": 0.19025653363322556,
+    "R/Psi": 0.03150116828932702,
+    "difference": 0.9130988230877536
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.008720033233210533,
+    "estimated difference": 0.1907436407310562,
+    "R/Psi": 0.01226284524015531,
+    "difference": 0.917989832483151
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0007781545692271411,
+    "estimated difference": 0.17022347542444433,
+    "R/Psi": 0.00107265451131114,
+    "difference": 0.8191804197433711
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 1.7602026652313195e-05,
+    "estimated difference": 0.03968801178100248,
+    "R/Psi": 1.7387368303673846e-05,
+    "difference": 0.09225000018944127
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 2.7258523463121483e-07,
+    "estimated difference": 0.0036687648003972577,
+    "R/Psi": 2.717737829737936e-07,
+    "difference": 0.003651026112461309
+   }
+  }
+ },
+ "l=2 polar GS 0.4273 3": {
+  "edge": 2.340276152586005,
+  "B": -7.843244075358211,
+  "r_B": 2.123736573183615,
+  "N": 63.648399888821515,
+  "I": 61.51133183911299,
+  "delta": -0.054494493073924184,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.01736514865120746,
+    "estimated difference": 0.004722806677325303,
+    "R/Psi": 0.017331768611738355,
+    "difference": 0.00435581254356982
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.011335864104036638,
+    "estimated difference": 0.005803487524033399,
+    "R/Psi": 0.011323175852605316,
+    "difference": 0.006355450907807791
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.004713629540740936,
+    "estimated difference": 0.005653106366399548,
+    "R/Psi": 0.00470842658698783,
+    "difference": 0.006538869844497755
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0007001413211662355,
+    "estimated difference": 0.00399346445596961,
+    "R/Psi": 0.0006990010841910491,
+    "difference": 0.003903343272264823
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 4.140005328604446e-05,
+    "estimated difference": 0.001216835567038789,
+    "R/Psi": 4.136403113873331e-05,
+    "difference": 0.0010819793147028225
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 7.624508532423686e-07,
+    "estimated difference": 0.0001387354076088388,
+    "R/Psi": 7.62362844690597e-07,
+    "difference": 0.00013622808993943354
+   }
+  }
+ },
+ "l=2 polar GS 0.4273 8": {
+  "edge": 2.340276152586005,
+  "B": -9.47389341750074,
+  "r_B": 2.153693644326519,
+  "N": 46.321489056737654,
+  "I": 39.50870915672571,
+  "delta": -0.1438221774255339,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.01893946334909526,
+    "estimated difference": 0.012273518246821782,
+    "R/Psi": 0.0188377826636107,
+    "difference": 0.009534953959909257
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.01204592037856707,
+    "estimated difference": 0.014893084429341516,
+    "R/Psi": 0.011996185774445238,
+    "difference": 0.012781803778498725
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.005039171846606305,
+    "estimated difference": 0.014397436325020291,
+    "R/Psi": 0.005018586446976254,
+    "difference": 0.012799880039918112
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0007815419865092255,
+    "estimated difference": 0.010105402156056762,
+    "R/Psi": 0.0007779901343760321,
+    "difference": 0.008200701687888933
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 4.8870784525255115e-05,
+    "estimated difference": 0.0031507826051382507,
+    "R/Psi": 4.876114523303411e-05,
+    "difference": 0.0027032115446534873
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 9.18409164071625e-07,
+    "estimated difference": 0.00036529768788587586,
+    "R/Psi": 9.181303999171652e-07,
+    "difference": 0.0003574189177250541
+   }
+  }
+ },
+ "l=2 polar GS 0.455 2": {
+  "edge": 2.1978021978021975,
+  "B": -2.6440881507067258,
+  "r_B": 2.0183079478864925,
+  "N": 140.51437332853587,
+  "I": 115.41456144339752,
+  "delta": -1.8985608992218768,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.01904303677354006,
+    "estimated difference": 0.1994093509309014,
+    "R/Psi": 0.052024472318438715,
+    "difference": 0.9780064588177874
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.024302050050090562,
+    "estimated difference": 0.25348353723927014,
+    "R/Psi": 0.048148950041579076,
+    "difference": 1.1767920770305997
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.009594024734355706,
+    "estimated difference": 0.2539361198956975,
+    "R/Psi": 0.018459144513367335,
+    "difference": 1.1810765250452224
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0008454062553995779,
+    "estimated difference": 0.23089353530130155,
+    "R/Psi": 0.0017246162404139398,
+    "difference": 1.1039413493481334
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 1.7156486351830004e-05,
+    "estimated difference": 0.054681681002407265,
+    "R/Psi": 1.7303536997466422e-05,
+    "difference": 0.26748653458771987
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 2.625670229711607e-07,
+    "estimated difference": 0.0049221210366957,
+    "R/Psi": 2.6151107484322505e-07,
+    "difference": 0.0049716240279269385
+   }
+  }
+ },
+ "l=2 polar GS 0.455 8": {
+  "edge": 2.1978021978021975,
+  "B": -5.407675210416882,
+  "r_B": 2.074948246717878,
+  "N": 28.622735210043057,
+  "I": 26.343100463774316,
+  "delta": -0.08431108221431079,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.015227209427291428,
+    "estimated difference": 0.007632396074092447,
+    "R/Psi": 0.015207492140659525,
+    "difference": 0.009141583152709852
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.010781052257382647,
+    "estimated difference": 0.009664021288029047,
+    "R/Psi": 0.010801700537173728,
+    "difference": 0.014956765066162801
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.004435525523390159,
+    "estimated difference": 0.009586960381860032,
+    "R/Psi": 0.004444174371180943,
+    "difference": 0.016045841761204625
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0005874898770822653,
+    "estimated difference": 0.006908793207050223,
+    "R/Psi": 0.000586928705707281,
+    "difference": 0.0091124986873662
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 3.0042899287812973e-05,
+    "estimated difference": 0.001969417185222144,
+    "R/Psi": 3.000354482950146e-05,
+    "difference": 0.0017771817161632807
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 5.288319604924048e-07,
+    "estimated difference": 0.00021572570046649985,
+    "R/Psi": 5.287375666011361e-07,
+    "difference": 0.0002117436795030127
+   }
+  }
+ },
+ "l=2 polar GS 0.49 20": {
+  "edge": 2.0408163265306123,
+  "B": -2.0833863217670068,
+  "r_B": 2.0092668746268965,
+  "N": 15.636680330834096,
+  "I": 14.903739286525788,
+  "delta": -0.0703605506718188,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.049422604209451514,
+    "estimated difference": 0.008025025927310574,
+    "R/Psi": 0.051626130088774216,
+    "difference": 0.1882805266829674
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.04849276341812237,
+    "estimated difference": 0.008405630200714966,
+    "R/Psi": 0.04955056078095171,
+    "difference": 0.20537968183895
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.018612810100965126,
+    "estimated difference": 0.008402395417875633,
+    "R/Psi": 0.01901115998386637,
+    "difference": 0.2044901819401816
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0017123198415026836,
+    "estimated difference": 0.008200448500276807,
+    "R/Psi": 0.0017581011321748904,
+    "difference": 0.1975569452316622
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 1.5421007483518075e-05,
+    "estimated difference": 0.003015982064224802,
+    "R/Psi": 1.546922953571521e-05,
+    "difference": 0.05371998061497112
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 2.0850976868206085e-07,
+    "estimated difference": 0.0001836673141299069,
+    "R/Psi": 2.0847908446367688e-07,
+    "difference": 0.00018573024881536244
+   }
+  }
+ },
+ "l=2 axial GS 0.2": {
+  "edge": 5.0,
+  "B": -325.99768947135794,
+  "r_B": 3.6138175113490596,
+  "N": 9658.256978250905,
+  "I": 8686.99325186847,
+  "delta": -0.5958715400452367,
+  "no growing mode": true,
+  "orbits": {
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.1591451013721629,
+    "estimated difference": 0.027097969374542168,
+    "R/Psi": 0.15621446092892588,
+    "difference": 0.020116483822691114
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.04770633663234779,
+    "estimated difference": 0.019875732872880022,
+    "R/Psi": 0.0470311704658869,
+    "difference": 0.015825335429422806
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.006087759448777999,
+    "estimated difference": 0.008372968679205778,
+    "R/Psi": 0.006047899386420992,
+    "difference": 0.007626292759227358
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 0.00015878910465315336,
+    "estimated difference": 0.001256935552723798,
+    "R/Psi": 0.00015862447102499305,
+    "difference": 0.0012405497685315386
+   }
+  }
+ },
+ "l=2 axial GS 0.3": {
+  "edge": 3.3333333333333335,
+  "B": -51.91611279893439,
+  "r_B": 2.7025657647742403,
+  "N": 508.8005149142678,
+  "I": 448.13551961602735,
+  "delta": -0.23370391975681834,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.06145759925111881,
+    "estimated difference": 0.008447853475991057,
+    "R/Psi": 0.06107885681839091,
+    "difference": 0.006653536745074994
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.06159263854833853,
+    "estimated difference": 0.01210008675556169,
+    "R/Psi": 0.06109243505268369,
+    "difference": 0.008796794876332194
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.03732497165220427,
+    "estimated difference": 0.01297283606420957,
+    "R/Psi": 0.037018522298957426,
+    "difference": 0.009088278561147247
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.009949742679981012,
+    "estimated difference": 0.009505199867560762,
+    "R/Psi": 0.009886501011797642,
+    "difference": 0.0071420762433923425
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.0010731600990415025,
+    "estimated difference": 0.0036094237661911787,
+    "R/Psi": 0.0010701989519889255,
+    "difference": 0.0032136146666699407
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 2.564887936410089e-05,
+    "estimated difference": 0.0004997449745687443,
+    "R/Psi": 2.563833382433443e-05,
+    "difference": 0.0004918787005462257
+   }
+  }
+ },
+ "l=2 axial GS 0.4": {
+  "edge": 2.5,
+  "B": -11.525892970671377,
+  "r_B": 2.2361264710682414,
+  "N": 58.70228636142525,
+  "I": 51.393352105560794,
+  "delta": -0.1268263426436922,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.0180021484228086,
+    "estimated difference": 0.005612405634567788,
+    "R/Psi": 0.01794151633276144,
+    "difference": 0.004549999881426272
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.02041200322509562,
+    "estimated difference": 0.007578599418189684,
+    "R/Psi": 0.020323229869630657,
+    "difference": 0.005830384494976653
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.012758262656779144,
+    "estimated difference": 0.008530757147801644,
+    "R/Psi": 0.012702629536249255,
+    "difference": 0.006388732573646071
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.003001733750922409,
+    "estimated difference": 0.0063680326247442355,
+    "R/Psi": 0.0029908588156744714,
+    "difference": 0.004880311775169087
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.0002658500417562984,
+    "estimated difference": 0.002166795704461488,
+    "R/Psi": 0.0002654297837469796,
+    "difference": 0.0018925460762753024
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 5.779574399202468e-06,
+    "estimated difference": 0.0002750877350763813,
+    "R/Psi": 5.778273442961816e-06,
+    "difference": 0.00026974973961139915
+   }
+  }
+ },
+ "l=2 axial GS 0.4273": {
+  "edge": 2.340276152586005,
+  "B": -7.586132536197551,
+  "r_B": 2.1501128993399536,
+  "N": 35.19696399118452,
+  "I": 30.906101685721353,
+  "delta": -0.11312384235284934,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.013152560954312371,
+    "estimated difference": 0.0055751314866068725,
+    "R/Psi": 0.013116124052508945,
+    "difference": 0.00541464178961991
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.015563809624122715,
+    "estimated difference": 0.007171064779238511,
+    "R/Psi": 0.015509271564587822,
+    "difference": 0.006475104874878554
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.009917764358171596,
+    "estimated difference": 0.00819640104623737,
+    "R/Psi": 0.009884972377135377,
+    "difference": 0.007093993562515543
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0022234540700818354,
+    "estimated difference": 0.0061834158983314885,
+    "R/Psi": 0.0022167429600305033,
+    "difference": 0.005268016413155894
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.0001818915178048773,
+    "estimated difference": 0.002005081390067701,
+    "R/Psi": 0.00018163220933176504,
+    "difference": 0.0017706723629503788
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 3.823358322922856e-06,
+    "estimated difference": 0.0002465611993316379,
+    "R/Psi": 3.8225887061028645e-06,
+    "difference": 0.00024190099732890265
+   }
+  }
+ },
+ "l=2 axial GS 0.455": {
+  "edge": 2.1978021978021975,
+  "B": -4.739014225185925,
+  "r_B": 2.077493355504165,
+  "N": 21.52817616076244,
+  "I": 19.04960497288113,
+  "delta": -0.10460281696175183,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.009711389548528512,
+    "estimated difference": 0.00649914292127995,
+    "R/Psi": 0.009702505854597367,
+    "difference": 0.012186343015183789
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.012131192108862144,
+    "estimated difference": 0.0074382780032325345,
+    "R/Psi": 0.012110508150149583,
+    "difference": 0.012260243935965661
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.008072361495949773,
+    "estimated difference": 0.008628909308195862,
+    "R/Psi": 0.008068705679572815,
+    "difference": 0.012149486506087315
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0016705063413551663,
+    "estimated difference": 0.006654696864199569,
+    "R/Psi": 0.001667987414097494,
+    "difference": 0.008799282800537482
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.00011975403321976851,
+    "estimated difference": 0.001956468321348542,
+    "R/Psi": 0.00011959707114199617,
+    "difference": 0.0018078192157700262
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 2.4041062046898097e-06,
+    "estimated difference": 0.00022942976887351278,
+    "R/Psi": 2.4036577783167606e-06,
+    "difference": 0.00022587754666228584
+   }
+  }
+ },
+ "l=2 axial GS 0.49": {
+  "edge": 2.0408163265306123,
+  "B": -1.9707150060217438,
+  "r_B": 2.0099208219685623,
+  "N": 12.699525619981651,
+  "I": 11.611038529067207,
+  "delta": -0.11046621024231801,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.017849031650095527,
+    "estimated difference": 0.01167149660144131,
+    "R/Psi": 0.01947350986486711,
+    "difference": 0.32296836613581387
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.028673456823544177,
+    "estimated difference": 0.011821574022387498,
+    "R/Psi": 0.030549008874728834,
+    "difference": 0.34144172405538065
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.029481217467516228,
+    "estimated difference": 0.012383054455852758,
+    "R/Psi": 0.030772606457546266,
+    "difference": 0.3731822305768444
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.004152217859043486,
+    "estimated difference": 0.012137275235530624,
+    "R/Psi": 0.004336816054928499,
+    "difference": 0.3626244487848761
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 6.160399020044163e-05,
+    "estimated difference": 0.0036454787189920982,
+    "R/Psi": 6.177506878888157e-05,
+    "difference": 0.08042846340444337
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 1.0192127535090623e-06,
+    "estimated difference": 0.0002469493326346456,
+    "R/Psi": 1.0190143604491467e-06,
+    "difference": 0.0002500663671592628
+   }
+  }
+ },
+ "l=2 axial STAR 0.3": {
+  "edge": 3.3333333333333335,
+  "B": -26.003244781425913,
+  "r_B": 2.4583422184269397,
+  "N": 1004.7624245496696,
+  "I": 889.5983902518101,
+  "delta": -0.8857666438622388,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.03454555677592542,
+    "estimated difference": 0.03449653775644638,
+    "R/Psi": 0.03372098547858375,
+    "difference": 0.027485596444388694
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.03649397306221156,
+    "estimated difference": 0.04871880322836791,
+    "R/Psi": 0.03534148898862129,
+    "difference": 0.03668807787662895
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.02233722104722678,
+    "estimated difference": 0.0533455650222409,
+    "R/Psi": 0.021618486832911257,
+    "difference": 0.03890378518874465
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.005651936806332877,
+    "estimated difference": 0.03931455367645194,
+    "R/Psi": 0.00550944150391487,
+    "difference": 0.03006621801526
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.0005627478175350766,
+    "estimated difference": 0.014270991957272014,
+    "R/Psi": 0.000556706701890371,
+    "difference": 0.01269755924583584
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 1.2927644801260542e-05,
+    "estimated difference": 0.0019055253289296005,
+    "R/Psi": 1.290742117444238e-05,
+    "difference": 0.0018748298787783942
+   }
+  }
+ },
+ "l=2 axial STAR 0.4": {
+  "edge": 2.5,
+  "B": -5.344364387526192,
+  "r_B": 2.0935654231677976,
+  "N": 219.3434173957684,
+  "I": 178.5192804294618,
+  "delta": -1.5277452660821786,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.010395588299109856,
+    "estimated difference": 0.08768264952804442,
+    "R/Psi": 0.010368284481132159,
+    "difference": 0.285878599589701
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.012808307455659074,
+    "estimated difference": 0.10459172482753254,
+    "R/Psi": 0.012460839590139933,
+    "difference": 0.26235918671513536
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.008394261238473151,
+    "estimated difference": 0.12090288015972755,
+    "R/Psi": 0.00840769167118634,
+    "difference": 0.2651404055935054
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0017811385930866601,
+    "estimated difference": 0.0925256711069493,
+    "R/Psi": 0.0017441820317065262,
+    "difference": 0.187869399137398
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 0.00013307645007919677,
+    "estimated difference": 0.02812857369248047,
+    "R/Psi": 0.00013045429300988007,
+    "difference": 0.027574514972154632
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 2.7063601685582925e-06,
+    "estimated difference": 0.0033450855581508214,
+    "R/Psi": 2.698969651257075e-06,
+    "difference": 0.0033126124284970876
+   }
+  }
+ },
+ "l=2 axial WH 2.1": {
+  "edge": 2.1,
+  "B": -1.7167640519029626,
+  "r_B": 2.0060784667554143,
+  "N": null,
+  "I": null,
+  "delta": null,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.044205668780196064,
+    "R/Psi": 0.02992302614952365,
+    "difference": 0.6893548501035387
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.06046521184309404,
+    "R/Psi": 0.041693397717257885,
+    "difference": 0.6639646744629103
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.049499501762683695,
+    "R/Psi": 0.033412247936938505,
+    "difference": 0.6853634391433214
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.0071711850413218705,
+    "R/Psi": 0.004905430316790546,
+    "difference": 0.6697121932982671
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 6.439592694346904e-05,
+    "R/Psi": 6.031475054287512e-05,
+    "difference": 0.2404944635181672
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 8.9256878706697e-07,
+    "R/Psi": 8.935379704784302e-07,
+    "difference": 0.0014062762704478212
+   }
+  }
+ },
+ "l=2 axial WH 2.25": {
+  "edge": 2.25,
+  "B": -1.7067520818623811,
+  "r_B": 2.0059450169156046,
+  "N": null,
+  "I": null,
+  "delta": null,
+  "no growing mode": true,
+  "orbits": {
+   "4.2|0": {
+    "periastron": 4.2,
+    "R/Psi of the sphere": 0.04555421302609933,
+    "R/Psi": 0.008850838060443986,
+    "difference": 5.218344968746834
+   },
+   "5|0": {
+    "periastron": 5.0,
+    "R/Psi of the sphere": 0.06232173318938875,
+    "R/Psi": 0.013474427163263147,
+    "difference": 4.6692418217858345
+   },
+   "6|0": {
+    "periastron": 6.0,
+    "R/Psi of the sphere": 0.050569765775150086,
+    "R/Psi": 0.012539691438021737,
+    "difference": 4.223575165425684
+   },
+   "8|0": {
+    "periastron": 8.0,
+    "R/Psi of the sphere": 0.007342358174694246,
+    "R/Psi": 0.0019226051652583677,
+    "difference": 3.946867028631035
+   },
+   "12|0": {
+    "periastron": 12.0,
+    "R/Psi of the sphere": 6.490574510106985e-05,
+    "R/Psi": 5.7960506562017485e-05,
+    "difference": 0.5955396604443488
+   },
+   "24|0": {
+    "periastron": 24.0,
+    "R/Psi of the sphere": 8.875847152018023e-07,
+    "R/Psi": 8.991380663930969e-07,
+    "difference": 0.016581216293028663
+   }
+  }
+ }
+}

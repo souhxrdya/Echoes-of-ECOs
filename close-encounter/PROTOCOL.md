@@ -69,3 +69,33 @@ Sections 1 to 5 are as committed before the first withheld evolution.
 4. **Some of the numbers cannot fail.** For m = 0 the source is even in time and real, so the imaginary parts vanish in the predictions and in the evolutions. That concerns 72 of the 432 withheld and 16 of the 96 development numbers. Counts in RESULTS.md
    leave them out: withheld 312 agree, 46 are inconclusive (40 of them integrals at x = 34) and 2 disagree, of 360; development 72, 7 and 1, of 80. The sentence in section 5 that the development cases reach the targets is therefore not true
    for all of them: 7 numbers, all at x = 34, do not.
+5. **Added after all evolutions**: the checks `love`, `distant`, `scattering` and `rigid`, the module `encounter/sphere.py` with `sphere.py`, and an upper limit for the number of integration panels on orbits with eccentricity above 8, which only
+   saves time; no withheld or development case has such an orbit. The tables of RESULTS.md, section 3, were never predictions.
+
+## 7. A second set of predictions: the equivalent sphere
+
+Written after everything above, and before the wave of any object listed here was computed. While the results were written up it turned out that the amplitude of R at the frequencies of an encounter is not described by the low-frequency form, but
+that objects with the same static response give nearly the same R. The law below was found with the cases stored in `results/sphere_scan.json`. `results/sphere_predictions.json` holds the predictions for other cases; `sphere.py withheld` refuses to
+run unless that file is committed and unchanged. The predictions are made without evaluating the wave of the objects.
+
+**Law.** An object without absorption has the static field Y = U + B D outside. r_B is the radius where Y = 0 (B < 0) or dY/dx = 0 (B > 0). The object changes the wave of an encounter like a wall at r_B with Psi = 0 or Psi_x = 0. In the energy norm
+and relative to R the two differ by about
+
+    |delta| Omega_2 ,   delta = (N - I)/((2l+1) B) ,   Omega_2^2 = int w^6 |R_wall|^2 dw / int w^2 |R_wall|^2 dw ,
+
+N being the norm of the static field inside the object, with the inertia of a shell, and I = int Y^2 dx from r_B to the edge. Nothing is fitted: B, N and I are static quantities, R_wall belongs to the wall.
+
+**Claims**, for objects without a growing mode, r_B >= 2.05M and |delta| Omega_2 <= 0.05:
+
+- periastron below 10M: the difference is at most 2 |delta| Omega_2;
+- periastron from 10M on: it lies between 0.75 and 1.25 times |delta| Omega_2.
+
+The limits come from the scan, where the ratio is 0.62 to 1.88 in 53 close cases of this kind and 0.85 to 1.03 in 38 distant ones. Outside of these conditions no claim is made. There the scan has differences up to 30 times the estimate: either a
+vibration of the object lies in the band, or waves are trapped between a wall near the horizon and the barrier.
+
+**Cases.** l = 2, orbits (periastron, velocity) (4.5, 0), (5, 0.5), (6.5, 0.15), (10, 0.1), (20, 0), (30, 0), each used if the body stays outside the object. Polar waves, gravastars (compactness, v^2): (0.25, 0.5), (0.25, 1.3), (0.35, 0.7),
+(0.35, 1.2), (0.35, 3), (0.38, 2.5), (0.43, 4), (0.45, 6). Axial waves: gravastars 0.25, 0.35, 0.44 and uniform stars 0.25, 0.35. l = 3, orbits (4.5, 0), (10, 0.1): polar gravastar (0.35, 3), axial gravastar 0.35 and star 0.25. Of some of these
+objects B, r_B and delta were known before, which is input. No wave of any of them was looked at, and no wave of the law for l = 3.
+
+**Verdicts**: "within" or "outside" the stated interval; "no prediction" where the conditions are not met. All cases are reported, and none is dropped or moved between the groups afterwards. The law would be refuted, in the range stated, by cases
+outside that remain when the panels are refined.

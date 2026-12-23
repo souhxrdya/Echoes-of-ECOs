@@ -18,6 +18,7 @@ from study import WORKERS, load, save                                       # fi
 from encounter.objects import inner, response, static, transfer
 from encounter.orbit import Orbit, amplitudes, flux
 from encounter.radial import Waves, tortoise
+from encounter.sphere import same_response
 
 ENCOUNTERS = [(4.02, 0.), (4.2, 0.), (5., 0.), (6., 0.), (8., 0.), (12., 0.), (5., .3), (3.6, .6)]
 OBJECTS = {"gravastar 0.30": ("GS", .30, .9), "gravastar 0.40": ("GS", .40, .9), "gravastar 0.4273": ("GS", .4273, .9),
@@ -42,7 +43,8 @@ def nodes(panel):
 
 
 def _passed(args):
-    """b(w) for every object, its static form and the one with a frozen interior, at the nodes of one panel."""
+    """b(w) for every object, its low-frequency form, the one with a frozen interior and that of the reflecting sphere with the same static response,
+    at the nodes of one panel."""
     panel, l = args
     out = {}
     for w in nodes(panel):
@@ -55,8 +57,9 @@ def _passed(args):
             for name, obj in OBJECTS.items():
                 b, a = response(obj, l, parity)
                 hole = response(("BH",), l)[1]
-                frozen = _frozen(obj, wave, parity)
-                out.setdefault((name, parity), []).append((transfer(obj, wave, parity), g*b, -1j*w*g*(hole - a)/(2*l + 1), frozen))
+                sphere = same_response(obj, l, parity)
+                out.setdefault((name, parity), []).append((transfer(obj, wave, parity), g*b, -1j*w*g*(hole - a)/(2*l + 1), _frozen(obj, wave, parity),
+                                                           transfer(sphere, wave, parity) if sphere else np.nan))
     return {k: np.array(v) for k, v in out.items()}
 
 
@@ -69,12 +72,12 @@ def _frozen(obj, wave, parity):
     return transfer(("ROBIN", x, k, np.inf), wave, parity)
 
 
-def panels_for_objects(pool, l=2, tolerance=1e-5):
+def panels_for_objects(pool, l=2, tolerance=1e-5, work=_passed, base=None):
     """Halve panels until b(w) of every object is resolved.  Returns panels, the panel of the coarse grid each belongs to, and b."""
-    todo, done = [(p, i) for i, p in enumerate(base_panels(l))], []
+    todo, done = [(p, i) for i, p in enumerate(base or base_panels(l))], []
     while todo:
         again = []
-        for (panel, i), values in zip(todo, pool.map(_passed, [(p, l) for p, _ in todo])):
+        for (panel, i), values in zip(todo, pool.map(work, [(p, l) for p, _ in todo])):
             tail = max(np.max(np.abs((INV @ v[:, 0])[-2:]))/max(np.max(np.abs(v[:, 0])), 1e-3) for v in values.values())
             if tail > tolerance and panel[1] - panel[0] > 1e-5:
                 middle = sum(panel)/2
@@ -102,17 +105,17 @@ def _shape(rp, v):
     return o.p, o.e
 
 
-def radiation(pool, orbits, l=2):
+def radiation(pool, orbits, l=2, base=None):
     """(w, orbit, m, 2) at the nodes of the coarse panels."""
-    w = np.concatenate([nodes(p) for p in base_panels(l)])
+    w = np.concatenate([nodes(p) for p in base or base_panels(l)])
     return np.array(list(pool.map(_waves, [(l, x, orbits) for x in w], chunksize=6)))
 
 
 class Grid:
     """Coarse nodes, where the waves are computed, and fine nodes, where b(w) is resolved."""
 
-    def __init__(self, fine, l=2):
-        self.base, self.fine, self.m = base_panels(l), fine, np.arange(-l, l + 1)
+    def __init__(self, fine, l=2, base=None):
+        self.base, self.fine, self.m = base or base_panels(l), fine, np.arange(-l, l + 1)
         self.w = np.concatenate([nodes(p) for p, _, _ in fine])
         self.weight = np.concatenate([(p[1] - p[0])/2*G for p, _, _ in fine])
 
@@ -130,8 +133,8 @@ class Grid:
         return np.concatenate([DIFF @ f[i*P:(i+1)*P]*2/(b - a) for i, (a, b) in enumerate(self.base)])
 
     def transfer(self, name, kind):
-        """b on the fine nodes for every m: exact, static, absorption, frozen interior."""
-        k = ("exact", "static", "absorption", "frozen").index(kind)
+        """b on the fine nodes for every m: exact, static, absorption, frozen interior, reflecting sphere (nan if there is none)."""
+        k = ("exact", "static", "absorption", "frozen", "sphere").index(kind)
         l = self.m[-1]
         pick = {p: np.concatenate([v[name, p][:, k] for _, _, v in self.fine]) for p in ("axial", "polar")}
         return np.column_stack([pick["axial" if (l + m) % 2 else "polar"] for m in self.m])
@@ -172,9 +175,10 @@ def analyse(grid, z, v, h, dv2, l=2):
            "mean frequency at the horizon": np.sum((energy*w)[:, None]*np.abs(horizon)**2)/e_hor, "objects": {}}
     shifts = changes(grid, z, v, h, dv2)
     for name in OBJECTS:
-        parts = {k: grid.transfer(name, k)*horizon for k in ("exact", "static", "absorption", "frozen")}
+        parts = {k: grid.transfer(name, k)*horizon for k in ("exact", "static", "absorption", "frozen", "sphere")}
         r = parts["exact"]
         size = lambda f, q: np.sqrt(np.sum(q[:, None]*np.abs(f)**2))        # noqa: E731
+        sphere = lambda pick, q: None if np.isnan(parts["sphere"][:, pick]).any() else size((r - parts["sphere"])[:, pick], q)/size(r[:, pick], q)  # noqa: E731
         cell = {"energy change": np.sum(energy[:, None]*(2*(np.conj(psi)*r).real + np.abs(r)**2))/e_inf,
                 "energy of R over energy at the horizon": np.sum(energy[:, None]*np.abs(r)**2)/e_hor}
         for norm, q in (("energy", g*w*w), ("strain", g*(w > CUT))):
@@ -182,11 +186,12 @@ def analyse(grid, z, v, h, dv2, l=2):
             left = lambda f: 0. if not np.any(f) else float(np.linalg.norm(_real(f, q) - basis @ (basis.T @ _real(f, q)))/np.linalg.norm(_real(f, q)))  # noqa: E731
             cell[norm] = {"R/Psi": size(r, q)/size(psi, q), "error of static + absorption": size(r - parts["static"] - parts["absorption"], q)/size(r, q),
                           "static/R": size(parts["static"], q)/size(r, q), "absorption/R": size(parts["absorption"], q)/size(r, q),
-                          "error of the frozen interior": size(r - parts["frozen"], q)/size(r, q),
+                          "error of the frozen interior": size(r - parts["frozen"], q)/size(r, q), "error of the sphere with the same static response": sphere(slice(None), q),
                           "R left": left(r), "static left": left(parts["static"]), "absorption left": left(parts["absorption"])}
         for parity, pick in (("axial", axial), ("polar", ~axial)):
             cell[parity] = {"R/Psi": size(r[:, pick], energy)/size(psi[:, pick], energy),
-                            "error of the frozen interior": size((r - parts["frozen"])[:, pick], energy)/size(r[:, pick], energy)}
+                            "error of the frozen interior": size((r - parts["frozen"])[:, pick], energy)/size(r[:, pick], energy),
+                            "error of the sphere with the same static response": sphere(pick, energy)}
         row["objects"][name] = cell
     return row
 
