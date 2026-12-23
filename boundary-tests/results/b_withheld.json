@@ -1,0 +1,80 @@
+{
+ "E0 redesigned": {
+  "delay_rounding": 5.289779657946498e-05,
+  "one_mode_error_measured": 1.669651423258362e-05,
+  "one_mode_error_predicted": 1.575362606619212e-05,
+  "slow_amplitudes_measured": [
+   2.768280392698304e-07,
+   4.847933138469934e-07
+  ],
+  "slow_amplitudes_predicted": [
+   3.648729510822836e-18,
+   5.05527510446386e-16
+  ]
+ },
+ "E0 single": {
+  "delay_rounding": 0.0,
+  "one_mode_error_measured": 0.9110657805938763,
+  "one_mode_error_predicted": 0.9104573683344748,
+  "slow_amplitudes_measured": [
+   8.183005243661375e-05,
+   0.010815869392748211
+  ],
+  "slow_amplitudes_predicted": [
+   8.185512759809443e-05,
+   0.010815639413106759
+  ]
+ },
+ "E0 transferred": {
+  "delay_rounding": 2.0952998273202646e-05,
+  "one_mode_error_measured": 0.03869114133693669,
+  "one_mode_error_predicted": 0.03870239256588842,
+  "slow_amplitudes_measured": [
+   2.9953248522577804e-06,
+   0.0005175185094682678
+  ],
+  "slow_amplitudes_predicted": [
+   2.8219658161543408e-06,
+   0.0005175739474587018
+  ]
+ },
+ "near redesigned": {
+  "delay_rounding": 5.289779657946498e-05,
+  "one_mode_error_measured": 7.727935603518492e-08,
+  "one_mode_error_predicted": 1.4716824955741892e-08,
+  "slow_amplitudes_measured": [
+   5.786243071699794e-09,
+   6.850411113664817e-08
+  ],
+  "slow_amplitudes_predicted": [
+   4.684947909869574e-18,
+   5.173354548766311e-16
+  ]
+ },
+ "near single": {
+  "delay_rounding": 0.0,
+  "one_mode_error_measured": 0.9526680930589002,
+  "one_mode_error_predicted": 0.9524809337909428,
+  "slow_amplitudes_measured": [
+   0.00010510037551988398,
+   0.01106826909409507
+  ],
+  "slow_amplitudes_predicted": [
+   0.0001051015176146391,
+   0.011068267542196636
+  ]
+ },
+ "near transferred": {
+  "delay_rounding": 2.0952998273202646e-05,
+  "one_mode_error_measured": 0.4074569356400858,
+  "one_mode_error_predicted": 0.40764573398668347,
+  "slow_amplitudes_measured": [
+   3.6258967596633366e-06,
+   0.0005296617175078018
+  ],
+  "slow_amplitudes_predicted": [
+   3.6233880349037476e-06,
+   0.0005296632685813811
+  ]
+ }
+}
