@@ -1,4 +1,6 @@
-"""Calculations behind the text.  python study.py develop | freeze | withheld | withheld_more | show NAME   (results/*.json)"""
+"""Calculations behind the text.  python study.py COMMAND   (results/*.json)
+
+develop, freeze, withheld, withheld_more, freeze_second, withheld_second, show NAME"""
 import json
 import os
 import subprocess
@@ -64,35 +66,42 @@ def predict(objects, pulses, l=2, kind="residual"):
 
 # ------------------------------------------------------------------------------------------------------- evolutions
 def _record(args):
-    obj, pulses, l, variant = args
-    return measure.record(obj, [cases.PULSES[p] for p in pulses], l, **measure.VARIANTS[variant])
+    obj, pulses, l, variant, stages = args
+    return measure.record(obj, [cases.PULSES[p] for p in pulses], l, stages=stages, **measure.VARIANTS[variant])
 
 
-def evolve(objects, pulses, l=2, subtract=True, pair=None):
-    """name -> measured columns; every variant is computed for the object and for the hole.  pair: also first minus second object."""
+def evolve(objects, pulses, l=2, subtract=True, pair=None, stages=measure.STAGES):
+    """name -> (first reading, second reading) of the records.  pair: also first minus second object."""
     everything = {**objects, **({"hole": ("BH",)} if subtract else {})}
     jobs = [(n, v) for v in ("time step", "elements", "slices", "base") for n in everything]
     with ProcessPoolExecutor(WORKERS) as pool:
-        runs = dict(zip(jobs, pool.map(_record, [(everything[n], pulses, l, v) for n, v in jobs])))
-    pick = (lambda n, v: measure.subtract(runs[n, v], runs["hole", v])) if subtract else (lambda n, v: runs[n, v])
-    found = {n: measure.measured({v: measure.running(pick(n, v), l) for v in measure.VARIANTS}) for n in objects}
-    if pair:
-        found["pair"] = measure.measured({v: measure.running(measure.subtract(runs[pair[0], v], runs[pair[1], v]), l)
-                                          for v in measure.VARIANTS})
-    return found
+        c = pool.submit(measure.passages, l)
+        runs = dict(zip(jobs, pool.map(_record, [(everything[n], pulses, l, v, stages) for n, v in jobs])))
+        c = c.result()
+        cases_ = {n: (n, "hole") if subtract else (n, None) for n in objects} | ({"pair": pair} if pair else {})
+        work = [({v: measure.subtract(runs[a, v], runs[b, v]) if b else runs[a, v] for v in measure.VARIANTS}, c, l)
+                for a, b in cases_.values()]
+        return dict(zip(cases_, pool.map(_read, work)))
 
 
-def compare(found, predictions, pulses, l=2):
-    """Measured against predicted numbers, with the verdicts of PROTOCOL.md."""
+def _read(args):
+    runs, c, l = args
+    return measure.measured({v: measure.running(r, l) for v, r in runs.items()}), measure.measured_small_s(runs, c, l)
+
+
+def compare(found, predictions, pulses, l=2, reading=0):
+    """Measured against predicted numbers, with the verdicts of PROTOCOL.md; reading 0: moments, 1: transform at small s."""
     out = {}
     for name, m in found.items():
+        m = m[reading]
         for j, label in enumerate(pulses):
             p = predictions[f"{name} | {label}"]
-            rows = {f"moment_{k}": (k, 0., None) for k in range(l)}
-            rows |= {q: (l + 2 + i, p[q], p["target"][q]) for i, q in enumerate(("q0", "q1"))}
+            rows = {f"moment_{k}": (k, 0., None) for k in range(l)} if reading == 0 else {}
+            first = l + 2 if reading == 0 else 0
+            rows |= {q: (first + i, p[q], p["target"][q]) for i, q in enumerate(("q0", "q1"))}
             for i, x in enumerate(p.get("finite_radius", {})):
                 for k in (0, 1):
-                    rows[f"M{k} at x={x}"] = (l + 4 + 2*i + k, p["finite_radius"][x][f"M{k}"], p["finite_radius_target"][x][f"M{k}"])
+                    rows[f"M{k} at x={x}"] = (first + 2 + 2*i + k, p["finite_radius"][x][f"M{k}"], p["finite_radius_target"][x][f"M{k}"])
             table = {}
             for key, (c, expected, target) in rows.items():
                 value, bound = float(m["value"][c, j]), float(m["uncertainty"][c, j])
@@ -119,9 +128,8 @@ def develop():
     pulses = ["in", "out", "kick", "zero"]
     predictions = predict(cases.DEVELOPMENT, pulses)
     print(f"predictions after {time.time() - start:.0f} s", flush=True)
-    table = compare(evolve(cases.DEVELOPMENT, pulses), predictions, pulses)
-    save("development", table)
-    show(table)
+    found = evolve(cases.DEVELOPMENT, pulses)
+    save("development", {r: compare(found, predictions, pulses, reading=i) for i, r in enumerate(READINGS)})
 
 
 FIRST, PAIR = ["in", "out", "kick", "zero"], ("wall -4.6 zeta=3.2", "wall -4.6 zeta=0.37")
@@ -154,20 +162,46 @@ def committed(name):
     return load(name)
 
 
+READINGS = ("moments", "transform at small s")
+
+
 def withheld():
     p = committed("predictions")
     found = evolve(cases.WITHHELD, FIRST, pair=PAIR)
     pair = {"pair": found.pop("pair")}
-    save("withheld", {"object minus hole, l=2": compare(found, p["object minus hole, l=2"], FIRST),
-                      "first wall minus second wall, l=2": compare(pair, p["first wall minus second wall, l=2"], FIRST)})
+    for i, name in enumerate(("withheld", "withheld_transform")):
+        save(name, {"object minus hole, l=2": compare(found, p["object minus hole, l=2"], FIRST, reading=i),
+                    "first wall minus second wall, l=2": compare(pair, p["first wall minus second wall, l=2"], FIRST, reading=i)})
 
 
 def withheld_more():
     p = committed("predictions")
-    save("withheld_more", {"one object alone, l=2": compare(evolve(LOSSLESS_AND_NOT, ["no_impulse"], subtract=False),
-                                                            p["one object alone, l=2"], ["no_impulse"]),
-                           "object minus hole, l=3": compare(evolve(OCTUPOLE, ["in", "kick"], 3), p["object minus hole, l=3"],
-                                                             ["in", "kick"], 3)})
+    alone = evolve(LOSSLESS_AND_NOT, ["no_impulse"], subtract=False)
+    third = evolve(OCTUPOLE, ["in", "kick"], 3)
+    for i, name in enumerate(("withheld_more", "withheld_more_transform")):
+        save(name, {"one object alone, l=2": compare(alone, p["one object alone, l=2"], ["no_impulse"], reading=i),
+                    "object minus hole, l=3": compare(third, p["object minus hole, l=3"], ["in", "kick"], 3, reading=i)})
+
+
+RINGERS = {k: cases.WITHHELD[k] for k in ("WH 2.337", "wall -7.3 Dirichlet")}
+OCTUPOLE_WALLS = {k: cases.DEVELOPMENT[k] for k in ("wall r=4 zeta=2", "wall r=4 zeta=0.5")}
+
+
+def freeze_second():
+    save("predictions_second", {"object minus hole, l=3": predict(OCTUPOLE_WALLS, ["in", "kick"], 3)})
+
+
+def withheld_second():
+    """Repetition with resolved ringing, and l = 3 with a stronger signal (PROTOCOL.md, section 6)."""
+    p, q = committed("predictions"), committed("predictions_second")
+    both = evolve(RINGERS, FIRST, stages=measure.RINGING)
+    alone = evolve(RINGERS, ["no_impulse"], subtract=False, stages=measure.RINGING)
+    third = evolve(OCTUPOLE_WALLS, ["in", "kick"], 3)
+    save("withheld_second", {f"{part}, {r}": compare(found, prediction, pulses, l, i) for i, r in enumerate(READINGS)
+                             for part, found, prediction, pulses, l in (
+        ("object minus hole, l=2", both, p["object minus hole, l=2"], FIRST, 2),
+        ("one object alone, l=2", alone, p["one object alone, l=2"], ["no_impulse"], 2),
+        ("object minus hole, l=3", third, q["object minus hole, l=3"], ["in", "kick"], 3))})
 
 
 if __name__ == "__main__":
@@ -177,5 +211,6 @@ if __name__ == "__main__":
         for part in load(sys.argv[2]).values():
             show(part)
     else:
-        {"develop": develop, "freeze": freeze, "withheld": withheld, "withheld_more": withheld_more}[command]()
+        {"develop": develop, "freeze": freeze, "withheld": withheld, "withheld_more": withheld_more,
+         "freeze_second": freeze_second, "withheld_second": withheld_second}[command]()
     print(f"{time.time() - start:.0f} s")

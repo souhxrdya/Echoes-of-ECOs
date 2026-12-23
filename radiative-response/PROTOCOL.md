@@ -57,4 +57,18 @@ a third moment of a lossless single object with `no_impulse`.
 
 ## 6. Deviations and failures
 
-(none yet)
+**1. First results of the withheld objects** (`withheld.json`, first part of `withheld_more.json`; rule of sections 4 and 5 unchanged). Object minus hole, l = 2: 100 agreements, 44 inconclusive, no
+disagreement; first minus second wall: 24 of 24 agreements. Inconclusive are nearly all numbers of WH 2.337 and of the Dirichlet wall at -7.3, and five numbers of other objects. One object alone:
+2 of 14 are agreements, the rest inconclusive. l = 3: the 12 finite-radius numbers at x = 6 agree, everything else is inconclusive. A repetition gives the same numbers to the last digit.
+
+**2. A second reading of the same records, added after these results.** (q0, q1) are also read from the transform of the record at small real s, where waves that still ring at the end of the record are suppressed:
+the polynomial through (2l+1) c(s) H(s) at 11 points of 0.008 <= s <= 0.06, value and slope at s = 0; uncertainty: the same variants, a 30 per cent larger range of s and a record shorter by a quarter. Range and
+number of points were chosen on GS 0.455 and on the wall r = 4, zeta = 2, not on the withheld objects. Because it was added afterwards its results
+(`withheld_transform.json`, `withheld_more_transform.json`) are reported separately and do not replace those of item 1. The transform uses the prefactor c(s) of outgoing waves, computed once for the hole exterior.
+
+**3. Cause of the inconclusive cavities.** The slowest modes are 0.3637 - 0.0193i for WH 2.337 and 0.3681 - 0.0093i for the Dirichlet wall. The time step was 0.5 from t = 400 and is doubled every 200 steps, so
+that it does not resolve these waves while they still ring; the integrator is stable but the ringing is then integrated wrongly, which the halved time step detects. The method was at fault, not the rule.
+The two objects are evolved again with steps of at most 1 until t = 3000 (`withheld_second.json`).
+
+**4. l = 3 at null infinity.** The precision goals of `predictions.json` cannot be reached: q0 and q1 follow from the third and fourth moments, weighted by u^3 and u^4, of a residual of size 1e-4 to 1e-6.
+A stronger signal is needed. The walls at r = 4, used in development for l = 2 only, are taken for l = 3; predictions in `predictions_second.json`, committed before the evolution.

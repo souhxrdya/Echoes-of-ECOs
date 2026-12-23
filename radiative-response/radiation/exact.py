@@ -255,3 +255,10 @@ def radiated(obj, data, l, s, beta=-3):
     v = wave.values(data.r)
     overlap = data.h*mp.fsum(a[0]*(p + s*g) for a, p, g in zip(v, data.pi, data.g))
     return kernel(obj, l, s, beta, wave)*overlap
+
+
+def passage(l, s, beta=-3, r=6):
+    """c(s) = (U'v - Uv')/(2l + 1) at the radius r: amplitude of the decaying static solution in a wave exp(-s x) at infinity."""
+    v, dv = outgoing(l, mpf(s), beta).values([mpf(r)])[0]
+    u, du, _, _ = static(l, r, beta)
+    return (du*v - u*dv)/(2*l + 1)

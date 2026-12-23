@@ -1,0 +1,432 @@
+{
+ "one object alone, l=2": {
+  "hole | no_impulse": {
+   "q0": {
+    "measured": -2.547885991077692e-08,
+    "uncertainty": 5.158061266996583e-07,
+    "predicted": 3.1011110484885814e-14,
+    "record_end": 6623.448415352445,
+    "target": 4.9462135666668094e-05,
+    "verdict": "agreement"
+   },
+   "q1": {
+    "measured": -0.548763875621944,
+    "uncertainty": 0.00016579618801415563,
+    "predicted": -0.5487722983451869,
+    "record_end": 6623.448415352445,
+    "target": 0.006331153365333516,
+    "verdict": "agreement"
+   }
+  },
+  "GS 0.4273 | no_impulse": {
+   "q0": {
+    "measured": -0.32523907302857324,
+    "uncertainty": 5.434113852231803e-07,
+    "predicted": -0.32523901464374494,
+    "record_end": 6623.448415352445,
+    "target": 0.0003752263166907282,
+    "verdict": "agreement"
+   },
+   "q1": {
+    "measured": 2.018275614545928e-05,
+    "uncertainty": 0.0001755347225866899,
+    "predicted": 0.0,
+    "record_end": 6623.448415352445,
+    "target": 0.006331153365333516,
+    "verdict": "agreement"
+   }
+  },
+  "WH 2.337 | no_impulse": {
+   "q0": {
+    "measured": -0.045964224117224006,
+    "uncertainty": 9.55603615082623e-05,
+    "predicted": -0.04594572760255153,
+    "record_end": 6623.448415352445,
+    "target": 5.3007312652435153e-05,
+    "verdict": "inconclusive"
+   },
+   "q1": {
+    "measured": 0.006879174678942945,
+    "uncertainty": 0.03535757604754508,
+    "predicted": 0.0,
+    "record_end": 6623.448415352445,
+    "target": 0.006331153365333516,
+    "verdict": "inconclusive"
+   }
+  },
+  "wall -7.3 Dirichlet | no_impulse": {
+   "q0": {
+    "measured": -0.09339411245609419,
+    "uncertainty": 0.02131775731667851,
+    "predicted": -0.10461444134433022,
+    "record_end": 6623.448415352445,
+    "target": 0.00012069305873803815,
+    "verdict": "inconclusive"
+   },
+   "q1": {
+    "measured": -4.075976168448221,
+    "uncertainty": 7.778543543068679,
+    "predicted": 0.0,
+    "record_end": 6623.448415352445,
+    "target": 0.006331153365333516,
+    "verdict": "inconclusive"
+   }
+  },
+  "wall -4.6 zeta=3.2 | no_impulse": {
+   "q0": {
+    "measured": 0.040824349507879276,
+    "uncertainty": 3.4307260499133463e-07,
+    "predicted": 0.04082425372657674,
+    "record_end": 6623.448415352445,
+    "target": 4.9462135666668094e-05,
+    "verdict": "agreement"
+   },
+   "q1": {
+    "measured": -0.3104807936334737,
+    "uncertainty": 0.00011165259383005832,
+    "predicted": -0.3104508841443671,
+    "record_end": 6623.448415352445,
+    "target": 0.006331153365333516,
+    "verdict": "agreement"
+   }
+  },
+  "wall -4.6 zeta=0.37 | no_impulse": {
+   "q0": {
+    "measured": 0.04082432178304707,
+    "uncertainty": 4.7579416673215746e-07,
+    "predicted": 0.04082425372657674,
+    "record_end": 6623.448415352445,
+    "target": 4.9462135666668094e-05,
+    "verdict": "agreement"
+   },
+   "q1": {
+    "measured": -2.684998904331735,
+    "uncertainty": 0.00015843189231645738,
+    "predicted": -2.684980619626959,
+    "record_end": 6623.448415352445,
+    "target": 0.006331153365333516,
+    "verdict": "agreement"
+   }
+  },
+  "imitation r=3 | no_impulse": {
+   "q0": {
+    "measured": -9.496026187605366e-08,
+    "uncertainty": 5.150872155468278e-07,
+    "predicted": 3.1137512424072204e-14,
+    "record_end": 6623.448415352445,
+    "target": 4.9462135666668094e-05,
+    "verdict": "agreement"
+   },
+   "q1": {
+    "measured": -0.548741274325323,
+    "uncertainty": 0.00017146347875041101,
+    "predicted": -0.5487722983451869,
+    "record_end": 6623.448415352445,
+    "target": 0.006331153365333516,
+    "verdict": "agreement"
+   }
+  }
+ },
+ "object minus hole, l=3": {
+  "GS 0.4273 | in": {
+   "q0": {
+    "measured": -0.0014248794533382244,
+    "uncertainty": 0.0012255277719615256,
+    "predicted": -0.0011240002068467804,
+    "record_end": 6623.448415352445,
+    "target": 3.2008246614093705e-06,
+    "verdict": "inconclusive"
+   },
+   "q1": {
+    "measured": 0.0981371673188119,
+    "uncertainty": 0.4288582217463103,
+    "predicted": -0.004900504981087556,
+    "record_end": 6623.448415352445,
+    "target": 6.490034301541968e-05,
+    "verdict": "inconclusive"
+   },
+   "M0 at x=6": {
+    "measured": -2.4473815134687186e-06,
+    "uncertainty": 3.319965698738586e-13,
+    "predicted": -2.4473814406730817e-06,
+    "record_end": 6623.448415352445,
+    "target": 6.969428318130059e-11,
+    "verdict": "agreement"
+   },
+   "M1 at x=6": {
+    "measured": 1.0670250382975134e-05,
+    "uncertainty": 1.4827008396318226e-10,
+    "predicted": 1.0670287129470761e-05,
+    "record_end": 6623.448415352445,
+    "target": 1.413130478283861e-10,
+    "verdict": "inconclusive"
+   },
+   "M0 at x=34": {
+    "measured": -7.476761948101247e-09,
+    "uncertainty": 1.4290259559835565e-12,
+    "predicted": -7.47619617792863e-09,
+    "record_end": 6623.448415352445,
+    "target": 2.129002553031602e-13,
+    "verdict": "inconclusive"
+   },
+   "M1 at x=34": {
+    "measured": 3.259107204323711e-08,
+    "uncertainty": 1.1401922175653398e-11,
+    "predicted": 3.2595311269832574e-08,
+    "record_end": 6623.448415352445,
+    "target": 4.3167936575324795e-13,
+    "verdict": "inconclusive"
+   }
+  },
+  "GS 0.4273 | kick": {
+   "q0": {
+    "measured": 0.01250370279855089,
+    "uncertainty": 0.0012314153895647759,
+    "predicted": 0.012629938148682943,
+    "record_end": 6623.448415352445,
+    "target": 1.2652747139233558e-05,
+    "verdict": "inconclusive"
+   },
+   "q1": {
+    "measured": 0.03889778288466571,
+    "uncertainty": 0.4217715962486013,
+    "predicted": -0.004612397615815388,
+    "record_end": 6623.448415352445,
+    "target": 4.62072735839974e-05,
+    "verdict": "inconclusive"
+   },
+   "M0 at x=6": {
+    "measured": 2.750024059941983e-05,
+    "uncertainty": 2.546752956092413e-13,
+    "predicted": 2.750024068825563e-05,
+    "record_end": 6623.448415352445,
+    "target": 2.75499046472247e-10,
+    "verdict": "agreement"
+   },
+   "M1 at x=6": {
+    "measured": 1.0042973224330975e-05,
+    "uncertainty": 1.8052189903778205e-11,
+    "predicted": 1.0042966409782992e-05,
+    "record_end": 6623.448415352445,
+    "target": 1.0061103468194859e-10,
+    "verdict": "agreement"
+   },
+   "M0 at x=34": {
+    "measured": 8.400674451330316e-08,
+    "uncertainty": 8.79709682662758e-13,
+    "predicted": 8.40070088417074e-08,
+    "record_end": 6623.448415352445,
+    "target": 8.415872099170363e-13,
+    "verdict": "inconclusive"
+   },
+   "M1 at x=34": {
+    "measured": 3.069018623786025e-08,
+    "uncertainty": 5.330876550193596e-11,
+    "predicted": 3.067898850586845e-08,
+    "record_end": 6623.448415352445,
+    "target": 3.0734393112818627e-13,
+    "verdict": "inconclusive"
+   }
+  },
+  "wall -4.6 zeta=3.2 | in": {
+   "q0": {
+    "measured": 0.00017237488717045436,
+    "uncertainty": 0.0003581099602658515,
+    "predicted": 0.0001385701135866461,
+    "record_end": 6623.448415352445,
+    "target": 1.1506625410803119e-06,
+    "verdict": "inconclusive"
+   },
+   "q1": {
+    "measured": -0.010685683470239,
+    "uncertainty": 0.12221450926870792,
+    "predicted": 0.0006220421671272848,
+    "record_end": 6623.448415352445,
+    "target": 3.063544209675654e-05,
+    "verdict": "inconclusive"
+   },
+   "M0 at x=6": {
+    "measured": 3.017205086706695e-07,
+    "uncertainty": 6.296930984257292e-14,
+    "predicted": 3.0172051762811464e-07,
+    "record_end": 6623.448415352445,
+    "target": 2.5054356132352246e-11,
+    "verdict": "agreement"
+   },
+   "M1 at x=6": {
+    "measured": -1.3544347682949375e-06,
+    "uncertainty": 4.0218090575763266e-11,
+    "predicted": -1.3544254225843793e-06,
+    "record_end": 6623.448415352445,
+    "target": 6.670515891162763e-11,
+    "verdict": "agreement"
+   },
+   "M0 at x=34": {
+    "measured": 9.216393507083447e-10,
+    "uncertainty": 8.068069156696023e-13,
+    "predicted": 9.216878673696192e-10,
+    "record_end": 6623.448415352445,
+    "target": 7.653538530783337e-14,
+    "verdict": "inconclusive"
+   },
+   "M1 at x=34": {
+    "measured": -4.132574781094995e-09,
+    "uncertainty": 1.4517316077547711e-11,
+    "predicted": -4.137463004062765e-09,
+    "record_end": 6623.448415352445,
+    "target": 2.0376915744121977e-13,
+    "verdict": "inconclusive"
+   }
+  },
+  "wall -4.6 zeta=3.2 | kick": {
+   "q0": {
+    "measured": -0.0015395119389611193,
+    "uncertainty": 0.0008129958611558523,
+    "predicted": -0.0015570566208035245,
+    "record_end": 6623.448415352445,
+    "target": 4.548528493424744e-06,
+    "verdict": "inconclusive"
+   },
+   "q1": {
+    "measured": -0.0059892954841251345,
+    "uncertainty": 0.2763025519245445,
+    "predicted": 0.0003675711876264425,
+    "record_end": 6623.448415352445,
+    "target": 4.548528493424744e-05,
+    "verdict": "inconclusive"
+   },
+   "M0 at x=6": {
+    "measured": -3.390312127593756e-06,
+    "uncertainty": 1.8199947147637006e-13,
+    "predicted": -3.3903120770076085e-06,
+    "record_end": 6623.448415352445,
+    "target": 9.903898726504314e-11,
+    "verdict": "agreement"
+   },
+   "M1 at x=6": {
+    "measured": -8.003369822966228e-07,
+    "uncertainty": 2.3425562825182713e-11,
+    "predicted": -8.003440722193273e-07,
+    "record_end": 6623.448415352445,
+    "target": 9.903898726504314e-11,
+    "verdict": "agreement"
+   },
+   "M0 at x=34": {
+    "measured": -1.0356789228324418e-08,
+    "uncertainty": 8.502977202668067e-13,
+    "predicted": -1.0356635778499122e-08,
+    "record_end": 6623.448415352445,
+    "target": 3.025416822043084e-13,
+    "verdict": "inconclusive"
+   },
+   "M1 at x=34": {
+    "measured": -2.4437920100606654e-09,
+    "uncertainty": 1.0474470053228374e-11,
+    "predicted": -2.4448699309039355e-09,
+    "record_end": 6623.448415352445,
+    "target": 3.025416822043084e-13,
+    "verdict": "inconclusive"
+   }
+  },
+  "wall -4.6 zeta=0.37 | in": {
+   "q0": {
+    "measured": 0.00045451963451041287,
+    "uncertainty": 0.001307258192728947,
+    "predicted": 0.0001385701135866461,
+    "record_end": 6623.448415352445,
+    "target": 1.1506625410803119e-06,
+    "verdict": "inconclusive"
+   },
+   "q1": {
+    "measured": -0.11927064619440593,
+    "uncertainty": 0.46595382003263636,
+    "predicted": -0.002767776766206823,
+    "record_end": 6623.448415352445,
+    "target": 0.00011659251140897975,
+    "verdict": "inconclusive"
+   },
+   "M0 at x=6": {
+    "measured": 3.017204802936125e-07,
+    "uncertainty": 1.3450436064293346e-13,
+    "predicted": 3.0172051762811464e-07,
+    "record_end": 6623.448415352445,
+    "target": 2.5054356132352246e-11,
+    "verdict": "agreement"
+   },
+   "M1 at x=6": {
+    "measured": 6.026501725802881e-06,
+    "uncertainty": 3.5586051165152404e-11,
+    "predicted": 6.026516230405034e-06,
+    "record_end": 6623.448415352445,
+    "target": 2.538668114166094e-10,
+    "verdict": "agreement"
+   },
+   "M0 at x=34": {
+    "measured": 9.216954440483474e-10,
+    "uncertainty": 9.40948261140509e-13,
+    "predicted": 9.216878673696192e-10,
+    "record_end": 6623.448415352445,
+    "target": 7.653538530783337e-14,
+    "verdict": "inconclusive"
+   },
+   "M1 at x=34": {
+    "measured": 1.8452275883752498e-08,
+    "uncertainty": 7.370377220032846e-11,
+    "predicted": 1.840964259154788e-08,
+    "record_end": 6623.448415352445,
+    "target": 7.755056296797794e-13,
+    "verdict": "inconclusive"
+   }
+  },
+  "wall -4.6 zeta=0.37 | kick": {
+   "q0": {
+    "measured": -0.001848021843810734,
+    "uncertainty": 0.001861148493117626,
+    "predicted": -0.0015570566208035245,
+    "record_end": 6623.448415352445,
+    "target": 4.548528493424744e-06,
+    "verdict": "inconclusive"
+   },
+   "q1": {
+    "measured": 0.14079378657537317,
+    "uncertainty": 0.6525154885562546,
+    "predicted": 0.038457602846384234,
+    "record_end": 6623.448415352445,
+    "target": 0.0003852705521341851,
+    "verdict": "inconclusive"
+   },
+   "M0 at x=6": {
+    "measured": -3.390312112155912e-06,
+    "uncertainty": 3.07557108341456e-13,
+    "predicted": -3.3903120770076085e-06,
+    "record_end": 6623.448415352445,
+    "target": 9.903898726504314e-11,
+    "verdict": "agreement"
+   },
+   "M1 at x=6": {
+    "measured": -8.373700271584417e-05,
+    "uncertainty": 6.426886159491187e-11,
+    "predicted": -8.37370161372641e-05,
+    "record_end": 6623.448415352445,
+    "target": 8.388824069492443e-10,
+    "verdict": "agreement"
+   },
+   "M0 at x=34": {
+    "measured": -1.0356710810457236e-08,
+    "uncertainty": 7.015379957889826e-13,
+    "predicted": -1.0356635778499122e-08,
+    "record_end": 6623.448415352445,
+    "target": 3.025416822043084e-13,
+    "verdict": "inconclusive"
+   },
+   "M1 at x=34": {
+    "measured": -2.5580449591677044e-07,
+    "uncertainty": 1.5871318048034033e-11,
+    "predicted": -2.557976250013522e-07,
+    "record_end": 6623.448415352445,
+    "target": 2.562595817855297e-12,
+    "verdict": "inconclusive"
+   }
+  }
+ }
+}

@@ -60,3 +60,25 @@ def integrate(t, y, stages, orders, ends):
             out[inside] = make_interp_spline(s, sums, k=7)(ends[inside])
         total, i = sums[-1], i + n
     return out
+
+
+def transform(t, y, stages, s, end):
+    """int exp(-s t) y dt up to t = end for every s."""
+    nodes, weights = np.polynomial.legendre.leggauss(8)
+    total, i = np.zeros(len(s)), 0
+    for n, dt in stages:
+        steps = min(n, int(round((end - t[i])/dt)))
+        if steps < 1:
+            break
+        a = t[i:i+n+1]
+        q = a[:steps, None] + dt/2*(1 + nodes)
+        v = make_interp_spline(a, y[i:i+n+1], k=7)(q)*weights*dt/2
+        total = total + np.array([np.sum(np.exp(-k*q)*v) for k in s])
+        i += n
+    return total
+
+
+def origin(s, values):
+    """Value and slope at s = 0 of the polynomial through ``values`` at the points s."""
+    p = np.polynomial.Polynomial.fit(s, values, len(s) - 1)
+    return p(0.), p.deriv()(0.)
