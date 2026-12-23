@@ -33,7 +33,7 @@ The work starts from commit `cc878e1` and continues investigation C of `boundary
 
 ## Running it
 
-Python 3.11 with numpy 1.26, scipy 1.15, mpmath, and matplotlib for the figures. Run everything from this folder.
+Used here: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, mpmath 1.3.0, matplotlib 3.10.3 (figures only), Windows 11 with four cores. Run everything from this folder. The tests take less than a minute, `reproduce.sh` about 25 minutes.
 
 ```
 python -m unittest tests.test_solutions
@@ -43,3 +43,6 @@ python study.py show withheld
 python study.py tally
 sh reproduce.sh
 ```
+
+Checked in a clean clone on the same machine: at commit 096de06 `reproduce.sh` gave all 14 computed result files and the six figures again, identical byte for byte; at b65460a the same holds for `extraction.json`, `old_cut.json`,
+`checks.json` and the figures. The three prediction files are not computed again. Other versions or processors may change the last digits.

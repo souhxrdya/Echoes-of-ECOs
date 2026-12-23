@@ -36,7 +36,8 @@ The left side does not depend on x_m. Write v = c(s) h(s,x) with h -> D as s -> 
 matching point. Horizon: lambda = s there, A = U(2M)^2 = 64 M^6. Boundary Psi_x = mu Psi + Psi_t/zeta: A = u_wall^2/zeta. Regular centre, Dirichlet or Neumann
 wall: lambda is even in s, A = 0. Wormhole: lambda = Lambda - lambda_v (mirror side); lambda_v has no term linear in s (section 4), so **A = 0 follows**; its loss
 begins at relative order omega^4 (s^(2l+1) in lambda). A measures energy: a slow source S outside produces the field (U + BD) E near the object with E = (1/5) int D S for every
-object, because W[U + BD, D] = W[U, D]. The absorbed flux is A |dE/dt|^2, so **an object absorbs A/64M^6 times what the hole absorbs from the same source as omega -> 0** (`absorption` in `checks.json`). For the outgoing solution the same identity gives u^2 d lambda_v/ds = -2 s int_x^inf h^2 -> 0 for l >= 1. Hence
+object, because W[U + BD, D] = W[U, D]. The absorbed flux Psi_t Psi_x is A |dE/dt|^2, so **an object absorbs A/64M^6 times what the hole absorbs from the same source as omega -> 0** (`absorption` in
+`checks.json`). This ratio is the same for the function in section 8 that carries the energy of the waves. For the outgoing solution the same identity gives u^2 d lambda_v/ds = -2 s int_x^inf h^2 -> 0 for l >= 1. Hence
 
     K(s) = (1/5)[B + alpha s + O(s^2)],      alpha = (A_hole - A)/5      (general l: 5 -> 2l + 1).
 
@@ -179,7 +180,7 @@ The vacuum equations give d Psi_C/dt = 2 Psi. Both obey the same wave equation, 
 statement about the **second moment of the strain** in terms of Psi_C data, which is the third moment of Psi. If the metric perturbation has compact support, J_Pi of the Regge-Wheeler function
 vanishes (Pi = (1/2)(d^2/dx^2 - V) Psi_C and D is static) and J_g = J_Pi(Psi_C)/2. Regge-Wheeler data with J_Pi != 0 contain a static multipole field that extends to infinity.
 
-None of this is the energy: the flux is proportional to (d Psi_C/dt)^2, and A is defined by an amplitude ratio, absorbed flux = A |dE/dt|^2 for a slowly varying tidal amplitude E.
+The moments are not the radiated energy, whose flux is proportional to (d Psi_C/dt)^2. The ratio A/64 of absorbed energies (section 2) is the same for Psi and Psi_C, because the two differ by a factor that depends on omega only.
 
 ## 9. Which static problem
 
