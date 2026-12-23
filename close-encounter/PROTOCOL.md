@@ -1,0 +1,54 @@
+# Protocol
+
+Written before any case of section 3 was evolved. `results/predictions.json` holds the predictions; `study.py withheld` refuses to run unless that file is committed and unchanged. Later changes are listed in
+section 6 and never replace an earlier number.
+
+## 1. What is tested
+
+A body of small mass passes an object without a horizon and, on the same orbit, a black hole. R is the difference of the two waves. For every harmonic, with D the decaying static solution, S the source of the moving body,
+B and A the static response and the absorption of the object, alpha = (64 - A)/5,
+
+    J = int int D S dt dx ,   J1 = int int t D S dt dx ,   q0 = B J ,   q1 = alpha J - B J1 ,
+
+- at null infinity: zeroth and first moment of R zero, second moment (2/15) q0, third moment -(2/5) q1 after the known logarithm (for polar waves with q1 - q0/2 in place of q1);
+- at a fixed place: int R dt = D q0/5 and int t R dt = -D q1/5;
+- at real frequency: R = b(w) Psi_H, with Psi_H the wave that enters the horizon of the hole and b a function of the object alone.
+
+New compared with `radiative-response/`: the source is a body on a geodesic instead of a pulse, and polar waves (Zerilli-Moncrief function) are included.
+
+## 2. Already seen (development)
+
+Orbit with periastron 4.4 and velocity 0.1 at infinity; gravastars 0.4273 (axial) and 0.30 (polar, shell with v^2 = 0.9), wall at x = -7.3 with zeta = 3 (both). The same orbit was used while the evolution code was written, together with WH 2.337
+and gravastars 0.40 and 0.4273 in polar waves; those two ring for more than 300M and their moments cannot be read from a record of 3000M. Results of the final procedure: `development_*.json`.
+
+One change of the rule came from these cases: the uncertainty of the two integrals at a fixed place now contains the rounding level of the record (section 4). Without it one of 96 numbers, M0 at x = 34 for the wall, missed the prediction by
+1.3e-11 with a quoted uncertainty of 0.9e-12.
+
+## 3. Withheld cases
+
+Orbits (periastron, velocity at infinity): (4.15, 0), (5.3, 0.25), (7.2, 0). Axial waves, m = 1: gravastar 0.435, wormhole with throat 2.25, wall at x = -5.1 with zeta = 2.2. Polar waves, m = 2 and 0: gravastar 0.33 whose shell has v^2 = 0.8,
+reflecting sphere at x = 0.4 (Psi = 0), the same wall. None of these objects or orbits has been evolved, and no other result for them has been looked at.
+
+## 4. Measurement
+
+The body acts as a source inside r = 28 and is switched off smoothly until r = 45; it is spread over a Gaussian of width 0.25 in x. Predictions use exactly this source. Object and hole are evolved separately to null infinity
+(`encounter/evolve.py`); no amplitude, time or phase is fitted. (q0, q1) follow from the truncated second and third moments and the universal tail, as in the previous stage.
+
+**Uncertainty.** The rule of the previous stage: sum of the changes under finer elements, halved time steps and other slices, plus the change while the record grows from U/1.5 to U; U is the end with the smallest uncertainty. For the integrals at a
+fixed place the rounding level, measured in the last fifth of the record, times the length of the record is added. The prediction is not used anywhere in this.
+
+## 5. Verdicts
+
+Targets are stored with the predictions. In units of s0 = max(|B|, 1) int |D S| and s1 = max(|alpha|, 1) int |D S| + max(|B|, 1) int |t D S| they are 1e-9 s0 and 1e-6 s0 for the zeroth and first moment, 1e-4 s0 for q0, 1e-3 s1 for q1,
+and 1e-7 s0 D/5 and 1e-7 s1 D/5 for the integrals at a fixed place. This is ten to a million times stricter than in the previous stage; the development cases reach it. The sizes are integrals of absolute values because several
+predictions are zero or nearly zero: for m = 2 the contributions of the two halves of the orbit cancel.
+
+- **inconclusive**: uncertainty above the target;
+- **agreement**: uncertainty within the target and |measured - predicted| <= 3 uncertainties;
+- **disagreement**: uncertainty within the target and a larger difference.
+
+The complete transforms at eight frequencies are compared as well; there the prediction is b(w) Psi_H from the frequency-domain code, and the relative difference is reported without a verdict.
+
+What would refute the theory: a disagreement that survives refinement, for either parity.
+
+## 6. Deviations and additions
