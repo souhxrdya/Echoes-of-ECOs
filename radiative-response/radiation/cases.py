@@ -92,6 +92,8 @@ DEVELOPMENT = {"wall r=4 zeta=2": ("WALL", 4., 2.), "wall r=4 zeta=0.5": ("WALL"
                "imitation r=4": imitation(4.)}
 WITHHELD = {"GS 0.4273": ("GS", .4273), "WH 2.337": ("WH", 2.337), "wall -7.3 Dirichlet": ("WALL", -7.3, None),
             "wall -4.6 zeta=3.2": ("WALL", -4.6, 3.2), "wall -4.6 zeta=0.37": ("WALL", -4.6, .37), "imitation r=3": imitation(3.)}
+# Partly reflecting surfaces close to the horizon, amplitude reflectivity 1/2 and -1/2 (zeta = (1 + R)/(1 - R)).
+MEMBRANES = {"membrane x=-20 R=0.5": ("WALL", -20., 3.), "membrane x=-20 R=-0.5": ("WALL", -20., 1/3)}
 
 
 def coefficients(obj, integrals, l=2, reference=("BH",)):

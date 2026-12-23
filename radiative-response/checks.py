@@ -160,22 +160,22 @@ def second_reading():
     walls = {k: cases.DEVELOPMENT[k] for k in ("wall r=4 zeta=2", "wall r=4 zeta=0.5")}
     parts = [("withheld_transform", "object minus hole, l=2", {k: v for k, v in cases.WITHHELD.items() if "7.3" not in k and "WH" not in k}, 2),
              ("withheld_second", "object minus hole, l=2, transform at small s", {k: v for k, v in cases.WITHHELD.items() if "7.3" in k or "WH" in k}, 2),
-             ("withheld_second", "object minus hole, l=3, transform at small s", walls, 3)]
-    s, out = [mpf(float(k)) for k in measure.nodes()], {}
+             ("withheld_second", "object minus hole, l=3, transform at small s", walls, 3),
+             ("withheld_third", "object minus hole, l=2, resolved ringing, transform at small s", cases.MEMBRANES, 2),
+             ("development", "transform at small s", cases.DEVELOPMENT, 2)]
+    s, common, overlap, out = [mpf(float(k)) for k in measure.nodes()], {}, {}, {}
     for file, part, objects, l in parts:
         table = json.loads((HERE/"results"/f"{file}.json").read_text())[part]
-        waves = [exact.outgoing(l, k) for k in s]
-        at = [w.values([exact.r_of_x(mpf(x)) for x in cases.OBSERVERS[::-1]]) for w in waves]
-        c = [exact.passage(l, k) for k in s]
+        if l not in common:
+            common[l] = [exact.passage(l, k) for k in s], [exact.outgoing(l, k).values([exact.r_of_x(mpf(x)) for x in cases.OBSERVERS[::-1]]) for k in s]
+        c, at = common[l]
         kernels = {n: [exact.kernel(obj, l, k) for k in s] for n, obj in objects.items()}
         for label in dict.fromkeys(k.split(" | ")[1] for k in table):
-            data = cases.PULSES[label].sampled()
-            overlap = []
-            for k in s:
-                v = exact.outgoing(l, k).values(data.r)
-                overlap.append(data.h*mp.fsum(a[0]*(p + k*g) for a, p, g in zip(v, data.pi, data.g)))
+            if (l, label) not in overlap:
+                data = cases.PULSES[label].sampled()
+                overlap[l, label] = [data.h*mp.fsum(a[0]*(p + k*g) for a, p, g in zip(exact.outgoing(l, k).values(data.r), data.pi, data.g)) for k in s]
             for n in objects:
-                h = [a*b for a, b in zip(kernels[n], overlap)]
+                h = [a*b for a, b in zip(kernels[n], overlap[l, label])]
                 q = origin(measure.nodes(), [float((2*l + 1)*a*b) for a, b in zip(c, h)])
                 found = {"q0": q[0], "q1": q[1]}
                 for i, x in enumerate(cases.OBSERVERS):
@@ -219,6 +219,16 @@ def reference_errors():
     return out
 
 
+def source_distance():
+    """Change of the second moment by the object, relative to the hole's own part, for a source at one radius: B D(r)/U(r)."""
+    mp.dps = 30
+    out = {}
+    for obj in (GS, WH):
+        b = response(obj)[0]
+        out[NAMES[obj]] = [{"r": r, "share": b*d/u} for r in ("2.5", "3", "4", "6", "10", "15") for u, _, d, _ in [exact.static(2, mpf(r))]]
+    return out
+
+
 def love_numbers():
     """k = B/12 near the horizon, xi = r0/2 - 1: what the dynamical problem selects, and two other descriptions of a wormhole shell."""
     mp.dps = 40
@@ -247,7 +257,7 @@ def love_numbers():
     return out
 
 
-CHECKS = (logarithm, null_tests, finite_radius, cut, slow_interiors, imitation, from_past_infinity, hole_alone, second_reading, reference_errors, love_numbers)
+CHECKS = (logarithm, null_tests, finite_radius, cut, slow_interiors, imitation, from_past_infinity, hole_alone, second_reading, reference_errors, source_distance, love_numbers)
 
 
 def plain(x):

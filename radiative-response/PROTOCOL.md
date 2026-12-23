@@ -79,9 +79,12 @@ for one: weighted by u^2 and u^3 the ringing is still too large. l = 3: all 24 n
 **6. One disagreement, and a second one that the verdicts hide.** Second reading, l = 3, wall r = 4 with zeta = 2, pulse `kick`, M1 at x = 34: measured -2.10488229e-4, predicted -2.10489523e-4, difference 1.3e-9,
 uncertainty 3.7e-10. It stays in the table. A number with the verdict "inconclusive" (imitation at r = 3, `kick`, M1 at x = 34; predicted 0, measured -1.6e-9, uncertainty 1.1e-10) is also far outside its uncertainty.
 The evolution is not the cause: the transforms of the high-precision solver, taken at the same 11 points, give the same wrong values with the same polynomial, and the first reading of the same two records agrees
-(8e-13 and 1e-12). The polynomial is too crude at x = 34, and its error happens to be nearly the same for the two ranges of s that the uncertainty compares. `second_reading` in `checks.json` applies the
-polynomial to exact transforms for all 168 numbers of the second reading: for q0 and q1 its bias is at most 2 per cent of the quoted uncertainty, at x = 6 at most 64 per cent; at x = 34 it exceeds the uncertainty in 5 of 56 cases, by up to a factor 14.
-Finite-radius numbers are therefore taken from the first reading.
+(8e-13 and 1e-12). The polynomial is too crude at x = 34, and its error happens to be nearly the same for the two ranges of s that the uncertainty compares.
+
+The same defect was present in the development cases and was overlooked: the range of s had been chosen by looking at q0 and q1 only, and `development.json` had been written before the final choice. Written again with
+the final range it contains five disagreements of the second reading, all at x = 34 and up to 88 uncertainties large; the first reading of the same five numbers agrees. `second_reading` in `checks.json` applies the
+polynomial to exact transforms for all 288 numbers of the second reading, development included. The deviations are reproduced to about 1 per cent, so they come from the polynomial. For q0, q1 and at x = 6 its bias stays below the
+quoted uncertainty (at most 0.5, 0.7 and 0.93 of it); at x = 34 it exceeds the uncertainty in 13 of 96 cases. **Finite-radius numbers are therefore taken from the first reading only.**
 
 **7. The audit of the older finite-radius cases needed three attempts.** Three formerly withheld objects of `boundary-tests` (GS 0.455, wall x = -13 with zeta = 0.6, WH 2.013) were evolved with the older compact pulse
 (half-width 10, observer at x = 50). First attempt, ten cases with the default settings: inconclusive throughout; the trapped waves were not resolved and, for WH 2.013, the slices bent so close to the
@@ -95,4 +98,11 @@ the corrected formula, checked in `checks.py` (`finite_radius`).
 coefficient of the same expansion explains it (`hole_alone` in `checks.json`); the u^-5 term would dominate only beyond u = 7e4 M. For such data the third moment is confirmed and the tail is not.
 
 **10. Third set of predictions** (`predictions_third.json`, committed before the evolution): absorbing surfaces at x = -20 with amplitude reflectivity 1/2 and -1/2. Their static response is 3e-4, so that q0 is
-practically zero and the third moment is the leading one; DERIVATION.md, section 6.
+practically zero and the third moment is the leading one; DERIVATION.md, section 6. Results (`withheld_third.json`): with the usual time steps 4 of 24 numbers agree in each reading and the others are inconclusive, for the
+reason of item 3. After seeing this the two objects were evolved again with the steps of item 3. Then all 16 finite-radius numbers agree in the first reading, and in the second q0 and q1 agree for reflectivity 1/2 (both pulses)
+and for reflectivity -1/2 with the pulse `in`; `kick` with reflectivity -1/2 stays inconclusive. The response of this last surface changes on the scale ln 2/(2 x 17.8) = 0.019, which is inside the range of s of
+the second reading: the polynomial through exact transforms has nearly the same error as the measurement.
+
+**11. Tally** (`python study.py tally`). 266 predictions were frozen. 166 are confirmed by the procedure fixed in advance, 33 more by the same procedure with resolved time steps, 31 only by the second reading. 36 never reached the
+target: 24 for l = 3 behind the potential barrier, 8 for the Dirichlet wall, 2 for the imitation at x = 34, 2 for one membrane. None of the 36 deviates by more than 1.15 uncertainties. No prediction
+fails in the first reading; one fails in the second (item 6).

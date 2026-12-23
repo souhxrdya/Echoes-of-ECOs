@@ -1,7 +1,7 @@
 """Calculations behind the text.  python study.py COMMAND   (results/*.json)
 
-develop, freeze, withheld, withheld_more, freeze_second, withheld_second, freeze_third, withheld_third, tails, curves, transfer, recover, audit,
-show NAME"""
+develop, freeze, withheld, withheld_more, freeze_second, withheld_second, freeze_third, withheld_third, tails, curves, transfer, budget, recover,
+audit, tally, show NAME"""
 import json
 import os
 import subprocess
@@ -127,6 +127,24 @@ def show(table):
     print(count)
 
 
+def tally():
+    """Every frozen prediction once: by which reading it was confirmed first."""
+    found = {}
+    for name in ("withheld", "withheld_more", "withheld_second", "withheld_third", "withheld_transform", "withheld_more_transform"):
+        for part, table in load(name).items():
+            for case, rows in table.items():
+                for key, r in rows.items():
+                    if "verdict" in r:
+                        found.setdefault((", ".join(part.split(", ")[:2]), case, key), []).append(("transform" in name + part, r["verdict"]))
+    count = {"confirmed as fixed in advance": 0, "confirmed with resolved time steps": 0, "confirmed by the second reading only": 0, "never within the target": 0}
+    for verdicts in found.values():
+        moments = [v for later, v in verdicts if not later]
+        kind = 0 if moments[0] == "agreement" else 1 if "agreement" in moments else 2 if any(v == "agreement" for _, v in verdicts) else 3
+        count[list(count)[kind]] += 1
+        count["disagreement"] = count.get("disagreement", 0) + sum(v == "disagreement" for _, v in verdicts)
+    print(len(found), "predictions", count)
+
+
 def develop():
     pulses = ["in", "out", "kick", "zero"]
     predictions = predict(cases.DEVELOPMENT, pulses)
@@ -207,18 +225,17 @@ def withheld_second():
         ("object minus hole, l=3", third, q["object minus hole, l=3"], ["in", "kick"], 3))})
 
 
-# Partly reflecting surfaces close to the horizon, amplitude reflectivity 1/2 and -1/2 (zeta = (1 + R)/(1 - R)).
-MEMBRANES = {"membrane x=-20 R=0.5": ("WALL", -20., 3.), "membrane x=-20 R=-0.5": ("WALL", -20., 1/3)}
-
-
 def freeze_third():
-    save("predictions_third", {"object minus hole, l=2": predict(MEMBRANES, ["in", "kick"])})
+    save("predictions_third", {"object minus hole, l=2": predict(cases.MEMBRANES, ["in", "kick"])})
 
 
 def withheld_third():
-    p = committed("predictions_third")["object minus hole, l=2"]
-    found = evolve(MEMBRANES, ["in", "kick"])
-    save("withheld_third", {f"object minus hole, l=2, {r}": compare(found, p, ["in", "kick"], reading=i) for i, r in enumerate(READINGS)})
+    """With the usual time steps, which do not resolve the waves between surface and barrier when they are still large, and with steps <= 1."""
+    p, out = committed("predictions_third")["object minus hole, l=2"], {}
+    for label, stages in (("", measure.STAGES), ("resolved ringing, ", measure.RINGING)):
+        found = evolve(cases.MEMBRANES, ["in", "kick"], stages=stages)
+        out |= {f"object minus hole, l=2, {label}{r}": compare(found, p, ["in", "kick"], reading=i) for i, r in enumerate(READINGS)}
+    save("withheld_third", out)
 
 
 # ------------------------------------------------------------------------------------------------------- what survives without knowing the data
@@ -249,6 +266,32 @@ def _kappa(args):
     obj, omega = args
     with mp.workdps(25):
         return complex(exact.kernel(obj, 2, mpc(0, -mpf(float(omega)))))
+
+
+def budget():
+    """How small the two moments are: next to the same integral without cancellation, next to the wave of the hole, and the share of the residual's
+    power int R^2 du below a frequency."""
+    pulses, limits = ["in", "out", "kick"], (.02, .05, .1)
+    objects = {"hole": ("BH",), **{n: cases.WITHHELD[n] for n in ("GS 0.4273", "WH 2.337", "wall -4.6 zeta=0.37")}, "wall r=4 zeta=2": ("WALL", 4., 2.)}
+    options = {"stages": [(1600, .25), (3200, .5)]}                         # equal steps while anything rings
+    with ProcessPoolExecutor(WORKERS) as pool:
+        runs = dict(zip(objects, pool.map(_record, [(o, pulses, 2, options) for o in objects.values()])))
+        j = dict(zip(pulses, pool.map(_integrals, pulses)))
+    u, hole = runs["hole"][0], runs["hole"][1]
+    w, points, weights = np.gradient(u), *np.polynomial.legendre.leggauss(12)
+    out = {}
+    for n in list(objects)[1:]:
+        for i, p in enumerate(pulses):
+            field, c, m = runs[n][1][:, i] - hole[:, i], cases.coefficients(objects[n], j[p]), {}
+            for k, value in ((2, c["moment_2"]), (3, c["moment_3_without_log"])):
+                m[f"moment {k}"] = {"value": value, "over int |u^k R|": abs(value)/float(np.sum(w*abs(u**k*field))),
+                                    "over int |u^k Psi_hole|": abs(value)/float(np.sum(w*abs(u**k*hole[:, i])))}
+            power, share = float(np.sum(w*field**2)), {}
+            for top in limits:                                              # int |R^|^2 d omega/pi over 0 < omega < top
+                spectrum = transform(u, field, options["stages"], -.5j*top*(1 + points), u[-1])
+                share[f"{top:g}"] = float(np.sum(weights*abs(spectrum)**2)*top/2/np.pi)/power
+            out[f"{n} | {p}"] = {**m, "int R^2 du": power, "share below omega": share}
+    save("budget", out)
 
 
 def recover():
@@ -310,15 +353,16 @@ def _integrals(label):
 
 # ------------------------------------------------------------------------------------------------------- waveforms and convergence
 def curves():
-    """Waveforms and truncated moments of withheld cases with the pulse ``in``, for the figures, and the effect of resolution."""
-    objects = {"hole": ("BH",), **{k: cases.WITHHELD[k] for k in ("GS 0.4273", *PAIR, "imitation r=3")}}
+    """Waveforms and truncated moments with the pulse ``in``, for the figures, and the effect of resolution."""
+    strong = "wall r=4 zeta=2", "wall r=4 zeta=0.5"                         # the same static response, B = 641
+    objects = {"hole": ("BH",), **{k: cases.WITHHELD[k] for k in ("GS 0.4273", "imitation r=3")}, **{k: cases.DEVELOPMENT[k] for k in strong}}
     jobs = [(n, v) for v in measure.VARIANTS for n in objects]
     steps = [(d, 1) for d in (6, 8, 10, 12, 14, 18, 22)] + [(18, h) for h in (4, 2, .5)]
     with ProcessPoolExecutor(WORKERS) as pool:
         runs = dict(zip(jobs, pool.map(_record, [(objects[n], ["in"], 2, measure.VARIANTS[v]) for n, v in jobs])))
         found = list(pool.map(_resolved, steps))
     out = {"ends": measure.ENDS.tolist()}
-    differences = {**{n: (n, "hole") for n in objects if n != "hole"}, "first wall minus second wall": PAIR, "hole alone": ("hole", None)}
+    differences = {**{n: (n, "hole") for n in objects if n != "hole"}, "first wall minus second wall": strong, "hole alone": ("hole", None)}
     for name, (a, b) in differences.items():
         diff = {v: measure.subtract(runs[a, v], runs[b, v]) if b else runs[a, v] for v in measure.VARIANTS}
         table = {v: measure.running(r) for v, r in diff.items()}
@@ -381,5 +425,5 @@ if __name__ == "__main__":
     else:
         {"develop": develop, "freeze": freeze, "withheld": withheld, "withheld_more": withheld_more,
          "freeze_second": freeze_second, "withheld_second": withheld_second, "freeze_third": freeze_third, "withheld_third": withheld_third,
-         "tails": tails, "curves": curves, "transfer": transfer, "recover": recover, "audit": audit}[command]()
+         "tails": tails, "curves": curves, "transfer": transfer, "budget": budget, "recover": recover, "audit": audit, "tally": tally}[command]()
     print(f"{time.time() - start:.0f} s")
