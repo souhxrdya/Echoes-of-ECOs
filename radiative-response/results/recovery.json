@@ -1,0 +1,146 @@
+{
+ "GS 0.4273, WH 2.337": {
+  "predicted": [
+   7.078765134747692,
+   10.256635163372824
+  ],
+  "in": {
+   "B1/B2": 7.0792869354054,
+   "uncertainty": 0.0016726351452342435,
+   "alpha1/B1 - alpha2/B2": 10.231954309770018,
+   "uncertainty of the difference": 0.08380268591506125
+  },
+  "out": {
+   "B1/B2": 7.079469333141013,
+   "uncertainty": 0.005923020975662229,
+   "alpha1/B1 - alpha2/B2": 10.228175796066235,
+   "uncertainty of the difference": 0.28158038563381615
+  },
+  "kick": {
+   "B1/B2": 7.078868828029671,
+   "uncertainty": 0.0003342651132771982,
+   "alpha1/B1 - alpha2/B2": 10.252028631254161,
+   "uncertainty of the difference": 0.015980189617206025
+  }
+ },
+ "GS 0.4273, wall -7.3 Dirichlet": {
+  "predicted": [
+   3.1089303777208044,
+   3.55837558940894
+  ],
+  "in": {
+   "B1/B2": 3.112377964361078,
+   "uncertainty": 0.009640118195275047,
+   "alpha1/B1 - alpha2/B2": 3.1726244246659916,
+   "uncertainty of the difference": 1.1048279317376324
+  },
+  "out": {
+   "B1/B2": 3.10880869885031,
+   "uncertainty": 0.0009387629869373872,
+   "alpha1/B1 - alpha2/B2": 3.5715588799418523,
+   "uncertainty of the difference": 0.09622290380048439
+  },
+  "kick": {
+   "B1/B2": 3.1092663781728667,
+   "uncertainty": 0.0009097074444651604,
+   "alpha1/B1 - alpha2/B2": 3.5215810117847353,
+   "uncertainty of the difference": 0.10522384303514393
+  }
+ },
+ "GS 0.4273, wall -4.6 zeta=0.37": {
+  "predicted": [
+   -7.966808574685376,
+   50.63965186032725
+  ],
+  "in": {
+   "B1/B2": -7.966606028211354,
+   "uncertainty": 0.0009039251539894528,
+   "alpha1/B1 - alpha2/B2": 50.6476665180246,
+   "uncertainty of the difference": 0.04108038232669026
+  },
+  "out": {
+   "B1/B2": -7.965744793520805,
+   "uncertainty": 0.0050971834816282,
+   "alpha1/B1 - alpha2/B2": 50.675490006633254,
+   "uncertainty of the difference": 0.2337015509694373
+  },
+  "kick": {
+   "B1/B2": -7.966727492883559,
+   "uncertainty": 0.00023428439546400453,
+   "alpha1/B1 - alpha2/B2": 50.64226265805739,
+   "uncertainty of the difference": 0.011236535998662114
+  }
+ },
+ "WH 2.337, wall -7.3 Dirichlet": {
+  "predicted": [
+   0.4391910620766225,
+   -6.698259573963883
+  ],
+  "in": {
+   "B1/B2": 0.43964568645964136,
+   "uncertainty": 0.0014327086095715688,
+   "alpha1/B1 - alpha2/B2": -7.059329885104026,
+   "uncertainty of the difference": 1.1630835574271852
+  },
+  "out": {
+   "B1/B2": 0.4391301879502593,
+   "uncertainty": 0.0003984403219083776,
+   "alpha1/B1 - alpha2/B2": -6.656616916124383,
+   "uncertainty of the difference": 0.3003623259892358
+  },
+  "kick": {
+   "B1/B2": 0.43923209395565227,
+   "uncertainty": 0.00014743405838390502,
+   "alpha1/B1 - alpha2/B2": -6.730447619469425,
+   "uncertainty of the difference": 0.11990870864188152
+  }
+ },
+ "WH 2.337, wall -4.6 zeta=0.37": {
+  "predicted": [
+   -1.1254517451890762,
+   40.38301669695443
+  ],
+  "in": {
+   "B1/B2": -1.1253401791596036,
+   "uncertainty": 0.0003093517286625802,
+   "alpha1/B1 - alpha2/B2": 40.41571220825459,
+   "uncertainty of the difference": 0.09933600801624307
+  },
+  "out": {
+   "B1/B2": -1.125189533095494,
+   "uncertainty": 0.001401152401151683,
+   "alpha1/B1 - alpha2/B2": 40.447314210567015,
+   "uncertainty of the difference": 0.43784097315818865
+  },
+  "kick": {
+   "B1/B2": -1.1254238051902161,
+   "uncertainty": 8.158380379890804e-05,
+   "alpha1/B1 - alpha2/B2": 40.39023402680323,
+   "uncertainty of the difference": 0.02592140160539971
+  }
+ },
+ "wall -7.3 Dirichlet, wall -4.6 zeta=0.37": {
+  "predicted": [
+   -2.562556122767195,
+   47.08127627091831
+  ],
+  "in": {
+   "B1/B2": -2.5596524970407226,
+   "uncertainty": 0.008027000259459694,
+   "alpha1/B1 - alpha2/B2": 47.47504209335861,
+   "uncertainty of the difference": 1.1203612538388141
+  },
+  "out": {
+   "B1/B2": -2.5623142383983524,
+   "uncertainty": 0.0018207295993781614,
+   "alpha1/B1 - alpha2/B2": 47.1039311266914,
+   "uncertainty of the difference": 0.2524834913248569
+  },
+  "kick": {
+   "B1/B2": -2.562253124663168,
+   "uncertainty": 0.0008144145801543263,
+   "alpha1/B1 - alpha2/B2": 47.12068164627266,
+   "uncertainty of the difference": 0.11516505502333761
+  }
+ }
+}

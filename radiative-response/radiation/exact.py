@@ -1,4 +1,4 @@
-"""Laplace-domain response with arbitrary precision (mpmath) for any l >= 1.  M = 1, x = r + 2 ln(r/2 - 1).
+"""Laplace-domain response with arbitrary precision (mpmath) for any l >= spin.  M = 1, x = r + 2 ln(r/2 - 1).
 
 u'' = (V + s^2) u with V = (1 - 2/r)(l(l+1)/r^2 + 2 beta/r^3), beta = 1 - spin^2 (axial gravitational waves: beta = -3), is
 solved by power series in the areal radius r: exp(s x) times a Frobenius series at the horizon, exp(-s x) times an
@@ -107,7 +107,8 @@ def horizon(l, s, beta=-3):
 
 
 def outgoing(l, s, beta=-3, start=1):
-    """v with v -> exp(-s x).  For complex s the series starts where s r > 0 and the path turns back to real r."""
+    """v with v -> exp(-s x).  For complex s the series starts where s r > 0; the path follows this ray inward, where v is the
+    stable solution, and turns to real r at |s r| = 2 (turning at large |s r| would amplify errors by exp(2 |s r|))."""
     s = mp.mpmathify(s)
     turned = mp.im(s) != 0 or mp.re(s) < 0
     radius = max(start*(mpf("1.4")*mp.dps + 10)/abs(s), mpf(60))
@@ -125,9 +126,8 @@ def outgoing(l, s, beta=-3, start=1):
     wave = Wave(l, beta, s, -1, r, phi, dphi)
     if turned:
         wave.log = mp.log(radius/2) - 1j*turn + mp.log(1 - 2/r)             # principal value on the ray, then continuous
-        for k in range(1, 17):
-            target = radius*mp.exp(-1j*turn*(1 - mpf(k)/16)) if k < 16 else mpc(radius)
-            wave.values([target])
+        size = min(radius, max(mpf(6), 2/abs(s)))
+        wave.values([size*mp.exp(-1j*turn)] + [size*mp.exp(-1j*turn*(1 - mpf(k)/16)) for k in range(1, 16)] + [mpc(size)])
     return wave
 
 

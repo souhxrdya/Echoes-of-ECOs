@@ -1,6 +1,7 @@
 """Calculations behind the text.  python study.py COMMAND   (results/*.json)
 
-develop, freeze, withheld, withheld_more, freeze_second, withheld_second, show NAME"""
+develop, freeze, withheld, withheld_more, freeze_second, withheld_second, freeze_third, withheld_third, tails, curves, transfer, recover, audit,
+show NAME"""
 import json
 import os
 import subprocess
@@ -13,9 +14,11 @@ for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_name, "1")
 
 import numpy as np                                                          # noqa: E402
-from mpmath import mpf                                                      # noqa: E402
+from mpmath import mp, mpc, mpf                                             # noqa: E402
+from scipy.interpolate import make_interp_spline                            # noqa: E402
 
 from radiation import cases, exact, measure                                 # noqa: E402
+from radiation.moments import transform                                     # noqa: E402
 
 HERE = Path(__file__).parent
 WORKERS = 4
@@ -66,20 +69,20 @@ def predict(objects, pulses, l=2, kind="residual"):
 
 # ------------------------------------------------------------------------------------------------------- evolutions
 def _record(args):
-    obj, pulses, l, variant, stages = args
-    return measure.record(obj, [cases.PULSES[p] for p in pulses], l, stages=stages, **measure.VARIANTS[variant])
+    obj, pulses, l, options = args
+    return measure.record(obj, [cases.PULSES[p] for p in pulses], l, **options)
 
 
-def evolve(objects, pulses, l=2, subtract=True, pair=None, stages=measure.STAGES):
-    """name -> (first reading, second reading) of the records.  pair: also first minus second object."""
+def evolve(objects, pulses, l=2, subtract=True, pair=None, variants=measure.VARIANTS, **more):
+    """name -> (first reading, second reading) of the records.  pair: also first minus second object; more: for measure.record."""
     everything = {**objects, **({"hole": ("BH",)} if subtract else {})}
     jobs = [(n, v) for v in ("time step", "elements", "slices", "base") for n in everything]
     with ProcessPoolExecutor(WORKERS) as pool:
         c = pool.submit(measure.passages, l)
-        runs = dict(zip(jobs, pool.map(_record, [(everything[n], pulses, l, v, stages) for n, v in jobs])))
+        runs = dict(zip(jobs, pool.map(_record, [(everything[n], pulses, l, {**more, **variants[v]}) for n, v in jobs])))
         c = c.result()
         cases_ = {n: (n, "hole") if subtract else (n, None) for n in objects} | ({"pair": pair} if pair else {})
-        work = [({v: measure.subtract(runs[a, v], runs[b, v]) if b else runs[a, v] for v in measure.VARIANTS}, c, l)
+        work = [({v: measure.subtract(runs[a, v], runs[b, v]) if b else runs[a, v] for v in variants}, c, l)
                 for a, b in cases_.values()]
         return dict(zip(cases_, pool.map(_read, work)))
 
@@ -204,6 +207,171 @@ def withheld_second():
         ("object minus hole, l=3", third, q["object minus hole, l=3"], ["in", "kick"], 3))})
 
 
+# Partly reflecting surfaces close to the horizon, amplitude reflectivity 1/2 and -1/2 (zeta = (1 + R)/(1 - R)).
+MEMBRANES = {"membrane x=-20 R=0.5": ("WALL", -20., 3.), "membrane x=-20 R=-0.5": ("WALL", -20., 1/3)}
+
+
+def freeze_third():
+    save("predictions_third", {"object minus hole, l=2": predict(MEMBRANES, ["in", "kick"])})
+
+
+def withheld_third():
+    p = committed("predictions_third")["object minus hole, l=2"]
+    found = evolve(MEMBRANES, ["in", "kick"])
+    save("withheld_third", {f"object minus hole, l=2, {r}": compare(found, p, ["in", "kick"], reading=i) for i, r in enumerate(READINGS)})
+
+
+# ------------------------------------------------------------------------------------------------------- what survives without knowing the data
+def transfer():
+    """Ratio of the residuals of two objects at real frequencies for three pulses, against kappa_1/kappa_2, which contains no data."""
+    names, pulses, omega = ["wall -4.6 zeta=0.37", "GS 0.4273", "WH 2.337"], ["in", "out", "kick"], np.arange(1, 41)/50
+    objects = {"hole": ("BH",), **{n: cases.WITHHELD[n] for n in names}}
+    jobs = [(n, v) for v in ("base", "elements") for n in objects]
+    with ProcessPoolExecutor(WORKERS) as pool:
+        kappa = pool.map(_kappa, [(objects[n], w) for n in names for w in omega], chunksize=10)
+        runs = dict(zip(jobs, pool.map(_record, [(objects[n], pulses, 2, {"stages": measure.RINGING, **measure.VARIANTS[v]}) for n, v in jobs])))
+        kappa = np.array(list(kappa)).reshape(3, -1)
+    found = {}
+    for n, v in jobs:
+        if n != "hole":
+            u, field, _, stages, _ = measure.subtract(runs[n, v], runs["hole", v])
+            found[n, v] = np.array([transform(u, field[:, j], stages, -1j*omega, u[-1]) for j in range(len(pulses))])
+    out = {"omega": omega.tolist()}
+    for i, n in enumerate(names[1:], 1):
+        ratio, other = (found[n, v]/found[names[0], v] for v in ("base", "elements"))
+        out[f"{n} over {names[0]}"] = {"kappa": [abs(kappa[i]/kappa[0]).tolist(), np.angle(kappa[i]/kappa[0]).tolist()], **{
+            p: {"modulus": abs(r).tolist(), "phase": np.angle(r).tolist(), "|ratio/kappa - 1|": abs(r*kappa[0]/kappa[i] - 1).tolist(),
+                "change with elements": abs(o/r - 1).tolist()} for p, r, o in zip(pulses, ratio, other)}}
+    save("transfer", out)
+
+
+def _kappa(args):
+    obj, omega = args
+    with mp.workdps(25):
+        return complex(exact.kernel(obj, 2, mpc(0, -mpf(float(omega)))))
+
+
+def recover():
+    """From the stored withheld (q0, q1), second reading: B_1/B_2 and alpha_1/B_1 - alpha_2/B_2 for every pulse, without J_Pi, J_g."""
+    table = {**load("withheld_transform")["object minus hole, l=2"], **load("withheld_second")["object minus hole, l=2, transform at small s"]}
+    predicted, out = load("predictions")["object minus hole, l=2"], {}
+    names = ["GS 0.4273", "WH 2.337", "wall -7.3 Dirichlet", PAIR[1]]
+    for i, first in enumerate(names):
+        for second in names[i+1:]:
+            rows = {}
+            for pulse in ("in", "out", "kick"):
+                (a, da, b, db), (c, dc, d, dd) = ([table[f"{n} | {pulse}"][q][k] for q in ("q0", "q1") for k in ("measured", "uncertainty")]
+                                                  for n in (first, second))
+                rows[pulse] = {"B1/B2": a/c, "uncertainty": abs(a/c)*(abs(da/a) + abs(dc/c)), "alpha1/B1 - alpha2/B2": b/a - d/c,
+                               "uncertainty of the difference": abs(db/a) + abs(b*da/a**2) + abs(dd/c) + abs(d*dc/c**2)}
+            p, q = (predicted[f"{n} | in"] for n in (first, second))
+            out[f"{first}, {second}"] = {"predicted": [p["B"]/q["B"], p["alpha"]/p["B"] - q["alpha"]/q["B"]], **rows}
+    save("recovery", out)
+
+
+# ------------------------------------------------------------------------------------------------------- late tails
+def tails():
+    """The field at late retarded times against the two predicted orders; no moment and no fit is involved."""
+    objects = {"hole": ("BH",), "wall": ("WALL", 4., 2.), "second wall": ("WALL", 4., .5), "star": ("GS", .4273), "imitation": cases.imitation(4.)}
+    pulses = ["kick", "still", "no_impulse"]
+    variants = ("base", "elements", "slices")
+    jobs = [(n, v) for v in variants for n in objects]
+    with ProcessPoolExecutor(WORKERS) as pool:
+        runs = dict(zip(jobs, pool.map(_record, [(objects[n], pulses, 2, measure.VARIANTS[v]) for n, v in jobs])))
+        j = dict(zip(pulses, pool.map(_integrals, pulses)))
+    un, out = measure.Universal(2), {}
+    for label, first, second, pulse in (("wall - hole, kick", "wall", "hole", "kick"), ("two walls with the same B, kick", "wall", "second wall", "kick"),
+                                        ("wall - hole, data without impulse on D", "wall", "hole", "still"),
+                                        ("hole alone, no_impulse", "hole", None, "no_impulse"), ("star alone, no_impulse", "star", None, "no_impulse"),
+                                        ("imitation - hole, kick", "imitation", "hole", "kick")):
+        if second is None:
+            c = cases.single(objects[first], j[pulse])
+        else:
+            a, b = (cases.coefficients(objects[n], j[pulse]) for n in (first, second))
+            c = {q: a[q] - b[q] for q in ("q0", "q1")}
+        fields = []
+        for v in variants:
+            u, field = runs[first, v][:2]
+            field = field[:, pulses.index(pulse)] - (runs[second, v][1][:, pulses.index(pulse)] if second else 0)
+            at = np.unique(np.searchsorted(runs[first, "base"][0], np.geomspace(20, 5000, 60)))
+            times = runs[first, "base"][0][at]
+            fields.append(make_interp_spline(u, field, k=7)(times) if v == "slices" else field[at])
+        spread = sum(abs(f - fields[0]) for f in fields[1:])
+        q0, q1 = c["q0"], (0. if abs(c["q1"]) < 1e-10 else c["q1"])
+        out[label] = {"q0": q0, "q1": q1, "u": times.tolist(), "field": fields[0].tolist(), "spread": spread.tolist(),
+                      "leading": (2*un.next*q0*times**-4. if abs(q0) > 1e-10 else un.late*q1*times**-5.).tolist(),
+                      "two orders": un.tail(q0, q1, times).tolist()}
+    save("tails", out)
+
+
+def _integrals(label):
+    return cases.PULSES[label].integrals()
+
+
+# ------------------------------------------------------------------------------------------------------- waveforms and convergence
+def curves():
+    """Waveforms and truncated moments of withheld cases with the pulse ``in``, for the figures, and the effect of resolution."""
+    objects = {"hole": ("BH",), **{k: cases.WITHHELD[k] for k in ("GS 0.4273", *PAIR, "imitation r=3")}}
+    jobs = [(n, v) for v in measure.VARIANTS for n in objects]
+    steps = [(d, 1) for d in (6, 8, 10, 12, 14, 18, 22)] + [(18, h) for h in (4, 2, .5)]
+    with ProcessPoolExecutor(WORKERS) as pool:
+        runs = dict(zip(jobs, pool.map(_record, [(objects[n], ["in"], 2, measure.VARIANTS[v]) for n, v in jobs])))
+        found = list(pool.map(_resolved, steps))
+    out = {"ends": measure.ENDS.tolist()}
+    differences = {**{n: (n, "hole") for n in objects if n != "hole"}, "first wall minus second wall": PAIR, "hole alone": ("hole", None)}
+    for name, (a, b) in differences.items():
+        diff = {v: measure.subtract(runs[a, v], runs[b, v]) if b else runs[a, v] for v in measure.VARIANTS}
+        table = {v: measure.running(r) for v, r in diff.items()}
+        u, field = diff["base"][:2]
+        near = np.nonzero(u <= 260)[0][::2]
+        digits = lambda x: [float(f"{v:.8g}") for v in x]
+        out[name] = {"u": np.round(u[near], 8).tolist(), "field": digits(field[near, 0]),
+                     "moments": [digits(row) for row in table["base"][:, :4, 0]], "coefficients": [digits(row) for row in table["base"][:, 4:6, 0]],
+                     "spread": [digits(row) for row in sum(np.abs(r - table["base"]) for r in table.values())[:, :6, 0]]}
+    out["resolution, GS 0.4273 minus hole"] = [{"degree": d, "time step": .25*h, **r} for (d, h), r in zip(steps, found)]
+    save("curves", out)
+
+
+def _resolved(args):
+    """(q0, q1) at u = 600 and samples of the residual waveform, for one element degree and one factor on the time step."""
+    degree, factor = args
+    stages = [(int(1600/factor), .25*factor), (int(600/factor), .5*factor)]
+    a, b = (measure.record(obj, [cases.PULSES["in"]], degree=degree, stages=stages) for obj in (("GS", .4273), ("BH",)))
+    u, r = a[0], (a[1] - b[1])[:, 0]
+    m = measure.integrate(u, r, stages, range(4), [600.])[0]
+    return {"moments": m.tolist(), "q": measure.Universal(2).coefficients(*m[2:], 600.).tolist(),
+            "samples": [float(v) for v in make_interp_spline(u, r, k=7)([20., 30., 40., 60., 100.])]}
+
+
+# ------------------------------------------------------------------------------------------------------- the older finite-radius cases
+OLD = {"GS-0.455": ("GS", .455), "WALL--13.0-0.6": ("WALL", -13., .6)}, {"WH-2.013": ("WH", 2.013)}
+_FINE = {"size": 1., "degree": 26}                                           # the bump is not analytic at its ends and needs more points
+AUDIT = {"base": _FINE, "elements": {"size": .8, "degree": 28}, "time step": {**_FINE, "halve": True},
+         "slices": {**_FINE, "x_out": 46., "x_in": 1.2, "far": 3e5}}
+
+
+def audit():
+    """Formerly withheld cases of boundary-tests (compact data at 20 < x < 40, observer at 50) with this independent code; the uncertainty
+    does not use the static solution.  WH 2.013 still rings at the end: its slowest mode decays by a factor e in 2e4 M."""
+    found = {}
+    for objects, late in zip(OLD, (2400, 6000)):                            # records of 1700 and 3500 M
+        found |= evolve(objects, ["near"], variants=AUDIT, observers=(50.,), reach=25., stages=[(1600, .125), (1600, .25), (late, .5)])
+    old = json.loads((HERE.parent/"boundary-tests"/"results"/"c_moments.json").read_text())
+    j, w = cases.PULSES["near"].integrals(), float(exact.static(2, exact.r_of_x(mpf(50)))[2]/5)
+    out = {}
+    for name, obj in {**OLD[0], **OLD[1]}.items():
+        c, before = cases.coefficients(obj, j), old[f"{name}|near"]
+        w_, lag = w*c["J_Pi"], c["J_g"]/c["J_Pi"]
+        row = {"B": c["B"], "alpha": c["alpha"], "boundary-tests": {k: before[k] for k in ("M0", "M0_uncertainty", "M1", "M1_uncertainty")}}
+        for reading, m in zip(READINGS, found[name]):
+            k = 6 if reading == "moments" else 2
+            (b, a), (eb, ea) = (m[q][k:k+2, 0]/w_ for q in ("value", "uncertainty"))
+            row[reading] = {"B": b, "B uncertainty": abs(eb), "alpha": -a - lag*b, "alpha uncertainty": abs(ea) + abs(lag*eb),
+                            "record_end": float(m["end"][k, 0])}
+        out[name] = row
+    save("audit", out)
+
+
 if __name__ == "__main__":
     start = time.time()
     command = sys.argv[1]
@@ -212,5 +380,6 @@ if __name__ == "__main__":
             show(part)
     else:
         {"develop": develop, "freeze": freeze, "withheld": withheld, "withheld_more": withheld_more,
-         "freeze_second": freeze_second, "withheld_second": withheld_second}[command]()
+         "freeze_second": freeze_second, "withheld_second": withheld_second, "freeze_third": freeze_third, "withheld_third": withheld_third,
+         "tails": tails, "curves": curves, "transfer": transfer, "recover": recover, "audit": audit}[command]()
     print(f"{time.time() - start:.0f} s")

@@ -7,7 +7,7 @@ for the same initial data. L = l(l+1), S = (spin)^2 = 4. Equations are for l = 2
 
 Psi_tt - Psi_xx + V Psi = 0 with V = (1 - 2M/r)(L/r^2 + 2M(1 - S)/r^3) outside r_e, for object and hole. Data g = Psi, Pi = Psi_t at t = 0. Needed:
 
-- **H1.** The data have compact support in the common exterior.
+- **H1.** The data have compact support in the common exterior. (Enough for (2) and (4) below: Pi = O(r^-p) with p > 2 - l and g = O(r^-p) with p > 1 - l; slower decay adds its own tail.)
 - **H2.** Seen from outside, the object is a logarithmic derivative lambda(s) = u'/u at a point x_m left of the data, real for real s, analytic for
   Re s > 0, and **once differentiable at s = 0** from that side.
 - **H3.** No growing mode, no mode on the axis, and no static solution that satisfies the inner condition and decays outward (zero mode).
@@ -109,7 +109,11 @@ Two consequences:
 **Meaning.** In the near zone the object adds Q(t) D(r), Q^ = [B + alpha s] times the tidal amplitude, E^ = (J_Pi + s J_g)/5. Outside, R_inf = (1/3) d^2Q/du^2 plus tail. So m_2 = (2/3) int Q dt = (2/3) B int E dt:
 the Love number is the zero-frequency gain of the tidal response, and the third moment is its delay. Before the first echo has returned R_inf is zero; B is the sum over all echoes.
 
-At finite x_o the second moment in t - x_o equals (2) exactly for M = 0 and differs by O(M ln r_o/r_o) otherwise, while the zeroth is not zero but B J_Pi D(x_o)/5.
+**Finite extraction radius.** With h = D + s^2 D_2 and D_2 = -1/6 - 7M/(6r) + ... (from D_2'' = V D_2 + D) the second moment in t - x_o is
+
+    int (t - x_o)^2 R dt = m_2 {1 + [6M ln(r_o/2M) - M + 3 q1/q0]/r_o + O(ln^2 r_o/r_o^2)} ,                              (6)
+
+40 per cent above m_2 at r_o = 100M and still 5 per cent at 1000M for the objects used here; the zeroth moment is not zero there but B J_Pi D(x_o)/5.
 
 ## 6. When the leading term is absent
 
@@ -119,20 +123,32 @@ If q0 = 0, (3) and (4) lose the logarithm. The third moment converges to -(2/5) 
 2. **Data with J_Pi = 0:** q1 = B J_g.
 3. **One waveform, known data.** For the complete field of one object (1) holds with
 
-       q0 = int (U + BD) Pi dx ,        q1 = int (U + BD) g dx - (A/5) J_Pi .                                              (6)
+       q0 = int (U + BD) Pi dx ,        q1 = int (U + BD) g dx - (A/5) J_Pi .                                              (7)
 
    For **time-antisymmetric data (g = 0)** the whole of q1 is absorption, for any object. If in addition int U Pi = 0, the waveform of the hole itself has q0 = 0 and
    int u^3 Psi_inf du = (2/25) 64 M^6 J_Pi: horizon absorption alone, without a reference object, logarithm or clock error. For lossless objects q1 = 0. The reason is
    time reversal: without absorption the near-zone response is even in s.
 
-## 7. What the moments cannot do
+   The late field is of no use here. The next coefficient of a complete waveform contains the source with weight r^5: q2 ~ (1/14) int r^5 Pi, against q1 ~ int r^-2 Pi. The term
+   -16 q2 u^-6 hides (16/5) q1 u^-5 until u ~ 5 |q2/q1|, which is 7e4 M for the pulse used here (q2 = -7267.5, q1 = -0.549), and the raw third moment has the error -8 q2/U^2.
+
+## 7. What the radiation determines, and what the moments cannot do
+
+- **The whole record determines the whole response.** For two objects and the same reference and data R_1^/R_2^ = kappa_1/kappa_2 at every s, x_o and for all data, because the differences have rank one. For known data H(s)
+  gives kappa(s) wherever int v (Pi + s g) is not zero, and with it lambda_obj(s), by section 2. Two exteriors that agree for one generic pulse agree for all. The two moments keep the first two Taylor
+  coefficients of this function.
 
 - **They do not identify a hole.** The boundary mu = U'/U, zeta = (r_w/2M)^6 at any r_w > 2M is stable, has B = 0 and A = 64 M^6, so q0 = q1 = 0 for all data. At r_w = 4M it reflects 97 per cent of the amplitude of
   a high-frequency wave, and the waveform differs grossly from that of the hole. Equal low-order moments are necessary, not sufficient.
 - **Unknown data.** One pulse gives two numbers (q0, q1) for four unknowns (B, alpha, J_Pi, J_g), and each further pulse adds two numbers and two unknowns. B and alpha cannot be separated from the source.
 - **What survives without knowing the data:** two objects and a hole with the same, unknown, pulse. Then m_2(1)/m_2(2) = B_1/B_2, and q1/q0 differs by alpha_1/B_1 - alpha_2/B_2. Source, clock and logarithm cancel.
 - **The limit is s -> 0 of the actual interior.** Slow internal processes (viscous diffusion, heat, trapped modes) must have finished or be resolved: a record of length U tests the response near omega ~ 1/U. For a
-  slightly viscous star the static and the irrotational Love number are two such plateaus.
+  slightly viscous star the static and the irrotational Love number are two such plateaus. A wall whose stiffness relaxes in 10^4 M shows B = -540 at s = 3e-4 and its static value +641 only below s = 1e-7.
+- **Trapped waves need not have decayed.** On the real axis exp(-s u) suppresses what still rings at the end of a record. The transform at s << omega_1 needs a record longer than some echo times, not longer than
+  the life of the modes, which can be larger by many orders of magnitude.
+- **The reference must be exact.** For one waveform the object is the small part B J_Pi of int (U + BD) Pi, smaller by about B r_s^-5 for a source at r_s. For the pulses used here an amplitude error of
+  1e-4 to 4e-6, or a mass error of 3e-3 to 5e-5, in the hole's waveform imitates the object.
+- **Sources instead of initial data.** For a source S(t, x) in the wave equation J_Pi = int int D S dt dx and J_g = - int int t D S dt dx. A body that passes by is such a source.
 - **Waves from past null infinity** are different data. With an incoming profile I(v) the residual is H = (2 s/c^2) K I^ = (2/45) s^5 T^2 (B + alpha s + ...) I^(s): the first non-zero moment is the fifth, it needs a
   non-zero time integral of I, and the logarithm doubles.
 
@@ -144,3 +160,16 @@ statement about the **second moment of the strain** in terms of Psi_C data, whic
 vanishes (Pi = (1/2)(d^2/dx^2 - V) Psi_C and D is static) and J_g = J_Pi(Psi_C)/2. Regge-Wheeler data with J_Pi != 0 contain a static multipole field that extends to infinity.
 
 None of this is the energy: the flux is proportional to (d Psi_C/dt)^2, and A is defined by an amplitude ratio, absorbed flux = A |dE/dt|^2 for a slowly varying tidal amplitude E.
+
+## 9. Which static problem
+
+B is the limit s -> 0 of the moving object, not the solution of a strictly static matter problem; for axial perturbations of a fluid the two differ (irrotational and static Love number). In the normalisation of Cardoso et al.
+(2017) h_t = c_1 r^3 + c_2 r^-2 and k = -c_2/(3 c_1 M^5); h_t = (1 - 2M/r) d(r Psi)/dr turns U + BD into 4r^3 - B r^-2 + ..., so **k = B/(12 M^5)**. The thin-shell gravastar gives a check: k -> 32/[5(43 - 12 ln 2 + 18 ln xi)] with
+xi = r_0/2M - 1, their published result.
+
+For the thin-shell wormhole D(r) = (5/4)(r/2)^3 [-ln(1 - 2/r) - 2/r - 2/r^2 - 8/(3r^3) - 4/r^4] gives D -> -(5/48)(25 + 12 ln xi) and D' -> -5/8, while U' and the shell term Lambda are O(xi). Hence
+
+    B -> -4/D ,        k = 16/[5(25 + 12 ln xi)] [1 + O(xi ln xi)] .                                                       (8)
+
+The published number is 31 instead of 25. It follows from continuous h_t and d h_t/dx. In the time-dependent problem Psi and h_t are continuous and the shell matter keeps its (zero) covariant angular momentum, which makes
+d h_t/dx jump. Matter held at rest, as in Chen, Tian and Zhang (2026), gives k -> 16 xi/15. All three limits are reproduced in `checks.py`; the time integrals and the radiation select (8).

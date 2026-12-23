@@ -14,11 +14,13 @@ ENDS = np.geomspace(250, 6000, 40)                                          # re
 WINDOW = 1.5
 
 
-def record(obj, pulses, l=2, degree=18, size=2., halve=False, x_out=40., x_in=2., far=1e5, stages=STAGES, observers=OBSERVERS):
-    """Evolution of one object: u, field at null infinity, field at the observers, stages, position of null infinity."""
+def record(obj, pulses, l=2, degree=18, size=2., halve=False, x_out=40., x_in=2., far=1e5, stages=STAGES, observers=OBSERVERS, reach=0.):
+    """Evolution of one object: u, field at null infinity, field at the observers, stages, position of null infinity.
+
+    ``reach`` moves the place where the slices start to bend further out, for data and observers beyond x = 40."""
     if halve:
         stages = [(2*n, dt/2) for n, dt in stages]
-    problem = Problem(obj, x_out, x_in=x_in, size=size, degree=degree, far=far, l=l, record=observers)
+    problem = Problem(obj, x_out + reach, x_in=x_in, size=size, degree=degree, far=far, l=l, record=observers)
     u, far_field, near_field, _, _ = problem.run([p.functions() for p in pulses], stages)
     return u, far_field, near_field, stages, problem.scri
 
@@ -46,7 +48,7 @@ def measured(runs):
     spread = sum(np.abs(r - base) for r in runs.values())
     length = np.array([np.max(np.abs(base[(ENDS >= e/WINDOW) & (ENDS <= e)] - base[k]), axis=0) if e/WINDOW >= ENDS[0]
                        else np.full(base.shape[1:], np.inf) for k, e in enumerate(ENDS)])
-    bound = spread + length
+    bound = np.nan_to_num(spread + length, nan=np.inf)                      # ends beyond the record
     best = np.argmin(bound, axis=0)
     i, j = np.indices(best.shape)
     return {"value": base[best, i, j], "uncertainty": bound[best, i, j], "spread": spread[best, i, j], "end": ENDS[best]}

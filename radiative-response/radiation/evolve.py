@@ -51,8 +51,11 @@ class Problem:
         elif kind == "WH":
             r0 = obj[1]
             start = r0 + 2*np.log(r0/2 - 1)
+            bend = start + x_in
+            if radius(bend)[0]**2/radius(bend)[1] > 40:                     # deep throat: bend only outside r = 3 (see _outside)
+                bend = 1.62 + x_in/2
             far_side = [(2*start - e[::-1], (lambda c: lambda q: _mirror(c(2*start - q)))(c))
-                        for e, c in self._outside(start, start + x_in, size, far)]
+                        for e, c in self._outside(start, bend, size, far)]
             self.pieces += far_side[::-1]
             self.point, self.damping[0] = -2*(r0 - 2)/r0**2, 1.
         elif kind == "GS":
@@ -67,7 +70,7 @@ class Problem:
             start = obj[1]
             self.damping[0] = None if obj[-1] is None else 1/obj[-1]
             self.robin = obj[2] if kind == "ROBIN" else 0.
-        self.flat = (start - x_in if kind == "WH" else start, x_out)         # where the slices are t = const
+        self.flat = (2*start - bend if kind == "WH" else start, x_out)         # where the slices are t = const
         self.joint = sum(len(e) - 1 for e, _ in self.pieces)                # elements left of the common exterior
         self.pieces += self._outside(start, x_out, size, far)
         self._assemble(record)
@@ -76,6 +79,8 @@ class Problem:
     def _outside(self, start, x_out, size, far):
         r, f = map(float, radius(x_out, self.mass))
         k = r*r/f                                                           # rho = S - k/r beyond x_out
+        if self.mass and r < 3 and k/27 > 1.5:                              # largest G; the slices are spacelike for 0 < G < 2
+            raise ValueError("the slices must bend further out")
         self.scri = x_out + r/f
         d = [r/f]
         while d[-1] > 2.5*size:

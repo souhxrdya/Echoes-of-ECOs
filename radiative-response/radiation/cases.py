@@ -27,13 +27,43 @@ class Pulse:
     def functions(self):
         return tuple(lambda x, i=i: self(i, x) for i in (0, 1))
 
-    def integrals(self, l=2, beta=-3):
-        """J_Pi, J_g (weight D), Q_Pi, Q_g (weight U) by the trapezoid rule."""
+    def sampled(self):
+        """The pulse for the high-precision solver, on a grid with four points per width."""
         terms = self.terms[0] + self.terms[1]
         a, b = min(c - 9*w for _, c, w, _ in terms), max(c + 9*w for _, c, w, _ in terms)
         step = min(w for _, _, w, _ in terms)/4
         f = [lambda x, i=i: self(i, x, mp) if self.terms[i] else mpf(0) for i in (0, 1)]
-        return exact.Data(f[0], f[1], a, b, int((b - a)/step) + 1).static_integrals(l, beta)
+        return exact.Data(f[0], f[1], a, b, int((b - a)/step) + 1)
+
+    def integrals(self, l=2, beta=-3):
+        """J_Pi, J_g (weight D), Q_Pi, Q_g (weight U) by the trapezoid rule."""
+        return self.sampled().static_integrals(l, beta)
+
+
+class Bump:
+    """Ingoing pulse exp(1 - 1/(1 - y^2)), y = (x - centre)/half_width: strictly compact support."""
+
+    def __init__(self, centre, half_width):
+        self.place = centre, half_width
+
+    def functions(self):
+        c, h = self.place
+
+        def g(x):
+            q = np.maximum(1 - ((x - c)/h)**2, 1e-3)                        # exp(-1/q) is below 1e-400 there
+            return np.exp(1 - 1/q)
+
+        def dg(x):
+            y = (x - c)/h
+            q = np.maximum(1 - y*y, 1e-3)
+            return -2*y/(h*q*q)*np.exp(1 - 1/q)
+        return g, dg
+
+    def sampled(self):
+        return exact.Data(*exact.bump(*self.place), 200)
+
+    def integrals(self, l=2, beta=-3):
+        return self.sampled().static_integrals(l, beta)
 
 
 def orthogonal(first, second, weight):
@@ -54,7 +84,9 @@ def imitation(r):
 
 PULSES = {"in": ingoing(17., 1.4), "out": ingoing(21., 1.8, -1), "kick": Pulse([], [(-1., 12., 1., 0)]),
           "zero": Pulse(orthogonal((1., 14., 1.2, 0), (1., 24., 1.3, 0), 0), orthogonal((1., 15., 1.3, 0), (1., 23., 1.2, 0), 0)),
-          "no_impulse": Pulse([], orthogonal((1., 9., .7, 0), (1., 15., 1.2, 0), 2))}
+          "no_impulse": Pulse([], orthogonal((1., 9., .7, 0), (1., 15., 1.2, 0), 2)),
+          "still": Pulse([(1., 12., 1., 0)], []),
+          "E0": ingoing(55., 4.), "near": Bump(30., 10.)}                   # the two data sets of boundary-tests
 
 DEVELOPMENT = {"wall r=4 zeta=2": ("WALL", 4., 2.), "wall r=4 zeta=0.5": ("WALL", 4., .5), "GS 0.455": ("GS", .455),
                "imitation r=4": imitation(4.)}

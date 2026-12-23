@@ -72,3 +72,27 @@ The two objects are evolved again with steps of at most 1 until t = 3000 (`withh
 
 **4. l = 3 at null infinity.** The precision goals of `predictions.json` cannot be reached: q0 and q1 follow from the third and fourth moments, weighted by u^3 and u^4, of a residual of size 1e-4 to 1e-6.
 A stronger signal is needed. The walls at r = 4, used in development for l = 2 only, are taken for l = 3; predictions in `predictions_second.json`, committed before the evolution.
+
+**5. Results of the repetition** (`withheld_second.json`). First reading: the finite-radius numbers of WH 2.337 and of the Dirichlet wall agree (15 of 16 for M0, 13 of 16 for M1), while (q0, q1) stay inconclusive but
+for one: weighted by u^2 and u^3 the ringing is still too large. l = 3: all 24 numbers agree. Second reading: q0 agrees in 8 of 8 cases, q1 in 5 of 8; the other three belong to the Dirichlet wall.
+
+**6. One disagreement, and a second one that the verdicts hide.** Second reading, l = 3, wall r = 4 with zeta = 2, pulse `kick`, M1 at x = 34: measured -2.10488229e-4, predicted -2.10489523e-4, difference 1.3e-9,
+uncertainty 3.7e-10. It stays in the table. A number with the verdict "inconclusive" (imitation at r = 3, `kick`, M1 at x = 34; predicted 0, measured -1.6e-9, uncertainty 1.1e-10) is also far outside its uncertainty.
+The evolution is not the cause: the transforms of the high-precision solver, taken at the same 11 points, give the same wrong values with the same polynomial, and the first reading of the same two records agrees
+(8e-13 and 1e-12). The polynomial is too crude at x = 34, and its error happens to be nearly the same for the two ranges of s that the uncertainty compares. `second_reading` in `checks.json` applies the
+polynomial to exact transforms for all 168 numbers of the second reading: for q0 and q1 its bias is at most 2 per cent of the quoted uncertainty, at x = 6 at most 64 per cent; at x = 34 it exceeds the uncertainty in 5 of 56 cases, by up to a factor 14.
+Finite-radius numbers are therefore taken from the first reading.
+
+**7. The audit of the older finite-radius cases needed three attempts.** Three formerly withheld objects of `boundary-tests` (GS 0.455, wall x = -13 with zeta = 0.6, WH 2.013) were evolved with the older compact pulse
+(half-width 10, observer at x = 50). First attempt, ten cases with the default settings: inconclusive throughout; the trapped waves were not resolved and, for WH 2.013, the slices bent so close to the
+throat that they were not spacelike (`evolve.py` now refuses such slices). Second attempt, shorter time steps: B to 5 per cent; elements of degree 18 do not resolve this pulse, which is not analytic at
+its ends. Third attempt, degree 26 and a record of 3500 M for the wormhole: `audit.json`. The uncertainties of this audit do not use the static solution, unlike the numerical floor of the older study, which was set by comparing with it.
+
+**8. A statement in the first version of DERIVATION.md was wrong.** It said that the second moment in t - x at a finite radius equals the one at null infinity if M = 0. The term 3 q1/(q0 r) was missing. Equation (6) is
+the corrected formula, checked in `checks.py` (`finite_radius`).
+
+**9. A prediction that could not be tested directly.** For the hole alone and data with int U Pi = 0 the leading late field should be (16/5) q1 u^-5. The records show u^-6 with an amplitude a hundred times larger. The next
+coefficient of the same expansion explains it (`hole_alone` in `checks.json`); the u^-5 term would dominate only beyond u = 7e4 M. For such data the third moment is confirmed and the tail is not.
+
+**10. Third set of predictions** (`predictions_third.json`, committed before the evolution): absorbing surfaces at x = -20 with amplitude reflectivity 1/2 and -1/2. Their static response is 3e-4, so that q0 is
+practically zero and the third moment is the leading one; DERIVATION.md, section 6.
