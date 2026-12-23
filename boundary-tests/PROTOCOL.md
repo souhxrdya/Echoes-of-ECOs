@@ -90,3 +90,20 @@ run. A quantity without an uncertainty is not used for a decision.
    and zeta = 0.6. GS 0.455 and WH 2.01 had not been computed and stay withheld.
 2. 2026-12-23, study C. WH 2.01 was evolved once with the E0 data, to compare the two solvers, before its prediction
    was committed. Its time integral was not looked at, but it no longer counts as withheld. WH 2.013 replaces it.
+3. 2026-12-23, study C, after the withheld comparison. The uncertainty of the extrapolated integrals left out that the
+   extrapolation multiplies the rounding noise of the three grids by up to 85/45. With the first formula no case
+   failed, but many zeroth moments came out "undetermined" although they differ from the prediction by less than
+   1e-4 N. The corrected uncertainty is used in the tables; the verdicts of the first formula are stored next to it.
+4. 2026-12-23, study A, after the pair matrix. When no BH-BH pair reaches the ringdown error of the BH-GS pair, the
+   decision rule has nothing to compare with. The first version of the script counted such cases as a signature of the
+   interior. They are now reported as "no eligible control".
+5. 2026-12-23, study A. N4 fixed neither durations nor energies in advance. Ten symmetric and twelve one-sided time
+   supports and four energy budgets were computed, and all of them are in `results/a_imitation.json`.
+6. 2026-12-23, study A. A frequency-domain check of the gravastar with the bump pulse first disagreed with the
+   evolution by 6e-3. The frequency sum had been cut at omega = 2.4, while a gravastar returns the bump's high
+   frequencies. The difference fell steadily as the cutoff was raised and is 8e-6 with the cutoff at 14.
+7. Analyses that were added after results were seen, and are therefore exploratory: the map of mode coincidences, the
+   exact imitation formula and its direct evolution (`locus`, `exact`, `demo`), overtone sums, other source histories
+   and whole-record comparison in study B (`histories`, `whole`), the diffuse star and the comparison with published
+   Love numbers in study C (`star`, `love`). For the star the first moment missed 64/5 by up to 0.83; the effect of the
+   truncated tail was computed afterwards and accounts for it.

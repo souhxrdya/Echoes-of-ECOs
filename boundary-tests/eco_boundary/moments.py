@@ -120,14 +120,22 @@ def mode_bias(z, amplitude, end, delays, weights, offset=0.):
             float(-2*np.real(np.sum(weights*e*(t + offset + 1/(1j*z))))))
 
 
-def tail_bias(obj, source, x_o, end, delays, weights, offset=0., top=.12, points=24):
-    """Signed error of both averaged integrals caused by the late-time tail (branch cut on the negative imaginary axis)."""
-    node, wt = np.polynomial.legendre.leggauss(points)
-    scale = min(top, 60/(end - delays[-1]))
-    sigma, wt = .5*scale*(node + 1), .5*scale*wt
-    cut = np.imag(residual_transform(obj, source, x_o, -1j*sigma*(1 + 0j) + 1e-300))/np.pi
+def tail_spectrum(obj, source, x_o, top=.12, points=60):
+    """Late-time tail as a sum of decays: R(t) -> sum_j c_j exp(-sigma_j t), from the jump across the branch cut.
+
+    The cut lies on the negative imaginary axis; near its end the jump goes as sigma^6, which gives t^-7.
+    """
+    node, weight = np.polynomial.legendre.leggauss(points)
+    sigma = .5*top*(node + 1)
+    jump = np.imag(residual_transform(obj, source, x_o, -1j*sigma + 1e-300))
+    return sigma, .5*top*weight*jump/np.pi
+
+
+def tail_bias(spectrum, end, delays, weights, offset=0.):
+    """Signed error of both averaged integrals caused by the part of the tail beyond the endpoints."""
+    sigma, c = spectrum
     t = end - delays
     decay = np.exp(-np.outer(t, sigma))
-    zero = decay @ (wt*cut/sigma)
-    first = zero*(t + offset) + decay @ (wt*cut/sigma**2)
+    zero = decay @ (c/sigma)
+    first = zero*(t + offset) + decay @ (c/sigma**2)
     return float(-(weights @ zero)), float(-(weights @ first))
