@@ -84,4 +84,9 @@ run. A quantity without an uncertainty is not used for a decision.
 
 ## Changes after results
 
-None yet.
+1. 2026-12-23, study C. While the evolution code was being tested, absorbing walls at x = -10 (zeta = 3 and 0.4) and
+   the small-frequency limit of a reflecting wall at x = -20 were computed. They are therefore no longer withheld and
+   are reported as seen cases. The withheld walls are now: reflecting at x = -16; absorbing at x = -13 with zeta = 2
+   and zeta = 0.6. GS 0.455 and WH 2.01 had not been computed and stay withheld.
+2. 2026-12-23, study C. WH 2.01 was evolved once with the E0 data, to compare the two solvers, before its prediction
+   was committed. Its time integral was not looked at, but it no longer counts as withheld. WH 2.013 replaces it.
