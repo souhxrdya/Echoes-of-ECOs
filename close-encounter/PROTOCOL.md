@@ -52,3 +52,13 @@ The complete transforms at eight frequencies are compared as well; there the pre
 What would refute the theory: a disagreement that survives refinement, for either parity.
 
 ## 6. Deviations and additions
+
+Sections 1 to 5 are as committed before the first withheld evolution.
+
+1. **A wrong statement in section 2.** The last sentences there say that the rounding term removed the only mismatch in development. They were written before the development cases were run again. The mismatch is still there: M0 at x = 34 for the wall
+   and m = 1 differs from the prediction, -1.3429264e-5, by -1.3e-11, 15 times the quoted uncertainty. It is counted as a disagreement. The offset is steady for records from 700M to 2900M, so it does not come from the late field. The static
+   problem of the same grids, solved without any evolution, has the same offset (-1.4e-11), and a change of the matrix entries by at most one unit in the last digit scatters it by 5e-12: the two fields that are subtracted have
+   time integrals of 3.45. Rounding of the matrix is the same in every time step, the variant with halved steps shares it, and the two other variants happened to agree within 1e-12. The rule of section 4 can therefore miss an error of about 1e-11
+   in the integrals at a fixed place. It was not changed.
+2. **The first run of the polar cases stopped with an index error** before it gave any number. Next to a wall with Psi = 0 the smeared body reaches the first element, whose node at the wall does not exist. Corrected in `encounter/evolve.py` and
+   tested on a sphere at x = 0.9 with the development orbit, which is not a withheld case: complete transforms within 1e-6 to 6e-12. The predictions are unchanged, and the axial cases, evolved before, are not affected.

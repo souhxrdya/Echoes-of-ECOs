@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]/"radiative-response"))
+sys.path.append(str(Path(__file__).resolve().parents[2]/"radiative-response"))            # last: that folder has a study.py too
 from radiation import exact                                                  # noqa: E402  (read only: static solutions, Laplace domain)
 
 from .radial import _frobenius, potential, shift, superpotential, tortoise   # noqa: E402

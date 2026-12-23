@@ -215,7 +215,8 @@ class Evolution(Problem):
         out = np.zeros((len(t), (hi - lo)*p + 1), complex)
         for e in range(hi - lo):
             out[:, e*p:e*p+p+1] += part[:, e]
-        return lo*p - self.first + getattr(self, "shifted", 0), out
+        n = lo*p - self.first + getattr(self, "shifted", 0)
+        return (n, out) if n >= 0 else (0, out[:, -n:])                     # a wall with Psi = 0 has no node of its own
 
     def drive(self, bodies, dt=0.25, stages=()):
         """Zero field before the first body acts; steps dt while they act, then stages (number of steps, dt).

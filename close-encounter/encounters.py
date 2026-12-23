@@ -15,10 +15,10 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from scipy.optimize import least_squares
 
+from study import WORKERS, load, save                                       # first: another stage on the path has a study.py too
 from encounter.objects import inner, response, static, transfer
 from encounter.orbit import Orbit, amplitudes, flux
 from encounter.radial import Waves, tortoise
-from study import WORKERS, load, save
 
 ENCOUNTERS = [(4.02, 0.), (4.2, 0.), (5., 0.), (6., 0.), (8., 0.), (12., 0.), (5., .3), (3.6, .6)]
 OBJECTS = {"gravastar 0.30": ("GS", .30, .9), "gravastar 0.40": ("GS", .40, .9), "gravastar 0.4273": ("GS", .4273, .9),
