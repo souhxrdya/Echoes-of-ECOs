@@ -6,7 +6,7 @@ from mpmath import mp, mpf
 
 from radiation import cases, exact, measure
 from radiation.evolve import Problem
-from radiation.moments import transform
+from radiation.moments import Universal, integrate, transform
 
 SHORT = [(1200, .25), (300, .5)]
 
@@ -78,6 +78,13 @@ class Curved(unittest.TestCase):
         self.assertTrue(np.all(np.abs(ratio[0]/ratio[1] - 1) < error[0] + error[1]))
         self.assertLess(np.max(np.abs(ratio[0]/ratio[1] - 1)[1:]), 1e-5)
         self.assertGreater(np.ptp(ratio[0]), .1)
+
+    def test_new_origin_of_time(self):
+        """With the clock set forward by d the second moment stays, and q1 becomes q1 - d q0."""
+        u, field, _, _, _ = measure.subtract(self.runs["star"], self.runs["hole"])
+        q = [Universal(2).coefficients(*integrate(u + d, field[:, 1], SHORT, (2, 3), [360. + d])[0], 360. + d) for d in (0., 7.)]
+        self.assertLess(abs(q[1][0]/q[0][0] - 1), 1e-4)
+        self.assertLess(abs((q[0][1] - q[1][1])/q[0][0] - 7), 1e-2)
 
     def test_slices_must_be_spacelike(self):
         with self.assertRaises(ValueError):

@@ -112,6 +112,31 @@ def imitation():
     return {"boundary": list(obj), "B, A": exact.response(obj), "reflection at high frequency": (zeta - 1)/(zeta + 1), "rows": rows}
 
 
+def absorption():
+    """Energy absorbed by a surface over that absorbed by the hole, for the same source outside r = 6, at real frequencies.  The limit is A/64.
+    Near the horizon: (1 - R^2)/|1 + R exp(2 i omega L)|^2 with L = -13/6 - x_w, the distance to the zero of D.  A membrane with the viscosity eta
+    has Psi_x = (eta_hole/eta) Psi_t - r^2 V Psi/(2(r - 3)) (arXiv:2006.14628, Eq. 11)."""
+    mp.dps = 25
+    r0 = mpf("2.002")
+    surfaces = {"wall r=4 zeta=2": WALL, "wall r=4 zeta=0.5": WALL_2, **cases.MEMBRANES}
+    for eta in (.5, .1):
+        surfaces[f"viscosity {eta} of the hole, r=2.002"] = ("ROBIN", exact.x_of_r(r0), -(1 - 2/r0)*(3*r0 - 3)/(r0*(r0 - 3)), eta)
+    out = {name: {"B, A": exact.response(obj), "rows": []} for name, obj in surfaces.items()}
+    for omega in (1e-4, .0025, .01, .02, .045, .07, .1):
+        s, r = mp.mpc(0, -mpf(omega)), mpf(6)
+        v, dv = exact.outgoing(2, s).values([r])[0]
+        b, db = exact.horizon(2, s).values([r])[0]
+        for name, obj in surfaces.items():
+            edge, zeta = exact.edge(obj), mpf(obj[-1])
+            u, du = exact.Wave(2, -3, s, 1, edge, *exact._start(exact.inner(obj, 2, s), s, edge)).values([r])[0]
+            row = {"omega": omega, "ratio": abs((db*v - b*dv)/(du*v - u*dv))**2/zeta}
+            if edge < 2.1:
+                reflected, length = (zeta - 1)/(zeta + 1), -mpf(13)/6 - exact.x_of_r(edge)
+                row["estimate"] = (1 - reflected**2)/abs(1 + reflected*mp.exp(2j*omega*length))**2
+            out[name]["rows"].append(row)
+    return out
+
+
 def finite_radius():
     """The second moment in t - x at a finite radius, from the Taylor coefficients of exp(s x) R^(s, x), over its value at null infinity."""
     mp.dps = 45
@@ -257,7 +282,8 @@ def love_numbers():
     return out
 
 
-CHECKS = (logarithm, null_tests, finite_radius, cut, slow_interiors, imitation, from_past_infinity, hole_alone, second_reading, reference_errors, source_distance, love_numbers)
+CHECKS = (logarithm, null_tests, finite_radius, cut, slow_interiors, imitation, from_past_infinity, hole_alone, second_reading,
+          reference_errors, source_distance, absorption, love_numbers)
 
 
 def plain(x):

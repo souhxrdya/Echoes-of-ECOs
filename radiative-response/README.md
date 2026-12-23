@@ -17,7 +17,7 @@ The work starts from commit `cc878e1` and continues investigation C of `boundary
 | `radiation/moments.py` | the universal part: tail, truncated moments, how (q0, q1) are read from a record |
 | `radiation/measure.py`, `cases.py` | uncertainties and verdicts; objects, pulses, predictions |
 | `study.py`, `checks.py`, `plots.py` | evolutions and comparisons; high-precision tests of the theory; figures |
-| `results/`, `figures/`, `tests/` | all numbers as JSON; six figures; 20 tests |
+| `results/`, `figures/`, `tests/` | all numbers as JSON; six figures; 22 tests |
 
 | Result | Command | Content |
 |---|---|---|
@@ -25,10 +25,11 @@ The work starts from commit `cc878e1` and continues investigation C of `boundary
 | `development.json` | `develop` | cases used to choose the method |
 | `withheld*.json` | `withheld`, `withheld_more`, `withheld_second`, `withheld_third` | measured against predicted, with verdicts |
 | `tails.json`, `curves.json` | `tails`, `curves` | late field; records of growing length, convergence |
+| `extraction.json` | `extraction` | second moment of records taken at a finite distance |
 | `transfer.json`, `recovery.json` | `transfer`, `recover` | what can be read without knowing the pulse |
 | `budget.json` | `budget` | size of the moments and of the low-frequency part |
-| `audit.json` | `audit` | three cases of `boundary-tests` with this independent code |
-| `checks.json` | `checks.py` | twelve attempts to break the low-frequency statements, and the size of errors that would imitate an object |
+| `audit.json`, `old_cut.json` | `audit`, `old_cut` | three cases of `boundary-tests` with this independent code; accuracy of the integral along the branch cut used there |
+| `checks.json` | `checks.py` | tests of the low-frequency statements, absorption at real frequency, and the size of errors that would imitate an object |
 
 ## Running it
 

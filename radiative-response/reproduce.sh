@@ -4,7 +4,7 @@
 set -e
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 start=$(date +%s)
-for command in develop withheld withheld_more withheld_second withheld_third tails curves transfer budget audit recover; do
+for command in develop withheld withheld_more withheld_second withheld_third tails curves extraction transfer budget audit old_cut recover; do
     python -B study.py $command
     echo "$(( $(date +%s) - start )) s: $command"
 done

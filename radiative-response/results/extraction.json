@@ -1,0 +1,94 @@
+{
+ "wall r=4 zeta=2 | in": [
+  {
+   "r": 30,
+   "ratio": 2.0418957094437893,
+   "change with elements": 2.3338309551590442e-07,
+   "change of the end from 1000 to 2000": -1.2051514630684323e-06,
+   "equation (6)": 1.9560993225897265
+  },
+  {
+   "r": 100,
+   "ratio": 1.3753698639875354,
+   "change with elements": 6.331314197360882e-07,
+   "change of the end from 1000 to 2000": -1.2781629529445837e-05,
+   "equation (6)": 1.359068165036474
+  },
+  {
+   "r": 300,
+   "ratio": 1.14454306540799,
+   "change with elements": 4.294099412716079e-06,
+   "change of the end from 1000 to 2000": -0.00014510245759935536,
+   "equation (6)": 1.1416616341188535
+  }
+ ],
+ "wall r=4 zeta=2 | kick": [
+  {
+   "r": 30,
+   "ratio": 1.1592504799406445,
+   "change with elements": 6.876386127174783e-10,
+   "change of the end from 1000 to 2000": -4.87757984668491e-07,
+   "equation (6)": 1.23187699669081
+  },
+  {
+   "r": 100,
+   "ratio": 1.1388784636148912,
+   "change with elements": 1.4656377422817002e-07,
+   "change of the end from 1000 to 2000": -1.3072738535457873e-05,
+   "equation (6)": 1.141801467266799
+  },
+  {
+   "r": 300,
+   "ratio": 1.0694716026082378,
+   "change with elements": 3.543975453101922e-07,
+   "change of the end from 1000 to 2000": -0.00015139312757983525,
+   "equation (6)": 1.069239401528962
+  }
+ ],
+ "GS 0.4273 | in": [
+  {
+   "r": 30,
+   "ratio": 2.1219449179694894,
+   "change with elements": 0.00012301693376448597,
+   "change of the end from 1000 to 2000": 3.165204838495583e-05,
+   "equation (6)": 2.0637701061699363
+  },
+  {
+   "r": 100,
+   "ratio": 1.4061834022065605,
+   "change with elements": 0.00020359046846007978,
+   "change of the end from 1000 to 2000": -5.544739784202335e-06,
+   "equation (6)": 1.391369400110537
+  },
+  {
+   "r": 300,
+   "ratio": 1.15577403734063,
+   "change with elements": 0.0008471561811496109,
+   "change of the end from 1000 to 2000": -3.603883779534911e-05,
+   "equation (6)": 1.1524287124768746
+  }
+ ],
+ "GS 0.4273 | kick": [
+  {
+   "r": 30,
+   "ratio": 1.2117389123594995,
+   "change with elements": 6.5594029510229745e-06,
+   "change of the end from 1000 to 2000": -4.707337097453745e-06,
+   "equation (6)": 1.3395477802710198
+  },
+  {
+   "r": 100,
+   "ratio": 1.1672416618061368,
+   "change with elements": 2.4559390509049095e-05,
+   "change of the end from 1000 to 2000": -7.118586043741715e-06,
+   "equation (6)": 1.1741027023408621
+  },
+  {
+   "r": 300,
+   "ratio": 1.079918629755388,
+   "change with elements": 4.130403760127521e-06,
+   "change of the end from 1000 to 2000": -0.00011230453358623826,
+   "equation (6)": 1.0800064798869828
+  }
+ ]
+}

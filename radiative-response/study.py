@@ -1,7 +1,7 @@
 """Calculations behind the text.  python study.py COMMAND   (results/*.json)
 
-develop, freeze, withheld, withheld_more, freeze_second, withheld_second, freeze_third, withheld_third, tails, curves, transfer, budget, recover,
-audit, tally, show NAME"""
+develop, freeze, withheld, withheld_more, freeze_second, withheld_second, freeze_third, withheld_third, tails, curves, extraction, transfer, budget,
+recover, audit, old_cut, tally, show NAME"""
 import json
 import os
 import subprocess
@@ -18,7 +18,7 @@ from mpmath import mp, mpc, mpf                                             # no
 from scipy.interpolate import make_interp_spline                            # noqa: E402
 
 from radiation import cases, exact, measure                                 # noqa: E402
-from radiation.moments import transform                                     # noqa: E402
+from radiation.moments import integrate, transform                          # noqa: E402
 
 HERE = Path(__file__).parent
 WORKERS = 4
@@ -351,6 +351,32 @@ def _integrals(label):
     return cases.PULSES[label].integrals()
 
 
+# ------------------------------------------------------------------------------------------------------- records at a finite distance
+def extraction():
+    """The second moment in t - x of evolved records taken at r = 30, 100, 300, over (2/15) q0, next to equation (6) of DERIVATION.md."""
+    radii, pulses = (30, 100, 300), ["in", "kick"]
+    x = [float(exact.x_of_r(mpf(r))) for r in radii]
+    objects = {"hole": ("BH",), "wall r=4 zeta=2": ("WALL", 4., 2.), "GS 0.4273": ("GS", .4273)}
+    jobs = [(n, v) for v in ("base", "elements") for n in objects]
+    with ProcessPoolExecutor(WORKERS) as pool:
+        runs = dict(zip(jobs, pool.map(_record, [(objects[n], pulses, 2, {"observers": x, "reach": 285., **measure.VARIANTS[v]}) for n, v in jobs])))
+        j = dict(zip(pulses, pool.map(_integrals, pulses)))
+    out = {}
+    for n in list(objects)[1:]:
+        for i, p in enumerate(pulses):
+            c, rows = cases.coefficients(objects[n], j[p]), []
+            for k, r in enumerate(radii):
+                found = []
+                for v in ("base", "elements"):
+                    u, _, near, stages, scri = measure.subtract(runs[n, v], runs["hole", v])
+                    found.append(integrate(u + scri - x[k], near[:, k, i], stages, (2,), [1000., 1500., 2000.])[:, 0]/c["moment_2"])
+                rows.append({"r": r, "ratio": found[0][1], "change with elements": abs(found[1][1] - found[0][1]),
+                             "change of the end from 1000 to 2000": found[0][2] - found[0][0],
+                             "equation (6)": 1 + (6*np.log(r/2) - 1 + 3*c["q1"]/c["q0"])/r})
+            out[f"{n} | {p}"] = rows
+    save("extraction", out)
+
+
 # ------------------------------------------------------------------------------------------------------- waveforms and convergence
 def curves():
     """Waveforms and truncated moments with the pulse ``in``, for the figures, and the effect of resolution."""
@@ -416,6 +442,31 @@ def audit():
     save("audit", out)
 
 
+def old_cut():
+    """The correction for the late tail in the finite-record predictions of boundary-tests, an integral along the branch cut, in units of the
+    static values: number of nodes, length of the cut, distance of the path from the cut, length of the record.  Uses the code of that folder."""
+    sys.path.insert(0, str(HERE.parent/"boundary-tests"))
+    from eco_boundary import moments as old, study_c
+    changes = {**{f"{n} nodes": {"points": n} for n in (12, 24, 40, 100)}, **{f"cut to {t}": {"top": t} for t in (.03, .06, .09, .18)},
+               **{f"path at distance {d:.0e}": {"shift": d} for d in (1e-12, 1e-8, 1e-6)}, **{f"record of {e:.0f} M": {"end": e} for e in (600., 2400.)}}
+    out = {}
+    for obj, data in ((("GS", .455), "E0"), (("WALL", -13., .6), "near"), (("WH", 2.013), "near")):
+        source, x_o = study_c.DATA[data]
+        n, c = old.data_integrals(source, x_o)
+
+        def correction(points=60, top=.12, shift=1e-300, end=1200.):
+            node, weight = np.polynomial.legendre.leggauss(points)
+            sigma = .5*top*(node + 1)
+            jump = np.imag(old.residual_transform(obj, source, x_o, -1j*sigma + shift))
+            delays, weights = old.kaiser_weights(.05, end/3, end, study_c.LONG["beta"])
+            zero, first = old.tail_bias((sigma, .5*top*weight*jump/np.pi), end, delays, weights, c)
+            return np.array([zero, -first])/n
+        base = correction()
+        out[f"{study_c.name(obj)}|{data}"] = {"60 nodes, cut to 0.12, 1200 M": base.tolist(),
+                                              "change": {k: (correction(**v) - base).tolist() for k, v in changes.items()}}
+    save("old_cut", out)
+
+
 if __name__ == "__main__":
     start = time.time()
     command = sys.argv[1]
@@ -425,5 +476,6 @@ if __name__ == "__main__":
     else:
         {"develop": develop, "freeze": freeze, "withheld": withheld, "withheld_more": withheld_more,
          "freeze_second": freeze_second, "withheld_second": withheld_second, "freeze_third": freeze_third, "withheld_third": withheld_third,
-         "tails": tails, "curves": curves, "transfer": transfer, "budget": budget, "recover": recover, "audit": audit, "tally": tally}[command]()
+         "tails": tails, "curves": curves, "extraction": extraction, "transfer": transfer, "budget": budget, "recover": recover, "audit": audit,
+         "old_cut": old_cut, "tally": tally}[command]()
     print(f"{time.time() - start:.0f} s")

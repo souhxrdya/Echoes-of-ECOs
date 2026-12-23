@@ -17,7 +17,7 @@ imitates both numbers of the hole (q0 = q1 = 0), data without projection on the 
 
 | Case | Role |
 |---|---|
-| the exploratory table for walls at x = -13, WH 2.005, GS 0.455 with two pulses | hypothesis; reproduced, and repeated with 45 digits down to s = 1e-11 |
+| the exploratory table for walls at x = -13, WH 2.005, GS 0.455 with two pulses | hypothesis; reproduced to the printed digits by the new solver (`tests/test_solutions.py`), and repeated with 45 digits down to s = 1e-11 |
 | walls at r = 4 (zeta = 2, 0.5), GS 0.455, imitation at r = 4; pulses in, out, kick, zero | choice of the numerical method, of the uncertainty rule and of the targets (`results/development.json`) |
 | all objects of `boundary-tests` | finite-radius results known; used again only as an audit of that calculation |
 
@@ -91,6 +91,10 @@ quoted uncertainty (at most 0.5, 0.7 and 0.93 of it); at x = 34 it exceeds the u
 throat that they were not spacelike (`evolve.py` now refuses such slices). Second attempt, shorter time steps: B to 5 per cent; elements of degree 18 do not resolve this pulse, which is not analytic at
 its ends. Third attempt, degree 26 and a record of 3500 M for the wormhole: `audit.json`. The uncertainties of this audit do not use the static solution, unlike the numerical floor of the older study, which was set by comparing with it.
 
+The older predictions for finite records contain an integral along the branch cut, first with 24 and later with 60 nodes; both versions remain in the history. Its accuracy (`old_cut.json`, three objects, units of the static values): 24 to 100
+nodes change the correction of the first moment by at most 9e-9, a cut to 0.06 ... 0.18 instead of 0.12 by at most 4e-9; 12 nodes change it by 5e-5 and a cut to 0.03 by 1e-7. The path must lie on the cut: at a distance of 1e-12 the first moment is
+wrong by 2e-6, at 1e-8 by 0.02 and at 1e-6 by 2, because the regular part of the transform then enters. The audit does not use this integral.
+
 **8. A statement in the first version of DERIVATION.md was wrong.** It said that the second moment in t - x at a finite radius equals the one at null infinity if M = 0. The term 3 q1/(q0 r) was missing. Equation (6) is
 the corrected formula, checked in `checks.py` (`finite_radius`).
 
@@ -106,3 +110,9 @@ the second reading: the polynomial through exact transforms has nearly the same 
 **11. Tally** (`python study.py tally`). 266 predictions were frozen. 166 are confirmed by the procedure fixed in advance, 33 more by the same procedure with resolved time steps, 31 only by the second reading. 36 never reached the
 target: 24 for l = 3 behind the potential barrier, 8 for the Dirichlet wall, 2 for the imitation at x = 34, 2 for one membrane. None of the 36 deviates by more than 1.15 uncertainties. No prediction
 fails in the first reading; one fails in the second (item 6).
+
+**12. Added after the first write-up.** (a) Equation (6) and its values from transforms were committed before any record at a finite distance had been evolved. `extraction` evolves two objects and two pulses to 30M, 100M and 300M. For the pulse
+`in` the ratios agree with the transforms (`finite_radius` in `checks.json`) within the change under finer elements or 5e-5, whichever is larger; the estimate (6) itself is off by up to 0.13, 0.017 and 0.004 at the three distances. The first
+version of the text gave 40 per cent at 100M, which holds for one pulse only. (b) `absorption` in `checks.json` was added after the evolutions. Its limit A/64 follows from the
+A of the frozen predictions; no value of it was predicted separately. (c) The first version said that the tail of the difference of two walls follows the prediction within 1 per cent up to u = 2000. The uncertainty is 2 to 6 per cent beyond
+u = 1350, so the statement was too strong; it now ends there. No number was computed again for this.

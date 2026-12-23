@@ -18,6 +18,8 @@ mu >= 0, zeta > 0 removes Psi_t^2/zeta. The wormhole has the extra term Lambda P
 given Psi(x_0) is (-2D'/D + Lambda) Psi(x_0)^2/2. Because D = r^-l times a series in M/r with positive coefficients, -D'/D >= l(1 - 2M/r_0)/r_0, so the sum
 is positive for l >= 2.
 
+Exact statements are those of section 2, the values of the moments in section 3 and in (2), and (7). (3)-(6) and (8) are asymptotic, with the first neglected term given. Nothing in this file is fitted.
+
 Static solutions: U ~ r^(l+1) regular at the horizon, D ~ r^-l, U'D - UD' = 2l + 1. For l = 2, U = r^3. The object selects U + B D.
 
 ## 2. The difference of two objects has rank one
@@ -33,7 +35,8 @@ The left side does not depend on x_m. Write v = c(s) h(s,x) with h -> D as s -> 
 **Slope.** From u'' = (V + s^2)u, d/dx(u^2 d lambda/ds) = 2 s u^2. At s = 0 the quantity A = u^2 d lambda/ds with u = U + BD is therefore the same at every
 matching point. Horizon: lambda = s there, A = U(2M)^2 = 64 M^6. Boundary Psi_x = mu Psi + Psi_t/zeta: A = u_wall^2/zeta. Regular centre, Dirichlet or Neumann
 wall: lambda is even in s, A = 0. Wormhole: lambda = Lambda - lambda_v (mirror side); lambda_v has no term linear in s (section 4), so **A = 0 follows**; its loss
-begins at relative order omega^4 (s^(2l+1) in lambda). For the outgoing solution the same identity gives u^2 d lambda_v/ds = -2 s int_x^inf h^2 -> 0 for l >= 1. Hence
+begins at relative order omega^4 (s^(2l+1) in lambda). A measures energy: a slow source S outside produces the field (U + BD) E near the object with E = (1/5) int D S for every
+object, because W[U + BD, D] = W[U, D]. The absorbed flux is A |dE/dt|^2, so **an object absorbs A/64M^6 times what the hole absorbs from the same source as omega -> 0** (`absorption` in `checks.json`). For the outgoing solution the same identity gives u^2 d lambda_v/ds = -2 s int_x^inf h^2 -> 0 for l >= 1. Hence
 
     K(s) = (1/5)[B + alpha s + O(s^2)],      alpha = (A_hole - A)/5      (general l: 5 -> 2l + 1).
 
@@ -76,7 +79,10 @@ are confirmed with 40-digit solutions for all spins 0, 1, 2 and spin <= l <= 4, 
 
 ## 5. Radiation field
 
-R_inf(u) = lim R(u + x, x). Its transform is H(s) = kappa(s) int v (Pi + s g) dx. With T(s) = (2l-1)!!/(s^l c(s)) = 1 - 2Ms(ln 4Ms - b_l) + ...,
+R_inf(u) = lim R(u + x, x). It vanishes for u < a - 2 x_e, where a is the inner end of the data and x_e the edge of the common exterior: a signal has to reach the object and come back. This can be negative, and all integrals
+over u start there. For Re s > 0 the limit x -> infinity can be taken inside the transform, because v e^(s x) -> 1; so H(s) = R^(s,x)/v(s,x) for every x outside the data, and H(s) = kappa(s) int v (Pi + s g) dx.
+The order is: first x -> infinity, then s -> 0. The other order gives section 3; (6) connects the two.
+With T(s) = (2l-1)!!/(s^l c(s)) = 1 - 2Ms(ln 4Ms - b_l) + ...,
 
     H(s) = s^l T(s) [q0 + q1 s + O(s^2 ln s)]/(2l+1)!! ,        q0 = B J_Pi ,      q1 = alpha J_Pi + B J_g .              (1)
 
@@ -116,7 +122,7 @@ all times is needed: an encounter has one, a bound orbit has none beyond its sec
 
     int (t - x_o)^2 R dt = m_2 {1 + [6M ln(r_o/2M) - M + 3 q1/q0]/r_o + O(ln^2 r_o/r_o^2)} ,                              (6)
 
-40 per cent above m_2 at r_o = 100M and still 5 per cent at 1000M for the objects used here; the zeroth moment is not zero there but B J_Pi D(x_o)/5.
+14 to 41 per cent above m_2 at r_o = 100M and still 3 to 5 per cent at 1000M for the objects and pulses used here; the zeroth moment is not zero there but B J_Pi D(x_o)/5.
 
 ## 6. When the leading term is absent
 
@@ -128,6 +134,11 @@ If q0 = 0, (3) and (4) lose the logarithm. The third moment converges to -(2/5) 
 
    The static response is exponentially small while alpha stays finite however close the surface is to the horizon. The imprint that remains is the missing absorption (R > 0) or an excess over the hole (R < 0).
    Only a surface with Psi = 0 (R = -1) differs: B -> -12.8/|x_w|, alpha = 64/5.
+
+   In energy the surface absorbs A/64 = (1 - R)/(1 + R) of what the hole absorbs, not 1 - R^2, the value for one pass. The waves moving in and out between the surface and the static region add up to U(2M) E, so the one that
+   reaches the surface has 1/(1 + R) of the amplitude it has at a horizon. For |R|^2 = 1/4 the factor is 1/3 or 3, never 3/4. At omega L of order one, with L = -13M/6 - x_w the distance to the zero of the linear part of D, it is
+   (1 - R^2)/|1 + R exp(2 i omega L)|^2; its mean over a period pi/L of omega is 1. The membrane of a fluid with shear viscosity eta has zeta = eta/eta_hole for axial waves (Maggio et al., arXiv:2006.14628, Eq. (11)): below omega ~ zeta/L it absorbs
+   eta_hole/eta times as much as the hole. The extrinsic curvature prescribes the shear stress of the membrane, so the heating is stress^2/(2 eta). Polar waves were not calculated.
 2. **Two absorbing walls at the same radius.** Same static solution, so the same B; their direct difference has q0 = 0, q1 = (alpha_1 - alpha_2) J_Pi = (u_wall^2/5)(1/zeta_2 - 1/zeta_1) J_Pi. No hole, no logarithm, no clock.
 3. **Data with J_Pi = 0:** q1 = B J_g.
 4. **One waveform, known data.** For the complete field of one object (1) holds with

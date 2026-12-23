@@ -19,7 +19,9 @@ listed here and to the searches made for this comparison. It is not a claim of p
 | m_2 = (2/15) B J_Pi and third moment -> alpha | not found. Tails are named as an obstacle to reading Love numbers from time-dependent fields in arXiv:2407.07156, Sec. V | | |
 | Object-independent correction for a finite record | not found; it uses only the known T | | |
 | Two walls with equal B; absorption from one waveform; a boundary with B = 0 and A = 64 | not found | | |
-| Surface near the horizon: B -> 0, alpha -> (64/5) 2R/(1+R) | Chakraborty et al., arXiv:2310.06023, Secs. II-III: zero-frequency Love numbers vanish unless the reflectivity tends to 1 in their convention | B -> 0 | the size of alpha and that it is the leading imprint in the radiation |
+| Surface near the horizon: B -> 0, alpha -> (64/5) 2R/(1+R) | Chakraborty et al., arXiv:2310.06023, Secs. II-III: zero-frequency Love numbers vanish unless the reflectivity tends to 1 in their convention; Maselli et al., arXiv:1703.10612, text after Eq. (4): the phase of an inspiral shows a small Love number but no absorption | B -> 0, and that the absorption is what remains | the size of alpha, and that it is the leading imprint in the radiation of a single event |
+| Such a surface absorbs (1-R)/(1+R) of what the hole absorbs as omega -> 0 | Datta et al., arXiv:1910.07841, Eq. (12), and the review arXiv:2604.08679, Eq. (7.48): 1 - \|R\|^2. Sago and Tanaka, arXiv:2106.07123, Eqs. (29)-(32): the corrections oscillate with the phase of the reflection and average to zero over a frequency range | the oscillation and its mean | the limit at low frequency. It disagrees with 1 - \|R\|^2, which in the review rests on \|R\|^2 + \|T\|^2 = 1 for amplitudes normalised to the hole's; for the Regge-Wheeler function continuity with the static solution requires R + T = 1 instead |
+| Fluid membrane, axial waves: eta_hole/eta times the absorption of the hole | Maggio et al., arXiv:2006.14628, Eq. (11): the boundary condition; Eq. (16): \|R\|^2 at high frequency | the boundary condition | the limit at low frequency; polar waves were not calculated |
 
 ## Which static problem: the thin-shell wormhole
 
@@ -27,6 +29,18 @@ Cardoso et al., arXiv:1701.01116, Table I and Appendix D: k = 16/[5(31 + 12 ln x
 these at zero frequency is not (D13) but leads to 25 in place of 31 (DERIVATION.md, Eq. (8)). Chen, Tian and Zhang, arXiv:2611.07341, Eqs. (17)-(41), note that (D13) violates the second junction condition for the shell and
 obtain 16 xi/15 for matter at rest; reproduced here. That the limit of the dynamical equation differs from the static problem is known for fluid stars: Pani et al., arXiv:1810.01094, show that it selects the irrotational
 fluid. The normalisation k = B/12 was checked on the gravastar entry of Table I, 32/[5(43 - 12 ln 2 + 18 ln xi)], which has no such ambiguity because the shell drops out.
+
+## Other papers consulted
+
+- Creci, Hinderer, Steinhoff, arXiv:2108.03385: tidal response from the in- and outgoing waves at null infinity, scalar waves on a hole. This is the case of a prescribed incoming wave (DERIVATION.md, end of section 7), not of data on a slice.
+- Rosato and De Amicis, arXiv:2612.15685: Green function of a Schwarzschild hole at small frequency, from a source at finite radius to null infinity, with powers of logarithms in the retarded time. The hole only; no difference of objects.
+- Casals and Ottewill, arXiv:1205.6592: the branch cut of the Schwarzschild Green function for all frequencies.
+- Chakraborty, De Luca, Gualtieri, Pani, arXiv:2507.22994: response of the hole to second order in the frequency. The ambiguity in splitting tidal field and response, discussed there, does not arise for the difference of two objects.
+- Chakraborty and Pani, arXiv:2604.08679: review; conventions for conservative and dissipative numbers.
+- Miao, Su, Khera, Yang, arXiv:2610.18475: retarded response of a fluid star to a polar tide, split into a direct part, modes and a tail, with waveforms at null infinity. The parts read contain no time moments and no relation of the tail to the static response.
+- Maggio, van de Meent, Pani, arXiv:2106.07195: inspirals around a spinning reflecting object; resonances in the flux, Eq. (53).
+- Da Re et al., arXiv:2610.30263: waveforms at null infinity from a second, characteristic evolution need consistent initial data, otherwise long transients remain. Here there is one evolution, on slices that contain the initial data and reach null infinity.
+- Biswas, arXiv:2605.03025: strictly static axial Love numbers of two other wormhole models, not of the thin shell.
 
 ## Checked against published constants
 
@@ -39,5 +53,7 @@ fluid. The normalisation k = B/12 was checked on the gravastar entry of Table I,
 
 ## Not read
 
-Price (1972), Poisson (2004), Damour and Nagar (2009), Landry and Poisson (2015), Martel and Poisson (2005): used only as quoted by the papers above. For 1706.06155, 2109.03832, 2403.13907, 2511.02372 and 1712.09977 the parts cited were read in full, the
-rest only in extracts. The definition of Phi_(l) in Remark 11.3 of 2102.11888 was read in a text version without Greek letters; the comparison with it is therefore about the structure, and exact only for l = 0. Journal versions were not compared.
+Price (1972), Poisson (2004), Damour and Nagar (2009), Landry and Poisson (2015), Martel and Poisson (2005): used only as quoted by the papers above. Pani et al., arXiv:0909.0287: the gravastar model is taken from `response-library/`.
+Of the papers in "Other papers consulted" the abstracts and the parts on the points named were read. For 1706.06155, 2109.03832, 2403.13907, 2511.02372 and 1712.09977 the parts cited were read in full, the
+rest only in extracts. 1703.10612, 1910.07841, 2006.14628, 2106.07123, 2106.07195 and 2610.18475 were read in web versions (the last to Eq. (82), 1910.07841 to the middle of Sec. IV), so their equation numbers should be compared
+with the journals. The definition of Phi_(l) in Remark 11.3 of 2102.11888 was read in a text version without Greek letters; the comparison with it is therefore about the structure, and exact only for l = 0. Journal versions were not compared.

@@ -51,6 +51,24 @@ class Static(unittest.TestCase):
             self.assertLess(abs(a - 64), 1e-12)
 
 
+class EarlierNumbers(unittest.TestCase):
+    def test_exploratory_table(self):
+        """P(s) at s = 2^-24, first obtained in double precision with the solver of boundary-tests, for the two pulses used there."""
+        mp.dps = 25
+        s = mpf(2)**-24
+        table = {("WALL", -13., 2.): .0107339361, ("WALL", -13., .6): .0107330267, ("WH", 2.005): -.7825528534, ("GS", .455): -4.7390296094}
+        for pulse, j, contrast in (("E0", .0001822827894, 15.256587), ("near", .001777358786, 15.256576)):
+            data = cases.PULSES[pulse].sampled()
+            found = data.static_integrals()[0]
+            self.assertLess(abs(found/j - 1), 1e-9)
+            p = [15*exact.radiated(obj, data, 2, s)/(found*s**2) for obj in table]
+            if pulse == "E0":
+                for value, old in zip(p, table.values()):
+                    self.assertLess(abs(value - old), 2e-10)
+            self.assertLess(abs((p[0] - p[1])/s - contrast), 2e-6)
+            self.assertLess(abs((p[3] - exact.response(("GS", .455))[0]/exact.response(("WH", 2.005))[0]*p[2])/s + 64.7149), 1e-3)
+
+
 class LowFrequency(unittest.TestCase):
     def test_constants(self):
         """T = (2l-1)!!/(s^l c) = 1 - 2 s (ln 4s - b) + s^2 (2 (ln 4s - b)^2 - 4 nu_2 ln s + const)"""
