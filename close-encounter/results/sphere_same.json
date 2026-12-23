@@ -983,6 +983,7 @@
     "R/Psi": 0.054234591615150415,
     "difference": 0.03263271101848491,
     "difference in first order": 0.020475027535655752,
+    "difference with two numbers": 0.007423883580032998,
     "wave": [
      0.000107313,
      0.000112641,
@@ -1317,6 +1318,7 @@
     "R/Psi": 0.0554230331793341,
     "difference": 0.008704820248046148,
     "difference in first order": 0.006649165048811267,
+    "difference with two numbers": 0.0009952635645315397,
     "wave": [
      0.000107142,
      0.00011251,
@@ -1651,6 +1653,7 @@
     "R/Psi": 0.05544820098187134,
     "difference": 0.008175288030525427,
     "difference in first order": 0.007265036766567826,
+    "difference with two numbers": 0.00022033934130761306,
     "wave": [
      0.000107119,
      0.000112488,
@@ -2313,6 +2316,7 @@
     "R/Psi": 0.029952727064654152,
     "difference": 0.2519578434001153,
     "difference in first order": 0.10571721530579273,
+    "difference with two numbers": 0.0895339496142864,
     "wave": [
      5.2214e-05,
      5.48469e-05,
@@ -2647,6 +2651,7 @@
     "R/Psi": 0.03469538067849775,
     "difference": 0.05071492885474554,
     "difference in first order": 0.02957051799625365,
+    "difference with two numbers": 0.013099987397118243,
     "wave": [
      5.14228e-05,
      5.41422e-05,
@@ -2981,6 +2986,7 @@
     "R/Psi": 0.03604620496183056,
     "difference": 0.0051624817903469155,
     "difference in first order": 0.004573027898128249,
+    "difference with two numbers": 0.0001281922149375244,
     "wave": [
      5.1198e-05,
      5.3938e-05,

@@ -7,21 +7,22 @@ response of the object (Love number k = B/(12 r_o^5) for radius r_o), A its abso
 
 1. **For stiff objects that do not absorb, one static number decides the wave of a close encounter.** An object with static response B < 0 acts like a reflecting sphere, Psi = 0, at the radius r_B
    where the static field outside the object would have its zero: U(r_B) + B D(r_B) = 0. Nothing is fitted. On parabolic orbits down to 4.2M (capture begins at 4M) object and sphere differ by about 1
-   per cent of R, by at most 2.7 per cent for gravastars with stiff shells and 4.3 per cent for uniform stars. The reason can be proved in the simplest case: the second-order terms in frequency of
-   object and sphere nearly cancel (section 4).
+   per cent of R, by at most 3.3 per cent for the gravastars and 4.3 per cent for the uniform stars to which the law applies. That is decided beforehand, by an estimate from static integrals of at
+   most 5 per cent. The reason can be proved in the simplest case: the second-order terms in frequency of object and sphere nearly cancel (section 4). With a second static number, the norm N of the
+   static field inside the object, the difference falls to at most 0.6 per cent.
 2. **The law was tested with predictions committed before the waves were computed.** How far object and sphere may differ follows from static integrals. Of 67 such predictions, for 13 new objects, 65
    hold. The 2 that fail belong to the fastest orbit (v = 0.5): there object and sphere differ by 3.0 and 3.7 per cent instead of at most 2.3 and 3.4. So the sphere still describes these waves, but
    the frozen rule for its error is too optimistic for fast orbits when the sphere lies near the horizon.
 3. **The change of the wave reaches per cents and more.** On parabolic orbits R/Psi (root of the ratio of the energies) passes 1 per cent at periastron 4.9M to 5.4M for half-reflecting surfaces at the
    horizon and a gravastar of compactness 0.30, at 6.1M for a reflecting sphere at 2.5M, and at 7.5M and 9.7M for two gravastars whose shell is set vibrating. For distant orbits R/Psi = 7.52 |k|
    (r_o/r_p)^5, k being the Love number.
-4. **Where one static number is not enough:** objects with B > 0, which yield, so that their own vibration decides; objects whose sphere lies within 0.05M of the horizon; and surfaces that absorb.
-   Ordinary fluid stars have B > 0 for polar waves.
+4. **Where static numbers are not enough:** objects with B > 0, which yield, so that their own vibration decides, also with the second number; objects whose sphere lies within 0.05M of the horizon;
+   and surfaces that absorb. Ordinary fluid stars have B > 0 for polar waves.
 5. **The exact statements at null infinity hold for this source and for polar waves**, there with one changed constant (5/12 instead of 1/6). Of 360 numbers predicted before the evolutions 312 agree,
    46 are inconclusive and 2 disagree; the two are traced to the rule that reads a finite record, not to the theory. In the third moment absorption and static response separate by phase.
 6. **A body on a parabolic orbit gives no net tidal kick with |m| = l**, for every l in Newtonian order and to 1.4 per cent (l = 2) in the exact field. The static imprint in the second moment is
    therefore almost purely m = 0, although the wave is mostly m = 2.
-7. **Another mass, clock or orbit does not hide R.** Where R/Psi exceeds 1 per cent, 31 to 100 per cent of R remain after the best change of amplitude, mass, clock, azimuth, periastron and energy.
+7. **Another mass, clock or orbit does not hide R.** Where R/Psi exceeds 1 per cent, 30 to 100 per cent of R remain after the best change of amplitude, mass, clock, azimuth, periastron and energy.
 8. **By-product: the polar waves of a thin-shell gravastar obey a simple exact law.** The shell is one oscillator between two strings. This gives its stability range in closed form, and shows that a
    line published as the onset of an instability is one where the shell vibrates without radiating.
 
@@ -53,10 +54,11 @@ The gravastars are model objects: their polar waves are stable only because the 
 |---|---|---|---|---|---|---|
 | R = b Psi_H for a body on a geodesic | linear object, Schwarzschild exterior | proof; structure published | complete transforms of 27 withheld waves, time against frequency domain, 8 frequencies each: 1e-12 to 5e-8 of the largest | none seen | established | a difference that survives refinement |
 | At a fixed place int R dt = D q0/5, int t R dt = -D q1/5 with q0 = B J, q1 = alpha J - B J1 | as in `radiative-response` | proof | withheld: 135 of 180 agree, 45 inconclusive | rounding in records of 3000M, worst at x = 34 | established | as above |
-| At null infinity: zeroth and first moment zero, second (2/15) q0 | same | proof | withheld: 135 of 135; q0 within 3e-7 to 4e-3, median 1e-5 | ringing at the end of the record | established for l = 2 | as above |
-| Third moment -(2/5) q1 after the logarithm; for polar waves q1 - q0/2 (4) | same, mass and clock known | proof; constants agree with published tail constants for every l | withheld: 42 of 45, 1 inconclusive, 2 disagree; q1 within 3e-5 to 1e-2, median 7e-4 | third order of the tail, not in the rule: explains all 90 readings of q0 and q1 (`late`) | established for l = 2 | a disagreement that remains with the exact late field |
-| No net kick with abs(m) = l on a parabola (5) | Newtonian order | proof | exact field, nine orbits from 4.1M to 100M: 0.03 to 1.4 per cent (l = 2), 0.03 to 0.6 per cent (l = 3) | none | established | a larger ratio at large distance |
-| An object without absorption and with B < 0 changes the wave like a sphere with Psi = 0 at r_B (18) | no vibration in the band, r_B >= 2.05M | (16) exact, (18) its low-frequency limit; near cancellation proved in the simplest case (19) | 67 predictions committed beforehand, 65 hold (4 of them for B > 0 on distant orbits) | next orders in frequency; waves caught between sphere and barrier | supported; the frozen rule for the size of its error is refuted for fast orbits with a sphere near the horizon (2 of 28 close cases, 1.1 and 1.4 times the allowed difference) | an object of this kind that differs from its sphere by much more than estimated |
+| At null infinity: zeroth and first moment zero, second (2/15) q0 | same | proof | withheld: 135 of 135; q0 within 2e-7 to 5e-3, median 1.3e-5 | ringing at the end of the record | established for l = 2 | as above |
+| Third moment -(2/5) q1 after the logarithm; for polar waves q1 - q0/2 (4) | same, mass and clock known | proof; constants agree with published tail constants for every l | withheld: 42 of 45, 1 inconclusive, 2 disagree; q1 within 2e-5 to 1.3e-2, median 8e-4 | third order of the tail, not in the rule: explains all 90 readings of q0 and q1 (`late`) | established for l = 2 | a disagreement that remains with the exact late field |
+| No net kick with abs(m) = l on a parabola (5) | Newtonian order | proof | exact field, nine orbits from 4.1M to 100M: 0.03 to 1.4 per cent (l = 2), 0.03 to 0.7 per cent (l = 3) | none | established | a larger ratio at large distance |
+| An object without absorption and with B < 0 changes the wave like a sphere with Psi = 0 at r_B (18) | no vibration in the band, r_B >= 2.05M | (16) exact, (18) its low-frequency limit; near cancellation proved in the simplest case (19) | 67 predictions committed beforehand, 65 hold (4 of them for B > 0 on distant orbits); four objects and their spheres evolved in time differ by the same amounts | next orders in frequency; waves caught between sphere and barrier | supported; the frozen rule for the size of its error is refuted for fast orbits with a sphere near the horizon (2 of 28 close cases, 1.1 and 1.4 times the allowed difference) | an object of this kind that differs from its sphere by much more than estimated |
+| With B and N the sphere errs only at relative order omega^4 (20) | no absorption | follows from (17) | measured powers 1.98 to 2.02 with B alone, 3.98 to 4.02 with both, for both signs of B; sizes in section 4 | next order; no use beyond the first vibration | established as an expansion; its sizes were computed afterwards, not predicted | a power below 4 |
 | How b changes when the edge moves at fixed static field, d b/d x_e = -omega^2 W Y^2/(out' Y - out Y')^2 | fixed logarithmic derivative, no absorption | proof | difference quotients at 9 points: 2e-9 | none | established | another value |
 | Distant orbits (7), (8) and the energy absorbed | r_p >> M | derived from the quadrupole formula | four orbits from 30M to 240M, extrapolated: within 1.2e-3 for energy, absorption, axial and polar waves, two objects | extrapolation | established | another limit |
 | Energy added by tides, energy absorbed, for any velocity | leading order in G | published (2204.06556, 2411.03382) | v = 0.3, 0.6, 0.9, b = 100M to 800M, extrapolated: within 2.4e-3, 4.3e-4, 1.0e-3; the axial part changes sign as published | extrapolation; one sign of the published table corrected (section 7) | confirmed | as above |
@@ -95,10 +97,10 @@ R/Psi in per cent, energy norm, l = 2. The last two lines hold for surfaces arbi
 | perfect mirror at the horizon, first echo | 2.5 | 2.7 | 1.8 | 0.75 | 0.093 | 0.0024 | 4.4 | 20 |
 | perfect mirror at the horizon, all echoes | 24 | 21 | 13 | 7.5 | 3.1 | 1.0 | 16 | 42 |
 
-- Without the weight omega^2 (strain instead of energy) the values are 1 to 6 times smaller and pass 1 per cent between 4.2M and 8.3M.
-- For l = 3 (periastron 4.2M and 6M) all six are smaller relative to Psi than for l = 2, by factors 2 to 13.
-- Axial waves have at most 1 per cent of the energy, but a relative change of their own that differs from the polar one: for the gravastar 0.30 at 5M 6.1 against 1.3 per cent.
-- The energy radiated changes by up to +28 per cent (gravastar 0.4273 at 4.2M). For distant orbits the sign of this change is that of B.
+- Without the weight omega^2 (strain instead of energy) the values are 1 to 6 times smaller and pass 1 per cent between 4.1M and 8.4M.
+- For l = 3 (periastron 4.2M and 6M) all six are smaller relative to Psi than for l = 2, by factors 2 to 14.
+- Axial waves have at most 1.1 per cent of the energy, but a relative change of their own that differs from the polar one: for the gravastar 0.30 at 5M 6.1 against 1.3 per cent.
+- The energy radiated changes by up to +29 per cent (gravastar 0.4273 at 4.2M). For distant orbits the sign of this change is that of B.
 - The perfect mirror returns exactly the energy that the hole would have absorbed. That is the largest value for any passive surface at the horizon, but the echo train that carries it is longer the
   closer the surface is.
 
@@ -164,6 +166,11 @@ caught between sphere and barrier are stronger than the estimate assumes ([PROTO
 test together, the largest difference is 4.3 per cent. At the frequency where a circular inspiral ends (M omega = 0.136, l = m = 2) b of object and sphere differ by 0.3 per cent or less for the three
 gravastars with stiff shells at the top of the table.
 
+**Seen in time.** The evolutions of section 2 know nothing of b. They were repeated with two objects of the table (gravastar 0.30 with v^2 = 1.5, polar, and 0.30, axial), with the two objects that
+failed, and with the spheres of all four, on the orbits (4.2, 0) and (5, 0.5). Object and sphere differ at null infinity by the same amount as in the frequency domain, at every frequency from M omega
+= 0.3 to 0.7 within 0.1 per cent of the difference; the complete transforms agree within 6e-7. The two failures are therefore properties of the waves and not of the code. The difference between object
+and sphere grows with the frequency: at most 3 per cent of R up to M omega = 0.4, 8 to 15 per cent at 0.6.
+
 ![Three objects with one static response, and the test of the law](figures/sphere.png)
 
 *Left: R for l = m = 2. Right: difference between object and sphere against the estimate from static norms. Dashed: equality, and the largest estimate for which a prediction was made.*
@@ -175,21 +182,38 @@ gravastars with stiff shells at the top of the table.
   polar waves, because their Love numbers are positive.
 - **A vibration in the band**, also with B < 0: gravastar 0.30 with v^2 = 0.9, 12 to 22 per cent for periastra up to 8M.
 - **A sphere within about 0.05M of the horizon.** The waves are caught between sphere and barrier, and small differences are amplified: 18 to 38 per cent for compactness 0.49 and periastra up to 8M.
+- **High frequencies.** From M omega = 0.4 to 0.6 on, where the reduced wavelength falls below the size of the object. For the four objects that were also evolved at most 1.5 per cent of the energy of
+  R lies above M omega = 0.4 on the parabolic orbit with periastron 4.2M, but 11 to 60 per cent on the orbit (5, 0.5).
 - **Absorption.** The surfaces at the horizon have B = 0.0004; what one sees there are echoes.
+
+**A second static number.** If the wall at r_B carries a load, so that the sphere has the norm N of the object as well (20), the error grows as omega^4 instead of omega^2. This was computed afterwards
+for all cases of scan and test, without a prediction ("difference with two numbers" in the stored files):
+
+| Difference from the object in per cent of R | cases | with B | with B and N |
+|---|---|---|---|
+| B < 0, of the kind for which a prediction is made: median, largest | 150 | 0.65, 4.3 | 0.016, 0.55 |
+| of these the two failed predictions | 2 | 3.0, 3.7 | 0.19, 0.16 |
+| gravastar 0.30, v^2 = 0.9 (vibration in the band), up to 8M | 4 | 12 to 22 | 4.0 to 8.4 |
+| compactness 0.49 (sphere within 0.01M of the horizon), up to 8M | 8 | 18 to 38 | 0.62 to 0.85 |
+| B > 0, periastron below 10M | 24 | 12 to 118 | 16 to 143 |
+| B > 0, periastron from 20M on | 9 | 0.6 to 6.8 | at most 0.17 |
+
+So two static numbers give the wave of a stiff object within 0.6 per cent of R, in all cases computed. For a soft one on a close orbit they do not, because an expansion about zero frequency does not
+reach beyond the first vibration.
 
 **For distant orbits** (18) reduces to R/Psi = 7.52 |k| (r_o/r_p)^5 with k = B/(12 r_o^5). For the sphere r = 2.5M the exact value exceeds this by factors of 1.8, 2.8, 3.4, 3.1 and 2.2 at 12M, 8M, 6M,
 5M, 4.2M.
 
 ## 5. What the rest consists of
 
-- **Vibration of the shell** (gravastars 0.40, 0.4273). A resonance takes the band 4 pi gamma/T^2 from the passing wave (14). For the gravastar 0.4273 R carries up to 8.2 times the energy that the
+- **Vibration of the shell** (gravastars 0.40, 0.4273). A resonance takes the band 4 pi gamma/T^2 from the passing wave (14). For the gravastar 0.4273 R carries up to 8.3 times the energy that the
   hole would absorb.
 - **Missing absorption** (surfaces at the horizon). What remains is a train of echoes. No form with a constant alpha describes it, because the time between echoes is longer than the encounter.
 - **The edge is not where the mirror is.** If the interior is replaced by its static logarithmic derivative at the true edge, the error of R is 1.3 to 6.9 per cent for axial waves on parabolic orbits
-  and 48 per cent or more for polar ones. The equivalent sphere, which has the inertia of the field built in, is better by a factor of 6 to 9 for the axial waves.
+  and 47 per cent or more for polar ones. The equivalent sphere, which has the inertia of the field built in, is better by a factor of 6 to 9 for the axial waves.
 
-**Can the orbit hide it?** Fraction of R that remains after the best small change of amplitude, mass, clock, azimuth, periastron and energy: gravastar 0.30 0.44 to 0.87, gravastar 0.40 0.65 to 1.00,
-gravastar 0.4273 0.90 to 1.00, sphere 0.31 to 0.71, surfaces 0.57 to 1.00. Full fits with the exact waves in four cases give the same within 0.04: 0.46, 0.95, 0.94, 0.93 against 0.44, 0.95, 0.93,
+**Can the orbit hide it?** Fraction of R that remains after the best small change of amplitude, mass, clock, azimuth, periastron and energy: gravastar 0.30 0.43 to 0.87, gravastar 0.40 0.65 to 1.00,
+gravastar 0.4273 0.90 to 1.00, sphere 0.30 to 0.72, surfaces 0.57 to 1.00. Full fits with the exact waves in four cases give the same within 0.04: 0.46, 0.95, 0.94, 0.93 against 0.44, 0.95, 0.93,
 0.97. Without the weight omega^2 at least 0.53 of R remain wherever R/Psi exceeds 1 per cent.
 
 ## 6. The polar waves of a gravastar
@@ -252,6 +276,7 @@ Details: [LITERATURE.md](LITERATURE.md).
 - The boundary condition of the reflecting surfaces is imposed on the Zerilli-Moncrief function. Another choice of variable changes their polar waves.
 - Detection. R/Psi is a property of the waves, not of a detector.
 
-**Next step.** Objects with B > 0, to which real stars belong, need more than one number. The first correction (18) contains only one further static quantity, the norm N. Whether B and N together
-describe the wave of a close encounter with such an object is the next question. It can be tested on the gravastars at hand and then on the polar waves of a fluid star with k near 0.1 at 2 to 2.5
-stellar radii. The source, the hole and the comparison are ready; only the interior of the star is missing.
+**Next step.** Objects with B > 0, to which real stars belong, are not described by static numbers in a close encounter. What decides there is a vibration. The shell of the gravastar is a single
+oscillator (10), and near a narrow resonance its frequency and damping rate fix what it takes from the wave (14). So the next question is whether the static response and one vibration, frequency and
+damping rate, together describe the wave of a close encounter. It can be tested on the gravastars at hand and then on the polar waves of a fluid star with k near 0.1 at 2 to 2.5 stellar radii. The
+source, the hole and the comparison are ready; only the interior of the star is missing.

@@ -14,7 +14,7 @@ run study.py withheld polar
 for part in table octupole refit waveforms; do
     run encounters.py $part
 done
-for part in scan withheld sizes same; do
+for part in scan withheld sizes same evolved; do
     run sphere.py $part
 done
 for part in solver bound parabola hyperbola star shell love growth vibration low distant rigid scattering late; do

@@ -213,9 +213,18 @@ r_B lies inside the maximum of the potential, 3.28M for l = 2; there, and for po
 (`sphere.py`).
 
 **For B > 0** there is no such reason. The field of the wall does not start from zero, and N contains the inertia of whatever makes the object yield. N/I = 0.95 to 18 and delta = -2.8 to 27 in the
-seven cases computed. If a single vibration omega_0 supplied the whole response, N/((2l+1) B) would be 1/omega_0^2. The wall then describes only distant orbits.
+seven cases computed. If a single vibration omega_0 supplied the whole response, N/((2l+1) B) would be 1/omega_0^2. The wall then describes only distant orbits, and the load (20) does not change this:
+an expansion about omega = 0 does not reach beyond the first vibration.
 
 **Where it fails for B < 0.** (18) is the beginning of an expansion. It fails when a vibration of the object lies in the band, when r_B is so close to the horizon that waves are trapped between wall
 and barrier, and it does not apply to objects that absorb. It also needs an interior that the wave crosses. An edge with a fixed logarithmic derivative has N = 0: with the B of the sphere r = 2.5M
 such an object differs from the sphere by 1.3 per cent if its edge is at 2.75M, by 23 per cent if it is at 3.33M (periastron 5M). The choice of the master function for the wall hardly matters: with
 the Regge-Wheeler function in place of the Zerilli-Moncrief function r_B grows by 0.03M to 0.12M and the error changes by at most 0.002.
+
+**The next static number.** By (17) two objects with the same B and the same N differ only at relative order omega^4. The sphere takes over the norm N of the object if its wall carries a load. At r_B,
+with Y the static field there,
+
+    B < 0:   Psi = k omega^2 Psi_x ,   k = (N - I)/Y'^2 ;          B > 0:   Psi_x = -k omega^2 Psi ,   k = (N - I)/Y^2 .                       (20)
+
+In the first case the mirror moves inwards by k omega^2, in the second the soft wall has the mass k. The error of the sphere grows with the frequency as omega^2 without and as omega^4 with the load
+(powers 1.98 to 2.02 and 3.98 to 4.02 between M omega = 0.02 and 0.04, for both signs of B; `tests/test_sphere.py`).

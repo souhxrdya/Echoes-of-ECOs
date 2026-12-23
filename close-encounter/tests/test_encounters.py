@@ -86,6 +86,25 @@ class Stored(unittest.TestCase):
                 tally[verdict] = tally.get(verdict, 0) + 1
         self.assertEqual(tally, {"within": 65, "outside": 2, "no prediction": 17})
 
+    def test_the_second_static_number(self):
+        """Where the law claims to hold and B < 0, the sphere with B and N is better than the sphere with B alone, and good to 0.6 per cent."""
+        cases = [(q, c) for rows in (load("sphere_scan"), load("sphere_withheld")["cases"]) for q in rows.values() for c in q["orbits"].values()
+                 if q["B"] < 0 and q["r_B"] >= 2.05 and c.get("estimated difference", 1) <= .05]
+        self.assertEqual(len(cases), 150)
+        for _, c in cases:
+            self.assertLess(c["difference"], .043)
+            self.assertLess(c["difference with two numbers"], min(.0055, c["difference"]))
+
+    def test_objects_and_their_spheres_in_time(self):
+        """The evolutions give the same difference between object and sphere as the frequency domain, also where the predictions failed."""
+        rows = load("sphere_evolved")
+        self.assertEqual(len(rows), 12)
+        for name, q in rows.items():
+            self.assertLess(q["transform error"], 1e-6, name)
+            for w, a, b in zip(q["frequencies"], q["difference in time"], q["difference"]):
+                if w >= .3:
+                    self.assertLess(abs(a/b - 1), 1e-3, (name, w))
+
     def test_the_exact_late_field_accounts_for_every_reading(self):
         rows = [q for q in load("checks")["late"].values() if isinstance(q, list) and len(q) == 6 and isinstance(q[0], float)]
         self.assertEqual(len(rows), 90)

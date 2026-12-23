@@ -5,6 +5,7 @@
     python sphere.py withheld    the exact waves for them, compared with the committed predictions
     python sphere.py sizes       size of R for spheres of several radii on parabolic orbits: one table for all objects to which the law applies
     python sphere.py same        waves in time of three different objects with the same static response, for the figure
+    python sphere.py evolved     objects and their spheres in the time domain, two of them the cases in which the predictions failed
 
 R is the wave of the object minus that of the hole.  All sizes are those of the energy norm, int w^2 |.|^2 dw summed over the harmonics of one parity.
 """
@@ -15,11 +16,12 @@ from functools import partial
 import numpy as np
 from scipy.optimize import brentq
 
-from study import HERE, WORKERS, committed, save                             # first: another stage on the path has a study.py too
+from study import HERE, WORKERS, _evolve, bodies, committed, save, spectrum  # first: another stage on the path has a study.py too
 from encounter.objects import _near, edge, response, stable, static, transfer
 from encounter.radial import Waves, tortoise
-from encounter.sphere import radius, same_response, second_order
+from encounter.sphere import radius, same_response, second_order, with_norm
 from encounters import Grid, _shape, base_panels, in_time, nodes, panels_for_objects, radiation
+from radiation import measure
 
 SCAN = {"orbits": [(4.2, 0.), (5., 0.), (6., 0.), (8., 0.), (12., 0.), (24., 0.)],
         "polar": [("GS", .20, .5), ("GS", .20, 1.), ("GS", .20, 1.6), ("GS", .30, .5), ("GS", .30, .75), ("GS", .30, .9), ("GS", .30, 1.5), ("GS", .30, 2.5),
@@ -39,8 +41,9 @@ def label(obj):
 
 
 def _pair(objects, l, parity, rates, args):
-    """b at the nodes of one panel, as panels_for_objects expects it.  rates None: only for the spheres.  Otherwise also for the objects, and their difference
-    in first order: w^2 (N - I) phi^2/(Y^2 W) with the wave phi of the sphere and the static field Y at the edge, rates = (N - I)/Y^2."""
+    """b at the nodes of one panel, as panels_for_objects expects it.  rates None: only for the spheres.  Otherwise also for the objects, for the spheres with
+    both static numbers B and N, and the difference in first order: w^2 (N - I) phi^2/(Y^2 W) with the wave phi of the sphere and the static field Y at the edge,
+    rates = (N - I)/Y^2."""
     out = {}
     for w in nodes(args[0]):
         wave = Waves(l, w)
@@ -52,6 +55,7 @@ def _pair(objects, l, parity, rates, args):
             if rates and rates[obj] is not None:
                 _, inn, _, away, _ = _near(wave, obj, parity)
                 out.setdefault((obj, "first"), []).append((rates[obj]*(w*(inn + mirror*away)[0])**2/wave.wronskian(),))
+                out.setdefault((obj, "two"), []).append((with_norm(obj, wave, parity),))
     return {k: np.array(v) for k, v in out.items()}
 
 
@@ -91,6 +95,7 @@ def waves(pool, objects, orbits, l, parity, exact=True):
                     cell["R/Psi"], cell["difference"] = size(r), size(r - mirror)/size(r)
                     if delta is not None:
                         cell["difference in first order"] = size(of[obj, "first"])/size(r)
+                        cell["difference with two numbers"] = size(r - of[obj, "two"])/size(r)
     return {f"l={l} {parity} {label(obj)}": row for obj, row in out.items()}
 
 
@@ -186,6 +191,39 @@ def same(orbit=(4.2, 0.)):
                                "objects": [{**{k: q[k] for k in ("edge", "delta")}, "v^2": obj[2], **q["orbits"][f"{orbit[0]:g}|{orbit[1]:g}"],
                                             "wave": in_time(grid, u, of[obj, "exact"]*horizon)} for obj, q in zip(objects, rows.values())]}
     save("sphere_same.json", out)
+
+
+def evolved():
+    """Object, sphere and hole followed in time to null infinity.  The transforms of the two R are compared with b(w) times the wave at the horizon, for the same body,
+    which is smeared and switched on and off.  Also: the share of the energy of R above w = 0.4."""
+    frequencies, orbits, hole, out = (.05, .1, .2, .3, .4, .5, .6, .7), [(4.2, 0.), (5., .5)], ("BH",), {}
+    cases = {"polar": (("GS", .30, 1.5), ("GS", .45, 6.)), "axial": (("GS", .30), ("GS", .44))}
+    with ProcessPoolExecutor(WORKERS) as pool:
+        z = radiation(pool, [_shape(*q) for q in orbits])
+        for parity, objects in cases.items():
+            grid = Grid(panels_for_objects(pool, work=partial(_pair, objects, 2, parity, None)))
+            pick, share = grid.m % 2 == (parity == "axial"), {}
+            for obj in objects:
+                mirror = np.concatenate([v[obj, "sphere"][:, 0] for _, _, v in grid.fine])
+                for j, q in enumerate(orbits):
+                    power = np.sum(np.abs(grid.finer(z[:, j, pick, 1]))**2, axis=1)*grid.weight*np.abs(grid.w*mirror)**2
+                    share[obj, q] = float(np.sum(power[grid.w > .4])/np.sum(power))
+            pairs = {obj: (obj, same_response(obj, 2, parity)) for obj in objects}
+            runs = [hole] + [q for both in pairs.values() for q in both]
+            runs = dict(zip(runs, pool.map(_evolve, [(q, parity, orbits, "base") for q in runs])))
+            act, wave = bodies({"orbits": orbits}, parity), [Waves(2, w) for w in frequencies]
+            horizon = np.array([[body.windowed(w)[0]/w.wronskian() for *_, body in act] for w in wave])
+            for obj, both in pairs.items():
+                time = [spectrum(measure.subtract(runs[q], runs[hole]), frequencies) for q in both]
+                exact = [np.array([[transfer(q, w, parity)] for w in wave])*horizon for q in both]
+                error = np.max([np.max(np.abs(t - e), axis=0)/np.max(np.abs(e), axis=0) for t, e in zip(time, exact)], axis=0)
+                apart = [np.abs(q[0] - q[1])/np.abs(q[0]) for q in (time, exact)]
+                for j, (rp, v, m, _) in enumerate(act):
+                    key = f"{parity} {label(obj)} | {rp:g}|{v:g} | m={m}"
+                    out[key] = {"frequencies": frequencies, "difference in time": apart[0][:, j].tolist(), "difference": apart[1][:, j].tolist(), "transform error": float(error[j]),
+                                "share of the energy above 0.4": share[obj, (rp, v)]}
+                    print(f"{key:36s} share above 0.4 {share[obj, (rp, v)]:.4f}, transforms within {error[j]:.0e}; object against sphere", " ".join(f"{a:.4f}/{b:.4f}" for a, b in zip(apart[0][:, j], apart[1][:, j])), flush=True)
+    save("sphere_evolved.json", out)
 
 
 if __name__ == "__main__":

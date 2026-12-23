@@ -6,7 +6,7 @@ import numpy as np
 import study                                                                # noqa: F401  (first: another stage on the path has a study.py too)
 from encounter.objects import edge, response, static, transfer
 from encounter.radial import Waves, tortoise
-from encounter.sphere import radius, same_response, second_order
+from encounter.sphere import radius, same_response, second_order, with_norm
 
 
 class Sphere(unittest.TestCase):
@@ -35,6 +35,17 @@ class Sphere(unittest.TestCase):
                 ratio.append((transfer(obj, wave, parity)/transfer(sphere, wave, parity) - 1)/w**2)
             limit = (4*ratio[0] - ratio[1])/3                               # the next order is w^4
             self.assertLess(abs(limit/delta - 1), 2e-2, (obj, limit, delta))
+
+    def test_order_of_the_error(self):
+        """The error grows as w^2 if the sphere has only B of the object and as w^4 if it has B and N, for both signs of B."""
+        for obj, parity in ((("GS", .30, 1.5), "polar"), (("GS", .30, .5), "polar"), (("STAR", .30), "axial")):
+            error = []
+            for w in (.02, .04):
+                wave = Waves(2, w)
+                exact = transfer(obj, wave, parity)
+                error.append([abs(b/exact - 1) for b in (transfer(same_response(obj, 2, parity), wave, parity), with_norm(obj, wave, parity))])
+            for order, small, large in zip((2, 4), *error):
+                self.assertLess(abs(np.log2(large/small) - order), .02, (obj, order))
 
     def test_norms_of_fields_that_start_at_zero(self):
         """Axial waves: k int Psi^2 dx/Psi_e^2 lies between 1/3 and 1/2, inside the object and between sphere and edge."""

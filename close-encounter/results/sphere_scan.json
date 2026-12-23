@@ -10,35 +10,39 @@
   "orbits": {
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.06362264811238377,
-    "estimated difference": 0.6531823794076772,
-    "R/Psi": 0.25474338856625084,
-    "difference": 0.9069891864294243,
-    "difference in first order": 0.16147762451857603
+    "R/Psi of the sphere": 0.06362264811238379,
+    "estimated difference": 0.6531823794076773,
+    "R/Psi": 0.254743388566251,
+    "difference": 0.9069891864294242,
+    "difference in first order": 0.16147762451857592,
+    "difference with two numbers": 0.5947421752396369
    },
    "8|0": {
     "periastron": 8.0,
-    "R/Psi of the sphere": 0.015692186582950875,
-    "estimated difference": 0.4471137936492186,
-    "R/Psi": 0.042622803387607766,
+    "R/Psi of the sphere": 0.015692186582950872,
+    "estimated difference": 0.4471137936492187,
+    "R/Psi": 0.04262280338760778,
     "difference": 0.7958270298817031,
-    "difference in first order": 0.16270175105922832
+    "difference in first order": 0.16270175105922827,
+    "difference with two numbers": 0.48667287669735554
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 0.0017296171051535399,
+    "R/Psi of the sphere": 0.0017296171051535397,
     "estimated difference": 0.1748955424327718,
     "R/Psi": 0.002139293146923982,
-    "difference": 0.2635638000648166,
-    "difference in first order": 0.13837019097802425
+    "difference": 0.26356380006481656,
+    "difference in first order": 0.13837019097802425,
+    "difference with two numbers": 0.0863260111961452
    },
    "24|0": {
     "periastron": 24.0,
     "R/Psi of the sphere": 4.199101583353504e-05,
     "estimated difference": 0.024663984546032466,
-    "R/Psi": 4.290880035921101e-05,
-    "difference": 0.025389022138658023,
-    "difference in first order": 0.02400364054233057
+    "R/Psi": 4.2908800359211004e-05,
+    "difference": 0.025389022138658027,
+    "difference in first order": 0.024003640542330573,
+    "difference with two numbers": 0.00037887228168682565
    }
   }
  },
@@ -54,26 +58,29 @@
    "6|0": {
     "periastron": 6.0,
     "R/Psi of the sphere": 0.040740938375041835,
-    "estimated difference": 0.03409147380341372,
-    "R/Psi": 0.039760471284164906,
-    "difference": 0.026868382845253846,
-    "difference in first order": 0.01723961911697419
+    "estimated difference": 0.03409147380341373,
+    "R/Psi": 0.03976047128416491,
+    "difference": 0.0268683828452539,
+    "difference in first order": 0.01723961911697419,
+    "difference with two numbers": 0.005490536653149953
    },
    "8|0": {
     "periastron": 8.0,
-    "R/Psi of the sphere": 0.00998810956900617,
-    "estimated difference": 0.022830417293742574,
-    "R/Psi": 0.00981582181048534,
-    "difference": 0.019240534492949223,
-    "difference in first order": 0.014066428040082707
+    "R/Psi of the sphere": 0.009988109569006172,
+    "estimated difference": 0.022830417293742578,
+    "R/Psi": 0.009815821810485341,
+    "difference": 0.01924053449294925,
+    "difference in first order": 0.014066428040082707,
+    "difference with two numbers": 0.0028543616991466235
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 0.0010967580716159924,
-    "estimated difference": 0.0089137955759929,
-    "R/Psi": 0.001088758692460699,
+    "R/Psi of the sphere": 0.001096758071615992,
+    "estimated difference": 0.008913795575992901,
+    "R/Psi": 0.0010887586924606988,
     "difference": 0.00839805806221115,
-    "difference in first order": 0.007314911784158624
+    "difference in first order": 0.007314911784158624,
+    "difference with two numbers": 0.0005649713439509754
    },
    "24|0": {
     "periastron": 24.0,
@@ -81,7 +88,8 @@
     "estimated difference": 0.0012547508331666984,
     "R/Psi": 2.6333275385076796e-05,
     "difference": 0.0012461919423730013,
-    "difference in first order": 0.0012201593640278916
+    "difference in first order": 0.0012201593640278916,
+    "difference with two numbers": 1.3030219587028132e-05
    }
   }
  },
@@ -96,27 +104,30 @@
   "orbits": {
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.06292079978075799,
-    "estimated difference": 0.03591539067142216,
-    "R/Psi": 0.06151854691467111,
-    "difference": 0.024161047870958335,
-    "difference in first order": 0.02046376426484501
+    "R/Psi of the sphere": 0.062920799780758,
+    "estimated difference": 0.03591539067142215,
+    "R/Psi": 0.06151854691467112,
+    "difference": 0.024161047870958394,
+    "difference in first order": 0.02046376426484501,
+    "difference with two numbers": 0.0010472568020384937
    },
    "8|0": {
     "periastron": 8.0,
-    "R/Psi of the sphere": 0.016466434219825844,
-    "estimated difference": 0.02408700629170282,
-    "R/Psi": 0.016191315532333935,
-    "difference": 0.018265037502839226,
-    "difference in first order": 0.01622314588569675
+    "R/Psi of the sphere": 0.016466434219825847,
+    "estimated difference": 0.024087006291702812,
+    "R/Psi": 0.01619131553233394,
+    "difference": 0.018265037502839254,
+    "difference in first order": 0.01622314588569675,
+    "difference with two numbers": 0.0005843041220211287
    },
    "12|0": {
     "periastron": 12.0,
     "R/Psi of the sphere": 0.0019420258399613696,
-    "estimated difference": 0.009723365133679402,
-    "R/Psi": 0.0019271168953878992,
+    "estimated difference": 0.0097233651336794,
+    "R/Psi": 0.001927116895387899,
     "difference": 0.008736256579452728,
-    "difference in first order": 0.008274570447455469
+    "difference in first order": 0.008274570447455469,
+    "difference with two numbers": 0.00013413659614330017
    },
    "24|0": {
     "periastron": 24.0,
@@ -124,7 +135,8 @@
     "estimated difference": 0.0014067310620367738,
     "R/Psi": 4.8283979563352604e-05,
     "difference": 0.0013869493994406558,
-    "difference in first order": 0.001375069916185435
+    "difference in first order": 0.001375069916185435,
+    "difference with two numbers": 3.5009076769394096e-06
    }
   }
  },
@@ -139,43 +151,48 @@
   "orbits": {
    "4.2|0": {
     "periastron": 4.2,
-    "R/Psi of the sphere": 0.08017246851999542,
+    "R/Psi of the sphere": 0.08017246851999543,
     "estimated difference": 1.0456116873117378,
-    "R/Psi": 0.8418396684559705,
-    "difference": 0.9962657278689675,
-    "difference in first order": 0.1418257911760618
+    "R/Psi": 0.8418396684559707,
+    "difference": 0.9962657278689676,
+    "difference in first order": 0.14182579117606176,
+    "difference with two numbers": 1.0229485613082023
    },
    "5|0": {
     "periastron": 5.0,
-    "R/Psi of the sphere": 0.04654999319518368,
-    "estimated difference": 1.1784578625557136,
-    "R/Psi": 0.4086842953838257,
+    "R/Psi of the sphere": 0.04654999319518367,
+    "estimated difference": 1.1784578625557138,
+    "R/Psi": 0.40868429538382584,
     "difference": 1.0045963864095104,
-    "difference in first order": 0.20179431427750846
+    "difference in first order": 0.20179431427750838,
+    "difference with two numbers": 1.040744593972679
    },
    "6|0": {
     "periastron": 6.0,
     "R/Psi of the sphere": 0.0208392994487048,
-    "estimated difference": 1.0779038686972366,
-    "R/Psi": 0.1710883189508498,
-    "difference": 0.9955368188330304,
-    "difference in first order": 0.1943404526523405
+    "estimated difference": 1.0779038686972369,
+    "R/Psi": 0.1710883189508499,
+    "difference": 0.99553681883303,
+    "difference in first order": 0.19434045265234037,
+    "difference with two numbers": 1.0162155477318209
    },
    "8|0": {
     "periastron": 8.0,
-    "R/Psi of the sphere": 0.004371194478649414,
-    "estimated difference": 0.7021164327340829,
-    "R/Psi": 0.025219146469516607,
-    "difference": 0.9561551415045014,
-    "difference in first order": 0.16473264359203238
+    "R/Psi of the sphere": 0.0043711944786494145,
+    "estimated difference": 0.7021164327340828,
+    "R/Psi": 0.02521914646951662,
+    "difference": 0.9561551415045012,
+    "difference in first order": 0.16473264359203224,
+    "difference with two numbers": 0.9279859399646851
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 0.00042517572366903254,
+    "R/Psi of the sphere": 0.0004251757236690325,
     "estimated difference": 0.2454848219039693,
-    "R/Psi": 0.0006034482708649778,
-    "difference": 0.4439045305668059,
-    "difference in first order": 0.1912589479571341
+    "R/Psi": 0.0006034482708649777,
+    "difference": 0.44390453056680607,
+    "difference in first order": 0.1912589479571341,
+    "difference with two numbers": 0.29799563012008334
    },
    "24|0": {
     "periastron": 24.0,
@@ -183,7 +200,8 @@
     "estimated difference": 0.03326741759161473,
     "R/Psi": 1.0122514049841003e-05,
     "difference": 0.034095567004836104,
-    "difference in first order": 0.032690262780170745
+    "difference in first order": 0.032690262780170745,
+    "difference with two numbers": 0.00041434259798145206
    }
   }
  },
@@ -200,17 +218,19 @@
     "periastron": 4.2,
     "R/Psi of the sphere": 0.02987038357158402,
     "estimated difference": 0.2606925436232467,
-    "R/Psi": 0.027006353455208368,
-    "difference": 0.1281373604858173,
-    "difference in first order": 0.10088502266759525
+    "R/Psi": 0.02700635345520837,
+    "difference": 0.12813736048581728,
+    "difference in first order": 0.10088502266759522,
+    "difference with two numbers": 0.169193032337421
    },
    "5|0": {
     "periastron": 5.0,
-    "R/Psi of the sphere": 0.025714917558564247,
-    "estimated difference": 0.3338992359115826,
+    "R/Psi of the sphere": 0.025714917558564244,
+    "estimated difference": 0.33389923591158266,
     "R/Psi": 0.023317733328473794,
-    "difference": 0.1432200341552183,
-    "difference in first order": 0.10646167774834812
+    "difference": 0.14322003415521833,
+    "difference in first order": 0.1064616777483481,
+    "difference with two numbers": 0.3032607449932669
    },
    "6|0": {
     "periastron": 6.0,
@@ -218,23 +238,26 @@
     "estimated difference": 0.3322679132218828,
     "R/Psi": 0.009359860950921773,
     "difference": 0.14130903925542004,
-    "difference in first order": 0.10525699260230471
+    "difference in first order": 0.10525699260230471,
+    "difference with two numbers": 0.3059957108051259
    },
    "8|0": {
     "periastron": 8.0,
     "R/Psi of the sphere": 0.0011408150539814013,
     "estimated difference": 0.2636607008980456,
-    "R/Psi": 0.0010389415407533991,
-    "difference": 0.12608327580153814,
-    "difference in first order": 0.0985761975013038
+    "R/Psi": 0.0010389415407533993,
+    "difference": 0.12608327580153805,
+    "difference in first order": 0.09857619750130375,
+    "difference with two numbers": 0.21231387940184757
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 5.1291753820954796e-05,
-    "estimated difference": 0.060872146919386305,
-    "R/Psi": 4.9142673172287944e-05,
-    "difference": 0.05193563859791495,
-    "difference in first order": 0.04793733305325851
+    "R/Psi of the sphere": 5.129175382095478e-05,
+    "estimated difference": 0.06087214691938631,
+    "R/Psi": 4.914267317228794e-05,
+    "difference": 0.05193563859791494,
+    "difference in first order": 0.047937333053258514,
+    "difference with two numbers": 0.017202021078857908
    },
    "24|0": {
     "periastron": 24.0,
@@ -242,7 +265,8 @@
     "estimated difference": 0.006794824807783638,
     "R/Psi": 1.0238434251890344e-06,
     "difference": 0.006771762919152212,
-    "difference in first order": 0.006703672553498593
+    "difference in first order": 0.006703672553498593,
+    "difference with two numbers": 0.00020599959448712772
    }
   }
  },
@@ -258,50 +282,56 @@
    "4.2|0": {
     "periastron": 4.2,
     "R/Psi of the sphere": 0.022902860190073506,
-    "estimated difference": 0.1563558183057479,
+    "estimated difference": 0.15635581830574793,
     "R/Psi": 0.020730042539672974,
-    "difference": 0.16047798705147287,
-    "difference in first order": 0.06706380454727423
+    "difference": 0.16047798705147306,
+    "difference in first order": 0.06706380454727423,
+    "difference with two numbers": 0.04930523493415884
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.014043420602722508,
-    "estimated difference": 0.18580234651973176,
-    "R/Psi": 0.012872352405808047,
-    "difference": 0.21780482418323377,
-    "difference in first order": 0.06927213503999814
+    "estimated difference": 0.18580234651973174,
+    "R/Psi": 0.012872352405808045,
+    "difference": 0.2178048241832339,
+    "difference in first order": 0.06927213503999816,
+    "difference with two numbers": 0.08191873902450125
    },
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.005946380677761601,
-    "estimated difference": 0.17741744106197865,
-    "R/Psi": 0.005468035980312208,
-    "difference": 0.21515805009865238,
-    "difference in first order": 0.06767441064502226
+    "R/Psi of the sphere": 0.005946380677761602,
+    "estimated difference": 0.17741744106197863,
+    "R/Psi": 0.005468035980312207,
+    "difference": 0.2151580500986525,
+    "difference in first order": 0.06767441064502226,
+    "difference with two numbers": 0.08388785922845833
    },
    "8|0": {
     "periastron": 8.0,
-    "R/Psi of the sphere": 0.0009885978115864087,
-    "estimated difference": 0.1232556429957354,
-    "R/Psi": 0.0009153936171210519,
-    "difference": 0.1289542726122126,
-    "difference in first order": 0.05729428456877322
+    "R/Psi of the sphere": 0.0009885978115864089,
+    "estimated difference": 0.12325564299573537,
+    "R/Psi": 0.0009153936171210518,
+    "difference": 0.12895427261221276,
+    "difference in first order": 0.057294284568773224,
+    "difference with two numbers": 0.04043582540786951
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 6.771478228432072e-05,
-    "estimated difference": 0.039790705952977665,
+    "R/Psi of the sphere": 6.77147822843207e-05,
+    "estimated difference": 0.03979070595297768,
     "R/Psi": 6.563325676128027e-05,
-    "difference": 0.03800783108604153,
-    "difference in first order": 0.02891277505204499
+    "difference": 0.03800783108604154,
+    "difference in first order": 0.028912775052044988,
+    "difference with two numbers": 0.004787221508606585
    },
    "24|0": {
     "periastron": 24.0,
-    "R/Psi of the sphere": 1.3188787561902336e-06,
-    "estimated difference": 0.004747256867754777,
+    "R/Psi of the sphere": 1.3188787561902334e-06,
+    "estimated difference": 0.004747256867754778,
     "R/Psi": 1.3136273501682408e-06,
     "difference": 0.004712781002115159,
-    "difference in first order": 0.004548489788296955
+    "difference in first order": 0.004548489788296956,
+    "difference with two numbers": 8.443053019360499e-05
    }
   }
  },
@@ -319,48 +349,54 @@
     "R/Psi of the sphere": 0.053112275974169496,
     "estimated difference": 0.00904862862388989,
     "R/Psi": 0.05280767355815521,
-    "difference": 0.006176325143872362,
-    "difference in first order": 0.005020589520366886
+    "difference": 0.006176325143872371,
+    "difference in first order": 0.005020589520366886,
+    "difference with two numbers": 0.0004445655610115038
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.03032296283052236,
-    "estimated difference": 0.010099952033158057,
-    "R/Psi": 0.030149005099528472,
-    "difference": 0.006635350375156578,
-    "difference in first order": 0.005203053499730914
+    "estimated difference": 0.010099952033158055,
+    "R/Psi": 0.03014900509952847,
+    "difference": 0.006635350375156577,
+    "difference in first order": 0.005203053499730914,
+    "difference with two numbers": 0.0005732219584068076
    },
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.013496489843837448,
+    "R/Psi of the sphere": 0.01349648984383745,
     "estimated difference": 0.009309289722350683,
-    "R/Psi": 0.013423655166704395,
-    "difference": 0.0062393585979599875,
-    "difference in first order": 0.004949326798135561
+    "R/Psi": 0.013423655166704396,
+    "difference": 0.006239358597959989,
+    "difference in first order": 0.00494932679813556,
+    "difference with two numbers": 0.0005252329421078852
    },
    "8|0": {
     "periastron": 8.0,
     "R/Psi of the sphere": 0.0027374286858333633,
     "estimated difference": 0.00629503338122293,
-    "R/Psi": 0.0027261060883086944,
-    "difference": 0.004607523020689949,
-    "difference in first order": 0.003904827927984536
+    "R/Psi": 0.002726106088308695,
+    "difference": 0.00460752302068996,
+    "difference in first order": 0.0039048279279845356,
+    "difference with two numbers": 0.0002864914625164359
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 0.0002418280842033662,
+    "R/Psi of the sphere": 0.00024182808420336618,
     "estimated difference": 0.002233814914978433,
-    "R/Psi": 0.00024140825104148413,
-    "difference": 0.0019803195780607784,
-    "difference in first order": 0.0018504576120310316
+    "R/Psi": 0.0002414082510414841,
+    "difference": 0.0019803195780607793,
+    "difference in first order": 0.0018504576120310316,
+    "difference with two numbers": 5.220174157898674e-05
    },
    "24|0": {
     "periastron": 24.0,
     "R/Psi of the sphere": 5.259440987377551e-06,
     "estimated difference": 0.0002905092410315195,
     "R/Psi": 5.258159386409991e-06,
-    "difference": 0.00028613873266454185,
-    "difference in first order": 0.00028339635410934834
+    "difference": 0.0002861387326645418,
+    "difference in first order": 0.00028339635410934834,
+    "difference with two numbers": 1.082920070031595e-06
    }
   }
  },
@@ -375,51 +411,57 @@
   "orbits": {
    "4.2|0": {
     "periastron": 4.2,
-    "R/Psi of the sphere": 0.06543906780440402,
-    "estimated difference": 0.01889642187818722,
-    "R/Psi": 0.06467954804841997,
-    "difference": 0.01235061333503336,
-    "difference in first order": 0.011094757554895961
+    "R/Psi of the sphere": 0.06543906780440403,
+    "estimated difference": 0.018896421878187214,
+    "R/Psi": 0.06467954804841998,
+    "difference": 0.012350613335033366,
+    "difference in first order": 0.01109475755489596,
+    "difference with two numbers": 0.0003371771876651673
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.037024696008174575,
-    "estimated difference": 0.020806855469836565,
+    "estimated difference": 0.02080685546983656,
     "R/Psi": 0.03659787717945098,
-    "difference": 0.012939645793564734,
-    "difference in first order": 0.011429878215388945
+    "difference": 0.012939645793564738,
+    "difference in first order": 0.011429878215388944,
+    "difference with two numbers": 0.00041471479378817175
    },
    "6|0": {
     "periastron": 6.0,
     "R/Psi of the sphere": 0.016691256655919515,
     "estimated difference": 0.019039873238333976,
     "R/Psi": 0.016510620486408275,
-    "difference": 0.0121417697727153,
-    "difference in first order": 0.010800685623864777
+    "difference": 0.012141769772715305,
+    "difference in first order": 0.010800685623864777,
+    "difference with two numbers": 0.0003745596870371933
    },
    "8|0": {
     "periastron": 8.0,
     "R/Psi of the sphere": 0.003524389489496098,
     "estimated difference": 0.012825720863153025,
-    "R/Psi": 0.003495072803889429,
-    "difference": 0.00914812132110335,
-    "difference in first order": 0.008417444947501707
+    "R/Psi": 0.0034950728038894295,
+    "difference": 0.009148121321103358,
+    "difference in first order": 0.008417444947501707,
+    "difference with two numbers": 0.00020852773820334366
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 0.00032671302525468307,
-    "estimated difference": 0.004642069448128126,
-    "R/Psi": 0.00032554122797546846,
+    "R/Psi of the sphere": 0.000326713025254683,
+    "estimated difference": 0.004642069448128127,
+    "R/Psi": 0.0003255412279754684,
     "difference": 0.0040813352778786,
-    "difference in first order": 0.003942641015587685
+    "difference in first order": 0.003942641015587686,
+    "difference with two numbers": 4.061847890705969e-05
    },
    "24|0": {
     "periastron": 24.0,
     "R/Psi of the sphere": 7.260984024306849e-06,
     "estimated difference": 0.0006141084372579206,
-    "R/Psi": 7.257247357188773e-06,
+    "R/Psi": 7.2572473571887735e-06,
     "difference": 0.0006041212423609223,
-    "difference in first order": 0.0006011256239291062
+    "difference in first order": 0.0006011256239291062,
+    "difference with two numbers": 8.871589935407452e-07
    }
   }
  },
@@ -434,27 +476,30 @@
   "orbits": {
    "4.2|0": {
     "periastron": 4.2,
-    "R/Psi of the sphere": 0.03464511093335664,
+    "R/Psi of the sphere": 0.03464511093335665,
     "estimated difference": 2.352005471370946,
-    "R/Psi": 0.8055603650677157,
+    "R/Psi": 0.8055603650677158,
     "difference": 1.0060211611072032,
-    "difference in first order": 0.1405366474343348
+    "difference in first order": 0.14053664743433478,
+    "difference with two numbers": 1.424191208555991
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.02474485046062526,
-    "estimated difference": 2.969220240305911,
+    "estimated difference": 2.9692202403059107,
     "R/Psi": 0.4183435208340264,
-    "difference": 1.0069089477273643,
-    "difference in first order": 0.2780448093530869
+    "difference": 1.006908947727364,
+    "difference in first order": 0.2780448093530869,
+    "difference with two numbers": 1.3582081565109008
    },
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.010185891495634697,
-    "estimated difference": 2.8902375659135418,
+    "R/Psi of the sphere": 0.010185891495634699,
+    "estimated difference": 2.890237565913542,
     "R/Psi": 0.20557353625123506,
     "difference": 1.0046754804582054,
-    "difference in first order": 0.2263680628972514
+    "difference in first order": 0.22636806289725142,
+    "difference with two numbers": 1.3007695851105836
    },
    "8|0": {
     "periastron": 8.0,
@@ -462,23 +507,26 @@
     "estimated difference": 1.9946846066378228,
     "R/Psi": 0.04302958529940025,
     "difference": 1.001000019278257,
-    "difference in first order": 0.09957107745743558
+    "difference in first order": 0.09957107745743556,
+    "difference with two numbers": 1.2031300956362385
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 0.00010358974358218001,
-    "estimated difference": 0.5252571506508126,
-    "R/Psi": 0.0009233464680852541,
+    "R/Psi of the sphere": 0.00010358974358218,
+    "estimated difference": 0.5252571506508125,
+    "R/Psi": 0.000923346468085254,
     "difference": 0.9837065545165229,
-    "difference in first order": 0.06850486769329388
+    "difference in first order": 0.06850486769329386,
+    "difference with two numbers": 1.0527438596423149
    },
    "24|0": {
     "periastron": 24.0,
-    "R/Psi of the sphere": 2.2458617503789277e-06,
-    "estimated difference": 0.06584701016417079,
+    "R/Psi of the sphere": 2.245861750378928e-06,
+    "estimated difference": 0.06584701016417076,
     "R/Psi": 2.381340871511514e-06,
     "difference": 0.0677661244724606,
-    "difference in first order": 0.06342446471316132
+    "difference in first order": 0.06342446471316132,
+    "difference with two numbers": 0.0016277995627165468
    }
   }
  },
@@ -493,43 +541,48 @@
   "orbits": {
    "4.2|0": {
     "periastron": 4.2,
-    "R/Psi of the sphere": 0.053794489691096285,
-    "estimated difference": 0.6276820000556341,
-    "R/Psi": 0.12383106088010112,
-    "difference": 0.9996129328128242,
-    "difference in first order": 0.19564791777562562
+    "R/Psi of the sphere": 0.05379448969109629,
+    "estimated difference": 0.6276820000556343,
+    "R/Psi": 0.12383106088010104,
+    "difference": 0.9996129328128244,
+    "difference in first order": 0.19564791777562585,
+    "difference with two numbers": 0.62739830729423
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.05328016241366091,
-    "estimated difference": 0.691638815778823,
-    "R/Psi": 0.08861052562648677,
-    "difference": 1.1344890994998769,
-    "difference in first order": 0.31420657299819305
+    "estimated difference": 0.6916388157788232,
+    "R/Psi": 0.08861052562648669,
+    "difference": 1.1344890994998773,
+    "difference in first order": 0.31420657299819343,
+    "difference with two numbers": 0.6641783556719739
    },
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.02057446561306444,
+    "R/Psi of the sphere": 0.020574465613064443,
     "estimated difference": 0.6908293839766377,
-    "R/Psi": 0.03414001401866398,
-    "difference": 1.1286712412238842,
-    "difference in first order": 0.31249402232837076
+    "R/Psi": 0.034140014018663956,
+    "difference": 1.1286712412238844,
+    "difference in first order": 0.31249402232837115,
+    "difference with two numbers": 0.6602763796589635
    },
    "8|0": {
     "periastron": 8.0,
-    "R/Psi of the sphere": 0.0019156914400241907,
-    "estimated difference": 0.6574295645634269,
-    "R/Psi": 0.0034873947082463596,
-    "difference": 1.0609844684653713,
-    "difference in first order": 0.26821649744568365
+    "R/Psi of the sphere": 0.0019156914400241909,
+    "estimated difference": 0.657429564563427,
+    "R/Psi": 0.0034873947082463565,
+    "difference": 1.0609844684653715,
+    "difference in first order": 0.2682164974456839,
+    "difference with two numbers": 0.6350322053871501
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 2.2664299834383797e-05,
-    "estimated difference": 0.22112054127369382,
-    "R/Psi": 2.7383076098698464e-05,
-    "difference": 0.4342780580834091,
-    "difference in first order": 0.10747086539384493
+    "R/Psi of the sphere": 2.2664299834383794e-05,
+    "estimated difference": 0.22112054127369385,
+    "R/Psi": 2.738307609869846e-05,
+    "difference": 0.43427805808340875,
+    "difference in first order": 0.10747086539384494,
+    "difference with two numbers": 0.2569005397122908
    },
    "24|0": {
     "periastron": 24.0,
@@ -537,7 +590,8 @@
     "estimated difference": 0.014894376844063278,
     "R/Psi": 2.954860540057196e-07,
     "difference": 0.014528065602672495,
-    "difference in first order": 0.013826315417395253
+    "difference in first order": 0.013826315417395253,
+    "difference with two numbers": 0.00019837341465662886
    }
   }
  },
@@ -554,49 +608,55 @@
     "periastron": 4.2,
     "R/Psi of the sphere": 0.01485736847633082,
     "estimated difference": 0.11219701649337056,
-    "R/Psi": 0.015505953634633269,
+    "R/Psi": 0.01550595363463327,
     "difference": 0.26821151184107656,
-    "difference in first order": 0.05789008339532858
+    "difference in first order": 0.05789008339532856,
+    "difference with two numbers": 0.012564288137803631
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.012511834781966772,
     "estimated difference": 0.14632057569347312,
-    "R/Psi": 0.015314297961856828,
-    "difference": 0.4835580346878387,
-    "difference in first order": 0.07584390666722654
+    "R/Psi": 0.01531429796185683,
+    "difference": 0.48355803468783876,
+    "difference in first order": 0.07584390666722654,
+    "difference with two numbers": 0.017473559524536695
    },
    "6|0": {
     "periastron": 6.0,
     "R/Psi of the sphere": 0.005104454778546768,
     "estimated difference": 0.14729331017099115,
-    "R/Psi": 0.006205118431117767,
-    "difference": 0.5026849543785813,
-    "difference in first order": 0.07811346366430894
+    "R/Psi": 0.006205118431117769,
+    "difference": 0.5026849543785812,
+    "difference in first order": 0.07811346366430892,
+    "difference with two numbers": 0.017824354022060285
    },
    "8|0": {
     "periastron": 8.0,
     "R/Psi of the sphere": 0.0005625311354080067,
     "estimated difference": 0.11276720771305135,
     "R/Psi": 0.0006179311127712074,
-    "difference": 0.35224100553667403,
-    "difference in first order": 0.0613589355248419
+    "difference": 0.3522410055366741,
+    "difference in first order": 0.0613589355248419,
+    "difference with two numbers": 0.013925919003489015
    },
    "12|0": {
     "periastron": 12.0,
     "R/Psi of the sphere": 2.2462730544390528e-05,
     "estimated difference": 0.028587822586215696,
     "R/Psi": 2.2084459909941433e-05,
-    "difference": 0.031005038880815305,
-    "difference in first order": 0.01984452002993935
+    "difference": 0.0310050388808153,
+    "difference in first order": 0.019844520029939347,
+    "difference with two numbers": 0.0017241963539288189
    },
    "24|0": {
     "periastron": 24.0,
     "R/Psi of the sphere": 3.7443799994348523e-07,
     "estimated difference": 0.0029597647087239824,
-    "R/Psi": 3.735245278999039e-07,
-    "difference": 0.0029364274144565283,
-    "difference in first order": 0.002823141269668074
+    "R/Psi": 3.7352452789990383e-07,
+    "difference": 0.002936427414456528,
+    "difference in first order": 0.0028231412696680743,
+    "difference with two numbers": 2.5004162327280984e-05
    }
   }
  },
@@ -611,51 +671,57 @@
   "orbits": {
    "4.2|0": {
     "periastron": 4.2,
-    "R/Psi of the sphere": 0.020075462268019588,
-    "estimated difference": 0.010692838457304435,
-    "R/Psi": 0.019960540863275665,
-    "difference": 0.009542205190266967,
-    "difference in first order": 0.006538880854710849
+    "R/Psi of the sphere": 0.020075462268019595,
+    "estimated difference": 0.010692838457304432,
+    "R/Psi": 0.01996054086327567,
+    "difference": 0.00954220519026699,
+    "difference in first order": 0.0065388808547108485,
+    "difference with two numbers": 0.001823414294117523
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.012599544696701376,
     "estimated difference": 0.012882899592509161,
-    "R/Psi": 0.012538666922826422,
-    "difference": 0.013087866260715933,
-    "difference in first order": 0.007974530838388678
+    "R/Psi": 0.01253866692282642,
+    "difference": 0.013087866260715978,
+    "difference in first order": 0.007974530838388678,
+    "difference with two numbers": 0.0031204763048768252
    },
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.005291023659036766,
-    "estimated difference": 0.012401467491091483,
+    "R/Psi of the sphere": 0.005291023659036767,
+    "estimated difference": 0.012401467491091481,
     "R/Psi": 0.005266113588379088,
-    "difference": 0.013112065582272634,
-    "difference in first order": 0.007844390112085526
+    "difference": 0.01311206558227267,
+    "difference in first order": 0.007844390112085526,
+    "difference with two numbers": 0.0032878742525125084
    },
    "8|0": {
     "periastron": 8.0,
-    "R/Psi of the sphere": 0.0008404509264244801,
-    "estimated difference": 0.008673844380537053,
-    "R/Psi": 0.0008365488846188839,
-    "difference": 0.008066525510225141,
-    "difference in first order": 0.005548041003848701
+    "R/Psi of the sphere": 0.0008404509264244802,
+    "estimated difference": 0.008673844380537052,
+    "R/Psi": 0.000836548884618884,
+    "difference": 0.008066525510225155,
+    "difference in first order": 0.0055480410038487,
+    "difference with two numbers": 0.001591627330863507
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 5.42209143246817e-05,
-    "estimated difference": 0.002737738346458266,
-    "R/Psi": 5.410978110362716e-05,
-    "difference": 0.0024741854488258396,
-    "difference in first order": 0.0021957497902066986
+    "R/Psi of the sphere": 5.422091432468169e-05,
+    "estimated difference": 0.0027377383464582666,
+    "R/Psi": 5.410978110362715e-05,
+    "difference": 0.0024741854488258387,
+    "difference in first order": 0.0021957497902066986,
+    "difference with two numbers": 0.0001695611644363573
    },
    "24|0": {
     "periastron": 24.0,
-    "R/Psi of the sphere": 1.0311429663525446e-06,
-    "estimated difference": 0.0003204826410001191,
+    "R/Psi of the sphere": 1.0311429663525444e-06,
+    "estimated difference": 0.00032048264100011917,
     "R/Psi": 1.03086679447458e-06,
     "difference": 0.0003156470810726117,
-    "difference in first order": 0.00031105670691552095
+    "difference in first order": 0.00031105670691552095,
+    "difference with two numbers": 2.675222664692591e-06
    }
   }
  },
@@ -672,49 +738,55 @@
     "periastron": 4.2,
     "R/Psi of the sphere": 0.023959923809861138,
     "estimated difference": 0.011522174591151119,
-    "R/Psi": 0.023816538920940877,
-    "difference": 0.008050416161309706,
-    "difference in first order": 0.007220156436547184
+    "R/Psi": 0.02381653892094088,
+    "difference": 0.008050416161309675,
+    "difference in first order": 0.007220156436547183,
+    "difference with two numbers": 0.00019085852566435142
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.014596383560118201,
     "estimated difference": 0.013634697207476574,
-    "R/Psi": 0.014515044123299068,
-    "difference": 0.009752132827096917,
-    "difference in first order": 0.008473112535814228
+    "R/Psi": 0.01451504412329907,
+    "difference": 0.009752132827096922,
+    "difference in first order": 0.008473112535814226,
+    "difference with two numbers": 0.00029422215805202797
    },
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.006197525513324766,
+    "R/Psi of the sphere": 0.006197525513324767,
     "estimated difference": 0.012987585622284132,
     "R/Psi": 0.006163885646477462,
-    "difference": 0.00947217060839533,
-    "difference in first order": 0.00821964194056981
+    "difference": 0.009472170608395334,
+    "difference in first order": 0.00821964194056981,
+    "difference with two numbers": 0.00029259595527628823
    },
    "8|0": {
     "periastron": 8.0,
     "R/Psi of the sphere": 0.0010446616084122254,
     "estimated difference": 0.009004291795092352,
     "R/Psi": 0.001039612233537477,
-    "difference": 0.006550184741505033,
-    "difference in first order": 0.005919714563724294
+    "difference": 0.0065501847415050185,
+    "difference in first order": 0.005919714563724294,
+    "difference with two numbers": 0.00015238099687167673
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 7.286602256454967e-05,
-    "estimated difference": 0.0029262898476943885,
-    "R/Psi": 7.270981174167768e-05,
-    "difference": 0.0024973175884647316,
-    "difference in first order": 0.002411160871544917
+    "R/Psi of the sphere": 7.286602256454965e-05,
+    "estimated difference": 0.002926289847694388,
+    "R/Psi": 7.270981174167767e-05,
+    "difference": 0.0024973175884647303,
+    "difference in first order": 0.0024111608715449173,
+    "difference with two numbers": 2.154814047612809e-05
    },
    "24|0": {
     "periastron": 24.0,
     "R/Psi of the sphere": 1.4298589159881673e-06,
-    "estimated difference": 0.00035118150477046826,
-    "R/Psi": 1.4294406271206477e-06,
-    "difference": 0.00034375416012713246,
-    "difference in first order": 0.00034221164350160864
+    "estimated difference": 0.00035118150477046815,
+    "R/Psi": 1.429440627120648e-06,
+    "difference": 0.0003437541601271324,
+    "difference in first order": 0.0003422116435016086,
+    "difference with two numbers": 3.8636445237383855e-07
    }
   }
  },
@@ -732,8 +804,9 @@
     "R/Psi of the sphere": 0.017919278271843,
     "estimated difference": 0.1469756218966911,
     "R/Psi": 0.02422416308269423,
-    "difference": 0.5119655761607527,
-    "difference in first order": 0.08136348336641056
+    "difference": 0.5119655761607526,
+    "difference in first order": 0.08136348336641053,
+    "difference with two numbers": 0.29539000845536234
    },
    "5|0": {
     "periastron": 5.0,
@@ -741,39 +814,44 @@
     "estimated difference": 0.19025653363322556,
     "R/Psi": 0.03150116828932702,
     "difference": 0.9130988230877536,
-    "difference in first order": 0.16438778642595853
+    "difference in first order": 0.16438778642595853,
+    "difference with two numbers": 0.451456100486291
    },
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.008720033233210533,
-    "estimated difference": 0.1907436407310562,
+    "R/Psi of the sphere": 0.008720033233210535,
+    "estimated difference": 0.19074364073105615,
     "R/Psi": 0.01226284524015531,
-    "difference": 0.917989832483151,
-    "difference in first order": 0.16749169827977803
+    "difference": 0.9179898324831512,
+    "difference in first order": 0.16749169827977803,
+    "difference with two numbers": 0.4491613293396478
    },
    "8|0": {
     "periastron": 8.0,
     "R/Psi of the sphere": 0.0007781545692271411,
     "estimated difference": 0.17022347542444433,
-    "R/Psi": 0.00107265451131114,
-    "difference": 0.8191804197433711,
-    "difference in first order": 0.14522842770540106
+    "R/Psi": 0.0010726545113111398,
+    "difference": 0.8191804197433713,
+    "difference in first order": 0.1452284277054011,
+    "difference with two numbers": 0.4125454460733227
    },
    "12|0": {
     "periastron": 12.0,
     "R/Psi of the sphere": 1.7602026652313195e-05,
-    "estimated difference": 0.03968801178100248,
-    "R/Psi": 1.7387368303673846e-05,
-    "difference": 0.09225000018944127,
-    "difference in first order": 0.029476198608663462
+    "estimated difference": 0.039688011781002466,
+    "R/Psi": 1.7387368303673842e-05,
+    "difference": 0.09225000018944124,
+    "difference in first order": 0.02947619860866347,
+    "difference with two numbers": 0.044292627082223195
    },
    "24|0": {
     "periastron": 24.0,
     "R/Psi of the sphere": 2.7258523463121483e-07,
     "estimated difference": 0.0036687648003972577,
     "R/Psi": 2.717737829737936e-07,
-    "difference": 0.003651026112461309,
-    "difference in first order": 0.0035054954672801204
+    "difference": 0.0036510261124613097,
+    "difference in first order": 0.0035054954672801204,
+    "difference with two numbers": 5.906631596603311e-06
    }
   }
  },
@@ -788,43 +866,48 @@
   "orbits": {
    "4.2|0": {
     "periastron": 4.2,
-    "R/Psi of the sphere": 0.01736514865120739,
-    "estimated difference": 0.004722806677325291,
-    "R/Psi": 0.017331768611738355,
-    "difference": 0.004355812543563486,
-    "difference in first order": 0.003281408355747431
+    "R/Psi of the sphere": 0.017365148651207394,
+    "estimated difference": 0.00472280667732529,
+    "R/Psi": 0.01733176861173836,
+    "difference": 0.004355812543563412,
+    "difference in first order": 0.0032814083557474306,
+    "difference with two numbers": 0.0004932835545071785
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.01133586410403661,
     "estimated difference": 0.0058034875240333865,
     "R/Psi": 0.011323175852605316,
-    "difference": 0.006355450907800967,
-    "difference in first order": 0.0044067281238272535
+    "difference": 0.006355450907800956,
+    "difference in first order": 0.0044067281238272535,
+    "difference with two numbers": 0.0008786374883920408
    },
    "6|0": {
     "periastron": 6.0,
     "R/Psi of the sphere": 0.004713629540740923,
     "estimated difference": 0.005653106366399539,
     "R/Psi": 0.00470842658698783,
-    "difference": 0.006538869844490972,
-    "difference in first order": 0.004447715102679898
+    "difference": 0.006538869844490958,
+    "difference in first order": 0.004447715102679899,
+    "difference with two numbers": 0.0009593104763973305
    },
    "8|0": {
     "periastron": 8.0,
-    "R/Psi of the sphere": 0.0007001413211662319,
-    "estimated difference": 0.003993464455969605,
-    "R/Psi": 0.0006990010841910491,
-    "difference": 0.0039033432722587772,
-    "difference in first order": 0.0029107307058172274
+    "R/Psi of the sphere": 0.000700141321166232,
+    "estimated difference": 0.0039934644559696045,
+    "R/Psi": 0.0006990010841910492,
+    "difference": 0.0039033432722587313,
+    "difference in first order": 0.002910730705817227,
+    "difference with two numbers": 0.0004645750092436926
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 4.1400053286044126e-05,
+    "R/Psi of the sphere": 4.140005328604412e-05,
     "estimated difference": 0.001216835567038786,
-    "R/Psi": 4.136403113873331e-05,
-    "difference": 0.0010819793146959389,
-    "difference in first order": 0.0009921767745267353
+    "R/Psi": 4.13640311387333e-05,
+    "difference": 0.0010819793146959317,
+    "difference in first order": 0.0009921767745267353,
+    "difference with two numbers": 4.126592116773343e-05
    },
    "24|0": {
     "periastron": 24.0,
@@ -832,7 +915,8 @@
     "estimated difference": 0.00013873540760883836,
     "R/Psi": 7.62362844690597e-07,
     "difference": 0.0001362280899317533,
-    "difference in first order": 0.00013484317973844531
+    "difference in first order": 0.00013484317973844531,
+    "difference with two numbers": 6.070377491404492e-07
    }
   }
  },
@@ -847,51 +931,57 @@
   "orbits": {
    "4.2|0": {
     "periastron": 4.2,
-    "R/Psi of the sphere": 0.01893946334909526,
-    "estimated difference": 0.012273518246821782,
-    "R/Psi": 0.0188377826636107,
-    "difference": 0.009534953959909257,
-    "difference in first order": 0.008445211697372099
+    "R/Psi of the sphere": 0.018939463349095263,
+    "estimated difference": 0.01227351824682178,
+    "R/Psi": 0.018837782663610702,
+    "difference": 0.009534953959909206,
+    "difference in first order": 0.008445211697372097,
+    "difference with two numbers": 0.00021266359316752511
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.01204592037856707,
     "estimated difference": 0.014893084429341516,
-    "R/Psi": 0.011996185774445238,
-    "difference": 0.012781803778498725,
-    "difference in first order": 0.01088322523598175
+    "R/Psi": 0.01199618577444524,
+    "difference": 0.01278180377849872,
+    "difference in first order": 0.010883225235981748,
+    "difference with two numbers": 0.00036046002384800967
    },
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.005039171846606305,
+    "R/Psi of the sphere": 0.005039171846606306,
     "estimated difference": 0.014397436325020291,
     "R/Psi": 0.005018586446976254,
-    "difference": 0.012799880039918112,
-    "difference in first order": 0.010825189978912617
+    "difference": 0.012799880039918105,
+    "difference in first order": 0.010825189978912617,
+    "difference with two numbers": 0.00037875787388351744
    },
    "8|0": {
     "periastron": 8.0,
-    "R/Psi of the sphere": 0.0007815419865092255,
-    "estimated difference": 0.010105402156056762,
-    "R/Psi": 0.0007779901343760321,
-    "difference": 0.008200701687888933,
-    "difference in first order": 0.007256534964465193
+    "R/Psi of the sphere": 0.0007815419865092256,
+    "estimated difference": 0.01010540215605676,
+    "R/Psi": 0.0007779901343760323,
+    "difference": 0.008200701687888902,
+    "difference in first order": 0.00725653496446519,
+    "difference with two numbers": 0.00018945182571179387
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 4.8870784525255115e-05,
-    "estimated difference": 0.0031507826051382507,
-    "R/Psi": 4.876114523303411e-05,
-    "difference": 0.0027032115446534873,
-    "difference in first order": 0.0026038442260145145
+    "R/Psi of the sphere": 4.887078452525511e-05,
+    "estimated difference": 0.003150782605138251,
+    "R/Psi": 4.8761145233034105e-05,
+    "difference": 0.0027032115446534834,
+    "difference in first order": 0.002603844226014514,
+    "difference with two numbers": 2.120337057185941e-05
    },
    "24|0": {
     "periastron": 24.0,
-    "R/Psi of the sphere": 9.18409164071625e-07,
-    "estimated difference": 0.00036529768788587586,
-    "R/Psi": 9.181303999171652e-07,
-    "difference": 0.0003574189177250541,
-    "difference in first order": 0.00035580543915196436
+    "R/Psi of the sphere": 9.184091640716247e-07,
+    "estimated difference": 0.00036529768788587597,
+    "R/Psi": 9.18130399917165e-07,
+    "difference": 0.0003574189177250542,
+    "difference in first order": 0.00035580543915196447,
+    "difference with two numbers": 3.4535731370362753e-07
    }
   }
  },
@@ -906,43 +996,48 @@
   "orbits": {
    "4.2|0": {
     "periastron": 4.2,
-    "R/Psi of the sphere": 0.01904303677354006,
-    "estimated difference": 0.1994093509309014,
-    "R/Psi": 0.052024472318438715,
-    "difference": 0.9780064588177874,
-    "difference in first order": 0.10973493872820148
+    "R/Psi of the sphere": 0.019043036773540065,
+    "estimated difference": 0.19940935093090134,
+    "R/Psi": 0.052024472318438764,
+    "difference": 0.9780064588177875,
+    "difference in first order": 0.10973493872820138,
+    "difference with two numbers": 0.9053668313968917
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.024302050050090562,
     "estimated difference": 0.25348353723927014,
-    "R/Psi": 0.048148950041579076,
-    "difference": 1.1767920770305997,
-    "difference in first order": 0.3429395376809005
+    "R/Psi": 0.048148950041579104,
+    "difference": 1.1767920770305995,
+    "difference in first order": 0.3429395376809003,
+    "difference with two numbers": 1.041098585284968
    },
    "6|0": {
     "periastron": 6.0,
     "R/Psi of the sphere": 0.009594024734355706,
     "estimated difference": 0.2539361198956975,
-    "R/Psi": 0.018459144513367335,
-    "difference": 1.1810765250452224,
-    "difference in first order": 0.35277152966143555
+    "R/Psi": 0.018459144513367352,
+    "difference": 1.1810765250452218,
+    "difference in first order": 0.35277152966143527,
+    "difference with two numbers": 1.0378801704908978
    },
    "8|0": {
     "periastron": 8.0,
     "R/Psi of the sphere": 0.0008454062553995779,
     "estimated difference": 0.23089353530130155,
-    "R/Psi": 0.0017246162404139398,
-    "difference": 1.1039413493481334,
-    "difference in first order": 0.2876537157460532
+    "R/Psi": 0.0017246162404139411,
+    "difference": 1.1039413493481331,
+    "difference in first order": 0.28765371574605303,
+    "difference with two numbers": 0.9884900716043745
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 1.7156486351830004e-05,
-    "estimated difference": 0.054681681002407265,
-    "R/Psi": 1.7303536997466422e-05,
-    "difference": 0.26748653458771987,
-    "difference in first order": 0.05919889132509142
+    "R/Psi of the sphere": 1.715648635183e-05,
+    "estimated difference": 0.05468168100240728,
+    "R/Psi": 1.7303536997466425e-05,
+    "difference": 0.26748653458772,
+    "difference in first order": 0.059198891325091395,
+    "difference with two numbers": 0.23388118974872904
    },
    "24|0": {
     "periastron": 24.0,
@@ -950,7 +1045,8 @@
     "estimated difference": 0.0049221210366957,
     "R/Psi": 2.6151107484322505e-07,
     "difference": 0.0049716240279269385,
-    "difference in first order": 0.004774619602314634
+    "difference in first order": 0.004774619602314634,
+    "difference with two numbers": 8.603044632560786e-05
    }
   }
  },
@@ -965,51 +1061,57 @@
   "orbits": {
    "4.2|0": {
     "periastron": 4.2,
-    "R/Psi of the sphere": 0.015227209427291428,
+    "R/Psi of the sphere": 0.01522720942729143,
     "estimated difference": 0.007632396074092447,
-    "R/Psi": 0.015207492140659525,
-    "difference": 0.009141583152709852,
-    "difference in first order": 0.007284933197775459
+    "R/Psi": 0.015207492140659527,
+    "difference": 0.009141583152709755,
+    "difference in first order": 0.007284933197775457,
+    "difference with two numbers": 0.0003659353161309651
    },
    "5|0": {
     "periastron": 5.0,
     "R/Psi of the sphere": 0.010781052257382647,
     "estimated difference": 0.009664021288029047,
-    "R/Psi": 0.010801700537173728,
-    "difference": 0.014956765066162801,
-    "difference in first order": 0.011430214547649722
+    "R/Psi": 0.01080170053717373,
+    "difference": 0.014956765066162777,
+    "difference in first order": 0.011430214547649717,
+    "difference with two numbers": 0.0006634625432558643
    },
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.004435525523390159,
-    "estimated difference": 0.009586960381860032,
-    "R/Psi": 0.004444174371180943,
-    "difference": 0.016045841761204625,
-    "difference in first order": 0.012090312293234906
+    "R/Psi of the sphere": 0.00443552552339016,
+    "estimated difference": 0.00958696038186003,
+    "R/Psi": 0.004444174371180944,
+    "difference": 0.016045841761204604,
+    "difference in first order": 0.012090312293234904,
+    "difference with two numbers": 0.0007487524775458367
    },
    "8|0": {
     "periastron": 8.0,
-    "R/Psi of the sphere": 0.0005874898770822653,
+    "R/Psi of the sphere": 0.0005874898770822654,
     "estimated difference": 0.006908793207050223,
     "R/Psi": 0.000586928705707281,
-    "difference": 0.0091124986873662,
-    "difference in first order": 0.007173851038888767
+    "difference": 0.009112498687366164,
+    "difference in first order": 0.007173851038888767,
+    "difference with two numbers": 0.00037598881998748514
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 3.0042899287812973e-05,
+    "R/Psi of the sphere": 3.0042899287812967e-05,
     "estimated difference": 0.001969417185222144,
-    "R/Psi": 3.000354482950146e-05,
-    "difference": 0.0017771817161632807,
-    "difference in first order": 0.0016729210883858635
+    "R/Psi": 3.0003544829501454e-05,
+    "difference": 0.0017771817161632778,
+    "difference in first order": 0.001672921088385864,
+    "difference with two numbers": 2.1936868379729582e-05
    },
    "24|0": {
     "periastron": 24.0,
     "R/Psi of the sphere": 5.288319604924048e-07,
     "estimated difference": 0.00021572570046649985,
-    "R/Psi": 5.287375666011361e-07,
-    "difference": 0.0002117436795030127,
-    "difference in first order": 0.00021038355148410949
+    "R/Psi": 5.28737566601136e-07,
+    "difference": 0.00021174367950301274,
+    "difference in first order": 0.00021038355148410954,
+    "difference with two numbers": 2.730866951298537e-07
    }
   }
  },
@@ -1024,51 +1126,57 @@
   "orbits": {
    "4.2|0": {
     "periastron": 4.2,
-    "R/Psi of the sphere": 0.049422604209451514,
-    "estimated difference": 0.008025025927310574,
-    "R/Psi": 0.051626130088774216,
-    "difference": 0.1882805266829674,
-    "difference in first order": 0.12104591738289244
+    "R/Psi of the sphere": 0.04942260420945153,
+    "estimated difference": 0.008025025927310572,
+    "R/Psi": 0.051626130088774584,
+    "difference": 0.18828052668297188,
+    "difference in first order": 0.1210459173828916,
+    "difference with two numbers": 0.007743722668916441
    },
    "5|0": {
     "periastron": 5.0,
-    "R/Psi of the sphere": 0.04849276341812237,
+    "R/Psi of the sphere": 0.04849276341812238,
     "estimated difference": 0.008405630200714966,
-    "R/Psi": 0.04955056078095171,
-    "difference": 0.20537968183895,
-    "difference in first order": 0.13392070437127682
+    "R/Psi": 0.049550560780952,
+    "difference": 0.20537968183895328,
+    "difference in first order": 0.13392070437127607,
+    "difference with two numbers": 0.008365006680821033
    },
    "6|0": {
     "periastron": 6.0,
-    "R/Psi of the sphere": 0.018612810100965126,
-    "estimated difference": 0.008402395417875633,
-    "R/Psi": 0.01901115998386637,
-    "difference": 0.2044901819401816,
-    "difference in first order": 0.13335530020442457
+    "R/Psi of the sphere": 0.01861281010096513,
+    "estimated difference": 0.008402395417875635,
+    "R/Psi": 0.01901115998386648,
+    "difference": 0.20449018194018478,
+    "difference in first order": 0.1333553002044238,
+    "difference with two numbers": 0.008328440744100121
    },
    "8|0": {
     "periastron": 8.0,
-    "R/Psi of the sphere": 0.0017123198415026836,
+    "R/Psi of the sphere": 0.0017123198415026838,
     "estimated difference": 0.008200448500276807,
-    "R/Psi": 0.0017581011321748904,
-    "difference": 0.1975569452316622,
-    "difference in first order": 0.12842719146123274
+    "R/Psi": 0.0017581011321749008,
+    "difference": 0.19755694523166575,
+    "difference in first order": 0.128427191461232,
+    "difference with two numbers": 0.008063249448421819
    },
    "12|0": {
     "periastron": 12.0,
-    "R/Psi of the sphere": 1.5421007483518075e-05,
+    "R/Psi of the sphere": 1.542100748351807e-05,
     "estimated difference": 0.003015982064224802,
-    "R/Psi": 1.546922953571521e-05,
-    "difference": 0.05371998061497112,
-    "difference in first order": 0.034636586492123096
+    "R/Psi": 1.5469229535715217e-05,
+    "difference": 0.05371998061497275,
+    "difference in first order": 0.03463658649212308,
+    "difference with two numbers": 0.0022031121098146193
    },
    "24|0": {
     "periastron": 24.0,
     "R/Psi of the sphere": 2.0850976868206085e-07,
     "estimated difference": 0.0001836673141299069,
-    "R/Psi": 2.0847908446367688e-07,
-    "difference": 0.00018573024881536244,
-    "difference in first order": 0.00018323833008650095
+    "R/Psi": 2.084790844636769e-07,
+    "difference": 0.0001857302488153624,
+    "difference in first order": 0.00018323833008650092,
+    "difference with two numbers": 3.005050287291251e-07
    }
   }
  },
@@ -1087,7 +1195,8 @@
     "estimated difference": 0.02709796937454207,
     "R/Psi": 0.15621446092892588,
     "difference": 0.02011648382269166,
-    "difference in first order": 0.01771848625283345
+    "difference in first order": 0.01771848625283345,
+    "difference with two numbers": 0.0004531784818334463
    },
    "8|0": {
     "periastron": 8.0,
@@ -1095,7 +1204,8 @@
     "estimated difference": 0.01987573287287995,
     "R/Psi": 0.047031170465886896,
     "difference": 0.01582533542942337,
-    "difference in first order": 0.014319251417923316
+    "difference in first order": 0.014319251417923316,
+    "difference with two numbers": 0.0002899441779667917
    },
    "12|0": {
     "periastron": 12.0,
@@ -1103,7 +1213,8 @@
     "estimated difference": 0.008372968679205747,
     "R/Psi": 0.006047899386420992,
     "difference": 0.007626292759227952,
-    "difference in first order": 0.00727164771881596
+    "difference in first order": 0.00727164771881596,
+    "difference with two numbers": 6.9766334198411e-05
    },
    "24|0": {
     "periastron": 24.0,
@@ -1111,7 +1222,8 @@
     "estimated difference": 0.0012569355527237932,
     "R/Psi": 0.00015862447102499305,
     "difference": 0.0012405497685321607,
-    "difference in first order": 0.0012309856555715892
+    "difference in first order": 0.0012309856555715892,
+    "difference with two numbers": 1.910937936318899e-06
    }
   }
  },
@@ -1130,7 +1242,8 @@
     "estimated difference": 0.008447853475991059,
     "R/Psi": 0.06107885681839092,
     "difference": 0.006653536745074028,
-    "difference in first order": 0.00627258160485388
+    "difference in first order": 0.00627258160485388,
+    "difference with two numbers": 8.472673637714142e-05
    },
    "5|0": {
     "periastron": 5.0,
@@ -1138,7 +1251,8 @@
     "estimated difference": 0.012100086755561693,
     "R/Psi": 0.06109243505268369,
     "difference": 0.008796794876331305,
-    "difference in first order": 0.008123974651187953
+    "difference in first order": 0.008123974651187953,
+    "difference with two numbers": 0.00013825184206554028
    },
    "6|0": {
     "periastron": 6.0,
@@ -1146,7 +1260,8 @@
     "estimated difference": 0.012972836064209575,
     "R/Psi": 0.03701852229895743,
     "difference": 0.009088278561146381,
-    "difference in first order": 0.008323964231749591
+    "difference in first order": 0.008323964231749591,
+    "difference with two numbers": 0.00015845609605184637
    },
    "8|0": {
     "periastron": 8.0,
@@ -1154,7 +1269,8 @@
     "estimated difference": 0.009505199867560762,
     "R/Psi": 0.00988650101179764,
     "difference": 0.007142076243391449,
-    "difference in first order": 0.006662290657062008
+    "difference in first order": 0.006662290657062008,
+    "difference with two numbers": 0.00010200080915263644
    },
    "12|0": {
     "periastron": 12.0,
@@ -1162,7 +1278,8 @@
     "estimated difference": 0.0036094237661911783,
     "R/Psi": 0.0010701989519889255,
     "difference": 0.0032136146666690135,
-    "difference in first order": 0.0031183841894592747
+    "difference in first order": 0.0031183841894592747,
+    "difference with two numbers": 2.0758299570615913e-05
    },
    "24|0": {
     "periastron": 24.0,
@@ -1170,7 +1287,8 @@
     "estimated difference": 0.0004997449745687443,
     "R/Psi": 2.563833382433443e-05,
     "difference": 0.0004918787005452761,
-    "difference in first order": 0.0004896827495034322
+    "difference in first order": 0.0004896827495034322,
+    "difference with two numbers": 4.82732951286713e-07
    }
   }
  },
@@ -1189,7 +1307,8 @@
     "estimated difference": 0.0056124056345677855,
     "R/Psi": 0.017941516332761445,
     "difference": 0.0045499998814275844,
-    "difference in first order": 0.004162764661352865
+    "difference in first order": 0.004162764661352865,
+    "difference with two numbers": 8.642580506907967e-05
    },
    "5|0": {
     "periastron": 5.0,
@@ -1197,7 +1316,8 @@
     "estimated difference": 0.0075785994181896835,
     "R/Psi": 0.020323229869630654,
     "difference": 0.0058303844949779485,
-    "difference in first order": 0.005312237357725514
+    "difference in first order": 0.005312237357725514,
+    "difference with two numbers": 0.00010616399661184822
    },
    "6|0": {
     "periastron": 6.0,
@@ -1205,7 +1325,8 @@
     "estimated difference": 0.00853075714780164,
     "R/Psi": 0.012702629536249252,
     "difference": 0.006388732573647321,
-    "difference in first order": 0.005766621427272728
+    "difference in first order": 0.005766621427272728,
+    "difference with two numbers": 0.00012077506510638501
    },
    "8|0": {
     "periastron": 8.0,
@@ -1213,7 +1334,8 @@
     "estimated difference": 0.006368032624744234,
     "R/Psi": 0.0029908588156744714,
     "difference": 0.004880311775170378,
-    "difference in first order": 0.004492233100222797
+    "difference in first order": 0.004492233100222797,
+    "difference with two numbers": 7.783674468329636e-05
    },
    "12|0": {
     "periastron": 12.0,
@@ -1221,7 +1343,8 @@
     "estimated difference": 0.002166795704461487,
     "R/Psi": 0.0002654297837469796,
     "difference": 0.0018925460762768027,
-    "difference in first order": 0.0018368179751199415
+    "difference in first order": 0.0018368179751199415,
+    "difference with two numbers": 1.150214966718974e-05
    },
    "24|0": {
     "periastron": 24.0,
@@ -1229,7 +1352,8 @@
     "estimated difference": 0.0002750877350763813,
     "R/Psi": 5.778273442961816e-06,
     "difference": 0.0002697497396129618,
-    "difference in first order": 0.00026867630729898533
+    "difference in first order": 0.00026867630729898533,
+    "difference with two numbers": 2.2124804074827402e-07
    }
   }
  },
@@ -1248,7 +1372,8 @@
     "estimated difference": 0.0055751314866068725,
     "R/Psi": 0.013116124052508947,
     "difference": 0.005414641789619911,
-    "difference in first order": 0.004699474073476713
+    "difference in first order": 0.004699474073476713,
+    "difference with two numbers": 0.00014021350534096632
    },
    "5|0": {
     "periastron": 5.0,
@@ -1256,7 +1381,8 @@
     "estimated difference": 0.007171064779238511,
     "R/Psi": 0.015509271564587822,
     "difference": 0.006475104874878553,
-    "difference in first order": 0.005669590632217438
+    "difference in first order": 0.005669590632217438,
+    "difference with two numbers": 0.00015583632272810516
    },
    "6|0": {
     "periastron": 6.0,
@@ -1264,7 +1390,8 @@
     "estimated difference": 0.008196401046237372,
     "R/Psi": 0.009884972377135376,
     "difference": 0.007093993562515542,
-    "difference in first order": 0.006226744393905432
+    "difference in first order": 0.006226744393905432,
+    "difference with two numbers": 0.0001554918995148185
    },
    "8|0": {
     "periastron": 8.0,
@@ -1272,7 +1399,8 @@
     "estimated difference": 0.0061834158983314885,
     "R/Psi": 0.0022167429600305033,
     "difference": 0.005268016413155894,
-    "difference in first order": 0.0047258252846156985
+    "difference in first order": 0.0047258252846156985,
+    "difference with two numbers": 0.00010064608626038413
    },
    "12|0": {
     "periastron": 12.0,
@@ -1280,7 +1408,8 @@
     "estimated difference": 0.002005081390067701,
     "R/Psi": 0.00018163220933176504,
     "difference": 0.0017706723629503788,
-    "difference in first order": 0.0017113904845888594
+    "difference in first order": 0.0017113904845888594,
+    "difference with two numbers": 1.1436700297723302e-05
    },
    "24|0": {
     "periastron": 24.0,
@@ -1288,7 +1417,8 @@
     "estimated difference": 0.0002465611993316379,
     "R/Psi": 3.8225887061028645e-06,
     "difference": 0.00024190099732890265,
-    "difference in first order": 0.00024086430053373985
+    "difference in first order": 0.00024086430053373985,
+    "difference with two numbers": 1.983123665976463e-07
    }
   }
  },
@@ -1307,7 +1437,8 @@
     "estimated difference": 0.006499142921279886,
     "R/Psi": 0.009702505854597367,
     "difference": 0.012186343015190051,
-    "difference in first order": 0.009448836393766433
+    "difference in first order": 0.009448836393766433,
+    "difference with two numbers": 0.0004017700135182562
    },
    "5|0": {
     "periastron": 5.0,
@@ -1315,7 +1446,8 @@
     "estimated difference": 0.007438278003232484,
     "R/Psi": 0.012110508150149581,
     "difference": 0.012260243935972182,
-    "difference in first order": 0.009569518403588145
+    "difference in first order": 0.009569518403588145,
+    "difference with two numbers": 0.00040835263860048506
    },
    "6|0": {
     "periastron": 6.0,
@@ -1323,7 +1455,8 @@
     "estimated difference": 0.0086289093081958,
     "R/Psi": 0.008068705679572815,
     "difference": 0.01214948650609447,
-    "difference in first order": 0.00982409463968122
+    "difference in first order": 0.00982409463968122,
+    "difference with two numbers": 0.00034268872072527515
    },
    "8|0": {
     "periastron": 8.0,
@@ -1331,7 +1464,8 @@
     "estimated difference": 0.00665469686419952,
     "R/Psi": 0.0016679874140974938,
     "difference": 0.008799282800543526,
-    "difference in first order": 0.007220353771248123
+    "difference in first order": 0.007220353771248123,
+    "difference with two numbers": 0.00023816555077368218
    },
    "12|0": {
     "periastron": 12.0,
@@ -1339,7 +1473,8 @@
     "estimated difference": 0.0019564683213485314,
     "R/Psi": 0.00011959707114199616,
     "difference": 0.0018078192157755856,
-    "difference in first order": 0.0017267913870358286
+    "difference in first order": 0.0017267913870358286,
+    "difference with two numbers": 1.3807579535675244e-05
    },
    "24|0": {
     "periastron": 24.0,
@@ -1347,7 +1482,8 @@
     "estimated difference": 0.0002294297688735117,
     "R/Psi": 2.4036577783167606e-06,
     "difference": 0.0002258775466680808,
-    "difference in first order": 0.00022472529678106007
+    "difference in first order": 0.00022472529678106007,
+    "difference with two numbers": 1.8947042121047258e-07
    }
   }
  },
@@ -1366,7 +1502,8 @@
     "estimated difference": 0.011671496601441206,
     "R/Psi": 0.019473509864867046,
     "difference": 0.3229683661355351,
-    "difference in first order": 0.21800331083347432
+    "difference in first order": 0.21800331083347432,
+    "difference with two numbers": 0.006308449488512551
    },
    "5|0": {
     "periastron": 5.0,
@@ -1374,7 +1511,8 @@
     "estimated difference": 0.011821574022387323,
     "R/Psi": 0.030549008874728723,
     "difference": 0.3414417240550803,
-    "difference in first order": 0.23638340070352964
+    "difference in first order": 0.23638340070352964,
+    "difference with two numbers": 0.006541730675978355
    },
    "6|0": {
     "periastron": 6.0,
@@ -1382,7 +1520,8 @@
     "estimated difference": 0.012383054455852489,
     "R/Psi": 0.03077260645754613,
     "difference": 0.37318223057651195,
-    "difference in first order": 0.26286538316784114
+    "difference in first order": 0.26286538316784114,
+    "difference with two numbers": 0.007050623170972995
    },
    "8|0": {
     "periastron": 8.0,
@@ -1390,7 +1529,8 @@
     "estimated difference": 0.012137275235530386,
     "R/Psi": 0.004336816054928481,
     "difference": 0.36262444878455335,
-    "difference in first order": 0.25503381436183187
+    "difference in first order": 0.25503381436183187,
+    "difference with two numbers": 0.006859851484259531
    },
    "12|0": {
     "periastron": 12.0,
@@ -1398,7 +1538,8 @@
     "estimated difference": 0.0036454787189921975,
     "R/Psi": 6.177506878888156e-05,
     "difference": 0.08042846340437186,
-    "difference in first order": 0.055758495155486525
+    "difference in first order": 0.055758495155486525,
+    "difference with two numbers": 0.0015383927932435344
    },
    "24|0": {
     "periastron": 24.0,
@@ -1406,7 +1547,8 @@
     "estimated difference": 0.00024694933263464243,
     "R/Psi": 1.0190143604491467e-06,
     "difference": 0.00025006636714820215,
-    "difference in first order": 0.0002474860278317597
+    "difference in first order": 0.0002474860278317597,
+    "difference with two numbers": 1.8397348908619294e-07
    }
   }
  },
@@ -1425,7 +1567,8 @@
     "estimated difference": 0.034496537756446545,
     "R/Psi": 0.03372098547858376,
     "difference": 0.027485596444364997,
-    "difference in first order": 0.023396994908189975
+    "difference in first order": 0.023396994908189975,
+    "difference with two numbers": 0.0012866135213183277
    },
    "5|0": {
     "periastron": 5.0,
@@ -1433,7 +1576,8 @@
     "estimated difference": 0.048718803228368114,
     "R/Psi": 0.035341488988621286,
     "difference": 0.036688077876606634,
-    "difference in first order": 0.029876159951477684
+    "difference in first order": 0.029876159951477684,
+    "difference with two numbers": 0.0019033960334177314
    },
    "6|0": {
     "periastron": 6.0,
@@ -1441,7 +1585,8 @@
     "estimated difference": 0.05334556502224116,
     "R/Psi": 0.021618486832911257,
     "difference": 0.03890378518872311,
-    "difference in first order": 0.030847574612338065
+    "difference in first order": 0.030847574612338065,
+    "difference with two numbers": 0.002238352645426744
    },
    "8|0": {
     "periastron": 8.0,
@@ -1449,7 +1594,8 @@
     "estimated difference": 0.039314553676452146,
     "R/Psi": 0.005509441503914871,
     "difference": 0.030066218015237692,
-    "difference in first order": 0.02504425405823591
+    "difference in first order": 0.02504425405823591,
+    "difference with two numbers": 0.001429499423764738
    },
    "12|0": {
     "periastron": 12.0,
@@ -1457,7 +1603,8 @@
     "estimated difference": 0.014270991957272055,
     "R/Psi": 0.000556706701890371,
     "difference": 0.012697559245811478,
-    "difference in first order": 0.011796820761285999
+    "difference in first order": 0.011796820761285999,
+    "difference with two numbers": 0.00025868711220934106
    },
    "24|0": {
     "periastron": 24.0,
@@ -1465,7 +1612,8 @@
     "estimated difference": 0.0019055253289296029,
     "R/Psi": 1.290742117444238e-05,
     "difference": 0.0018748298787529035,
-    "difference in first order": 0.0018552992600782117
+    "difference in first order": 0.0018552992600782117,
+    "difference with two numbers": 5.620481937857229e-06
    }
   }
  },
@@ -1484,7 +1632,8 @@
     "estimated difference": 0.08768264952804458,
     "R/Psi": 0.010368284481132159,
     "difference": 0.2858785995896993,
-    "difference in first order": 0.06634763828286801
+    "difference in first order": 0.06634763828286801,
+    "difference with two numbers": 0.172158834160484
    },
    "5|0": {
     "periastron": 5.0,
@@ -1492,7 +1641,8 @@
     "estimated difference": 0.10459172482753261,
     "R/Psi": 0.012460839590139931,
     "difference": 0.26235918671513364,
-    "difference in first order": 0.07535340767755308
+    "difference in first order": 0.07535340767755308,
+    "difference with two numbers": 0.15873688786368753
    },
    "6|0": {
     "periastron": 6.0,
@@ -1500,7 +1650,8 @@
     "estimated difference": 0.12090288015972771,
     "R/Psi": 0.00840769167118634,
     "difference": 0.265140405593503,
-    "difference in first order": 0.07971760171400075
+    "difference in first order": 0.07971760171400075,
+    "difference with two numbers": 0.13831673593922558
    },
    "8|0": {
     "periastron": 8.0,
@@ -1508,7 +1659,8 @@
     "estimated difference": 0.0925256711069494,
     "R/Psi": 0.0017441820317065262,
     "difference": 0.18786939913739595,
-    "difference in first order": 0.06322290762752605
+    "difference in first order": 0.06322290762752605,
+    "difference with two numbers": 0.09688465720067063
    },
    "12|0": {
     "periastron": 12.0,
@@ -1516,7 +1668,8 @@
     "estimated difference": 0.028128573692480494,
     "R/Psi": 0.0001304542930098801,
     "difference": 0.027574514972152072,
-    "difference in first order": 0.02275724044091764
+    "difference in first order": 0.02275724044091764,
+    "difference with two numbers": 0.002996942775011277
    },
    "24|0": {
     "periastron": 24.0,
@@ -1524,7 +1677,8 @@
     "estimated difference": 0.0033450855581508227,
     "R/Psi": 2.698969651257075e-06,
     "difference": 0.0033126124284944955,
-    "difference in first order": 0.003244536138153125
+    "difference in first order": 0.003244536138153125,
+    "difference with two numbers": 3.482765814418381e-05
    }
   }
  },

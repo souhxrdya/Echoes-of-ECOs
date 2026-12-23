@@ -7,7 +7,7 @@ from functools import lru_cache
 import numpy as np
 from scipy.optimize import brentq
 
-from .objects import edge, inner, response, static
+from .objects import _near, edge, inner, response, static
 from .radial import tortoise
 
 
@@ -47,3 +47,21 @@ def second_order(obj, l=2, parity="axial"):
             u, _, d, _ = static(l, 2 + float(np.exp(y)), parity)
             inside += k*(2 + np.exp(y))*(u + b*d)**2
     return norm, inside, (norm - inside)/((2*l + 1)*b)
+
+
+@lru_cache(None)
+def load(obj, l=2, parity="axial"):
+    """What the wall at r_B has to carry to have the norm N of the object as well: Psi = k w^2 Psi_x with k = (N - I)/Y'^2 for B < 0,
+    Psi_x = -k w^2 Psi with k = (N - I)/Y^2 for B > 0, the static field Y taken at r_B."""
+    b, _ = response(obj, l, parity)
+    norm, inside, _ = second_order(obj, l, parity)
+    u, du, d, dd = static(l, radius(b, l, parity), parity)
+    return (norm - inside)/((du + b*dd) if b < 0 else (u + b*d))**2
+
+
+def with_norm(obj, waves, parity="axial"):
+    """b(w) of the sphere that has both static numbers, B and N, of the object."""
+    _, *field = _near(waves, same_response(obj, waves.l, parity), parity)
+    inn, dinn, out, dout = (complex(np.ravel(q)[0]) for q in field)
+    k = load(obj, waves.l, parity)*waves.w**2
+    return -(inn - k*dinn)/(out - k*dout) if response(obj, waves.l, parity)[0] < 0 else -(dinn + k*inn)/(dout + k*out)
