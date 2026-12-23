@@ -107,3 +107,12 @@ run. A quantity without an uncertainty is not used for a decision.
    and whole-record comparison in study B (`histories`, `whole`), the diffuse star and the comparison with published
    Love numbers in study C (`star`, `love`). For the star the first moment missed 64/5 by up to 0.83; the effect of the
    truncated tail was computed afterwards and accounts for it.
+8. 2026-12-23, study A, while the write-up was checked. One control pulse starts 10 M closer to the object. That is almost
+   a pure time shift, but the delay bound of 5 M does not allow for it, and this pulse supplied the largest control errors
+   (950 % and 893 %). All comparisons were repeated with delays up to 15 M (`matrix 0-3:15`). The outcome of the
+   decision rule changes from 3 exceeded, 3 not exceeded, 6 without a control to 6, 3 and 3. Both sets are in
+   `results/a_matrix.json`. The rule depends on the delay bound, so no conclusion is based on it alone.
+9. 2026-12-23, study A. The error range over all nearly equivalent parameter sets now always includes the best fit.
+   Before, some very good fits fell between the points of the delay grid and had no range.
+10. 2026-12-23, study C. After the predictions had been committed, the integral over the late-time tail was refined from 24
+    to 60 nodes. `results/c_predictions.json` is kept as committed. Computed again, its values change by at most 9e-9.

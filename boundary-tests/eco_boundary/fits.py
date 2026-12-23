@@ -64,15 +64,15 @@ def predict(y, templates, t, d, k):
     return float(r @ r)/float(target @ target)
 
 
-def consistent(y, templates, t_fit, t_test, best, factor=2., points=161):
-    """Smallest and largest test error over all delays whose fit error is within ``factor`` of the best.
+def consistent(y, templates, t_fit, t_test, best, d_best, factor=2., points=161):
+    """Smallest and largest test error over all delays, the best one included, whose fit error is within ``factor`` of the best.
 
     The gain is the fitted one at each delay, and the extremes over the gain ellipse are added analytically for one
     template: k = k0 (1 +- sqrt((factor E - E(d))/(1 - E(d)))).
     """
     limit, values = factor*best, []
     a, b = y(t_fit), y(t_test)
-    for d in np.linspace(-MAX_DELAY, MAX_DELAY, points):
+    for d in np.append(np.linspace(-MAX_DELAY, MAX_DELAY, points), d_best):
         x, z = np.array([f(t_fit - d) for f in templates]), np.array([f(t_test - d) for f in templates])
         k, e = solve(a, x)
         if e > limit:
@@ -81,4 +81,4 @@ def consistent(y, templates, t_fit, t_test, best, factor=2., points=161):
         for q in (k, k*(1 + spread), k*(1 - spread)):
             r = b - q @ z
             values.append(float(r @ r)/float(b @ b))
-    return (min(values), max(values)) if values else (np.nan, np.nan)
+    return min(values), max(values)

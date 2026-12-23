@@ -1,5 +1,5 @@
 """Study A: a black hole and a gravastar that share one complex frequency.  Commands: pair, locus, signals, checks,
-matrix 0-3, collect, mass <target>:<other|same>, family 0-3, imitate 0-2, gather, overtones, exact, demo.
+matrix 0-3, matrix 0-3:15, collect, mass <target>:<other|same>, family 0-3, imitate 0-2, gather, overtones, exact, demo.
 
 All physical quantities are in units of the black hole's mass.  The gravastar has mass eta.
 """
@@ -113,7 +113,7 @@ def compare(y, templates, tp=None):
         out[f"E_{k}"] = Q.predict(y, templates, w[k], best["d"], best["k"])
         out[f"E_{k}_common"] = out[f"E_{k}"]*norm[k]/norm["all"]
         if len(templates) == 1:
-            out[f"E_{k}_range"] = Q.consistent(y, templates, w["ring"], w[k], best["E"])
+            out[f"E_{k}_range"] = Q.consistent(y, templates, w["ring"], w[k], best["E"], best["d"])
         out[f"E_{k}_own_fit"] = Q.fit(y, templates, w[k])[0]["E"]
     out["E_ring_common"] = best["E"]*norm["ring"]/norm["all"]
     joint = Q.fit(y, templates, w["all"])[0]
@@ -176,13 +176,19 @@ def cmd_signals(_):
 
 
 def cmd_matrix(part):
-    """Every ordered pair of (object, pulse); ``part`` selects targets 0-3 so that four processes share the work."""
+    """Every ordered pair of (object, pulse); ``part`` selects targets 0-3 so that four processes share the work.
+
+    "0:15" allows delays up to 15 M in every comparison instead of 5 M, so that the pulse that starts 10 M closer can be aligned.
+    """
     import json
+    index, _, bound = part.partition(":")
+    if bound:
+        Q.MAX_DELAY = float(bound)
     c, eta = pair()
     bodies = {"BH": (("BH",), 1.), "GS": (("GS", c), eta)}
     keys = [(b, p) for b in bodies for p in PULSES]
     rows = {}
-    for b, p in keys[int(part)::4]:
+    for b, p in keys[int(index)::4]:
         y = spline(*bodies[b], p)
         for b2, p2 in keys:
             r = compare(y, [spline(*bodies[b2], p2)])
@@ -193,14 +199,11 @@ def cmd_matrix(part):
                 m = z.real/load("a_pair")["z_BH"][0]
                 rows[f"{b}:{p}|GS{other}:{p}"] = {k: v for k, v in compare(y, [spline(("GS", other), m, p)]).items() if k != "minima"}
         print(b, p, flush=True)
-    (STUDY/"runs"/f"matrix-{part}.json").write_text(json.dumps(rows))
+    (STUDY/"runs"/f"matrix-{part.replace(':', '-')}.json").write_text(json.dumps(rows))
 
 
-def cmd_collect(_):
-    import json
-    rows = {}
-    for p in sorted((STUDY/"runs").glob("matrix-*.json")):
-        rows.update(json.loads(p.read_text()))
+def decide(rows):
+    """The decision rule of the protocol for every pulse and both fitting directions."""
     decision = {}
     for y_body, x_body in (("BH", "GS"), ("GS", "BH")):
         for p in PULSES:
@@ -213,7 +216,19 @@ def cmd_collect(_):
                 "outcome": "no eligible control" if not allowed else
                            "exceeds every control" if r["E_early"] > max(allowed.values()) else "within the controls"}
             print(f"{y_body} by {x_body} {p:7s} ring {r['E_ring']:.3%} early {r['E_early']:.1%} late {r['E_late']:.1%} | controls", {k: f"{v:.0%}" for k, v in allowed.items()})
-    save("a_matrix", {"pairs": rows, "decision": decision})
+    return decision
+
+
+def cmd_collect(_):
+    import json
+    out = {}
+    for label, files in (("", "matrix-?.json"), ("_delay_15", "matrix-?-15.json")):
+        rows = {}
+        for p in sorted((STUDY/"runs").glob(files)):
+            rows.update(json.loads(p.read_text()))
+        out["pairs" + label], out["decision" + label] = rows, decide(rows)
+        print()
+    save("a_matrix", out)
 
 
 def cmd_mass(part):
@@ -458,7 +473,7 @@ def cmd_exact(_):
     size = lambda v: float(np.sum(np.abs(v)**2)/np.sum(np.abs(s)**2))
     zg = complex(*load("a_pair")["z_BH"])
     out = {"t": t[::2].tolist(), "original": F.to_time(s, w, t)[::2].tolist(), "frequency": w[::8].tolist(),
-           "returned_fraction": {k: (np.abs(v)**2)[::8].tolist() for k, v in trans.items()}, "energy_returned": {k: size(v*s) for k, v in trans.items()}}
+           "gain2": {k: (np.abs(v)**2)[::8].tolist() for k, v in trans.items()}, "norm2_at_observer": {k: size(v*s) for k, v in trans.items()}}
     for y, x in (("GS", "BH"), ("BH", "GS")):
         need = s*trans[y]/trans[x]
         f = F.to_time(need, w, t)
