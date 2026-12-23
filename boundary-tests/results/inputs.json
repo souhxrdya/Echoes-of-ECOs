@@ -1,0 +1,16 @@
+{
+ "base_commit": "757c752a31475ac7a29dec24e3bb3f8434bbcb26",
+ "numpy": "1.26.4",
+ "python": "3.11.9",
+ "scipy": "1.15.3",
+ "sha256": {
+  "baseline/eco-waveform-final.ipynb": "527e95e8c35b2af3b07fde6668d8b4a9a400a3838e0d340d0d21148bae93a762",
+  "response-library/eco_library/baseline_runtime.py": "9790c005ff7516377ede2b7970a8e83422ccce9ce26d49754fe70eafa4f056f2",
+  "response-library/eco_library/boson_star.py": "d30e963ad0e69da3c51c19ddcb429968c601a6152b32122947b3ea98fa16eace",
+  "response-library/eco_library/solvers.py": "ceaf9a115f071af8a1da86fc7b00ca41fc279f4c645e32c93465d0a82d512d67",
+  "response-library/results/entries/wh-r0_over_M-2.0005-E0.h5": "363d66e96aeca4fa3b4d36a2cdf0f58279e3423ac3ed54cff1bb8d6f0fa3fdf4",
+  "response-library/results/entries/wh-r0_over_M-2.005-E0.h5": "3365d2de43ee6900c1fd9d470b5efbc18f9efcd11a2d428e728b6546c9b05ee8",
+  "response-library/results/entries/wh-r0_over_M-2.02-E0.h5": "4ac7c320059cb58adc7c5864fc54d3cef75a8b0c8974b697f3a15ca9bfd9241b",
+  "response-library/results/entries/wh-r0_over_M-2.05-E0.h5": "b972a6f06e36aa4d05f79878a119acf8eee7a11597366d5527b24c834946e9fb"
+ }
+}

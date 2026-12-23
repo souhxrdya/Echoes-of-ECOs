@@ -1,5 +1,5 @@
 """Study C: the static response in the time-integrated residual.  Commands: poles 0-3, collect, resolvent, love, stored,
-predict, evolve <seen|withheld>:<0-3>, moments, star <sigma_c>, stars, rk4 <model>:<dx>, long.
+predict, evolve <seen|withheld>:<0-3>, moments, star <sigma_c>, stars, rk4 <model>:<dx>, long, inputs.
 
     python -m eco_boundary.study_c <command> [part]
 """
@@ -27,7 +27,7 @@ def name(obj):
 def save(stem, value):
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS/f"{stem}.json"
-    path.write_text(json.dumps(value, indent=1, sort_keys=True)+"\n", encoding="utf-8", newline="\n")
+    path.write_text(json.dumps(value, indent=1, sort_keys=True, allow_nan=False)+"\n", encoding="utf-8", newline="\n")
     print("wrote", path.relative_to(STUDY))
 
 
@@ -40,6 +40,18 @@ def poles(obj):
     if row["found"] != row["count"]:
         raise RuntimeError(f"incomplete pole list for {obj}")
     return np.array([complex(*z) for z in row["poles"]])
+
+
+def cmd_inputs(_):
+    """Hashes of the library records and solver files this study reads (Python files with LF line ends), and the versions used."""
+    import hashlib
+    import platform
+    import scipy
+    files = [f"response-library/results/entries/wh-r0_over_M-{r0}-E0.h5" for r0 in ("2.0005", "2.005", "2.02", "2.05")]
+    files += [f"response-library/eco_library/{n}.py" for n in ("solvers", "boson_star", "baseline_runtime")] + ["baseline/eco-waveform-final.ipynb"]
+    content = lambda f: (ROOT/f).read_bytes().replace(b"\r\n", b"\n") if f.endswith(".py") else (ROOT/f).read_bytes()
+    save("inputs", {"base_commit": "757c752a31475ac7a29dec24e3bb3f8434bbcb26", "python": platform.python_version(), "numpy": np.__version__,
+                    "scipy": scipy.__version__, "sha256": {f: hashlib.sha256(content(f)).hexdigest() for f in files}})
 
 
 def cmd_poles(part):

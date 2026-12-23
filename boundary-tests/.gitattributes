@@ -1,0 +1,3 @@
+# The script needs LF endings to run. Results are kept byte for byte.
+*.sh text eol=lf
+results/*.json -text
