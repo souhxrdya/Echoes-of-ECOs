@@ -13,7 +13,6 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
-from scipy.optimize import least_squares
 
 from study import WORKERS, load, save                                       # first: another stage on the path has a study.py too
 from encounter.objects import inner, response, static, transfer
@@ -138,24 +137,31 @@ class Grid:
         return np.column_stack([pick["axial" if (l + m) % 2 else "polar"] for m in self.m])
 
 
-def neighbours(rp, v, h=1e-3, dv2=1e-3):
-    """The orbit and those needed for the derivatives with respect to periastron and v^2."""
-    if v == 0:
-        return [(rp, v), (rp*(1 + h), v), (rp*(1 - h), v), (rp, np.sqrt(dv2)), (rp, np.sqrt(2*dv2))]
-    return [(rp, v), (rp*(1 + h), v), (rp*(1 - h), v), (rp, np.sqrt(v*v + dv2)), (rp, np.sqrt(v*v - dv2))]
+def critical(v):
+    """Periastron at which a body with velocity v at infinity is captured."""
+    e2 = 1/(1 - v*v)
+    return 4. if v == 0 else (3*e2 - 4 + np.sqrt((3*e2 - 4)**2 + 16*(e2 - 1)))/(2*(e2 - 1))
 
 
-def changes(grid, z, rp, v, h=1e-3, dv2=1e-3):
+def neighbours(rp, v):
+    """The orbit, those needed for the derivatives with respect to periastron and v^2, and the two steps, small against the distance to capture."""
+    room = rp - critical(v)
+    h, dv2 = min(1e-3*rp, .05*room), min(1e-3, .0125*room)
+    beside = (dv2, 2*dv2) if v == 0 else (v*v + dv2, v*v - dv2)
+    return [(rp, v), (rp + h, v), (rp - h, v)] + [(rp, np.sqrt(q)) for q in beside], h, dv2
+
+
+def changes(grid, z, v, h, dv2):
     """How the wave of the hole changes with amplitude, mass, clock, azimuth, periastron and energy (fine nodes)."""
     psi = z[:, 0, :, 0]
     w = np.concatenate([nodes(p) for p in grid.base])
     d_v = (-3*psi + 4*z[:, 3, :, 0] - z[:, 4, :, 0]) if v == 0 else z[:, 3, :, 0] - z[:, 4, :, 0]
     coarse = {"amplitude": psi, "mass": psi + w[:, None]*grid.slope(psi), "clock": 1j*w[:, None]*psi, "azimuth": -1j*grid.m*psi,
-              "periastron": (z[:, 1, :, 0] - z[:, 2, :, 0])/(2*rp*h), "energy": d_v/(2*dv2)}
+              "periastron": (z[:, 1, :, 0] - z[:, 2, :, 0])/(2*h), "energy": d_v/(2*dv2)}
     return {k: grid.finer(f) for k, f in coarse.items()}
 
 
-def analyse(grid, z, rp, v, l=2):
+def analyse(grid, z, v, h, dv2, l=2):
     psi, horizon = grid.finer(z[:, 0, :, 0]), grid.finer(z[:, 0, :, 1])
     w, g = grid.w, grid.weight
     energy = flux(l)/np.pi*g*w*w
@@ -164,7 +170,7 @@ def analyse(grid, z, rp, v, l=2):
     row = {"energy at infinity": e_inf, "energy at the horizon": e_hor, "axial share": np.sum(energy[:, None]*np.abs(psi[:, axial])**2)/e_inf,
            "mean frequency": np.sum((energy*w)[:, None]*np.abs(psi)**2)/e_inf,
            "mean frequency at the horizon": np.sum((energy*w)[:, None]*np.abs(horizon)**2)/e_hor, "objects": {}}
-    shifts = changes(grid, z, rp, v)
+    shifts = changes(grid, z, v, h, dv2)
     for name in OBJECTS:
         parts = {k: grid.transfer(name, k)*horizon for k in ("exact", "static", "absorption", "frozen")}
         r = parts["exact"]
@@ -185,6 +191,15 @@ def analyse(grid, z, rp, v, l=2):
     return row
 
 
+def echoes(grid, z, passing):
+    """R/Psi in the energy norm for a surface far down at the horizon with reflectivity |R|, when its echoes do not overlap: the energy
+    R^2 T^2/(1 - R^2 (1 - T^2)) of the wave at the horizon comes back (Mark et al. 2017, equation (5.11)); T^2: transmission of the barrier."""
+    q = (grid.weight*grid.w**2)[:, None]
+    far, near = (q*np.abs(grid.finer(z[:, 0, :, k]))**2 for k in (0, 1))
+    size = lambda share: float(np.sqrt(np.sum(share*near)/np.sum(far)))      # noqa: E731
+    return {"|R|=1, first echo": size(passing), "|R|=1, all echoes": size(1.), "|R|=1/2, all echoes": size(passing/4/(1 - (1 - passing)/4))}
+
+
 def _real(f, q):
     f = np.sqrt(q)[:, None]*f
     return np.concatenate([f.real.ravel(), f.imag.ravel()])
@@ -195,11 +210,19 @@ def table(l=2, encounters=ENCOUNTERS, label="encounters.json"):
     with ProcessPoolExecutor(WORKERS) as pool:
         grid = Grid(panels_for_objects(pool, l), l)
         print(f"{len(grid.base)} panels for the waves, {len(grid.fine)} for the objects, {time.time() - start:.0f} s", flush=True)
+        passing = grid.finer(np.array([1/abs(Waves(l, w).a_in)**2 for p in grid.base for w in nodes(p)])[:, None])
         for rp, v in encounters:
-            row = analyse(grid, radiation(pool, [_shape(*q) for q in neighbours(rp, v)], l), rp, v, l)
+            orbits, h, dv2 = neighbours(rp, v)
+            z = radiation(pool, [_shape(*q) for q in orbits], l)
+            row = {**analyse(grid, z, v, h, dv2, l), "surface at the horizon": echoes(grid, z, passing)}
+            for name, cell in row["objects"].items():                       # for a source at rest there: what it adds to the static field outside
+                for parity in ("axial", "polar"):
+                    u, _, d, _ = static(l, rp, parity)
+                    cell[parity]["|B| D/U at periastron"] = abs(response(OBJECTS[name], l, parity)[0])*d/u
             out[f"{rp:g}|{v:g}"] = row
             print(f"r_p={rp:g} v={v:g}: E={row['energy at infinity']:.4e}, horizon/infinity {row['energy at the horizon']/row['energy at infinity']:.2e}, "
-                  f"axial share {row['axial share']:.3f}, mean frequency {row['mean frequency']:.3f}  ({time.time() - start:.0f} s)")
+                  f"axial share {row['axial share']:.3f}, mean frequency {row['mean frequency']:.3f}  ({time.time() - start:.0f} s)\n   surface at the horizon: "
+                  + ", ".join(f"{k} {q:.2e}" for k, q in row["surface at the horizon"].items()))
             for name, c in row["objects"].items():
                 e, s = c["energy"], c["strain"]
                 print(f"   {name:17s} R/Psi {e['R/Psi']:.2e} (axial {c['axial']['R/Psi']:.1e}, polar {c['polar']['R/Psi']:.1e}; strain {s['R/Psi']:.1e})  energy {c['energy change']:+.1e}"
@@ -213,41 +236,55 @@ def octupole():
 
 
 def refit():
-    """Minimise the energy norm of  Psi_object(w) - a exp(i w t0 - i m phi0) Psi_hole(w M; r_p/M, v)  over all six parameters."""
+    """Least squares, in the energy norm, of  Psi_object(w) - (1 + a) exp(i w t0 - i m phi0) Psi_hole(w (1 + mu); r_p, v^2)  over all six parameters.
+    Damped Gauss-Newton steps; waves and derivatives are computed anew at every trial."""
     out = {}
     with ProcessPoolExecutor(WORKERS) as pool:
         grid = Grid(panels_for_objects(pool))
-        coarse = np.concatenate([nodes(p) for p in grid.base])
-        for rp, v, name in ((4.2, 0., "gravastar 0.40"), (5., .3, "gravastar 0.40"), (4.2, 0., "surface +1/2")):
-            z = radiation(pool, [_shape(*q) for q in neighbours(rp, v)])
-            psi, horizon = grid.finer(z[:, 0, :, 0]), grid.finer(z[:, 0, :, 1])
-            r, q = grid.transfer(name, "exact")*horizon, grid.weight*grid.w**2
-            shifts = changes(grid, z, rp, v)
-            jacobian = np.column_stack([_real(f, q) for f in shifts.values()])
-            step = np.linalg.lstsq(jacobian, _real(r, q), rcond=None)[0]
-            total, x, history = np.linalg.norm(_real(r, q)), step.copy(), []
+        coarse, q = np.concatenate([nodes(p) for p in grid.base]), grid.weight*grid.w**2
 
-            def model(x):
-                amplitude, mass, clock, azimuth, periastron, energy = x
-                fresh = _hole_at(pool, coarse*(1 + mass), rp + periastron, v*v + energy)
-                return grid.finer((1 + amplitude)*(1 + mass)*np.exp(1j*(coarse[:, None]*clock - grid.m*azimuth))*fresh)
-            for _ in range(4):
-                rest = _real(psi + r - model(x), q)
-                history.append(float(np.linalg.norm(rest)/total))
-                x = x + np.linalg.lstsq(jacobian, rest, rcond=None)[0]
-            linear = float(np.linalg.norm(_real(r, q) - jacobian @ step)/total)
-            out[f"{rp:g}|{v:g}|{name}"] = {"linear": linear, "full fit": history, "parameters": dict(zip(shifts, x.tolist()))}
-            print(rp, v, name, "left: linear %.4f, full fit" % linear, " ".join("%.4f" % h for h in history), dict(zip(shifts, np.round(x, 5))), flush=True)
+        def trial(x):
+            """The wave of the hole for these parameters and its derivatives."""
+            amplitude, mass, clock, azimuth, rp, v2 = x
+            orbits, h, dv2 = neighbours(rp, np.sqrt(v2) if v2 > 2e-3 else 0.)
+            z = np.array(list(pool.map(_waves, [(2, y, [_shape(*o) for o in orbits]) for y in coarse*(1 + mass)], chunksize=6)))
+            turn = (1 + amplitude)*np.exp(1j*(coarse[:, None]*clock - grid.m*azimuth))
+            f = [turn*z[:, k, :, 0] for k in range(5)]
+            d = (f[3] - f[4])/(2*dv2)
+            if v2 <= 2e-3:                                                  # quadratic in v^2 through 0, dv2, 2 dv2, also a little below the parabola
+                d, bend = (-3*f[0] + 4*f[3] - f[4])/(2*dv2), (f[0] - 2*f[3] + f[4])/dv2**2
+                f[0], d = f[0] + v2*d + v2*v2/2*bend, d + v2*bend
+            parts = [f[0]/(1 + amplitude), coarse[:, None]/(1 + mass)*grid.slope(z[:, 0, :, 0])*turn, 1j*coarse[:, None]*f[0], -1j*grid.m*f[0], (f[1] - f[2])/(2*h), d]
+            return _real(grid.finer(f[0]), q), np.column_stack([_real(grid.finer(g), q) for g in parts])
+        for rp, v, name in ((4.02, 0., "gravastar 0.30"), (4.2, 0., "gravastar 0.40"), (4.2, 0., "surface +1/2"), (5., .3, "gravastar 0.40")):
+            x = np.array([0., 0., 0., 0., rp, v*v])
+            z = radiation(pool, [_shape(rp, v)])
+            extra = _real(grid.transfer(name, "exact")*grid.finer(z[:, 0, :, 1]), q)
+            now, slopes = trial(x)
+            goal, total, damping, history = now + extra, np.linalg.norm(extra), 1e-3, []
+            linear = np.linalg.norm(extra - slopes @ np.linalg.lstsq(slopes, extra, rcond=None)[0])/total
+            for _ in range(9):
+                rest, size = goal - now, np.linalg.norm(slopes, axis=0)
+                m = slopes/size
+                while True:
+                    step = np.linalg.solve(m.T @ m + damping*np.eye(6), m.T @ rest)/size
+                    new = x + step
+                    if new[4] - critical(np.sqrt(max(new[5], 0.))) > .3*(x[4] - critical(np.sqrt(max(x[5], 0.)))) and new[5] > -.01:
+                        break
+                    damping = max(4*damping, 1e-3)                          # the step would lead to capture
+                there, there_slopes = trial(new)
+                before, after = np.linalg.norm(rest), np.linalg.norm(goal - there)
+                history.append(float(after/total))
+                if after < before:
+                    x, now, slopes, damping = new, there, there_slopes, damping/10
+                    if before - after < 1e-4*before:
+                        break
+                else:
+                    damping = max(10*damping, 1e-2)
+            out[f"{rp:g}|{v:g}|{name}"] = {"linear": float(linear), "full fit": float(np.linalg.norm(goal - now)/total), "trials": history,
+                                           "parameters": dict(zip(("amplitude", "mass", "clock", "azimuth", "periastron", "v^2"), x.tolist()))}
+            print(rp, v, name, "left: linear %.4f, full fit %.4f" % (linear, np.linalg.norm(goal - now)/total), " trials", " ".join("%.4f" % h for h in history), np.round(x, 5), flush=True)
     save("refit.json", out)
-
-
-def _hole_at(pool, w, rp, v2):
-    if v2 >= 0:
-        shape = _shape(rp, np.sqrt(v2))
-        return np.array(list(pool.map(_waves, [(2, x, [shape]) for x in w], chunksize=6)))[:, 0, :, 0]
-    points = [0., 1e-3, 2e-3]                                               # below the parabola: extrapolated from hyperbolic orbits
-    f = [_hole_at(pool, w, rp, y) for y in points]
-    return sum(f[i]*np.prod([(v2 - points[j])/(points[i] - points[j]) for j in range(3) if j != i]) for i in range(3))
 
 
 def waveforms(rp=4.2, v=0.):

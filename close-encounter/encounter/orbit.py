@@ -54,7 +54,7 @@ class Orbit:
         else:
             self.split = max(4*self.periastron, 30.)
             last = np.arccos((p/self.split - 1)/e)
-        n = max(12, int(24*e))
+        n = max(12, int(24*min(e, 8)))
         edges = [0.]
         while edges[-1] < last:
             edges.append(edges[-1] + min(0.6*np.hypot(gap, edges[-1]), last/n))

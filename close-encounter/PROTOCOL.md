@@ -62,3 +62,10 @@ Sections 1 to 5 are as committed before the first withheld evolution.
    in the integrals at a fixed place. It was not changed.
 2. **The first run of the polar cases stopped with an index error** before it gave any number. Next to a wall with Psi = 0 the smeared body reaches the first element, whose node at the wall does not exist. Corrected in `encounter/evolve.py` and
    tested on a sphere at x = 0.9 with the development orbit, which is not a withheld case: complete transforms within 1e-6 to 6e-12. The predictions are unchanged, and the axial cases, evolved before, are not affected.
+3. **Two of the withheld numbers disagree**: Im q1 of the reflecting sphere for m = 2, by -7.9e-3 with a quoted uncertainty of 0.8e-3 (orbit 4.15, prediction 64.3157) and by -5.4e-3 with 1.6e-3 (orbit 5.3, prediction 42.2025). They stay counted as
+   disagreements. The cause is the reading, not the evolution. The rule corrects a finite record with the first two orders of the late tail. The same rule, applied to the exact late field, which is an integral along the branch cut of the transform
+   and needs no evolution, gives -7.9e-3 and -5.2e-3 (`checks.py late`). The quoted uncertainty is too small because the neglected order passes through an extremum near U = 700M, where the change with the length of the record is small. In all 90
+   readings of q0 and q1 the measured difference minus that of the exact late field is within the uncertainty (at most 0.95 of it); without this step 9 of 90 are outside. This check was written after the results were known. No verdict was changed.
+4. **Some of the numbers cannot fail.** For m = 0 the source is even in time and real, so the imaginary parts vanish in the predictions and in the evolutions. That concerns 72 of the 432 withheld and 16 of the 96 development numbers. Counts in RESULTS.md
+   leave them out: withheld 312 agree, 46 are inconclusive (40 of them integrals at x = 34) and 2 disagree, of 360; development 72, 7 and 1, of 80. The sentence in section 5 that the development cases reach the targets is therefore not true
+   for all of them: 7 numbers, all at x = 34, do not.
