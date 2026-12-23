@@ -11,6 +11,7 @@
     python checks.py vibration   frequency and damping of the shell, and the energy it takes from the passing wave
     python checks.py low         low-frequency limit for complete orbits
     python checks.py distant     distant orbits against the quadrupole formula with an induced moment
+    python checks.py rigid       objects with the same static response and different edges; the low-frequency form with two numbers; other equivalent walls
     python checks.py scattering  fast distant encounters against published formulas: energy added by tides, energy absorbed by the hole
     python checks.py late        exact late field of the withheld cases, and what the reading of PROTOCOL.md makes of it
 """
@@ -32,6 +33,7 @@ from encounter.evolve import Evolution, window
 from encounter.objects import decaying, edge, exact, inner, response, shell, stable, static, transfer
 from encounter.orbit import Orbit, amplitudes, flux, panels, running, strength
 from encounter.radial import Path, Waves, _asymptotic, _frobenius, potential, shift, superpotential, tortoise
+from encounter.sphere import radius as sphere_radius, same_response
 from radiation.evolve import radius
 from radiation.moments import Universal
 
@@ -397,6 +399,25 @@ def silent(v2, l=2):
     raise ValueError("none")
 
 
+def _signs(l):
+    """Smallest P/q and q a of the stability criterion at 50 values of the compactness: it needs P > q > 0."""
+    out = []
+    for c in np.concatenate([np.linspace(.02, .49, 48), [.495, .499]]):
+        within, without, _, _ = shell(("GS", c, .5), l)
+        _, _, d, dd = static(l, 1/c, "polar")
+        q = dd/d + without
+        out.append(((float(np.real(_regular(c, l, 0.))) + within)/q, q/c))
+    return np.min(out, axis=0)
+
+
+def _no_response(c):
+    """v^2 inside the stable range at which B = 0; and B just inside both edges."""
+    low, high = lowest_speed(c)
+    b = lambda v2: response(("GS", c, v2), 2, "polar")[0]                    # noqa: E731
+    ends = low + 1e-4*(high - low), high - 1e-4*(high - low)
+    return [number(brentq(b, *ends, xtol=1e-9), 6), number(b(ends[0])), number(b(ends[1]))]
+
+
 def shell_stability():
     worst = 0.
     for c in (.2, .35, .4273, .47):
@@ -412,8 +433,9 @@ def shell_stability():
     jobs = [(l, c) for l in (3, 2) for c in COMPACT]
     with ProcessPoolExecutor(WORKERS) as pool:
         roots = pool.map(growth_rate, [("GS", *q) for q in cases])
+        signs = pool.map(_signs, (2, 3, 4, 6))
         found = dict(zip(jobs, pool.map(_count, jobs)))
-        roots = list(roots)
+        roots, signs = list(roots), np.min(list(signs), axis=0)
     step = max(q[1] for q in found.values())
     counted = {l: [[found[l, c][0][k] for c in COMPACT] for k in range(len(SPEEDS))] for l in (2, 3)}
     same = all(counted[l][k][j] == (0 if stable(("GS", c, v2), l) else 1) for l in counted for k, v2 in enumerate(SPEEDS) for j, c in enumerate(COMPACT))
@@ -431,6 +453,8 @@ def shell_stability():
                    "number of growing modes": {f"l={l}": {f"v^2 = {v:g}": row for v, row in zip(SPEEDS, table)} for l, table in counted.items()}, "compactness": COMPACT,
                    "criterion agrees with every count": bool(same), "largest change of phase between two points": number(step), "largest stable compactness, l=2": critical,
                    "stable range of v^2, l=2": {f"{c:g}": [number(x, 4) for x in lowest_speed(c)] for c in (.10, .20, .30, .35, .40, .4273, .44, .45, .455, .48, .49, .499)},
+                   "smallest P/q and q a, l = 2, 3, 4, 6": [number(x) for x in signs],
+                   "stable range: v^2 with B = 0, B at the lower and at the upper edge": {f"{c:g}": _no_response(c) for c in (.20, .30, .40, .4273, .455)},
                    "growth rates M s": rates,
                    "lowest stable v^2 as a line, minus the published vanishing point (compactness)": [number(x) for x in lower],
                    "line without radiation, minus the published extrapolated line (compactness)": [number(x) for x in quiet],
@@ -623,6 +647,71 @@ def distant():
     save("distant", {"periastron": radii.tolist(), "square of 6 R/Psi r_p^5/|B|, polar": str(squares[0]), "square of 4 R/Psi r_p^5/|B|, axial": str(squares[1]),
                      **{n: {"quadrupole formula": number(q, 7), "here": [number(v, 6) for v in row], "extrapolated / formula - 1": number(f/q - 1)}
                         for n, q, row, f in zip(names, exact, rows.T, found)}})
+
+
+def _wall(r, b):
+    """A rigid object without losses: edge at r, polar static response b.  None if U + b D has a zero at or outside r (U/D increases with r): it then has a growing mode."""
+    u, du, d, dd = static(2, r, "polar")
+    return None if u + b*d < 1e-6 else ("ROBIN", float(tortoise(r)), float((du + b*dd)/(u + b*d)), np.inf)
+
+
+def _rigid(args):
+    """Polar waves of a parabolic orbit at one frequency: energy at infinity and at the horizon, b of every object, W/(5 c^2) with c = W[U, out]/5 read at several radii.
+    ("TWIN", x) is the wall where the Regge-Wheeler function vanishes instead of the Zerilli-Moncrief function."""
+    rp, w, objects, radii = args
+    o = Orbit(2.*rp, 1.)
+    wave = o.waves(2, w)
+    horizon, far = np.sum(np.abs(np.array([amplitudes(wave, o, m)/wave.wronskian() for m in (-2, 0, 2)]))**2, axis=0)
+    u, du = np.array([static(2, r, "polar")[:2] for r in radii]).T
+    v, dv = wave.out(np.array(radii), "polar")
+    turn = (2 + 1j*w)/(2 - 1j*w)                                            # Chandrasekhar's map between the two kinds of waves
+    b = [turn*transfer(("WALL", q[1], None), wave, "axial") if q[0] == "TWIN" else transfer(q, wave, "polar") for q in objects]
+    return [far, horizon] + b + list(5*wave.wronskian()/(du*v - u*dv)**2)
+
+
+def rigid():
+    """The sphere r = 2.5M against rigid objects with the same static response and other edges, and the exact rate at which b changes with the edge.
+    Then the form of b with two numbers, static response and absorption, against the radius at which it is matched to the outgoing wave.
+    Then the equivalent sphere of four gravastars, with the wall on either of the two master functions."""
+    sphere, star = OBJECTS["sphere r=2.5"], OBJECTS["gravastar 0.30"]
+    own, other = response(sphere, 2, "polar")[0], response(star, 2, "polar")[0]
+    edges, radii, distances = (2.6, 2.75, 3., 10/3), (2.3, 2.6, 3., 4., 7.), (4.2, 5., 6., 8., 12., 24.)
+    stars, moved, reading, walls = [("GS", .30, .9), ("GS", .30, 1.5), ("GS", .40, 2.), ("GS", .4273, 3.)], [], {}, {}
+    twins = [("TWIN", float(tortoise(sphere_radius(response(q, 2, "polar")[0], 2, "axial")))) for q in stars]
+    objects = [sphere, star] + [_wall(r, own) for r in edges] + stars + [same_response(q, 2, "polar") for q in stars] + twins
+    x, g = np.polynomial.legendre.leggauss(8)
+    with ProcessPoolExecutor(WORKERS) as pool:
+        for rp in distances:
+            corners = 16*rp**-1.5*np.linspace(0, 1, 13)**1.5
+            corners[0] = 1e-4*corners[-1]
+            w = np.concatenate([(a + b)/2 + (b - a)/2*x for a, b in zip(corners[:-1], corners[1:])])
+            k = np.concatenate([(b - a)/2*g for a, b in zip(corners[:-1], corners[1:])])*w*w
+            f = np.array(list(pool.map(_rigid, [(rp, y, objects, radii) for y in w], chunksize=4)))
+            near, b, c = k*f[:, 1].real, f[:, 2:2 + len(objects)], f[:, 2 + len(objects):]
+            size = lambda q: float(np.sqrt(np.sum(near*np.abs(q)**2)))       # noqa: E731
+            moved.append([number(size(b[:, 2 + j] - b[:, 0])/size(b[:, 0])) for j in range(len(edges))])
+            reading[f"r_p={rp:g}"] = {name: {f"{r:g}": number(size(b[:, j] - c[:, i]*(v - 12.8j*w))/size(b[:, j])) for i, r in enumerate(radii)}
+                                      for j, (name, v) in enumerate((("sphere r=2.5", own), ("gravastar 0.30", other)))}
+            n, k = 2 + len(edges), len(stars)
+            walls[f"r_p={rp:g}"] = {f"gravastar {q[1]:g}, v^2={q[2]:g}": [number(size(b[:, n + j*k + i] - b[:, n + i])/size(b[:, n + i])) for j in (1, 2)] for i, q in enumerate(stars)}
+    slopes = []
+    for w in (.05, .2, .4):
+        wave, h = Waves(2, w), 1e-3
+        for r, v in ((2.6, own), (3., own), (10/3, other)):
+            at = float(tortoise(r))
+            q = [transfer(_wall(float(radius(np.array([at + j*h]))[0][0]), v), wave, "polar") for j in (-2, -1, 1, 2)]
+            u, du, d, dd = static(2, r, "polar")
+            f, df = (p[0] for p in wave.out(np.array([r]), "polar"))
+            slope = -w*w*wave.wronskian()*(u + v*d)**2/(df*(u + v*d) - f*(du + v*dd))**2
+            slopes.append(abs((q[0] - 8*q[1] + 8*q[2] - q[3])/(12*h)/slope - 1))
+    wave = Waves(2, 2*6**-1.5)                                              # l = m = 2 on the innermost stable circular orbit, the largest frequency of an inspiral
+    inspiral = {f"gravastar {q[1]:g}, v^2={q[2]:g}": number(abs(transfer(same_response(q, 2, "polar"), wave, "polar")/transfer(q, wave, "polar") - 1)) for q in stars}
+    save("rigid", {"periastron": list(distances),
+                   "polar response of the sphere r = 2.5M with another edge: relative difference of R": {f"{r:.4g}": row for r, row in zip(edges, np.array(moved).T.tolist())},
+                   "error of the form with two numbers, against the radius where it is matched": reading,
+                   "error of the equivalent sphere: wall on the Zerilli-Moncrief and on the Regge-Wheeler function": walls,
+                   "error of the equivalent sphere at M omega = 0.136, the end of a circular inspiral": inspiral,
+                   "slope d b/d x_e against -w^2 W Y^2/W[out, Y]^2, largest relative difference": number(max(slopes))})
 
 
 def _published_loss(g):

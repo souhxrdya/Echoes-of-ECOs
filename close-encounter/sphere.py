@@ -3,6 +3,8 @@
     python sphere.py scan        the objects and orbits with which the law was found
     python sphere.py freeze      predictions for other objects and orbits (once, before the next command)
     python sphere.py withheld    the exact waves for them, compared with the committed predictions
+    python sphere.py sizes       size of R for spheres of several radii on parabolic orbits: one table for all objects to which the law applies
+    python sphere.py same        waves in time of three different objects with the same static response, for the figure
 
 R is the wave of the object minus that of the hole.  All sizes are those of the energy norm, int w^2 |.|^2 dw summed over the harmonics of one parity.
 """
@@ -11,12 +13,13 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 
 import numpy as np
+from scipy.optimize import brentq
 
 from study import HERE, WORKERS, committed, save                             # first: another stage on the path has a study.py too
-from encounter.objects import edge, response, stable, transfer
-from encounter.radial import Waves
+from encounter.objects import _near, edge, response, stable, static, transfer
+from encounter.radial import Waves, tortoise
 from encounter.sphere import radius, same_response, second_order
-from encounters import Grid, _shape, base_panels, nodes, panels_for_objects, radiation
+from encounters import Grid, _shape, base_panels, in_time, nodes, panels_for_objects, radiation
 
 SCAN = {"orbits": [(4.2, 0.), (5., 0.), (6., 0.), (8., 0.), (12., 0.), (24., 0.)],
         "polar": [("GS", .20, .5), ("GS", .20, 1.), ("GS", .20, 1.6), ("GS", .30, .5), ("GS", .30, .75), ("GS", .30, .9), ("GS", .30, 1.5), ("GS", .30, 2.5),
@@ -32,32 +35,39 @@ CLOSE, DISTANT = (0., 2.), (.75, 1.25)                                       # d
 
 
 def label(obj):
-    return " ".join([obj[0]] + [f"{x:g}" for x in obj[1:]])
+    return " ".join([obj[0]] + [f"{x:g}" for x in obj[1:] if x is not None])
 
 
-def _pair(objects, l, parity, exact, args):
-    """b of the spheres and, if exact, of the objects at the nodes of one panel, as panels_for_objects expects it."""
+def _pair(objects, l, parity, rates, args):
+    """b at the nodes of one panel, as panels_for_objects expects it.  rates None: only for the spheres.  Otherwise also for the objects, and their difference
+    in first order: w^2 (N - I) phi^2/(Y^2 W) with the wave phi of the sphere and the static field Y at the edge, rates = (N - I)/Y^2."""
     out = {}
     for w in nodes(args[0]):
         wave = Waves(l, w)
         for obj in objects:
-            out.setdefault((obj, "sphere"), []).append((transfer(same_response(obj, l, parity), wave, parity),))
-            if exact:
+            mirror = transfer(same_response(obj, l, parity), wave, parity)
+            out.setdefault((obj, "sphere"), []).append((mirror,))
+            if rates is not None:
                 out.setdefault((obj, "exact"), []).append((transfer(obj, wave, parity),))
+            if rates and rates[obj] is not None:
+                _, inn, _, away, _ = _near(wave, obj, parity)
+                out.setdefault((obj, "first"), []).append((rates[obj]*(w*(inn + mirror*away)[0])**2/wave.wronskian(),))
     return {k: np.array(v) for k, v in out.items()}
 
 
 def _constants(l, parity, obj):
-    b = response(obj, l, parity)[0]
-    norms = second_order(obj, l, parity) if obj[0] != "WH" else (None,)*3
-    return b, radius(b, l, parity), norms, parity == "axial" or stable(obj, l)
+    b, healthy = response(obj, l, parity)[0], obj[0] != "GS" or parity == "axial" or stable(obj, l)
+    if obj[0] not in ("GS", "STAR"):                                        # throat or wall: no interior whose norm could be computed here
+        return b, radius(b, l, parity), (None,)*3, healthy, None
+    norms, (u, _, d, _) = second_order(obj, l, parity), static(l, edge(obj), parity)
+    return b, radius(b, l, parity), norms, healthy, (norms[0] - norms[1])/(u + b*d)**2
 
 
 def waves(pool, objects, orbits, l, parity, exact=True):
-    """For every object and orbit with the body outside the object: size of R for its sphere, the second-order estimate of the difference and, if exact, the size
-    of R for the object itself and the true difference."""
+    """For every object and orbit with the body outside the object: size of R for its sphere, the estimate of the difference and, if exact, the size of R for the
+    object itself, the true difference and its first order."""
     constants = dict(zip(objects, pool.map(partial(_constants, l, parity), objects)))
-    work = partial(_pair, objects, l, parity, exact)
+    work = partial(_pair, objects, l, parity, {obj: q[4] for obj, q in constants.items()} if exact else None)
     out = {obj: {"edge": edge(obj), "B": q[0], "r_B": q[1], "N": q[2][0], "I": q[2][1], "delta": q[2][2], "no growing mode": q[3], "orbits": {}} for obj, q in constants.items()}
     for scale in sorted({min(1., (12/rp)**1.5) for rp, _ in orbits}, reverse=True):       # beyond 12M the frequencies shrink with those of the orbit
         some = [q for q in orbits if min(1., (12/q[0])**1.5) == scale]
@@ -77,7 +87,10 @@ def waves(pool, objects, orbits, l, parity, exact=True):
                 if delta is not None:
                     cell["estimated difference"] = abs(delta)*size(grid.w**2*mirror)/size(mirror)
                 if exact:
-                    cell["R/Psi"], cell["difference"] = size(of[obj, "exact"]), size(of[obj, "exact"] - mirror)/size(of[obj, "exact"])
+                    r = of[obj, "exact"]
+                    cell["R/Psi"], cell["difference"] = size(r), size(r - mirror)/size(r)
+                    if delta is not None:
+                        cell["difference in first order"] = size(of[obj, "first"])/size(r)
     return {f"l={l} {parity} {label(obj)}": row for obj, row in out.items()}
 
 
@@ -86,7 +99,8 @@ def show(rows):
         delta = "" if q["delta"] is None else f" N/I {q['N']/q['I']:.3f} delta {q['delta']:+.3f}"
         print(f"{name:24s} B {q['B']:9.3f} r_B {q['r_B']:.4f} edge {q['edge']:.3f}{delta} | "
               + "  ".join(f"{k}: {100*c.get('R/Psi', c['R/Psi of the sphere']):.2g}% " + (f"{c['difference']:.4f}" if "difference" in c else "")
-                          + (f" ({c['estimated difference']:.4f})" if "estimated difference" in c else "") for k, c in q["orbits"].items()), flush=True)
+                          + (f" ({c['estimated difference']:.4f}" + (f", {c['difference in first order']:.4f})" if "difference in first order" in c else ")")
+                             if "estimated difference" in c else "") for k, c in q["orbits"].items()), flush=True)
 
 
 def scan():
@@ -131,6 +145,47 @@ def withheld():
     show(rows)
     print(tally)
     save("sphere_withheld.json", {"tally": tally, "cases": rows})
+
+
+def sizes(radii=(2.1, 2.25, 2.5, 3., 3.5), distances=(4.02, 4.2, 4.5, 5., 5.5, 6., 7., 8., 10., 12., 16., 20.)):
+    """R/Psi of polar waves."""
+    spheres = [("WALL", float(tortoise(r)), None) for r in radii]
+    out = {}
+    with ProcessPoolExecutor(WORKERS) as pool:
+        rows = waves(pool, spheres, [(rp, 0.) for rp in distances], 2, "polar", exact=False)
+    for r, q in zip(radii, rows.values()):
+        out[f"{r:g}"] = {"B": q["B"], "R/Psi": {k.split("|")[0]: c["R/Psi of the sphere"] for k, c in q["orbits"].items()}}
+        print(r, f"B {q['B']:.4g}", "  ".join(f"{k}: {100*v:.3g}%" for k, v in out[f"{r:g}"]["R/Psi"].items()), flush=True)
+    save("sphere_sizes.json", out)
+
+
+def _shell_for(c, b):
+    """The gravastar of compactness c whose shell gives the static response b; B falls from infinity to its lowest value over the stable range of v^2."""
+    excess = lambda q: response(("GS", c, q), 2, "polar")[0] - b            # noqa: E731
+    low = (2 + c)/(2 - 4*c)*(1 - 1e-6)
+    if excess(low) > 0:
+        raise ValueError("no stable shell of this compactness has so large a response")
+    while excess(low) < 0:
+        low *= .8
+    return "GS", c, brentq(excess, low, low/.8)
+
+
+def same(orbit=(4.2, 0.)):
+    """Gravastars of different size with one static response, against each other and their common sphere: three stiff shells, and a set that contains a soft one."""
+    u, out = np.arange(-60., 100.01, .5), {"periastron": orbit[0], "velocity": orbit[1], "u": np.arange(-60., 100.01, .5).tolist()}
+    with ProcessPoolExecutor(WORKERS) as pool:
+        for b, sizes in ((-60., (.27, .29, .31)), (-30., (.25, .30, .35))):
+            objects = [_shell_for(c, b) for c in sizes]
+            rows = waves(pool, objects, [orbit], 2, "polar")
+            show(rows)
+            grid = Grid(panels_for_objects(pool, work=partial(_pair, objects, 2, "polar", {})))
+            z = radiation(pool, [_shape(*orbit)])
+            horizon, of = grid.finer(z[:, 0, :, 1]), {k: np.concatenate([v[k] for _, _, v in grid.fine]) for k in grid.fine[0][2]}
+            out["hole"] = in_time(grid, u, grid.finer(z[:, 0, :, 0]))
+            out[f"B={b:g}"] = {"r_B": radius(b, 2, "polar"), "sphere": in_time(grid, u, of[objects[0], "sphere"]*horizon),
+                               "objects": [{**{k: q[k] for k in ("edge", "delta")}, "v^2": obj[2], **q["orbits"][f"{orbit[0]:g}|{orbit[1]:g}"],
+                                            "wave": in_time(grid, u, of[obj, "exact"]*horizon)} for obj, q in zip(objects, rows.values())]}
+    save("sphere_same.json", out)
 
 
 if __name__ == "__main__":

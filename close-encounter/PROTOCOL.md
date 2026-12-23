@@ -99,3 +99,13 @@ objects B, r_B and delta were known before, which is input. No wave of any of th
 
 **Verdicts**: "within" or "outside" the stated interval; "no prediction" where the conditions are not met. All cases are reported, and none is dropped or moved between the groups afterwards. The law would be refuted, in the range stated, by cases
 outside that remain when the panels are refined.
+
+**Outcome** (added after the computation; the text above is as committed). 84 cases: 67 with a claim, of which 65 are within and 2 outside; 17 without a claim.
+
+- Close orbits: 26 of 28 within. Distant orbits: 39 of 39, difference over estimate 0.76 to 1.05.
+- **Outside**: the polar gravastar (0.45, 6) and the axial gravastar 0.44, both on the orbit (5, 0.5). Difference 0.0299 and 0.0368, allowed 0.0227 and 0.0342. They stay when other panels are used. By the criterion above the claim for close orbits is therefore refuted as it was stated: twice the estimate is not a safe limit for fast orbits when the sphere lies near the horizon. The sphere itself still describes R
+  within 3.7 per cent there. The scan contained parabolic orbits only; a body
+  with velocity 0.5 has half of R above M omega = 0.4, and the spheres of these two objects lie at 2.08M and 2.11M.
+- **Cause.** delta contains the low-frequency form of the wave between sphere and edge. With the exact wave there, the difference in first order of (N - I) is 0.0204 and 0.0274: waves caught between a sphere near the horizon and the barrier are stronger
+  than their low-frequency form. The rest is of higher order in the frequency. This column ("difference in first order") was added afterwards, for all cases; the recomputed differences agree with the first run to 3e-14.
+- Where the difference in first order is at most 0.02, the true one is 1.0 to 1.7 times as large, in all 148 cases of scan and test, without any condition on r_B, on the sign of B or on the orbit. As a rule for new cases this has not been tested.

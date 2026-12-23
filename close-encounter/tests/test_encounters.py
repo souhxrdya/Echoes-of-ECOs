@@ -46,10 +46,11 @@ class Evolved(unittest.TestCase):
 
 class Stored(unittest.TestCase):
     def test_predictions_were_never_changed(self):
-        log = subprocess.run(["git", "log", "--format=%H", "--", "results/predictions.json"], cwd=RESULTS.parent, capture_output=True, text=True)
-        if log.returncode:
-            self.skipTest("no git history")
-        self.assertEqual(len(log.stdout.split()), 1)
+        for name in ("predictions", "sphere_predictions"):
+            log = subprocess.run(["git", "log", "--format=%H", "--", f"results/{name}.json"], cwd=RESULTS.parent, capture_output=True, text=True)
+            if log.returncode:
+                self.skipTest("no git history")
+            self.assertEqual(len(log.stdout.split()), 1, name)
 
     def test_verdicts_follow_the_rule(self):
         """The counts leave out the imaginary parts for m = 0, which vanish by symmetry."""
@@ -69,6 +70,21 @@ class Stored(unittest.TestCase):
                                 tally[z["verdict"][c]] = tally.get(z["verdict"][c], 0) + 1
         self.assertEqual(count["withheld"], {"agreement": 312, "inconclusive": 46, "disagreement": 2})
         self.assertEqual(count["development"], {"agreement": 72, "inconclusive": 7, "disagreement": 1})
+
+    def test_verdicts_on_the_equivalent_sphere(self):
+        """The intervals are those of the committed file and follow from its own estimates; every case is counted."""
+        predicted, found, tally = load("sphere_predictions"), load("sphere_withheld"), {}
+        self.assertEqual({k: set(q["orbits"]) for k, q in predicted.items()}, {k: set(q["orbits"]) for k, q in found["cases"].items()})
+        for name, q in predicted.items():
+            for key, c in q["orbits"].items():
+                self.assertNotIn("difference", c)
+                e, limits, result = c["estimated difference"], c["predicted difference"], found["cases"][name]["orbits"][key]
+                claimed = q["no growing mode"] and q["r_B"] >= 2.05 and e <= .05
+                self.assertEqual(limits, [k*e for k in ((0., 2.) if c["periastron"] < 10 else (.75, 1.25))] if claimed else None)
+                verdict = "no prediction" if limits is None else "within" if limits[0] <= result["difference"] <= limits[1] else "outside"
+                self.assertEqual((result["verdict"], result["predicted difference"]), (verdict, limits))
+                tally[verdict] = tally.get(verdict, 0) + 1
+        self.assertEqual(tally, {"within": 65, "outside": 2, "no prediction": 17})
 
     def test_the_exact_late_field_accounts_for_every_reading(self):
         rows = [q for q in load("checks")["late"].values() if isinstance(q, list) and len(q) == 6 and isinstance(q[0], float)]

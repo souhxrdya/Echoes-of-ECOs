@@ -74,33 +74,25 @@
      "energy of R over energy at the horizon": 0.008335352412234322,
      "energy": {
       "R/Psi": 0.02231456707763185,
-      "error of static + absorption": 0.5655569932146203,
-      "static/R": 0.5158341506083286,
-      "absorption/R": 0.11376413258284594,
+      "error of the equivalent sphere": 0.13200494968750487,
       "error of the frozen interior": 1.0423987495412814,
-      "R left": 0.43852552742552214,
-      "static left": 0.5339041215705711,
-      "absorption left": 0.2922320386979202
+      "R left": 0.43852552742552214
      },
      "strain": {
       "R/Psi": 0.019307515826455932,
-      "error of static + absorption": 0.5167899586725824,
-      "static/R": 0.5851640665823583,
-      "absorption/R": 0.10907866991820978,
+      "error of the equivalent sphere": 0.11742547181861376,
       "error of the frozen interior": 0.9738773515643039,
-      "R left": 0.6677348596245662,
-      "static left": 0.8129850492887856,
-      "absorption left": 0.4212375432975608
+      "R left": 0.6677348596245662
      },
      "axial": {
       "R/Psi": 0.05123955478743668,
       "error of the frozen interior": 0.043038992298895996,
-      "|B| D/U at periastron": 0.08556755322726664
+      "error of the equivalent sphere": 0.005456193293260453
      },
      "polar": {
       "R/Psi": 0.021818546670235636,
       "error of the frozen interior": 1.0715181109253555,
-      "|B| D/U at periastron": 0.01581232682368873
+      "error of the equivalent sphere": 0.13569248842183215
      }
     },
     "gravastar 0.40": {
@@ -108,33 +100,25 @@
      "energy of R over energy at the horizon": 0.11544768394056026,
      "energy": {
       "R/Psi": 0.08304607186028388,
-      "error of static + absorption": 0.9686274417114241,
-      "static/R": 0.04959144494670158,
-      "absorption/R": 0.030568542384755256,
+      "error of the equivalent sphere": 0.8964019720069959,
       "error of the frozen interior": 1.0058063204932102,
-      "R left": 0.653378539853194,
-      "static left": 0.2837615361256281,
-      "absorption left": 0.2922320386979202
+      "R left": 0.653378539853194
      },
      "strain": {
       "R/Psi": 0.0611399641122197,
-      "error of static + absorption": 0.9616929005464329,
-      "static/R": 0.06039591952534939,
-      "absorption/R": 0.03444617896584071,
+      "error of the equivalent sphere": 0.8567985700928725,
       "error of the frozen interior": 1.0015983160656632,
-      "R left": 0.750929461721244,
-      "static left": 0.5067129595181429,
-      "absorption left": 0.4212375432975608
+      "R left": 0.750929461721244
      },
      "axial": {
       "R/Psi": 0.01417099061652913,
       "error of the frozen interior": 0.027529909583429806,
-      "|B| D/U at periastron": 0.018996847165336013
+      "error of the equivalent sphere": 0.0038032205868165285
      },
      "polar": {
       "R/Psi": 0.08345984173905696,
       "error of the frozen interior": 1.005955378711566,
-      "|B| D/U at periastron": 0.0060049796338786255
+      "error of the equivalent sphere": 0.896534913946404
      }
     },
     "gravastar 0.4273": {
@@ -142,33 +126,25 @@
      "energy of R over energy at the horizon": 6.319260724277404,
      "energy": {
       "R/Psi": 0.6144119013724604,
-      "error of static + absorption": 1.0026107672048323,
-      "static/R": 0.015089458614968056,
-      "absorption/R": 0.00413175161789323,
+      "error of the equivalent sphere": 1.0063092953936177,
       "error of the frozen interior": 1.0055616228840887,
-      "R left": 0.981805860911631,
-      "static left": 0.2330658295431444,
-      "absorption left": 0.2922320386979202
+      "R left": 0.981805860911631
      },
      "strain": {
       "R/Psi": 0.6037672366344385,
-      "error of static + absorption": 1.0020365068355697,
-      "static/R": 0.012962478158117602,
-      "absorption/R": 0.003488162354609075,
+      "error of the equivalent sphere": 1.0046960857339025,
       "error of the frozen interior": 1.0041848819853567,
-      "R left": 0.9886261271454058,
-      "static left": 0.4546945553682963,
-      "absorption left": 0.4212375432975608
+      "R left": 0.9886261271454058
      },
      "axial": {
       "R/Psi": 0.010137948145175957,
       "error of the frozen interior": 0.03128444263843372,
-      "|B| D/U at periastron": 0.012503378326766925
+      "error of the equivalent sphere": 0.004565528681019947
      },
      "polar": {
       "R/Psi": 0.6175638761237023,
       "error of the frozen interior": 1.0055630156499284,
-      "|B| D/U at periastron": 0.01394636797947447
+      "error of the equivalent sphere": 1.006310690516708
      }
     },
     "sphere r=2.5": {
@@ -176,33 +152,25 @@
      "energy of R over energy at the horizon": 0.038396313324288334,
      "energy": {
       "R/Psi": 0.04789291222058692,
-      "error of static + absorption": 0.3843388607972107,
-      "static/R": 0.6482421993751202,
-      "absorption/R": 0.05300570063177938,
+      "error of the equivalent sphere": 1.2742587682077067e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.306851512812031,
-      "static left": 0.28964028693770644,
-      "absorption left": 0.2922320386979202
+      "R left": 0.306851512812031
      },
      "strain": {
       "R/Psi": 0.03982601940688873,
-      "error of static + absorption": 0.37105214016181914,
-      "static/R": 0.6594611431403687,
-      "absorption/R": 0.05288096016470868,
+      "error of the equivalent sphere": 1.2845370299616752e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.5349980447591708,
-      "static left": 0.5396777771478932,
-      "absorption left": 0.4212375432975608
+      "R left": 0.5349980447591708
      },
      "axial": {
       "R/Psi": 0.031532867131118164,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.04875143175026683
+      "error of the equivalent sphere": 3.579686736196006e-15
      },
      "polar": {
       "R/Psi": 0.048032291164258285,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.04665513227911716
+      "error of the equivalent sphere": 1.2768584936054381e-14
      }
     },
     "surface +1/2": {
@@ -210,33 +178,25 @@
      "energy of R over energy at the horizon": 0.0046912779878330434,
      "energy": {
       "R/Psi": 0.016740640365274284,
-      "error of static + absorption": 1.040375583285608,
-      "static/R": 1.897257639720124e-05,
-      "absorption/R": 0.10103224221076261,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.7833431063828381,
-      "static left": 0.2926782004856436,
-      "absorption left": 0.29223534001560764
+      "R left": 0.7833431063828381
      },
      "strain": {
       "R/Psi": 0.013719647418065077,
-      "error of static + absorption": 1.0452802969348793,
-      "static/R": 1.960371584438594e-05,
-      "absorption/R": 0.10227323794557651,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.8119279721476242,
-      "static left": 0.543933655643695,
-      "absorption left": 0.4212436483734806
+      "R left": 0.8119279721476242
      },
      "axial": {
       "R/Psi": 0.004319570222933943,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 5.287918087282569e-07
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.016820838552146746,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 4.770701410328197e-07
+      "error of the equivalent sphere": null
      }
     },
     "surface -1/2": {
@@ -244,33 +204,25 @@
      "energy of R over energy at the horizon": 0.001899548172132828,
      "energy": {
       "R/Psi": 0.010652502340431073,
-      "error of static + absorption": 1.3267593874107808,
-      "static/R": 2.9815818679781148e-05,
-      "absorption/R": 0.47751024979550544,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.5737914800447009,
-      "static left": 0.2926782004856436,
-      "absorption left": 0.2922221606309199
+      "R left": 0.5737914800447009
      },
      "strain": {
       "R/Psi": 0.008139614104444318,
-      "error of static + absorption": 1.3775050361222223,
-      "static/R": 3.304285264851292e-05,
-      "absorption/R": 0.5184435322563853,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.6486314789987198,
-      "static left": 0.543933655643695,
-      "absorption left": 0.4212192754445694
+      "R left": 0.6486314789987198
      },
      "axial": {
       "R/Psi": 0.0051797099605739565,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 5.287918087282569e-07
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.010694266365645962,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 4.770701410328197e-07
+      "error of the equivalent sphere": null
      }
     }
    },
@@ -292,33 +244,25 @@
      "energy of R over energy at the horizon": 0.010310564419678574,
      "energy": {
       "R/Psi": 0.02143409915758097,
-      "error of static + absorption": 0.6286141820715272,
-      "static/R": 0.4895095999578017,
-      "absorption/R": 0.10738964117435794,
+      "error of the equivalent sphere": 0.15451766065322484,
       "error of the frozen interior": 1.058913106148636,
-      "R left": 0.5385470936036346,
-      "static left": 0.5843063573124836,
-      "absorption left": 0.36757456864012505
+      "R left": 0.5385470936036346
      },
      "strain": {
       "R/Psi": 0.015531798874813723,
-      "error of static + absorption": 0.5600468559231493,
-      "static/R": 0.5746161923427017,
-      "absorption/R": 0.10389299419934309,
+      "error of the equivalent sphere": 0.13270929729174347,
       "error of the frozen interior": 0.9760015009047042,
-      "R left": 0.7696176194310856,
-      "static left": 0.8333582485631252,
-      "absorption left": 0.549121931325714
+      "R left": 0.7696176194310856
      },
      "axial": {
       "R/Psi": 0.06107885681839093,
       "error of the frozen interior": 0.052059938150885554,
-      "|B| D/U at periastron": 0.06659899932001635
+      "error of the equivalent sphere": 0.006653536745074012
      },
      "polar": {
       "R/Psi": 0.02073004253967296,
       "error of the frozen interior": 1.0997367538945624,
-      "|B| D/U at periastron": 0.01236625448292918
+      "error of the equivalent sphere": 0.16047798705147337
      }
     },
     "gravastar 0.40": {
@@ -326,33 +270,25 @@
      "energy of R over energy at the horizon": 1.038337266406398,
      "energy": {
       "R/Psi": 0.2150964467265168,
-      "error of static + absorption": 0.9989214384621596,
-      "static/R": 0.016961787831163366,
-      "absorption/R": 0.010701247056651009,
+      "error of the equivalent sphere": 1.0181777894861659,
       "error of the frozen interior": 1.0208093694116631,
-      "R left": 0.9503575236451762,
-      "static left": 0.31783361128857585,
-      "absorption left": 0.36757456864012505
+      "R left": 0.9503575236451762
      },
      "strain": {
       "R/Psi": 0.1300678449334264,
-      "error of static + absorption": 0.9975548049789607,
-      "static/R": 0.02180043575600833,
-      "absorption/R": 0.012406179953487426,
+      "error of the equivalent sphere": 1.0087966132310169,
       "error of the frozen interior": 1.0198469336712936,
-      "R left": 0.9828780895273601,
-      "static left": 0.5741159527960422,
-      "absorption left": 0.549121931325714
+      "R left": 0.9828780895273601
      },
      "axial": {
       "R/Psi": 0.017941516332761448,
       "error of the frozen interior": 0.032735591775727726,
-      "|B| D/U at periastron": 0.014785639693195214
+      "error of the equivalent sphere": 0.004549999881427741
      },
      "polar": {
       "R/Psi": 0.2160634743279334,
       "error of the frozen interior": 1.0208412744692676,
-      "|B| D/U at periastron": 0.004696279500503435
+      "error of the equivalent sphere": 1.0182096444173983
      }
     },
     "gravastar 0.4273": {
@@ -360,33 +296,25 @@
      "energy of R over energy at the horizon": 8.240252802997132,
      "energy": {
       "R/Psi": 0.6059465027987574,
-      "error of static + absorption": 1.0015494735597241,
-      "static/R": 0.013324556784854804,
-      "absorption/R": 0.0037986855387342434,
+      "error of the equivalent sphere": 1.0050075158575746,
       "error of the frozen interior": 1.0042722828308341,
-      "R left": 0.9909609157973845,
-      "static left": 0.20917646073094268,
-      "absorption left": 0.36757456864012505
+      "R left": 0.9909609157973845
      },
      "strain": {
       "R/Psi": 0.5232578349239773,
-      "error of static + absorption": 1.0010998635603479,
-      "static/R": 0.011223442779530685,
-      "absorption/R": 0.003083843150940736,
+      "error of the equivalent sphere": 1.0032532315328253,
       "error of the frozen interior": 1.0028310877445257,
-      "R left": 0.9948417633339364,
-      "static left": 0.4911370718208448,
-      "absorption left": 0.549121931325714
+      "R left": 0.9948417633339364
      },
      "axial": {
       "R/Psi": 0.013116124052508948,
       "error of the frozen interior": 0.03694984012508718,
-      "|B| D/U at periastron": 0.009731638375478389
+      "error of the equivalent sphere": 0.005414641789619854
      },
      "polar": {
       "R/Psi": 0.6086884695937076,
       "error of the frozen interior": 1.0042743958164424,
-      "|B| D/U at periastron": 0.010906954901057586
+      "error of the equivalent sphere": 1.0050096331949674
      }
     },
     "sphere r=2.5": {
@@ -394,33 +322,25 @@
      "energy of R over energy at the horizon": 0.04235059921678886,
      "energy": {
       "R/Psi": 0.043440397964787464,
-      "error of static + absorption": 0.4276881328287996,
-      "static/R": 0.6227583230959588,
-      "absorption/R": 0.05298754903889357,
+      "error of the equivalent sphere": 1.2286543896866035e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.36501863748000385,
-      "static left": 0.2742571041306072,
-      "absorption left": 0.36757456864012505
+      "R left": 0.36501863748000385
      },
      "strain": {
       "R/Psi": 0.030571982582498856,
-      "error of static + absorption": 0.4013275125670531,
-      "static/R": 0.6452074686026074,
-      "absorption/R": 0.052781826826308866,
+      "error of the equivalent sphere": 1.256330394562723e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.6084355919947912,
-      "static left": 0.5613872560899891,
-      "absorption left": 0.549121931325714
+      "R left": 0.6084355919947912
      },
      "axial": {
       "R/Psi": 0.03841399010729441,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.037944249280593347
+      "error of the equivalent sphere": 3.4237501844487744e-15
      },
      "polar": {
       "R/Psi": 0.04348335202027566,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.03648730798012273
+      "error of the equivalent sphere": 1.2326608740893498e-14
      }
     },
     "surface +1/2": {
@@ -428,33 +348,25 @@
      "energy of R over energy at the horizon": 0.004398150978661664,
      "energy": {
       "R/Psi": 0.013999066684472034,
-      "error of static + absorption": 1.0011227853692473,
-      "static/R": 1.977528407921037e-05,
-      "absorption/R": 0.1095486485588748,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9261013757309889,
-      "static left": 0.2784311594069837,
-      "absorption left": 0.3675781614103788
+      "R left": 0.9261013757309889
      },
      "strain": {
       "R/Psi": 0.009598777895002382,
-      "error of static + absorption": 1.0123053053004951,
-      "static/R": 2.105290006495622e-05,
-      "absorption/R": 0.11200340853605484,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9708189445982561,
-      "static left": 0.5655950848780216,
-      "absorption left": 0.5491270047846059
+      "R left": 0.9708189445982561
      },
      "axial": {
       "R/Psi": 0.005781486806959478,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 4.1156961934376405e-07
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.01405165403441123,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 3.7309947081162714e-07
+      "error of the equivalent sphere": null
      }
     },
     "surface -1/2": {
@@ -462,33 +374,25 @@
      "energy of R over energy at the horizon": 0.006281020542471477,
      "energy": {
       "R/Psi": 0.016729352122880674,
-      "error of static + absorption": 1.0276423987426122,
-      "static/R": 1.6547892500308917e-05,
-      "absorption/R": 0.2756946104313284,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9489688853230248,
-      "static left": 0.2784311594069837,
-      "absorption left": 0.3675638189676297
+      "R left": 0.9489688853230248
      },
      "strain": {
       "R/Psi": 0.010294202854700882,
-      "error of static + absorption": 1.063207536852648,
-      "static/R": 1.963067122549606e-05,
-      "absorption/R": 0.31408922063580935,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.975001327324354,
-      "static left": 0.5655950848780216,
-      "absorption left": 0.5491067508496977
+      "R left": 0.975001327324354
      },
      "axial": {
       "R/Psi": 0.008700984036065123,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 4.1156961934376405e-07
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.016784635708801558,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 3.7309947081162714e-07
+      "error of the equivalent sphere": null
      }
     }
    },
@@ -510,33 +414,25 @@
      "energy of R over energy at the horizon": 0.01127706946914807,
      "energy": {
       "R/Psi": 0.013792440684951321,
-      "error of static + absorption": 0.6989547535150213,
-      "static/R": 0.4873531208375378,
-      "absorption/R": 0.09749699514547819,
+      "error of the equivalent sphere": 0.20260057175067603,
       "error of the frozen interior": 1.057864036778572,
-      "R left": 0.6730924535774537,
-      "static left": 0.7339269436876802,
-      "absorption left": 0.4487498110993958
+      "R left": 0.6730924535774537
      },
      "strain": {
       "R/Psi": 0.006970804814489833,
-      "error of static + absorption": 0.5894230552104803,
-      "static/R": 0.5949939791996274,
-      "absorption/R": 0.09570663920465147,
+      "error of the equivalent sphere": 0.15890699328393715,
       "error of the frozen interior": 0.9405147153140802,
-      "R left": 0.8899922756628476,
-      "static left": 0.8789103139051518,
-      "absorption left": 0.701282847766324
+      "R left": 0.8899922756628476
      },
      "axial": {
       "R/Psi": 0.06109243505268369,
       "error of the frozen interior": 0.06711755570443861,
-      "|B| D/U at periastron": 0.025084327954516344
+      "error of the equivalent sphere": 0.00879679487633142
      },
      "polar": {
       "R/Psi": 0.01287235240580804,
       "error of the frozen interior": 1.1370876301663198,
-      "|B| D/U at periastron": 0.004774215289725192
+      "error of the equivalent sphere": 0.2178048241832342
      }
     },
     "gravastar 0.40": {
@@ -544,33 +440,25 @@
      "energy of R over energy at the horizon": 0.9507572517976798,
      "energy": {
       "R/Psi": 0.1266420174453084,
-      "error of static + absorption": 1.0009609331850753,
-      "static/R": 0.01717965224978299,
-      "absorption/R": 0.010618288855716675,
+      "error of the equivalent sphere": 1.078454553469115,
       "error of the frozen interior": 1.0243108819435913,
-      "R left": 0.9688594652771034,
-      "static left": 0.5027001736451047,
-      "absorption left": 0.4487498110993958
+      "R left": 0.9688594652771034
      },
      "strain": {
       "R/Psi": 0.0550860019272257,
-      "error of static + absorption": 0.9996497857631244,
-      "static/R": 0.02262382510541857,
-      "absorption/R": 0.012111104055578456,
+      "error of the equivalent sphere": 1.0589906329006185,
       "error of the frozen interior": 1.0227505156500492,
-      "R left": 0.995300733944125,
-      "static left": 0.6706507521486172,
-      "absorption left": 0.701282847766324
+      "R left": 0.995300733944125
      },
      "axial": {
       "R/Psi": 0.020323229869630657,
       "error of the frozen interior": 0.041756166366877075,
-      "|B| D/U at periastron": 0.005568970087662452
+      "error of the equivalent sphere": 0.005830384494978034
      },
      "polar": {
       "R/Psi": 0.12706859553451166,
       "error of the frozen interior": 1.0244014722629575,
-      "|B| D/U at periastron": 0.0018130832926879603
+      "error of the equivalent sphere": 1.0785500882334962
      }
     },
     "gravastar 0.4273": {
@@ -578,33 +466,25 @@
      "energy of R over energy at the horizon": 7.385923022793934,
      "energy": {
       "R/Psi": 0.3529761692836155,
-      "error of static + absorption": 1.0011010087219168,
-      "static/R": 0.012964225574540692,
-      "absorption/R": 0.003809666599402959,
+      "error of the equivalent sphere": 1.0062947567095346,
       "error of the frozen interior": 1.0049752502832545,
-      "R left": 0.9961000254675482,
-      "static left": 0.3578360640277034,
-      "absorption left": 0.4487498110993958
+      "R left": 0.9961000254675482
      },
      "strain": {
       "R/Psi": 0.22074538283096487,
-      "error of static + absorption": 1.000699369128232,
-      "static/R": 0.01108522727131557,
-      "absorption/R": 0.0030222706939120707,
+      "error of the equivalent sphere": 1.003235742735834,
       "error of the frozen interior": 1.0026549769038309,
-      "R left": 0.997870701439839,
-      "static left": 0.5520276999426453,
-      "absorption left": 0.701282847766324
+      "R left": 0.997870701439839
      },
      "axial": {
       "R/Psi": 0.015509271564587826,
       "error of the frozen interior": 0.044782512575794894,
-      "|B| D/U at periastron": 0.0036653945410241133
+      "error of the equivalent sphere": 0.0064751048748785
      },
      "polar": {
       "R/Psi": 0.3541941488500358,
       "error of the frozen interior": 1.0049819102683986,
-      "|B| D/U at periastron": 0.004210826400577031
+      "error of the equivalent sphere": 1.0063014384305764
      }
     },
     "sphere r=2.5": {
@@ -612,33 +492,25 @@
      "energy of R over energy at the horizon": 0.03774215448937929,
      "energy": {
       "R/Psi": 0.025232271035129226,
-      "error of static + absorption": 0.47183762851,
-      "static/R": 0.6087784501009397,
-      "absorption/R": 0.053293717423724074,
+      "error of the equivalent sphere": 1.2008442195306805e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.5661582461345362,
-      "static left": 0.406949529492151,
-      "absorption left": 0.4487498110993958
+      "R left": 0.5661582461345362
      },
      "strain": {
       "R/Psi": 0.012672839115012054,
-      "error of static + absorption": 0.42035777256245416,
-      "static/R": 0.6499746812426013,
-      "absorption/R": 0.05264426505313457,
+      "error of the equivalent sphere": 1.2562947062191778e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.7296679266771812,
-      "static left": 0.6109736731954527,
-      "absorption left": 0.701282847766324
+      "R left": 0.7296679266771812
      },
      "axial": {
       "R/Psi": 0.04016736283115709,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.014291596009855643
+      "error of the equivalent sphere": 3.1487299642684536e-15
      },
      "polar": {
       "R/Psi": 0.025097849839578665,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.014086582471684005
+      "error of the equivalent sphere": 1.2107234805558927e-14
      }
     },
     "surface +1/2": {
@@ -646,33 +518,25 @@
      "energy of R over energy at the horizon": 0.0055484907941413366,
      "energy": {
       "R/Psi": 0.009674542391709624,
-      "error of static + absorption": 1.0007667760827095,
-      "static/R": 1.6261822302671666e-05,
-      "absorption/R": 0.09260648956326661,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9931390343002268,
-      "static left": 0.41146297936750786,
-      "absorption left": 0.448755880894066
+      "R left": 0.9931390343002268
      },
      "strain": {
       "R/Psi": 0.004269638114156407,
-      "error of static + absorption": 1.0051892498050645,
-      "static/R": 1.9784705781467333e-05,
-      "absorption/R": 0.10410568587113427,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9995740031359321,
-      "static left": 0.6154984700771766,
-      "absorption left": 0.701287690611606
+      "R left": 0.9995740031359321
      },
      "axial": {
       "R/Psi": 0.011569423560356906,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.550165529984407e-07
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.009660121455207971,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.4404177114389486e-07
+      "error of the equivalent sphere": null
      }
     },
     "surface -1/2": {
@@ -680,33 +544,25 @@
      "energy of R over energy at the horizon": 0.007139293486631819,
      "energy": {
       "R/Psi": 0.010974142994894421,
-      "error of static + absorption": 1.0216720068599685,
-      "static/R": 1.4336034194819568e-05,
-      "absorption/R": 0.24552655337848311,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9947686982040459,
-      "static left": 0.41146297936750786,
-      "absorption left": 0.4487316507688387
+      "R left": 0.9947686982040459
      },
      "strain": {
       "R/Psi": 0.00472241570785925,
-      "error of static + absorption": 1.03878686467129,
-      "static/R": 1.7887780133658923e-05,
-      "absorption/R": 0.2830703734064195,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9996570517114425,
-      "static left": 0.6154984700771766,
-      "absorption left": 0.7012683577225421
+      "R left": 0.9996570517114425
      },
      "axial": {
       "R/Psi": 0.010807294384482257,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.550165529984407e-07
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.010975289823036112,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.4404177114389486e-07
+      "error of the equivalent sphere": null
      }
     }
    },
@@ -728,33 +584,25 @@
      "energy of R over energy at the horizon": 0.006633287207834774,
      "energy": {
       "R/Psi": 0.0061333542335172105,
-      "error of static + absorption": 0.6426962048173847,
-      "static/R": 0.5500524571861601,
-      "absorption/R": 0.09625470752478854,
+      "error of the equivalent sphere": 0.191310917796523,
       "error of the frozen interior": 0.9904145188373308,
-      "R left": 0.7755249222459316,
-      "static left": 0.8159424764506,
-      "absorption left": 0.5407542221707389
+      "R left": 0.7755249222459316
      },
      "strain": {
       "R/Psi": 0.002526515454446263,
-      "error of static + absorption": 0.5104989150985797,
-      "static/R": 0.6656032232089365,
-      "absorption/R": 0.09285265794676806,
+      "error of the equivalent sphere": 0.13777544117325727,
       "error of the frozen interior": 0.8411366080320607,
-      "R left": 0.9048856076784317,
-      "static left": 0.8967027402906249,
-      "absorption left": 0.7936966052573103
+      "R left": 0.9048856076784317
      },
      "axial": {
       "R/Psi": 0.03701852229895743,
       "error of the frozen interior": 0.06861826586813875,
-      "|B| D/U at periastron": 0.009280982271453386
+      "error of the equivalent sphere": 0.00908827856114649
      },
      "polar": {
       "R/Psi": 0.005468035980312205,
       "error of the frozen interior": 1.1135735646080103,
-      "|B| D/U at periastron": 0.0018223560268133588
+      "error of the equivalent sphere": 0.21515805009865277
      }
     },
     "gravastar 0.40": {
@@ -762,33 +610,25 @@
      "energy of R over energy at the horizon": 0.43258417758605255,
      "energy": {
       "R/Psi": 0.049530072368444485,
-      "error of static + absorption": 1.0002042357728183,
-      "static/R": 0.021157347001572936,
-      "absorption/R": 0.01191930860713304,
+      "error of the equivalent sphere": 1.0741642889548677,
       "error of the frozen interior": 1.023864336856456,
-      "R left": 0.9862777791720789,
-      "static left": 0.6273019268931905,
-      "absorption left": 0.5407542221707389
+      "R left": 0.9862777791720789
      },
      "strain": {
       "R/Psi": 0.016235216352082756,
-      "error of static + absorption": 0.9983289861324882,
-      "static/R": 0.03031972066869262,
-      "absorption/R": 0.014449679647097953,
+      "error of the equivalent sphere": 1.0535751591925833,
       "error of the frozen interior": 1.0218614542682833,
-      "R left": 0.9965983808596809,
-      "static left": 0.7143796348172193,
-      "absorption left": 0.7936966052573103
+      "R left": 0.9965983808596809
      },
      "axial": {
       "R/Psi": 0.012702629536249253,
       "error of the frozen interior": 0.045176242716377726,
-      "|B| D/U at periastron": 0.0020604702963367065
+      "error of the equivalent sphere": 0.0063887325736473885
      },
      "polar": {
       "R/Psi": 0.04966388429538482,
       "error of the frozen interior": 1.0240578991457807,
-      "|B| D/U at periastron": 0.0006920683431799533
+      "error of the equivalent sphere": 1.074367749375604
      }
     },
     "gravastar 0.4273": {
@@ -796,33 +636,25 @@
      "energy of R over energy at the horizon": 6.10565552172026,
      "energy": {
       "R/Psi": 0.18608004238149262,
-      "error of static + absorption": 1.0007040606783166,
-      "static/R": 0.011430248592656749,
-      "absorption/R": 0.003172635873990105,
+      "error of the equivalent sphere": 1.0038775607885806,
       "error of the frozen interior": 1.0031183279854812,
-      "R left": 0.9982054615404005,
-      "static left": 0.501648995675926,
-      "absorption left": 0.5407542221707389
+      "R left": 0.9982054615404005
      },
      "strain": {
       "R/Psi": 0.0875852674401873,
-      "error of static + absorption": 1.0003895067085373,
-      "static/R": 0.010714158572299596,
-      "absorption/R": 0.002678460455111678,
+      "error of the equivalent sphere": 1.0020129013827386,
       "error of the frozen interior": 1.001675437331369,
-      "R left": 0.9992534920056525,
-      "static left": 0.5839802273072663,
-      "absorption left": 0.7936966052573103
+      "R left": 0.9992534920056525
      },
      "axial": {
       "R/Psi": 0.009884972377135377,
       "error of the frozen interior": 0.049169401504598996,
-      "|B| D/U at periastron": 0.0013561639687860129
+      "error of the equivalent sphere": 0.007093993562515526
      },
      "polar": {
       "R/Psi": 0.18661658799492017,
       "error of the frozen interior": 1.0031264584611972,
-      "|B| D/U at periastron": 0.0016073059975889891
+      "error of the equivalent sphere": 1.0038857166069883
      }
     },
     "sphere r=2.5": {
@@ -830,33 +662,25 @@
      "energy of R over energy at the horizon": 0.02197049429726158,
      "energy": {
       "R/Psi": 0.01116229667797256,
-      "error of static + absorption": 0.43903066921065087,
-      "static/R": 0.6405199955334693,
-      "absorption/R": 0.052889135177542346,
+      "error of the equivalent sphere": 1.2473860004154568e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.6733046229788819,
-      "static left": 0.5409991475085613,
-      "absorption left": 0.5407542221707389
+      "R left": 0.6733046229788819
      },
      "strain": {
       "R/Psi": 0.0045534776099121505,
-      "error of static + absorption": 0.37364129459170536,
-      "static/R": 0.6946254073700387,
-      "absorption/R": 0.05151967251980142,
+      "error of the equivalent sphere": 1.3236936421888624e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.7424890035095674,
-      "static left": 0.6365622158968981,
-      "absorption left": 0.7936966052573103
+      "R left": 0.7424890035095674
      },
      "axial": {
       "R/Psi": 0.024530226693778703,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.005287765709280753
+      "error of the equivalent sphere": 3.1154733481359196e-15
      },
      "polar": {
       "R/Psi": 0.011037823462450537,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.005376960800180924
+      "error of the equivalent sphere": 1.2640025433293425e-14
      }
     },
     "surface +1/2": {
@@ -864,33 +688,25 @@
      "energy of R over energy at the horizon": 0.002826464035065404,
      "energy": {
       "R/Psi": 0.004003643314875831,
-      "error of static + absorption": 1.0043140369243264,
-      "static/R": 1.83020401981787e-05,
-      "absorption/R": 0.09824379294156053,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9992530506874618,
-      "static left": 0.5448935983239167,
-      "absorption left": 0.540761114782161
+      "R left": 0.9992530506874618
      },
      "strain": {
       "R/Psi": 0.00136441449068737,
-      "error of static + absorption": 1.008587171038955,
-      "static/R": 2.378828762124619e-05,
-      "absorption/R": 0.11455433279623939,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9993141011790161,
-      "static left": 0.6411830029827984,
-      "absorption left": 0.7937008674576551
+      "R left": 0.9993141011790161
      },
      "axial": {
       "R/Psi": 0.007524801813844825,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 5.7354770786327094e-08
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.003974174544661012,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 5.498189206546167e-08
+      "error of the equivalent sphere": null
      }
     },
     "surface -1/2": {
@@ -898,33 +714,25 @@
      "energy of R over energy at the horizon": 0.003378988063969738,
      "energy": {
       "R/Psi": 0.004377508279324971,
-      "error of static + absorption": 1.034653348860171,
-      "static/R": 1.6738938275480807e-05,
-      "absorption/R": 0.27022582918298643,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9993938846882631,
-      "static left": 0.5448935983239167,
-      "absorption left": 0.5407336000139251
+      "R left": 0.9993938846882631
      },
      "strain": {
       "R/Psi": 0.0014446936669143345,
-      "error of static + absorption": 1.0568443362855533,
-      "static/R": 2.2466412833657062e-05,
-      "absorption/R": 0.3253652252172214,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9994086494546031,
-      "static left": 0.6411830029827984,
-      "absorption left": 0.7936838523930526
+      "R left": 0.9994086494546031
      },
      "axial": {
       "R/Psi": 0.007676418977459338,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 5.7354770786327094e-08
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.004351124151772763,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 5.498189206546167e-08
+      "error of the equivalent sphere": null
      }
     }
    },
@@ -946,33 +754,25 @@
      "energy of R over energy at the horizon": 0.001316506274048397,
      "energy": {
       "R/Psi": 0.0011367472362929345,
-      "error of static + absorption": 0.42198392222780273,
-      "static/R": 0.7135035372154016,
-      "absorption/R": 0.09512345981165428,
+      "error of the equivalent sphere": 0.1036871739565278,
       "error of the frozen interior": 0.7588371086553959,
-      "R left": 0.8668210582110148,
-      "static left": 0.8622272833266704,
-      "absorption left": 0.7279003174704257
+      "R left": 0.8668210582110148
      },
      "strain": {
       "R/Psi": 0.00042006237048232805,
-      "error of static + absorption": 0.29448606970757796,
-      "static/R": 0.811723626958982,
-      "absorption/R": 0.08440013697455502,
+      "error of the equivalent sphere": 0.06663268473137494,
       "error of the frozen interior": 0.5791947919497106,
-      "R left": 0.9125883279294918,
-      "static left": 0.9133865909375158,
-      "absorption left": 0.8410840196654432
+      "R left": 0.9125883279294918
      },
      "axial": {
       "R/Psi": 0.00988650101179764,
       "error of the frozen interior": 0.05516383281227696,
-      "|B| D/U at periastron": 0.0020050701882163226
+      "error of the equivalent sphere": 0.007142076243391503
      },
      "polar": {
       "R/Psi": 0.0009153936171210513,
       "error of the frozen interior": 0.9436644785744502,
-      "|B| D/U at periastron": 0.0004145122375756335
+      "error of the equivalent sphere": 0.1289542726122133
      }
     },
     "gravastar 0.40": {
@@ -980,33 +780,25 @@
      "energy of R over energy at the horizon": 0.03194926492404469,
      "energy": {
       "R/Psi": 0.005599933576910102,
-      "error of static + absorption": 0.9949184875123859,
-      "static/R": 0.04383717363508578,
-      "absorption/R": 0.01930939511378706,
+      "error of the equivalent sphere": 1.031442712389637,
       "error of the frozen interior": 1.019049630950191,
-      "R left": 0.9954584078380925,
-      "static left": 0.6895995994935064,
-      "absorption left": 0.7279003174704257
+      "R left": 0.9954584078380925
      },
      "strain": {
       "R/Psi": 0.0012281753949003737,
-      "error of static + absorption": 0.98692071472832,
-      "static/R": 0.08015859300608556,
-      "absorption/R": 0.028866660050163796,
+      "error of the equivalent sphere": 1.0065072550763474,
       "error of the frozen interior": 1.012745679327083,
-      "R left": 0.9939859870788559,
-      "static left": 0.7660559032543485,
-      "absorption left": 0.8410840196654432
+      "R left": 0.9939859870788559
      },
      "axial": {
       "R/Psi": 0.0029908588156744706,
       "error of the frozen interior": 0.0354034717872333,
-      "|B| D/U at periastron": 0.00044514550766866344
+      "error of the equivalent sphere": 0.004880311775170488
      },
      "polar": {
       "R/Psi": 0.005609350959788865,
       "error of the frozen interior": 1.0197307933808757,
-      "|B| D/U at periastron": 0.00015741753711453246
+      "error of the equivalent sphere": 1.0321329761449647
      }
     },
     "gravastar 0.4273": {
@@ -1014,33 +806,25 @@
      "energy of R over energy at the horizon": 2.007147259828299,
      "energy": {
       "R/Psi": 0.044385596305274604,
-      "error of static + absorption": 1.0001237529922598,
-      "static/R": 0.010942783494291479,
-      "absorption/R": 0.0024361806317485506,
+      "error of the equivalent sphere": 1.0010405218404785,
       "error of the frozen interior": 1.0008898563065518,
-      "R left": 0.9993222576558585,
-      "static left": 0.5758850172494406,
-      "absorption left": 0.7279003174704257
+      "R left": 0.9993222576558585
      },
      "strain": {
       "R/Psi": 0.013778646061694511,
-      "error of static + absorption": 0.9998149337267042,
-      "static/R": 0.013393152361445834,
-      "absorption/R": 0.0025730627993360822,
+      "error of the equivalent sphere": 1.00039592987462,
       "error of the frozen interior": 1.0003288025765427,
-      "R left": 0.9996065432183168,
-      "static left": 0.6484807677514495,
-      "absorption left": 0.8410840196654432
+      "R left": 0.9996065432183168
      },
      "axial": {
       "R/Psi": 0.0022167429600305033,
       "error of the frozen interior": 0.0376217330504299,
-      "|B| D/U at periastron": 0.0002929866542800909
+      "error of the equivalent sphere": 0.005268016413155836
      },
      "polar": {
       "R/Psi": 0.04448973368751694,
       "error of the frozen interior": 1.0008956993675775,
-      "|B| D/U at periastron": 0.00036559705991939145
+      "error of the equivalent sphere": 1.0010463738874371
      }
     },
     "sphere r=2.5": {
@@ -1048,33 +832,25 @@
      "energy of R over energy at the horizon": 0.004873284803078888,
      "energy": {
       "R/Psi": 0.0021870732911068863,
-      "error of static + absorption": 0.30788364336492685,
-      "static/R": 0.7473056955844897,
-      "absorption/R": 0.04944110948965698,
+      "error of the equivalent sphere": 1.41800413274052e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.7102973710608959,
-      "static left": 0.6160679165126267,
-      "absorption left": 0.7279003174704257
+      "R left": 0.7102973710608959
      },
      "strain": {
       "R/Psi": 0.000770685693760681,
-      "error of static + absorption": 0.23777425090736873,
-      "static/R": 0.8077139258170755,
-      "absorption/R": 0.046002309233956006,
+      "error of the equivalent sphere": 1.5040099210950162e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.7471732106700552,
-      "static left": 0.6886711520490372,
-      "absorption left": 0.8410840196654432
+      "R left": 0.7471732106700552
      },
      "axial": {
       "R/Psi": 0.0062704463024695995,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.0011423727657106136
+      "error of the equivalent sphere": 3.3805633334674973e-15
      },
      "polar": {
       "R/Psi": 0.0021495676167981553,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.0012230409534940635
+      "error of the equivalent sphere": 1.444554522043755e-14
      }
     },
     "surface +1/2": {
@@ -1082,33 +858,25 @@
      "energy of R over energy at the horizon": 0.0002833084381703908,
      "energy": {
       "R/Psi": 0.0005273296553703756,
-      "error of static + absorption": 1.0120176683671855,
-      "static/R": 3.178069391023231e-05,
-      "absorption/R": 0.13661886106454754,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.997814805742092,
-      "static left": 0.6198184849978069,
-      "absorption left": 0.7279053144573976
+      "R left": 0.997814805742092
      },
      "strain": {
       "R/Psi": 0.0001364105425678188,
-      "error of static + absorption": 1.0090577250494428,
-      "static/R": 4.6844708308418836e-05,
-      "absorption/R": 0.17316148275625648,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9977044583680468,
-      "static left": 0.6926395101563348,
-      "absorption left": 0.8410881062768839
+      "R left": 0.9977044583680468
      },
      "axial": {
       "R/Psi": 0.0014000676312676105,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.2390966569278455e-08
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.0005197637998114785,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.2506155093112687e-08
+      "error of the equivalent sphere": null
      }
     },
     "surface -1/2": {
@@ -1116,33 +884,25 @@
      "energy of R over energy at the horizon": 0.00028748120756251033,
      "energy": {
       "R/Psi": 0.000531198904422758,
-      "error of static + absorption": 1.0873785267470921,
-      "static/R": 3.154920356118905e-05,
-      "absorption/R": 0.4078736749292154,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9980221198080036,
-      "static left": 0.6198184849978069,
-      "absorption left": 0.7278853664404904
+      "R left": 0.9980221198080036
      },
      "strain": {
       "R/Psi": 0.00013653454491811994,
-      "error of static + absorption": 1.1114666668787552,
-      "static/R": 4.680216336909306e-05,
-      "absorption/R": 0.5202866941631891,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9981841651984827,
-      "static left": 0.6926395101563348,
-      "absorption left": 0.8410717918579286
+      "R left": 0.9981841651984827
      },
      "axial": {
       "R/Psi": 0.0013933654015353145,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.2390966569278455e-08
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.0005237915450546911,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.2506155093112687e-08
+      "error of the equivalent sphere": null
      }
     }
    },
@@ -1164,33 +924,25 @@
      "energy of R over energy at the horizon": 8.02875835028511e-05,
      "energy": {
       "R/Psi": 9.163690649287753e-05,
-      "error of static + absorption": 0.13801206186425555,
-      "static/R": 0.9008129034649169,
-      "absorption/R": 0.07263712090706266,
+      "error of the equivalent sphere": 0.027266320241571093,
       "error of the frozen interior": 0.3431607989968504,
-      "R left": 0.8509071424208564,
-      "static left": 0.8525257948931779,
-      "absorption left": 0.7788713679658767
+      "R left": 0.8509071424208564
      },
      "strain": {
       "R/Psi": 3.298521594960161e-05,
-      "error of static + absorption": 0.09051601234122135,
-      "static/R": 0.9384022172735896,
-      "absorption/R": 0.05836784167656177,
+      "error of the equivalent sphere": 0.01743535180107526,
       "error of the frozen interior": 0.23428827558446072,
-      "R left": 0.8872195066436592,
-      "static left": 0.889856968687618,
-      "absorption left": 0.8415710619016532
+      "R left": 0.8872195066436592
      },
      "axial": {
       "R/Psi": 0.0010701989519889257,
       "error of the frozen interior": 0.026031319253559632,
-      "|B| D/U at periastron": 0.00024246550310253357
+      "error of the equivalent sphere": 0.0032136146666690117
      },
      "polar": {
       "R/Psi": 6.563325676128022e-05,
       "error of the frozen interior": 0.4793051817496435,
-      "|B| D/U at periastron": 5.35291290745462e-05
+      "error of the equivalent sphere": 0.038007831086042276
      }
     },
     "gravastar 0.40": {
@@ -1198,33 +950,25 @@
      "energy of R over energy at the horizon": 2.2670758657386412e-05,
      "energy": {
       "R/Psi": 4.869442626547219e-05,
-      "error of static + absorption": 0.6674669069835552,
-      "static/R": 0.5134978122245718,
-      "absorption/R": 0.13669410581375077,
+      "error of the equivalent sphere": 0.5693228144267805,
       "error of the frozen interior": 0.7431423619019073,
-      "R left": 0.8391134725998027,
-      "static left": 0.6802205841509377,
-      "absorption left": 0.7788713679658767
+      "R left": 0.8391134725998027
      },
      "strain": {
       "R/Psi": 1.2525187162195952e-05,
-      "error of static + absorption": 0.40280432412554806,
-      "static/R": 0.7206234133494893,
-      "absorption/R": 0.15371234276039367,
+      "error of the equivalent sphere": 0.2926614417593335,
       "error of the frozen interior": 0.49102911761650003,
-      "R left": 0.7926312622238496,
-      "static left": 0.724725322312307,
-      "absorption left": 0.8415710619016532
+      "R left": 0.7926312622238496
      },
      "axial": {
       "R/Psi": 0.00026542978374697956,
       "error of the frozen interior": 0.014672680313628542,
-      "|B| D/U at periastron": 5.382975125011964e-05
+      "error of the equivalent sphere": 0.0018925460762768606
      },
      "polar": {
       "R/Psi": 4.6111309339432514e-05,
       "error of the frozen interior": 0.7861664246985461,
-      "|B| D/U at periastron": 2.0328528084200306e-05
+      "error of the equivalent sphere": 0.6022957808021977
      }
     },
     "gravastar 0.4273": {
@@ -1232,33 +976,25 @@
      "energy of R over energy at the horizon": 0.014904454526230274,
      "energy": {
       "R/Psi": 0.001248545200490966,
-      "error of static + absorption": 0.9971830159277955,
-      "static/R": 0.03965676898260073,
-      "absorption/R": 0.005331197503986963,
+      "error of the equivalent sphere": 0.9971011822216314,
       "error of the frozen interior": 0.9971824163051872,
-      "R left": 0.9981905579223237,
-      "static left": 0.5495684565160516,
-      "absorption left": 0.7788713679658767
+      "R left": 0.9981905579223237
      },
      "strain": {
       "R/Psi": 0.00020814473291602405,
-      "error of static + absorption": 0.9914538362080035,
-      "static/R": 0.08228754429004988,
-      "absorption/R": 0.009249697723508088,
+      "error of the equivalent sphere": 0.9909785063433996,
       "error of the frozen interior": 0.9911438277197295,
-      "R left": 0.9954542383563588,
-      "static left": 0.587565702027054,
-      "absorption left": 0.8415710619016532
+      "R left": 0.9954542383563588
      },
      "axial": {
       "R/Psi": 0.00018163220933176501,
       "error of the frozen interior": 0.01394228101865104,
-      "|B| D/U at periastron": 3.542976048910566e-05
+      "error of the equivalent sphere": 0.0017706723629504475
      },
      "polar": {
       "R/Psi": 0.0012507412917171655,
       "error of the frozen interior": 0.9972202300537281,
-      "|B| D/U at periastron": 4.721233883023507e-05
+      "error of the equivalent sphere": 0.9971390001632778
      }
     },
     "sphere r=2.5": {
@@ -1266,33 +1002,25 @@
      "energy of R over energy at the horizon": 0.00032464045878954727,
      "energy": {
       "R/Psi": 0.00018426699270744252,
-      "error of static + absorption": 0.11423199929673476,
-      "static/R": 0.9041708648921031,
-      "absorption/R": 0.036122807230269054,
+      "error of the equivalent sphere": 1.675802123905093e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.6220915118563645,
-      "static left": 0.586412969893775,
-      "absorption left": 0.7788713679658767
+      "R left": 0.6220915118563645
      },
      "strain": {
       "R/Psi": 6.186955764857128e-05,
-      "error of static + absorption": 0.0814636297890787,
-      "static/R": 0.9332954317086856,
-      "absorption/R": 0.03111830656927294,
+      "error of the equivalent sphere": 1.7084850115803527e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.6528588805833138,
-      "static left": 0.6310533619815604,
-      "absorption left": 0.8415710619016532
+      "R left": 0.6528588805833138
      },
      "axial": {
       "R/Psi": 0.0006343665182687473,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.00013814278871457302
+      "error of the equivalent sphere": 3.817802784416751e-15
      },
      "polar": {
       "R/Psi": 0.00018063479411809766,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.00015794061339647223
+      "error of the equivalent sphere": 1.7106820046274392e-14
      }
     },
     "surface +1/2": {
@@ -1300,33 +1028,25 @@
      "energy of R over energy at the horizon": 1.5886925135747463e-06,
      "energy": {
       "R/Psi": 1.289039278099265e-05,
-      "error of static + absorption": 1.0224917293021287,
-      "static/R": 0.0001325283254093507,
-      "absorption/R": 0.34403637557676064,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.951439922159307,
-      "static left": 0.5903885617276402,
-      "absorption left": 0.7788759721805597
+      "R left": 0.951439922159307
      },
      "strain": {
       "R/Psi": 3.597463377273865e-06,
-      "error of static + absorption": 1.1126394876176122,
-      "static/R": 0.00016472443785017145,
-      "absorption/R": 0.35656512351513614,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9632633627359036,
-      "static left": 0.6355323149216887,
-      "absorption left": 0.8415752147054257
+      "R left": 0.9632633627359036
      },
      "axial": {
       "R/Psi": 5.0731139675099746e-05,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.4983924058136954e-09
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 1.2549994300855232e-05,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.6150152625671832e-09
+      "error of the equivalent sphere": null
      }
     },
     "surface -1/2": {
@@ -1334,33 +1054,25 @@
      "energy of R over energy at the horizon": 2.1889448801180977e-06,
      "energy": {
       "R/Psi": 1.5130860916104237e-05,
-      "error of static + absorption": 1.2845562826465142,
-      "static/R": 0.00011290449225631957,
-      "absorption/R": 0.8814470301975195,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9788770114237362,
-      "static left": 0.5903885617276402,
-      "absorption left": 0.7788575917163083
+      "R left": 0.9788770114237362
      },
      "strain": {
       "R/Psi": 3.3888398443912383e-06,
-      "error of static + absorption": 1.6188571813999368,
-      "static/R": 0.0001748651927262936,
-      "absorption/R": 1.1383356370856887,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9750033694373031,
-      "static left": 0.6355323149216887,
-      "absorption left": 0.8415586359723224
+      "R left": 0.9750033694373031
      },
      "axial": {
       "R/Psi": 5.4564011297095436e-05,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.4983924058136954e-09
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 1.4800581001460219e-05,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.6150152625671832e-09
+      "error of the equivalent sphere": null
      }
     }
    },
@@ -1382,33 +1094,25 @@
      "energy of R over energy at the horizon": 0.037305118229339136,
      "energy": {
       "R/Psi": 0.031179166479813804,
-      "error of static + absorption": 0.8566265162790725,
-      "static/R": 0.41343008611555504,
-      "absorption/R": 0.08315461537463663,
+      "error of the equivalent sphere": 0.3670339840672469,
       "error of the frozen interior": 1.1740379588668604,
-      "R left": 0.5468291979797714,
-      "static left": 0.811477401986327,
-      "absorption left": 0.4766897916734295
+      "R left": 0.5468291979797714
      },
      "strain": {
       "R/Psi": 0.013185212795237097,
-      "error of static + absorption": 0.7553937029466159,
-      "static/R": 0.5080329504166551,
-      "absorption/R": 0.08419087808955834,
+      "error of the equivalent sphere": 0.2898992349197559,
       "error of the frozen interior": 1.0552014921261743,
-      "R left": 0.8979947409781647,
-      "static left": 0.9159933223174495,
-      "absorption left": 0.7359524602671538
+      "R left": 0.8979947409781647
      },
      "axial": {
       "R/Psi": 0.16080031963160368,
       "error of the frozen interior": 0.08786508873348213,
-      "|B| D/U at periastron": 0.025084327954516344
+      "error of the equivalent sphere": 0.012273514012550253
      },
      "polar": {
       "R/Psi": 0.028673958021536966,
       "error of the frozen interior": 1.2798812173210117,
-      "|B| D/U at periastron": 0.004774215289725192
+      "error of the equivalent sphere": 0.40026624119306314
      }
     },
     "gravastar 0.40": {
@@ -1416,33 +1120,25 @@
      "energy of R over energy at the horizon": 1.9953502813466548,
      "energy": {
       "R/Psi": 0.22802888509016445,
-      "error of static + absorption": 1.00306076007291,
-      "static/R": 0.01684229063522732,
-      "absorption/R": 0.011370013914270154,
+      "error of the equivalent sphere": 1.1673732912449644,
       "error of the frozen interior": 1.0321050364295765,
-      "R left": 0.9681451708249699,
-      "static left": 0.6570488106852571,
-      "absorption left": 0.4766897916734295
+      "R left": 0.9681451708249699
      },
      "strain": {
       "R/Psi": 0.09892207224971176,
-      "error of static + absorption": 1.0021402961728567,
-      "static/R": 0.019115627562042728,
-      "absorption/R": 0.011221708338524275,
+      "error of the equivalent sphere": 1.131141315074304,
       "error of the frozen interior": 1.0284950122820269,
-      "R left": 0.991607156686654,
-      "static left": 0.7591219036777995,
-      "absorption left": 0.7359524602671538
+      "R left": 0.991607156686654
      },
      "axial": {
       "R/Psi": 0.07011666755813763,
       "error of the frozen interior": 0.06781298290526994,
-      "|B| D/U at periastron": 0.005568970087662452
+      "error of the equivalent sphere": 0.010461249696964823
      },
      "polar": {
       "R/Psi": 0.22865008737301154,
       "error of the frozen interior": 1.0323961440341924,
-      "|B| D/U at periastron": 0.0018130832926879603
+      "error of the equivalent sphere": 1.1677039523840984
      }
     },
     "gravastar 0.4273": {
@@ -1450,33 +1146,25 @@
      "energy of R over energy at the horizon": 4.432423374064259,
      "energy": {
       "R/Psi": 0.33986066962713296,
-      "error of static + absorption": 1.0021315077239035,
-      "static/R": 0.0219843634794557,
-      "absorption/R": 0.00762868971915805,
+      "error of the equivalent sphere": 1.0389578801684212,
       "error of the frozen interior": 1.0294350267588561,
-      "R left": 0.9908464135226044,
-      "static left": 0.45771453431899317,
-      "absorption left": 0.4766897916734295
+      "R left": 0.9908464135226044
      },
      "strain": {
       "R/Psi": 0.21303368526706334,
-      "error of static + absorption": 1.0013112952839038,
-      "static/R": 0.016144806496068045,
-      "absorption/R": 0.005210793972028786,
+      "error of the equivalent sphere": 1.0150054795116736,
       "error of the frozen interior": 1.0114217791653328,
-      "R left": 0.9981070726412674,
-      "static left": 0.6117045434410348,
-      "absorption left": 0.7359524602671538
+      "R left": 0.9981070726412674
      },
      "axial": {
       "R/Psi": 0.060326630751469525,
       "error of the frozen interior": 0.08390595926688364,
-      "|B| D/U at periastron": 0.0036653945410241133
+      "error of the equivalent sphere": 0.013512631351195683
      },
      "polar": {
       "R/Psi": 0.3408508968519178,
       "error of the frozen interior": 1.029531530253091,
-      "|B| D/U at periastron": 0.004210826400577031
+      "error of the equivalent sphere": 1.039055911124374
      }
     },
     "sphere r=2.5": {
@@ -1484,33 +1172,25 @@
      "energy of R over energy at the horizon": 0.08160725958765686,
      "energy": {
       "R/Psi": 0.0461152627751438,
-      "error of static + absorption": 0.5888008288115213,
-      "static/R": 0.545605859725155,
-      "absorption/R": 0.05622198465988455,
+      "error of the equivalent sphere": 1.1060151565232338e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.570054704043905,
-      "static left": 0.4776914472625929,
-      "absorption left": 0.4766897916734295
+      "R left": 0.570054704043905
      },
      "strain": {
       "R/Psi": 0.020089288301794694,
-      "error of static + absorption": 0.5366710345018211,
-      "static/R": 0.5783600789647142,
-      "absorption/R": 0.05525704178029651,
+      "error of the equivalent sphere": 1.134633965885663e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.7958799416969738,
-      "static left": 0.6606526217493394,
-      "absorption left": 0.7359524602671538
+      "R left": 0.7958799416969738
      },
      "axial": {
       "R/Psi": 0.11555061169682287,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.014291596009855643
+      "error of the equivalent sphere": 2.72702351773522e-15
      },
      "polar": {
       "R/Psi": 0.04537596480513492,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.014086582471684005
+      "error of the equivalent sphere": 1.1261271082910145e-14
      }
     },
     "surface +1/2": {
@@ -1518,33 +1198,25 @@
      "energy of R over energy at the horizon": 0.022501674058524074,
      "energy": {
       "R/Psi": 0.02421518020438189,
-      "error of static + absorption": 1.00315114763027,
-      "static/R": 1.0657803042145257e-05,
-      "absorption/R": 0.07133532832443826,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9993555768709644,
-      "static left": 0.48281825914909,
-      "absorption left": 0.47670069588635483
+      "R left": 0.9993555768709644
      },
      "strain": {
       "R/Psi": 0.009369332000556488,
-      "error of static + absorption": 1.0025596932898542,
-      "static/R": 1.273860303838022e-05,
-      "absorption/R": 0.0789380457876969,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9999205786744527,
-      "static left": 0.6656920537192444,
-      "absorption left": 0.7359592668434729
+      "R left": 0.9999205786744527
      },
      "axial": {
       "R/Psi": 0.052226090559764335,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.550165529984407e-07
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.023947296497232796,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.4404177114389486e-07
+      "error of the equivalent sphere": null
      }
     },
     "surface -1/2": {
@@ -1552,33 +1224,25 @@
      "energy of R over energy at the horizon": 0.02255446954610743,
      "energy": {
       "R/Psi": 0.02424357149685912,
-      "error of static + absorption": 1.0244948735414772,
-      "static/R": 1.0645321844670972e-05,
-      "absorption/R": 0.21428164280473766,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.999264868785254,
-      "static left": 0.48281825914909,
-      "absorption left": 0.4766571667561171
+      "R left": 0.999264868785254
      },
      "strain": {
       "R/Psi": 0.009774170040082245,
-      "error of static + absorption": 1.0240773374698255,
-      "static/R": 1.2210980635740772e-05,
-      "absorption/R": 0.22756165751950275,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9999367258915197,
-      "static left": 0.6656920537192444,
-      "absorption left": 0.7359320944028922
+      "R left": 0.9999367258915197
      },
      "axial": {
       "R/Psi": 0.05691331238991991,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.550165529984407e-07
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.02391180981973274,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.4404177114389486e-07
+      "error of the equivalent sphere": null
      }
     }
    },
@@ -1600,33 +1264,25 @@
      "energy of R over energy at the horizon": 0.11554988625077275,
      "energy": {
       "R/Psi": 0.1437015379166227,
-      "error of static + absorption": 0.9750103766917468,
-      "static/R": 0.3364543752801033,
-      "absorption/R": 0.0756541497944791,
+      "error of the equivalent sphere": 0.5127971972790619,
       "error of the frozen interior": 1.3170052956025957,
-      "R left": 0.4870897238766422,
-      "static left": 0.7809037204685887,
-      "absorption left": 0.5126358684882588
+      "R left": 0.4870897238766422
      },
      "strain": {
       "R/Psi": 0.07692895291000065,
-      "error of static + absorption": 0.9036483695277195,
-      "static/R": 0.41418327720254833,
-      "absorption/R": 0.07582217870768498,
+      "error of the equivalent sphere": 0.434356064024063,
       "error of the frozen interior": 1.214541329823167,
-      "R left": 0.7445809878190588,
-      "static left": 0.9384945096213055,
-      "absorption left": 0.6515218355140124
+      "R left": 0.7445809878190588
      },
      "axial": {
       "R/Psi": 0.5178530564692172,
       "error of the frozen interior": 0.11269174723105657,
-      "|B| D/U at periastron": 0.16290939084214634
+      "error of the equivalent sphere": 0.018416356069960386
      },
      "polar": {
       "R/Psi": 0.13623632474041053,
       "error of the frozen interior": 1.3944686083466749,
-      "|B| D/U at periastron": 0.029857111875454104
+      "error of the equivalent sphere": 0.5431369372093967
      }
     },
     "gravastar 0.40": {
@@ -1634,33 +1290,25 @@
      "energy of R over energy at the horizon": 2.637629972860819,
      "energy": {
       "R/Psi": 0.6865680503718979,
-      "error of static + absorption": 1.0052495357450861,
-      "static/R": 0.020692641340171698,
-      "absorption/R": 0.015834727044685942,
+      "error of the equivalent sphere": 1.332811457557098,
       "error of the frozen interior": 1.0539342732088013,
-      "R left": 0.9378220732629037,
-      "static left": 0.6161403785027518,
-      "absorption left": 0.5126358684882588
+      "R left": 0.9378220732629037
      },
      "strain": {
       "R/Psi": 0.4224815305936309,
-      "error of static + absorption": 1.004463873373823,
-      "static/R": 0.0206729998084767,
-      "absorption/R": 0.013806333278383286,
+      "error of the equivalent sphere": 1.2650795600139086,
       "error of the frozen interior": 1.0429833184110477,
-      "R left": 0.9690150905738031,
-      "static left": 0.7801695486059845,
-      "absorption left": 0.6515218355140124
+      "R left": 0.9690150905738031
      },
      "axial": {
       "R/Psi": 0.2579962614137708,
       "error of the frozen interior": 0.15509746291430812,
-      "|B| D/U at periastron": 0.036167503719623455
+      "error of the equivalent sphere": 0.029104258107859323
      },
      "polar": {
       "R/Psi": 0.6890525965971454,
       "error of the frozen interior": 1.0545443185114083,
-      "|B| D/U at periastron": 0.01133870749938826
+      "error of the equivalent sphere": 1.3335996203382618
      }
     },
     "gravastar 0.4273": {
@@ -1668,33 +1316,25 @@
      "energy of R over energy at the horizon": 0.6947961972411832,
      "energy": {
       "R/Psi": 0.3523752291513057,
-      "error of static + absorption": 1.008332437067077,
-      "static/R": 0.07720950521033822,
-      "absorption/R": 0.030852389089396092,
+      "error of the equivalent sphere": 1.6471067867264326,
       "error of the frozen interior": 1.5195782084894887,
-      "R left": 0.902550537441534,
-      "static left": 0.33401196160835644,
-      "absorption left": 0.5126358684882588
+      "R left": 0.902550537441534
      },
      "strain": {
       "R/Psi": 0.297287523926077,
-      "error of static + absorption": 1.0058388490658194,
-      "static/R": 0.05110425232273595,
-      "absorption/R": 0.019620469565307275,
+      "error of the equivalent sphere": 1.2791643797205379,
       "error of the frozen interior": 1.2163008439430407,
-      "R left": 0.982580871874928,
-      "static left": 0.6246225862328288,
-      "absorption left": 0.6515218355140124
+      "R left": 0.982580871874928
      },
      "axial": {
       "R/Psi": 0.24291600536285593,
       "error of the frozen interior": 0.21881617232267161,
-      "|B| D/U at periastron": 0.023804791300651773
+      "error of the equivalent sphere": 0.04107660557857615
      },
      "polar": {
       "R/Psi": 0.3531549818580065,
       "error of the frozen interior": 1.5225474208462468,
-      "|B| D/U at periastron": 0.02633377577268428
+      "error of the equivalent sphere": 1.6503912244019028
      }
     },
     "sphere r=2.5": {
@@ -1702,33 +1342,25 @@
      "energy of R over energy at the horizon": 0.18209533918550586,
      "energy": {
       "R/Psi": 0.180395653732727,
-      "error of static + absorption": 0.6876073695418464,
-      "static/R": 0.5082355121986948,
-      "absorption/R": 0.060265408008934124,
+      "error of the equivalent sphere": 1.0982332591871679e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.44056927891132197,
-      "static left": 0.35261070370220127,
-      "absorption left": 0.5126358684882588
+      "R left": 0.44056927891132197
      },
      "strain": {
       "R/Psi": 0.09909330004261874,
-      "error of static + absorption": 0.6526968126655215,
-      "static/R": 0.5191384302869578,
-      "absorption/R": 0.05886291820767387,
+      "error of the equivalent sphere": 1.0725795974150773e-14,
       "error of the frozen interior": 0.0,
-      "R left": 0.7799356975922864,
-      "static left": 0.6869174716232689,
-      "absorption left": 0.6515218355140124
+      "R left": 0.7799356975922864
      },
      "axial": {
       "R/Psi": 0.3844059872258564,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.09281632756314052
+      "error of the equivalent sphere": 2.8199421579245746e-15
      },
      "polar": {
       "R/Psi": 0.1776788052075716,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 0.08809503620522513
+      "error of the equivalent sphere": 1.1183190868186263e-14
      }
     },
     "surface +1/2": {
@@ -1736,33 +1368,25 @@
      "energy of R over energy at the horizon": 0.07326766412754468,
      "energy": {
       "R/Psi": 0.11442813714981895,
-      "error of static + absorption": 1.0046220412655762,
-      "static/R": 8.221142820777594e-06,
-      "absorption/R": 0.06329991041228121,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9636307389753568,
-      "static left": 0.3605652071475404,
-      "absorption left": 0.5126464687369362
+      "R left": 0.9636307389753568
      },
      "strain": {
       "R/Psi": 0.05965138034607883,
-      "error of static + absorption": 1.0048544133820034,
-      "static/R": 8.868283373276915e-06,
-      "absorption/R": 0.06514917060085325,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9958865468207252,
-      "static left": 0.692715370761738,
-      "absorption left": 0.6515324723623712
+      "R left": 0.9958865468207252
      },
      "axial": {
       "R/Psi": 0.16828824970080886,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.0067502013693946e-06
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.11386499758459478,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 9.00812178503449e-07
+      "error of the equivalent sphere": null
      }
     },
     "surface -1/2": {
@@ -1770,33 +1394,25 @@
      "energy of R over energy at the horizon": 0.05911755060721859,
      "energy": {
       "R/Psi": 0.10278621427101506,
-      "error of static + absorption": 1.031740193947864,
-      "static/R": 9.152297950615997e-06,
-      "absorption/R": 0.21192845964860973,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.955467594384613,
-      "static left": 0.3605652071475404,
-      "absorption left": 0.512604152586068
+      "R left": 0.955467594384613
      },
      "strain": {
       "R/Psi": 0.05517068085820213,
-      "error of static + absorption": 1.0315776211456618,
-      "static/R": 9.588523039543058e-06,
-      "absorption/R": 0.2118376073345981,
+      "error of the equivalent sphere": null,
       "error of the frozen interior": 0.0,
-      "R left": 0.9951341554424745,
-      "static left": 0.692715370761738,
-      "absorption left": 0.6514900083883484
+      "R left": 0.9951341554424745
      },
      "axial": {
       "R/Psi": 0.21044055524122623,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 1.0067502013693946e-06
+      "error of the equivalent sphere": null
      },
      "polar": {
       "R/Psi": 0.10139186375772063,
       "error of the frozen interior": 0.0,
-      "|B| D/U at periastron": 9.00812178503449e-07
+      "error of the equivalent sphere": null
      }
     }
    },

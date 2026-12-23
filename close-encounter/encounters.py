@@ -1,6 +1,6 @@
 """What an object without a horizon changes in the radiation of a close encounter, computed for real frequencies.
 
-    python encounters.py table        eight encounters, six objects, l = 2: size of the change, its parts, what an orbit change can imitate
+    python encounters.py table        eight encounters, six objects, l = 2: size of the change, the equivalent sphere, what an orbit change can imitate
     python encounters.py octupole     two of them for l = 3
     python encounters.py refit        full fit of the waves of a hole to those of an object, as a test of the linear estimate
     python encounters.py waveforms    the waves of one encounter in time, for the figures
@@ -15,7 +15,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 from study import WORKERS, load, save                                       # first: another stage on the path has a study.py too
-from encounter.objects import inner, response, static, transfer
+from encounter.objects import inner, response, transfer
 from encounter.orbit import Orbit, amplitudes, flux
 from encounter.radial import Waves, tortoise
 from encounter.sphere import same_response
@@ -43,23 +43,15 @@ def nodes(panel):
 
 
 def _passed(args):
-    """b(w) for every object, its low-frequency form, the one with a frozen interior and that of the reflecting sphere with the same static response,
-    at the nodes of one panel."""
+    """b(w) at the nodes of one panel for every object, for the object with a frozen interior, and for its equivalent sphere (nan if the object absorbs)."""
     panel, l = args
     out = {}
     for w in nodes(panel):
         wave = Waves(l, w)
-        for parity in ("axial", "polar"):
-            u, du, _, _ = static(l, 3., parity)
-            v, dv = wave.out(np.array([3.]), parity)
-            c = ((du*v - u*dv)/(2*l + 1))[0]
-            g = wave.wronskian()/((2*l + 1)*c*c)
-            for name, obj in OBJECTS.items():
-                b, a = response(obj, l, parity)
-                hole = response(("BH",), l)[1]
+        for name, obj in OBJECTS.items():
+            for parity in ("axial", "polar"):
                 sphere = same_response(obj, l, parity)
-                out.setdefault((name, parity), []).append((transfer(obj, wave, parity), g*b, -1j*w*g*(hole - a)/(2*l + 1), _frozen(obj, wave, parity),
-                                                           transfer(sphere, wave, parity) if sphere else np.nan))
+                out.setdefault((name, parity), []).append((transfer(obj, wave, parity), _frozen(obj, wave, parity), transfer(sphere, wave, parity) if sphere else np.nan))
     return {k: np.array(v) for k, v in out.items()}
 
 
@@ -133,8 +125,8 @@ class Grid:
         return np.concatenate([DIFF @ f[i*P:(i+1)*P]*2/(b - a) for i, (a, b) in enumerate(self.base)])
 
     def transfer(self, name, kind):
-        """b on the fine nodes for every m: exact, static, absorption, frozen interior, reflecting sphere (nan if there is none)."""
-        k = ("exact", "static", "absorption", "frozen", "sphere").index(kind)
+        """b on the fine nodes for every m: exact, frozen interior, equivalent sphere."""
+        k = ("exact", "frozen", "sphere").index(kind)
         l = self.m[-1]
         pick = {p: np.concatenate([v[name, p][:, k] for _, _, v in self.fine]) for p in ("axial", "polar")}
         return np.column_stack([pick["axial" if (l + m) % 2 else "polar"] for m in self.m])
@@ -175,7 +167,7 @@ def analyse(grid, z, v, h, dv2, l=2):
            "mean frequency at the horizon": np.sum((energy*w)[:, None]*np.abs(horizon)**2)/e_hor, "objects": {}}
     shifts = changes(grid, z, v, h, dv2)
     for name in OBJECTS:
-        parts = {k: grid.transfer(name, k)*horizon for k in ("exact", "static", "absorption", "frozen", "sphere")}
+        parts = {k: grid.transfer(name, k)*horizon for k in ("exact", "frozen", "sphere")}
         r = parts["exact"]
         size = lambda f, q: np.sqrt(np.sum(q[:, None]*np.abs(f)**2))        # noqa: E731
         sphere = lambda pick, q: None if np.isnan(parts["sphere"][:, pick]).any() else size((r - parts["sphere"])[:, pick], q)/size(r[:, pick], q)  # noqa: E731
@@ -184,14 +176,12 @@ def analyse(grid, z, v, h, dv2, l=2):
         for norm, q in (("energy", g*w*w), ("strain", g*(w > CUT))):
             basis, _ = np.linalg.qr(np.column_stack([_real(f, q)/np.linalg.norm(_real(f, q)) for f in shifts.values()]))
             left = lambda f: 0. if not np.any(f) else float(np.linalg.norm(_real(f, q) - basis @ (basis.T @ _real(f, q)))/np.linalg.norm(_real(f, q)))  # noqa: E731
-            cell[norm] = {"R/Psi": size(r, q)/size(psi, q), "error of static + absorption": size(r - parts["static"] - parts["absorption"], q)/size(r, q),
-                          "static/R": size(parts["static"], q)/size(r, q), "absorption/R": size(parts["absorption"], q)/size(r, q),
-                          "error of the frozen interior": size(r - parts["frozen"], q)/size(r, q), "error of the sphere with the same static response": sphere(slice(None), q),
-                          "R left": left(r), "static left": left(parts["static"]), "absorption left": left(parts["absorption"])}
+            cell[norm] = {"R/Psi": size(r, q)/size(psi, q), "error of the equivalent sphere": sphere(slice(None), q),
+                          "error of the frozen interior": size(r - parts["frozen"], q)/size(r, q), "R left": left(r)}
         for parity, pick in (("axial", axial), ("polar", ~axial)):
             cell[parity] = {"R/Psi": size(r[:, pick], energy)/size(psi[:, pick], energy),
                             "error of the frozen interior": size((r - parts["frozen"])[:, pick], energy)/size(r[:, pick], energy),
-                            "error of the sphere with the same static response": sphere(pick, energy)}
+                            "error of the equivalent sphere": sphere(pick, energy)}
         row["objects"][name] = cell
     return row
 
@@ -220,19 +210,15 @@ def table(l=2, encounters=ENCOUNTERS, label="encounters.json"):
             orbits, h, dv2 = neighbours(rp, v)
             z = radiation(pool, [_shape(*q) for q in orbits], l)
             row = {**analyse(grid, z, v, h, dv2, l), "surface at the horizon": echoes(grid, z, passing)}
-            for name, cell in row["objects"].items():                       # for a source at rest there: what it adds to the static field outside
-                for parity in ("axial", "polar"):
-                    u, _, d, _ = static(l, rp, parity)
-                    cell[parity]["|B| D/U at periastron"] = abs(response(OBJECTS[name], l, parity)[0])*d/u
             out[f"{rp:g}|{v:g}"] = row
             print(f"r_p={rp:g} v={v:g}: E={row['energy at infinity']:.4e}, horizon/infinity {row['energy at the horizon']/row['energy at infinity']:.2e}, "
                   f"axial share {row['axial share']:.3f}, mean frequency {row['mean frequency']:.3f}  ({time.time() - start:.0f} s)\n   surface at the horizon: "
                   + ", ".join(f"{k} {q:.2e}" for k, q in row["surface at the horizon"].items()))
             for name, c in row["objects"].items():
-                e, s = c["energy"], c["strain"]
+                e, s, mirror = c["energy"], c["strain"], c["energy"]["error of the equivalent sphere"]
                 print(f"   {name:17s} R/Psi {e['R/Psi']:.2e} (axial {c['axial']['R/Psi']:.1e}, polar {c['polar']['R/Psi']:.1e}; strain {s['R/Psi']:.1e})  energy {c['energy change']:+.1e}"
-                      f"  static {e['static/R']:.2f} absorption {e['absorption/R']:.2f} error {e['error of static + absorption']:.2f} frozen {e['error of the frozen interior']:.2f}"
-                      f" (axial {c['axial']['error of the frozen interior']:.2f})  left {e['R left']:.2f}, strain {s['R left']:.2f}", flush=True)
+                      f"  sphere {'-' if mirror is None else f'{mirror:.3f}'} frozen {e['error of the frozen interior']:.2f} (axial {c['axial']['error of the frozen interior']:.2f})"
+                      f"  left {e['R left']:.2f}, strain {s['R left']:.2f}", flush=True)
     save(label, {"objects": {n: {p: response(o, l, p) for p in ("axial", "polar")} for n, o in OBJECTS.items()}, "encounters": out})
 
 
@@ -292,21 +278,22 @@ def refit():
     save("refit.json", out)
 
 
+def in_time(grid, u, f):
+    """The harmonic l = m = 2 at the retarded times u from its transform and that of m = -2: Psi_{l,-m}(w) = conj Psi_{lm}(-w) for even m."""
+    plus, minus = (list(grid.m).index(m) for m in (2, -2))
+    e = np.exp(-1j*np.outer(u, grid.w))*grid.weight
+    return [float(f"{x:.6g}") for x in (((e @ f[:, plus]) + np.conj(e @ f[:, minus]))/(2*np.pi)).real]
+
+
 def waveforms(rp=4.2, v=0.):
     """Psi and R for m = 2 as functions of retarded time."""
-    out, u = {}, np.arange(-120., 260.01, .5)
+    u = np.arange(-120., 260.01, .5)
     with ProcessPoolExecutor(WORKERS) as pool:
         grid = Grid(panels_for_objects(pool))
         z = radiation(pool, [_shape(rp, v)])
-        psi, horizon = grid.finer(z[:, 0, :, 0]), grid.finer(z[:, 0, :, 1])
-        plus, minus = list(grid.m).index(2), list(grid.m).index(-2)
-
-        def back(f):
-            e = np.exp(-1j*np.outer(u, grid.w))*grid.weight
-            return ((e @ f[:, plus]) + np.conj(e @ f[:, minus]))/(2*np.pi)   # Psi_{l,-m}(w) = conj Psi_{lm}(-w) for even m
-        digits = lambda q: [float(f"{x:.6g}") for x in q]                    # noqa: E731
-        out = {"u": u.tolist(), "hole": digits(back(psi).real), "objects": {n: digits(back(grid.transfer(n, "exact")*horizon).real) for n in OBJECTS}}
-    save("waveforms.json", {"periastron": rp, "velocity": v, **out})
+    psi, horizon = grid.finer(z[:, 0, :, 0]), grid.finer(z[:, 0, :, 1])
+    save("waveforms.json", {"periastron": rp, "velocity": v, "u": u.tolist(), "hole": in_time(grid, u, psi),
+                            "objects": {n: in_time(grid, u, grid.transfer(n, "exact")*horizon) for n in OBJECTS}})
 
 
 if __name__ == "__main__":

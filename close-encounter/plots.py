@@ -67,39 +67,72 @@ COLOR = {"gravastar 0.30": BLUE, "gravastar 0.40": BLUE, "gravastar 0.4273": BLU
 
 
 def size():
-    """Size of the change against periastron, and how well the static response describes it."""
-    d = load("encounters")["encounters"]
+    """Size of the change against periastron: the six objects, and spheres of several radii for all objects without absorption that do not yield."""
+    d, spheres = load("encounters")["encounters"], load("sphere_sizes")
     keys = [k for k in d if k.endswith("|0")]
     x = np.array([float(k.split("|")[0]) for k in keys])
-    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.8), layout="constrained")
-    ends = [{}, {}]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.6, 4.8), layout="constrained", sharey=True)
+    end = {}
     for name, color in COLOR.items():
         style = dict(color=color, marker="o", markersize=5, markeredgecolor="white", markeredgewidth=.8)
         if name == "surface -1/2":
             style.update(dashes=(4, 2))
-        for ax, part, end in zip(axes, ("R/Psi", "error of static + absorption"), ends):
-            y = [d[k]["objects"][name]["energy"][part] for k in keys]
-            ax.plot(x, y, **style)
-            end[name] = y[-1]
-    a, b = axes
+        y = [d[k]["objects"][name]["energy"]["R/Psi"] for k in keys]
+        a.plot(x, y, **style)
+        end[name] = y[-1]
     mirror = [d[k]["surface at the horizon"]["|R|=1, all echoes"] for k in keys]
     a.plot(x, mirror, color=ORANGE, linewidth=1.5, linestyle=":")
     note(a, "perfect mirror at the\nhorizon, all echoes", (12, mirror[-1]), "data", xytext=(8, 0), textcoords="offset points", va="center", color=INK)
-    a.plot([3.7, 12.1], [.01, .01], **DASH)
-    note(a, "1 per cent", (3.8, .01), "data", va="top", xytext=(0, -4), textcoords="offset points")
     a.set(yscale="log", ylim=(5e-6, 1.5), ylabel="R/$\\Psi$ (root of the energy ratio)")
-    a.set_title("How large the change of the wave is")
-    b.set(ylim=(0, 1.5), ylabel="error relative to R")
-    b.set_title("Error if only static response and absorption are kept")
-    b.plot([3.7, 12.1], [1, 1], **DASH)
-    for ax in axes:
+    a.set_title("Six objects")
+    for name, text, dy in (("gravastar 0.4273", "gravastar 0.4273", 0), ("sphere r=2.5", "sphere r = 2.5M", 3), ("gravastar 0.30", "gravastar 0.30", 0),
+                           ("gravastar 0.40", "gravastar 0.40", -2), ("surface +1/2", "surfaces near the\nhorizon, +1/2 and\n\N{MINUS SIGN}1/2 (dashed)", 0)):
+        note(a, text, (12, end[name]), "data", xytext=(8, dy), textcoords="offset points", va="center", color=INK)
+    for (r, q), color in zip(spheres.items(), ("#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#104281")):
+        t = [(float(k), v) for k, v in q["R/Psi"].items() if float(k) <= 12]
+        b.plot(*np.array(t).T, color=color)
+        note(b, f"$r_B$ = {r}M", t[-1], "data", xytext=(8, 0), textcoords="offset points", va="center", color=INK)
+    b.set_title("Any object to which the law of the equivalent sphere applies, polar waves")
+    for ax in (a, b):
+        ax.plot([3.7, 12.1], [.01, .01], **DASH)
         ax.set(xlim=(3.7, 14.9), xticks=range(4, 13, 2), xlabel="periastron of the parabolic orbit, r$_p$/M")
-    for ax, name, text, dy in ((a, "gravastar 0.4273", "gravastar 0.4273", 0), (a, "sphere r=2.5", "sphere r = 2.5M", 3), (a, "gravastar 0.30", "gravastar 0.30", 0),
-                               (a, "gravastar 0.40", "gravastar 0.40", -2), (a, "surface +1/2", "surfaces near the\nhorizon, +1/2 and\n\N{MINUS SIGN}1/2 (dashed)", 0),
-                               (b, "surface -1/2", "surface \N{MINUS SIGN}1/2", 0), (b, "gravastar 0.4273", "surface +1/2 and\ngravastar 0.4273", 0),
-                               (b, "gravastar 0.40", "gravastar 0.40", 0), (b, "gravastar 0.30", "gravastar 0.30", 6), (b, "sphere r=2.5", "sphere r = 2.5M", -6)):
-        note(ax, text, (12, ends[ax is b][name]), "data", xytext=(8, dy), textcoords="offset points", va="center", color=INK)
+    note(a, "1 per cent", (3.8, .01), "data", va="top", xytext=(0, -4), textcoords="offset points")
     finish(fig, "size")
+
+
+def sphere():
+    """Waves of three objects with one static response, and the difference between object and sphere against its estimate."""
+    d = load("sphere_same")
+    u, top, q = np.array(d["u"]), max(np.abs(d["hole"])), d["B=-60"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.6, 4.8), layout="constrained")
+    a.plot(u, 100*np.array(q["sphere"])/top, color="#c9c9c9", linewidth=7, label=f"reflecting sphere, r = {q['r_B']:.2f}M")
+    for obj, color, dash in zip(q["objects"], (BLUE, ORANGE, AQUA), ((None, None), (5, 2.5), (1.5, 1.8))):
+        a.plot(u, 100*np.array(obj["wave"])/top, color=color, linewidth=1.6, dashes=dash, label=f"gravastar, edge at {obj['edge']:.2f}M")
+    a.set(xlim=(-30, 60), xlabel="retarded time u/M", ylabel="R / peak of the hole, per cent")
+    a.set_title(f"Three objects with B = \N{MINUS SIGN}60, periastron {d['periastron']:g}M")
+    a.legend(loc="upper right", fontsize=8.5)
+    new, old, kinds = load("sphere_withheld")["cases"], load("sphere_scan"), {}
+    for rows, fresh in ((old, False), (new, True)):
+        for q in rows.values():
+            if q["delta"] is None:
+                continue
+            kind = "soft" if q["B"] > 0 else "near" if q["r_B"] < 2.05 else "stiff"
+            kinds.setdefault((kind, fresh), []).extend((c["estimated difference"], c["difference"]) for c in q["orbits"].values())
+    for (kind, fresh), points in kinds.items():
+        color = {"stiff": BLUE, "soft": ORANGE, "near": AQUA}[kind]
+        look = dict(markerfacecolor=color, markeredgecolor="white", markeredgewidth=.7, markersize=6.5) if fresh else dict(markerfacecolor="none", markeredgecolor=color, markeredgewidth=1.1, markersize=4.5)
+        b.plot(*np.array(points).T, marker="o", linestyle="none", **look)
+    x = np.array([1e-5, 10.])
+    b.plot(x, x, **DASH)
+    b.plot([.05, .05], [2e-3, 5], **DASH)
+    note(b, "predictions\nup to here", (.05, 2.2e-3), "data", xytext=(5, 0), textcoords="offset points", va="bottom")
+    b.set(xscale="log", yscale="log", xlim=(3e-5, 5), ylim=(3e-5, 5), xlabel="estimate from static norms, |$\\delta$| $\\Omega_2$", ylabel="difference between object and sphere, relative to R")
+    b.set_title("How well the sphere replaces the object")
+    for text, color in (("B < 0", BLUE), ("B > 0", ORANGE), ("B < 0, sphere within 0.05M of the horizon", AQUA)):
+        b.plot([], [], marker="o", markersize=6.5, color=color, label=text, **RING)
+    b.legend(loc="lower right", fontsize=8.5, handletextpad=.1)
+    note(b, "filled: new objects and orbits, computed\nafter the estimates were committed;\nrings: cases used to find the law", (.03, .97), va="top")
+    finish(fig, "sphere")
 
 
 def shell():
@@ -164,5 +197,5 @@ def evidence():
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ("waveforms", "size", "shell", "evidence"):
+    for name in sys.argv[1:] or ("waveforms", "size", "sphere", "shell", "evidence"):
         globals()[name]()
