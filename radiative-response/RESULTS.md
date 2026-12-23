@@ -47,6 +47,17 @@ The uncertainty of a measured number is the sum of its changes under finer eleme
 shortened, 31 only by a second reading that was added after the first results, 36 never reach the target. One number of the second reading disagrees, and five do in development; the cause is a polynomial that is too crude
 at x = 34, shown with exact transforms. The full record, with every change of method, is in PROTOCOL.md, section 6. [evidence.png](figures/evidence.png) shows all 684 comparisons: every prediction was read in two ways and four objects were evolved twice.
 
+**The earlier finite-radius results** (`audit.json`). Three cases of `boundary-tests` were evolved again with this code and with uncertainties that do not use the static solution:
+
+| Object | B | static | alpha | static |
+|---|---|---|---|---|
+| gravastar 0.455 | -4.7389 +- 0.0041 | -4.7390 | 12.79 +- 0.17 | 12.80 |
+| wall x = -13, zeta = 0.6 | 0.0107 +- 0.0031 | 0.0107 | -8.99 +- 0.08 | -9.00 |
+| wormhole 2.013 (second reading, 3500M) | -0.9783 +- 0.0015 | -0.9793 | 12.76 +- 0.14 | 12.80 |
+
+They agree. This confirms the earlier numbers independently to 0.1 to 0.2 per cent in B for the gravastar and the wormhole, to 0.003 for the small B of the wall, and to about 1 per cent in alpha. It does not confirm the much smaller errors quoted
+there (1e-7 to 6e-4), because the numerical floor in them was set by comparison with the static solution of the same grid.
+
 ![Second and third moment of a withheld gravastar while the record grows](figures/moments.png)
 
 *Withheld gravastar 0.4273, ingoing pulse, record up to retarded time U in units of M. Left and centre: the raw second moment is 1.5 per cent too large at U = 376M and 0.6 per cent at 1000M, as 6M/U. With the missing tail, which

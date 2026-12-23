@@ -89,7 +89,8 @@ quoted uncertainty (at most 0.5, 0.7 and 0.93 of it); at x = 34 it exceeds the u
 **7. The audit of the older finite-radius cases needed three attempts.** Three formerly withheld objects of `boundary-tests` (GS 0.455, wall x = -13 with zeta = 0.6, WH 2.013) were evolved with the older compact pulse
 (half-width 10, observer at x = 50). First attempt, ten cases with the default settings: inconclusive throughout; the trapped waves were not resolved and, for WH 2.013, the slices bent so close to the
 throat that they were not spacelike (`evolve.py` now refuses such slices). Second attempt, shorter time steps: B to 5 per cent; elements of degree 18 do not resolve this pulse, which is not analytic at
-its ends. Third attempt, degree 26 and a record of 3500 M for the wormhole: `audit.json`. The uncertainties of this audit do not use the static solution, unlike the numerical floor of the older study, which was set by comparing with it.
+its ends. Third attempt, degree 26 and a record of 3500 M for the wormhole: `audit.json`. The uncertainties of this audit do not use the static solution, unlike the numerical floor of the older study, which was set by comparing with the static solution of the same grid.
+All three agree with the static values, with uncertainties far larger than the older ones; the table is in RESULTS.md, section 2.
 
 The older predictions for finite records contain an integral along the branch cut, first with 24 and later with 60 nodes; both versions remain in the history. Its accuracy (`old_cut.json`, three objects, units of the static values): 24 to 100
 nodes change the correction of the first moment by at most 9e-9, a cut to 0.06 ... 0.18 instead of 0.12 by at most 4e-9; 12 nodes change it by 5e-5 and a cut to 0.03 by 1e-7. The path must lie on the cut: at a distance of 1e-12 the first moment is
