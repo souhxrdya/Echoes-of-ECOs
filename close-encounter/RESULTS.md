@@ -7,17 +7,17 @@ response of the object (Love number k = B/(12 r_o^5) for radius r_o), A its abso
 
 1. **For stiff objects that do not absorb, one static number decides the wave of a close encounter.** An object with static response B < 0 acts like a reflecting sphere, Psi = 0, at the radius r_B
    where the static field outside the object would have its zero: U(r_B) + B D(r_B) = 0. Nothing is fitted. On parabolic orbits down to 4.2M (capture begins at 4M) object and sphere differ by about 1
-   per cent of R, by at most 3.3 per cent for the gravastars and 4.3 per cent for the uniform stars to which the law applies. That is decided beforehand, by an estimate from static integrals of at
-   most 5 per cent. The reason can be proved in the simplest case: the second-order terms in frequency of object and sphere nearly cancel (section 4). With a second static number, the norm N of the
-   static field inside the object, the difference falls to at most 0.6 per cent.
+   per cent of R, by at most 3.3 per cent for the gravastars and 4.3 per cent for the uniform stars to which the law applies. Whether it applies is decided beforehand: an estimate from static
+   integrals must give at most 5 per cent. The reason can be proved in the simplest case: the second-order terms in frequency of object and sphere nearly cancel (section 4). With a second static
+   number, the norm N of the static field inside the object, the difference falls to at most 0.8 per cent.
 2. **The law was tested with predictions committed before the waves were computed.** How far object and sphere may differ follows from static integrals. Of 67 such predictions, for 13 new objects, 65
    hold. The 2 that fail belong to the fastest orbit (v = 0.5): there object and sphere differ by 3.0 and 3.7 per cent instead of at most 2.3 and 3.4. So the sphere still describes these waves, but
    the frozen rule for its error is too optimistic for fast orbits when the sphere lies near the horizon.
 3. **The change of the wave reaches per cents and more.** On parabolic orbits R/Psi (root of the ratio of the energies) passes 1 per cent at periastron 4.9M to 5.4M for half-reflecting surfaces at the
    horizon and a gravastar of compactness 0.30, at 6.1M for a reflecting sphere at 2.5M, and at 7.5M and 9.7M for two gravastars whose shell is set vibrating. For distant orbits R/Psi = 7.52 |k|
    (r_o/r_p)^5, k being the Love number.
-4. **Where static numbers are not enough:** objects with B > 0, which yield, so that their own vibration decides, also with the second number; objects whose sphere lies within 0.05M of the horizon;
-   and surfaces that absorb. Ordinary fluid stars have B > 0 for polar waves.
+4. **Where static numbers are not enough:** objects with B > 0, which yield: their own vibration decides, and the second number does not help; some objects whose sphere lies within 0.05M of the
+   horizon; and surfaces that absorb. Ordinary fluid stars have B > 0 for polar waves.
 5. **The exact statements at null infinity hold for this source and for polar waves**, there with one changed constant (5/12 instead of 1/6). Of 360 numbers predicted before the evolutions 312 agree,
    46 are inconclusive and 2 disagree; the two are traced to the rule that reads a finite record, not to the theory. In the third moment absorption and static response separate by phase.
 6. **A body on a parabolic orbit gives no net tidal kick with |m| = l**, for every l in Newtonian order and to 1.4 per cent (l = 2) in the exact field. The static imprint in the second moment is
@@ -198,8 +198,8 @@ for all cases of scan and test, without a prediction ("difference with two numbe
 | B > 0, periastron below 10M | 24 | 12 to 118 | 16 to 143 |
 | B > 0, periastron from 20M on | 9 | 0.6 to 6.8 | at most 0.17 |
 
-So two static numbers give the wave of a stiff object within 0.6 per cent of R, in all cases computed. For a soft one on a close orbit they do not, because an expansion about zero frequency does not
-reach beyond the first vibration.
+So two static numbers give the wave of a stiff object within 0.8 per cent of R, in all cases computed; the largest value, 0.75, belongs to the gravastar with its edge at 3.70M in the figure, which is
+not part of scan or test. For a soft one on a close orbit they do not, because an expansion about zero frequency does not reach beyond the first vibration.
 
 **For distant orbits** (18) reduces to R/Psi = 7.52 |k| (r_o/r_p)^5 with k = B/(12 r_o^5). For the sphere r = 2.5M the exact value exceeds this by factors of 1.8, 2.8, 3.4, 3.1 and 2.2 at 12M, 8M, 6M,
 5M, 4.2M.

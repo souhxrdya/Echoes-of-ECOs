@@ -40,7 +40,10 @@ slices, elements, static solutions and the measuring rules of that folder and ch
 ## Running it
 
 Used here: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, mpmath 1.3.0, matplotlib 3.10.3 (figures only), Windows 11 with four cores. Run everything from this folder. The tests take about two minutes,
-`reproduce.sh` about an hour and a half.
+`reproduce.sh` up to two hours; the commands of `study.py` and `checks.py` can run at the same time as those of `encounters.py` and `sphere.py`, which halves this.
+
+Checked in a fresh clone from which all computed files had been removed: every result file and every figure came out identical byte for byte (all parts at commit `b1ddc6c`, the parts of `sphere.py`
+again at commit `dd77254`).
 
 ```
 python -m unittest tests.test_waves
