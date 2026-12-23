@@ -1,0 +1,44 @@
+# Radiative response
+
+Does the gravitational radiation of a disturbed compact object contain its static tidal response and its absorption, and when can they be read from it? Axial waves on a non-rotating background,
+from the initial slice to future null infinity, for black holes, gravastars, wormholes and partly reflecting surfaces.
+
+Start with [RESULTS.md](RESULTS.md). [DERIVATION.md](DERIVATION.md) has the theory, [PROTOCOL.md](PROTOCOL.md) the rules, the frozen predictions and every deviation, [LITERATURE.md](LITERATURE.md) the
+comparison with published work.
+
+The work starts from commit `cc878e1` and continues investigation C of `boundary-tests/`. It reads one result file of that folder for comparison and changes nothing outside this one.
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `radiation/exact.py` | frequency domain with arbitrary precision: static and outgoing solutions, response of each object, radiation field |
+| `radiation/evolve.py` | time domain: spectral elements on slices that reach future null infinity |
+| `radiation/moments.py` | the universal part: tail, truncated moments, how (q0, q1) are read from a record |
+| `radiation/measure.py`, `cases.py` | uncertainties and verdicts; objects, pulses, predictions |
+| `study.py`, `checks.py`, `plots.py` | evolutions and comparisons; high-precision tests of the theory; figures |
+| `results/`, `figures/`, `tests/` | all numbers as JSON; six figures; 20 tests |
+
+| Result | Command | Content |
+|---|---|---|
+| `predictions*.json` | `study.py freeze`, `freeze_second`, `freeze_third` | predictions from static solutions, committed before the evolutions. Do not run these again |
+| `development.json` | `develop` | cases used to choose the method |
+| `withheld*.json` | `withheld`, `withheld_more`, `withheld_second`, `withheld_third` | measured against predicted, with verdicts |
+| `tails.json`, `curves.json` | `tails`, `curves` | late field; records of growing length, convergence |
+| `transfer.json`, `recovery.json` | `transfer`, `recover` | what can be read without knowing the pulse |
+| `budget.json` | `budget` | size of the moments and of the low-frequency part |
+| `audit.json` | `audit` | three cases of `boundary-tests` with this independent code |
+| `checks.json` | `checks.py` | twelve attempts to break the low-frequency statements, and the size of errors that would imitate an object |
+
+## Running it
+
+Python 3.11 with numpy 1.26, scipy 1.15, mpmath, and matplotlib for the figures. Run everything from this folder.
+
+```
+python -m unittest tests.test_solutions
+python -m unittest tests.test_evolution
+python -m unittest tests.test_moments
+python study.py show withheld
+python study.py tally
+sh reproduce.sh
+```

@@ -1,0 +1,124 @@
+# Results
+
+Notation as in [DERIVATION.md](DERIVATION.md): R is the field of an object minus the field of a black hole of the same mass for the same initial data, u is retarded time, M = 1 in numbers.
+B is the static response of the object (Love number k = B/12), A its absorption (64 for the hole, 0 for lossless objects), alpha = (64 - A)/5. J_Pi and J_g are integrals of the
+initial data with the decaying static solution D, q0 = B J_Pi, q1 = alpha J_Pi + B J_g.
+
+## In short
+
+1. **The static response does reach null infinity, but not as an area.** The extra radiation has zero area and zero first moment. Its second moment is (2/15) B J_Pi. At finite radius the area itself gives B; that
+   statement does not carry over to infinity, and at a finite extraction radius of 100M the second moment is still 40 per cent off.
+2. **Absorption is in the third moment, behind a logarithm that is the same for all objects.** The logarithm is known in advance, including its constant, so it can be removed without knowing the object. The missing horizon is
+   then read as alpha = 12.8.
+3. **The late tail -6M m_2 u^-4 contains nothing new.** Its ratio to the second moment is fixed by the mass alone.
+4. **B and A can be recovered from waveforms if the source is known, and only ratios can be if it is not.** Agreement of both moments with the hole does not prove a horizon: a
+   reflecting boundary with both numbers of the hole exists.
+5. **The imprint is very small.** The frequencies that carry it (M omega < 0.05) hold between 1e-14 and 1.2e-6 of the power of R. These are statements about computed waveforms, not about detection.
+
+## 1. The law for l = 2
+
+    int R du = int u R du = 0 ,        int u^2 R du = (2/15) q0 ,        R -> -(4/5) M q0 u^-4 ,
+    int^U u^3 R du = -(2/5) {q1 + 2M q0 [ln(U/4M) - 1/6]} + O(ln U/U) .
+
+It holds for every object that is linear, causal and without growing or static free modes, whose response is once differentiable at zero frequency. General l and the assumptions: DERIVATION.md, sections 1 and 5.
+
+## 2. Evidence
+
+"Withheld" means: predicted from static solutions, committed, then evolved. Counts are predictions confirmed within the precision target, by any of the runs, over all predictions; the others stayed inconclusive.
+No prediction disagrees in the reading fixed in advance.
+
+| Claim | Assumptions | Analytic | Independent numerical evidence | Leading uncertainty | Status | What would refute it |
+|---|---|---|---|---|---|---|
+| Finite radius: int R dt = (D/5) q0, -int t R dt = (D/5) q1 | H1-H4 | proof | l = 2: 122 of 128 withheld numbers, best cases to 1e-10; l = 3: 28 of 40 | the time integral of a linear scheme is its own static solution, so the evolution has to be tested separately (it is) | established | a converged difference for an object that satisfies H1-H4 |
+| alpha = (64 - A)/5, A = 0 for the wormhole | H2 | proof (conserved u^2 d lambda/ds) | agrees with the older solver for 15 objects; energy balance; dissipation number of the literature | none known | established | a lossless object with A not 0 |
+| Zeroth and first moment at null infinity vanish | H1-H4 | proof | all 136 withheld values within 3 of their uncertainties | rounding, for long ringing | established | a converged value |
+| Second moment = (2/15) q0 | H1-H4 | proof; low-frequency factor also published | l = 2: 38 of 39 (15 of them only in the second reading), gravastar within 5e-5, wormhole within 2e-4; l = 3: 4 of 10 | ringing at the end of the record | established for l = 2; l = 3 tested for walls only | as above |
+| Third moment = -(2/5) q1 after the logarithm | as above, M and clock known | derived to the order needed; constants checked with 40 digits | l = 2: 34 of 39 (16 only in the second reading), gravastar within 1e-3, wormhole within 7e-3; l = 3: 4 of 10 | as above, weighted by u^3 | established for l = 2 | a different constant or a non-universal logarithm |
+| Tail: two orders | same | derived | field over prediction 0.995 to 1.000 for 300 < u < 2000 (wall), within 1 per cent for the difference of two walls, 1 to 7 per cent low for data at rest | rounding beyond 2000M | confirmed; leading order known for scalar waves | another power or sign |
+| Two walls with equal B: only absorption remains | same static solution | proof | 24 of 24, q1 within 6e-4 | none seen | established | a logarithm or a second moment |
+| One waveform, g = 0: q1 = -(A/5) J_Pi | known data | proof | hole: -0.548764 +- 1.7e-4, predicted -0.548772; lossless star: 0.00002 +- 0.00018 | only the second reading is precise enough | confirmed in the reading added later | a third moment without absorption |
+| Surface near the horizon: B -> 0, alpha -> (64/5) 2R/(1+R) | R independent of frequency, not -1 | derived | 16 of 16 at finite radius; q1 for R = 1/2 within 7e-3, for R = -1/2 within 3e-2 (one of two inconclusive) | slow response of the cavity | confirmed for x = -20 | alpha that vanishes with the distance to the horizon |
+| Unknown data: B_1/B_2 and alpha_1/B_1 - alpha_2/B_2 | same pulse for two objects and a hole | proof | 36 of 36 inside their uncertainties; ratio of the spectra equals kappa_1/kappa_2 to 5e-6 at 40 frequencies, three pulses | accuracy of q1 | established | a ratio that depends on the pulse |
+
+The uncertainty of a measured number is the sum of its changes under finer elements, shorter time steps, other slices and shorter records. It never uses the prediction (PROTOCOL.md, section 4).
+
+**Seen and withheld.** Development: four objects, four pulses, 95 of 96 numbers agree and one is inconclusive. Withheld: 266 numbers; 166 agree by the procedure fixed in advance, 33 more after the time steps were
+shortened, 31 only by a second reading that was added after the first results, 36 never reach the target. One number of the second reading disagrees, and five do in development; the cause is a polynomial that is too crude
+at x = 34, shown with exact transforms. The full record, with every change of method, is in PROTOCOL.md, section 6. [evidence.png](figures/evidence.png) shows all 684 comparisons: every prediction was read in two ways and four objects were evolved twice.
+
+![Second and third moment of a withheld gravastar while the record grows](figures/moments.png)
+
+![Two walls with the same static response and different absorption](figures/equal_response.png)
+
+More figures: [P(s) and its logarithm](figures/logarithm.png), [late tails](figures/tails.png), [ratio of two spectra for three pulses](figures/transfer.png).
+
+## 3. When can the imprint be recovered?
+
+| Known | Recoverable | Lost |
+|---|---|---|
+| object and hole with the same known data; mass, clock | B from the second moment, alpha from the third; with the whole record the response at every frequency | |
+| one waveform, known data | B: the hole's own part int U Pi dx is a number, no simulation needed. A: from the third moment, directly if g = 0 | |
+| two surfaces at the same place with equal B, known data | difference of their absorption, without hole, logarithm or clock | B |
+| two objects and a hole, same unknown data | B_1/B_2, alpha_1/B_1 - alpha_2/B_2, and kappa_1/kappa_2 at every frequency | B, alpha separately |
+| one object and a hole, same unknown data | q0 and q1; whether q0 vanishes | B and alpha cannot be separated from the source |
+| one waveform, unknown data | the mass, from tail over second moment | everything about the object |
+
+**Clean absorption, without logarithm**, needs q0 = 0. That happens for the difference of two surfaces with equal B, for one waveform with g = 0 and int (U + BD) Pi = 0, and nearly for a partly reflecting surface close to the horizon. In all other
+cases the logarithm has to be removed, which the known constant allows.
+
+Conditions, with the sizes found here:
+
+- **Length.** The raw second moment is wrong by 6M/U: 1 per cent needs 600M. With the missing tail added from the same record (no object enters) the error is below 2e-5 for records of 400M to 800M. Longer records get worse in this code,
+  because rounding errors of 1e-15 in the field are weighted with u^2.
+- **Distance.** At extraction radius r_o the second moment is wrong by [6M ln(r_o/2M) - M + 3 q1/q0]/r_o, 5 per cent at 1000M. Null infinity, or this formula, is needed.
+- **Trapped waves.** They need not decay. The transform at small s needs a record longer than several echo times: for the wormhole at 2.013, whose slowest mode lives 2e4 M, a record of 3500M gives B within 1.1e-3 and alpha within 3e-3, while the moments themselves are useless.
+- **Slow interiors.** A record of length U sees the response at omega ~ 1/U. A wall that relaxes in 1e4 M shows B = -540 on short records and +641 on long ones.
+- **Source.** The time integral of the tidal field must not vanish. An encounter has one; a bound orbit has none beyond its secular part, and there B shows in the orbital phase instead.
+- **Reference.** For the pulses used here an error of 4e-6 to 1.3e-4 in the amplitude, or of 5e-5 to 3e-3 in the mass, of the hole's waveform imitates the whole effect of the gravastar.
+
+## 4. How small it is
+
+For a source concentrated at radius r_s the object changes the second moment by the fraction B D(r_s)/r_s^3, which falls as r_s^-5, the usual suppression of a static tide:
+
+| r_s | 2.5 | 3 | 4 | 6 | 10 | 15 |
+|---|---|---|---|---|---|---|
+| gravastar 0.4273 (B = -7.59) | 26 % | 7.3 % | 1.3 % | 0.14 % | 0.0091 % | 0.0011 % |
+| wormhole 2.337 (B = -1.07) | 3.6 % | 1.0 % | 0.18 % | 0.019 % | 0.0013 % | 0.0002 % |
+
+(`source_distance` in `checks.json`; all shares are negative.) In R itself the early signal and the ringdown cancel in the moments: |int u^2 R du| is 1.3e-8 to 1.4e-3 of int u^2 |R| du. The share of int R^2 du at M omega < 0.05 is
+1.3e-14 to 1.2e-6, at M omega < 0.1 it is 2.4e-12 to 7.4e-5 (`budget.json`, four objects, three pulses). In white noise the band below 0.05 therefore reaches a signal-to-noise ratio of 1 only if all of R has one of about 1e3 to 1e7.
+For 30 solar masses this band ends at 54 Hz: the frequency is not the problem, the amplitude is.
+
+One thing helps. A linear calibration error, however it depends on frequency, changes the second moment of R only by its own relative size at zero frequency, because the lower moments vanish. For a complete waveform this is the reference error of
+section 3. Noise and errors that are not linear in the signal are not suppressed.
+
+## 5. What changed in the interpretation
+
+- The time integral at finite radius is a statement about the near field. At infinity the same information sits two powers of u higher, because the far zone passes a quadrupole only as its second time derivative.
+- B is a gain and alpha a delay: the object answers a tidal field E with B E + alpha dE/dt. Both numbers belong to the actual interior at omega -> 0, not to a chosen static matter model. For the thin-shell wormhole this gives
+  k = 16/[5(25 + 12 ln xi)], with 25 where the published static calculation has 31. The published gravastar constant is reproduced, and there the two problems coincide.
+- The logarithm is not an obstacle and not information. It is the same factor for all objects.
+- The late tail of a complete waveform is not a test of absorption: for the pulse used here the term with the horizon would dominate only beyond 7e4 M.
+- A surface very close to the horizon has nearly no static response, but its missing absorption does not become small.
+- The jump of the transform across its branch cut must be taken on the cut. At kappa = 1e-3 a contour displaced by an angle of 0.01 gives the wrong sign.
+
+## 6. Known, repeated, new
+
+Details and equation numbers: [LITERATURE.md](LITERATURE.md).
+
+- **Known:** the low-frequency factor T and its constants; tails with their exponents; for scalar waves on black holes also the statement that an integral of the radiation fixes the tail; the static response as time integral of a retarded response;
+  differences of two objects as reflectivity times a horizon waveform; the absorption of the hole.
+- **Repeated here for this problem:** all of these, with independent codes, for l up to 4 and three spins where it applies.
+- **Not found in the literature searched:** the signed relation of the second and third moment at null infinity to B and A of an arbitrary compact object; the correction for a finite record; the comparison of two surfaces with equal B; absorption from one waveform;
+  the finite absorption signal of surfaces near the horizon; the boundary with both numbers of a hole; the constant 25. This is not a claim of priority.
+
+## 7. Not answered
+
+- Axial waves on a non-rotating background only. The polar sector, spin and second-order effects are untouched.
+- The data are pulses, not astrophysical sources. How large B D/U becomes for a body that really comes close is unknown.
+- l = 3 at null infinity is confirmed for two walls at r = 4, not for objects behind the barrier.
+- H2 is an assumption about the interior. Diffusive memory, lambda ~ s^(1/2), breaks the third moment but not the second (`slow_interiors`); reflectivities that depend on |omega| are outside.
+- The shell of the wormhole is assumed to keep its angular momentum. Other matter gives other constants.
+
+**Next step.** A detector study would come too early. The more decisive calculation is a small body on a close encounter or plunge, with and without horizon, in the same code with a source term: it replaces J_Pi by int int D S dt dx, decides whether the
+fraction in section 4 can reach per cent level in a real event, and needs no new theory.

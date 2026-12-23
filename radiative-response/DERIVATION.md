@@ -11,7 +11,7 @@ Psi_tt - Psi_xx + V Psi = 0 with V = (1 - 2M/r)(L/r^2 + 2M(1 - S)/r^3) outside r
 - **H2.** Seen from outside, the object is a logarithmic derivative lambda(s) = u'/u at a point x_m left of the data, real for real s, analytic for
   Re s > 0, and **once differentiable at s = 0** from that side.
 - **H3.** No growing mode, no mode on the axis, and no static solution that satisfies the inner condition and decays outward (zero mode).
-- **H4.** l >= 1.
+- **H4.** l >= 1 (l >= 2 for gravitational waves). For l = 0 the outgoing solution contributes to the slope in section 2 at the same order as the object.
 
 H3 is proved for every object used here. The energy (1/2) int (Psi_t^2 + Psi_x^2 + V Psi^2) is positive and the boundary Psi_x = mu Psi + Psi_t/zeta with
 mu >= 0, zeta > 0 removes Psi_t^2/zeta. The wormhole has the extra term Lambda Psi(x_0)^2/2 with Lambda = -2(r_0 - 2M)/r_0^2 < 0. The least energy of a profile with
@@ -72,7 +72,7 @@ Together, with v -> c(s) D at fixed x:
 
 The expansion is known: it is the low-frequency amplitude of Poisson and Sasaki (1995), and b_l is the constant of Blanchet's tail integrals in Schwarzschild
 coordinates. The next order contains -4 nu_2 M^2 s^2 ln s (relative, in 1/c) with nu = l + nu_2 (2M omega)^2 the renormalised angular momentum, nu_2 = -107/210 for l = 2. Both orders
-are confirmed with 45-digit solutions for l = 1...4 and spin 0, 1, 2 (`tests/`).
+are confirmed with 40-digit solutions for all spins 0, 1, 2 and spin <= l <= 4, l > 0 (`tests/`).
 
 ## 5. Radiation field
 
@@ -100,6 +100,8 @@ All moments below order l vanish. For general l: m_l = (-1)^l l!/(2l+1)!! q0; th
 
     int^U u^(l+1) R_inf = (-1)^(l+1) (l+1)!/(2l+1)!! {q1 + 2M q0 [ln(U/4M) - 1/(l+1) + 1/2 - S/(2L)]}.                       (5)
 
+The next order of the tail has the coefficient 4(l+1)(l+2) M^2 m_l of u^(-l-3) ln u. For scalar waves with l = 0 the two coefficients are -2M m_0 and 8M^2 m_0, the theorem of Angelopoulos, Aretakis and Gajic (2017).
+
 Two consequences:
 
 - **The leading tail carries no information beyond m_2.** The ratio tail/m_2 = -6M is the same for all objects: a mass measurement, not an object measurement.
@@ -107,7 +109,8 @@ Two consequences:
   The errors are O(ln^2 U/U^3) and O(ln^2 U/U^2). This uses M and the clock, not a prediction for the object.
 
 **Meaning.** In the near zone the object adds Q(t) D(r), Q^ = [B + alpha s] times the tidal amplitude, E^ = (J_Pi + s J_g)/5. Outside, R_inf = (1/3) d^2Q/du^2 plus tail. So m_2 = (2/3) int Q dt = (2/3) B int E dt:
-the Love number is the zero-frequency gain of the tidal response, and the third moment is its delay. Before the first echo has returned R_inf is zero; B is the sum over all echoes.
+the Love number is the zero-frequency gain of the tidal response, and the third moment is its delay. Before the first echo has returned R_inf is zero; B is the sum over all echoes. The integral of the tidal field over
+all times is needed: an encounter has one, a bound orbit has none beyond its secular part, and there the static response shows up in the orbital phase instead.
 
 **Finite extraction radius.** With h = D + s^2 D_2 and D_2 = -1/6 - 7M/(6r) + ... (from D_2'' = V D_2 + D) the second moment in t - x_o is
 
@@ -119,13 +122,19 @@ the Love number is the zero-frequency gain of the tidal response, and the third 
 
 If q0 = 0, (3) and (4) lose the logarithm. The third moment converges to -(2/5) q1 and the tail is (16/5) q1 u^-5.
 
-1. **Two absorbing walls at the same radius.** Same static solution, so the same B; their direct difference has q0 = 0, q1 = (alpha_1 - alpha_2) J_Pi = (u_wall^2/5)(1/zeta_2 - 1/zeta_1) J_Pi. No hole, no logarithm, no clock.
-2. **Data with J_Pi = 0:** q1 = B J_g.
-3. **One waveform, known data.** For the complete field of one object (1) holds with
+1. **Reflecting surfaces near the horizon.** For Psi_x = Psi_t/zeta at x_w -> -infinity with amplitude reflectivity R = (zeta - 1)/(zeta + 1), R not -1,
+
+       B -> (96/5) e^((x_w - 2)/2) ,        alpha -> (64/5) 2R/(1 + R)        (M = 1).
+
+   The static response is exponentially small while alpha stays finite however close the surface is to the horizon. The imprint that remains is the missing absorption (R > 0) or an excess over the hole (R < 0).
+   Only a surface with Psi = 0 (R = -1) differs: B -> -12.8/|x_w|, alpha = 64/5.
+2. **Two absorbing walls at the same radius.** Same static solution, so the same B; their direct difference has q0 = 0, q1 = (alpha_1 - alpha_2) J_Pi = (u_wall^2/5)(1/zeta_2 - 1/zeta_1) J_Pi. No hole, no logarithm, no clock.
+3. **Data with J_Pi = 0:** q1 = B J_g.
+4. **One waveform, known data.** For the complete field of one object (1) holds with
 
        q0 = int (U + BD) Pi dx ,        q1 = int (U + BD) g dx - (A/5) J_Pi .                                              (7)
 
-   For **time-antisymmetric data (g = 0)** the whole of q1 is absorption, for any object. If in addition int U Pi = 0, the waveform of the hole itself has q0 = 0 and
+   The hole's own part, int U Pi dx, is a number that needs no simulation: with known data the raw second moment of one waveform gives B. For **time-antisymmetric data (g = 0)** the whole of q1 is absorption, for any object. If in addition int U Pi = 0, the waveform of the hole itself has q0 = 0 and
    int u^3 Psi_inf du = (2/25) 64 M^6 J_Pi: horizon absorption alone, without a reference object, logarithm or clock error. For lossless objects q1 = 0. The reason is
    time reversal: without absorption the near-zone response is even in s.
 
