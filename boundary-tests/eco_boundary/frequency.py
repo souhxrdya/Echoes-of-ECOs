@@ -167,6 +167,14 @@ def inner_start(obj, w):
         x_w, zeta = obj[1:]
         one, zero = np.ones_like(w), np.zeros_like(w)
         return (x_w, zero, one) if zeta is None else (x_w, one, -1j*w/zeta)
+    if kind == "STAR":                     # regular centre: y^3 (1 + c y^2), then the star's potential up to the joint
+        from .star import R_JOIN, interior
+        centre, extra = interior(obj[1])
+        y0, y1, n = .2, x_of_r(R_JOIN) - centre, len(w)
+        c = (float(extra(0.)) - w*w)/14
+        s = solve_ivp(lambda y, u: np.concatenate((u[n:], (6/y**2 + float(extra(y)) - w*w)*u[:n])), (y0, y1),
+                      np.concatenate((y0**3 + c*y0**5, 3*y0**2 + 5*c*y0**4)), method="DOP853", rtol=RTOL, atol=1e-18, max_step=.1)
+        return (x_of_r(R_JOIN), *np.split(s.y[:, -1], 2))
     raise ValueError(obj)
 
 

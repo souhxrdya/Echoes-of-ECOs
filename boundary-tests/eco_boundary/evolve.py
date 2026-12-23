@@ -45,6 +45,16 @@ def grid(obj, h, anchor, x_left, x_right):
         v[n0] = .5*(v[n0] + potential(shell))
         v[0] = 0.
         return x, 1/(1 + .5*h*h*v), "zero"
+    if kind == "STAR":
+        from .star import R_JOIN, interior
+        centre, w = interior(obj[1])
+        x = centre + h*np.arange(int(np.ceil((x_right - centre)/h)) + 1)
+        y, v = x - centre, potential(np.maximum(x, 0.))
+        inside = x < x_of_r(R_JOIN)
+        v[inside] = w(y[inside])
+        v[1:] += np.where(inside[1:], 6/y[1:]**2, 0.)
+        v[0] = 0.
+        return x, 1/(1 + .5*h*h*v), "zero"
     if kind == "WALL":
         x_w = obj[1]
         x = x_w + h*np.arange(int(np.ceil((x_right - x_w)/h)) + 1)
@@ -172,6 +182,8 @@ def inner_edge(obj):
     """Tortoise coordinate where the common Schwarzschild exterior begins."""
     if obj[0] == "WALL":
         return obj[1]
+    if obj[0] == "STAR":
+        return float(x_of_r(30.))
     return {"BH": -90.}.get(obj[0]) if obj[0] == "BH" else float(x_of_r(1/obj[1] if obj[0] == "GS" else obj[1]))
 
 

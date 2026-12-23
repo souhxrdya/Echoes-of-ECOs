@@ -87,14 +87,18 @@ def response(obj):
             return float(-U(r)/D(r)), 0.
         b = float(-dU(r)/dD(r))                           # Psi_x = Psi_t/zeta: zero slope in the static limit
         return b, float((U(r) + b*D(r))**2/zeta)
+    if kind == "STAR":
+        from .star import static_response
+        return static_response(obj[1]), 0.
     raise ValueError(obj)
 
 
-def fluid_at_rest_response(r0):
-    """B of the wormhole if the shell fluid were strictly at rest instead of irrotational (docs/JUNCTION.md).
+def shell_states(r0):
+    """B of the wormhole for three static shell conditions (docs/JUNCTION.md of the response library).
 
-    h0 = f d(r Psi)/dr turns the static solutions into the metric function h_{t phi}; the two shell conditions are
-    h0'(right) + h0'(left) = s h0 with s = 4/r0 (irrotational) and s = 4/(r0 (r0 - 2)) (fluid at rest).
+    h0 = f d(r Psi)/dr turns the static solutions into the metric function h_{t phi}.  The shell gives
+    h0'(right) + h0'(left) = s h0 with s = 4/r0 (irrotational fluid, the limit of the dynamical problem),
+    s = 4/(r0 (r0 - 2)) (fluid strictly at rest) or s = 0 (h0 and its slope continuous, no shell term).
     """
     f = 1 - 2/r0
     # d/dr of h0 follows from the static equation; both faces are written in r
@@ -108,7 +112,7 @@ def fluid_at_rest_response(r0):
     hu, dhu = h(U(r0), dU(r0), r0)
     hd, dhd = h(D(r0), dD(r0), r0)
     out = {}
-    for name, s in (("irrotational", 4/r0), ("at rest", 4/(r0*(r0 - 2)))):
+    for name, s in (("irrotational", 4/r0), ("at rest", 4/(r0*(r0 - 2))), ("no shell term", 0.)):
         l_right = s - dhd/hd
         out[name] = float((dhu - l_right*hu)/(l_right*hd - dhd))
     return out
