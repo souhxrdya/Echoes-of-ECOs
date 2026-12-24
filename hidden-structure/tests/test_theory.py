@@ -11,7 +11,8 @@ import numpy as np                                                           # n
 
 from bodies import matched                                                   # noqa: E402
 from bounds import curve                                                     # noqa: E402
-from fluid import MATTER, Fluid, find, moments, poles                        # noqa: E402
+from fluid import MATTER, Fluid, find, moments, poles, static_response       # noqa: E402
+from inspiral import advance                                                 # noqa: E402
 from newton import fourth_moment, largest_mean, log_radii, rate, solid, three_moments, threshold, two_layers, weak      # noqa: E402
 
 
@@ -21,9 +22,9 @@ class ReactionLaw(unittest.TestCase):
         for l in (2, 3, 5):
             a, b = (float(Fluid(star, l, 18, tau=tau)(0.).real) for tau in (np.inf, 0))
             self.assertLess(abs(a/b - 1), 1e-10)
-        star = find(MATTER["n=1"], .1)
-        a, b = (Fluid(star, 2, 24, frozen=law).static() for law in (None, lambda c2, x: 3*c2))
-        self.assertLess(abs(a/b - 1), 1e-6)
+        for star, factor in ((find(MATTER["n=1"], .1), 3), (find(MATTER["SLy"], .1766), 4)):                               # the crust of the second has slow oscillations that the nodes do not resolve
+            a, b = (static_response(Fluid(star, 2, 24, frozen=law).static(), 2, star.radius/star.mass) for law in (None, lambda c2, x: factor*c2))          # noqa: B023
+            self.assertLess(abs(a/b - 1), 1e-6)
 
     def test_window(self):
         star = matched("crust")[1]
@@ -32,6 +33,14 @@ class ReactionLaw(unittest.TestCase):
             S, mean, spread = moments(w, b)
             share = b/w**2/S[0]
             self.assertLess(np.max((w**2/mean - 1)**2*share/(1 - share))/spread, 1 + 1e-9)
+
+
+class Inspiral(unittest.TestCase):
+    def test_phase_of_a_constant_response(self):
+        for q in (.4, 1., 3.):                                               # -(39/2) (3/(128 eta)) Lambda~ x^(5/2) in the phase of the Fourier transform, that is d^2/dW^2 of it = 2/(dW/dt)
+            m, W, Lambda = 1 + q, 1e-3, 400.
+            known = -39/(128*q/m**2)*16/13*(1 + 12*q)*Lambda/m**5*(m*W)**(5/3)
+            self.assertAlmostEqual(advance(W, np.array([1e6]), np.array([0.]), 18*Lambda, q)/known, 1., places=12)
 
 
 class Newton(unittest.TestCase):

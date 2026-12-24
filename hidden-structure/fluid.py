@@ -90,10 +90,11 @@ class Fluid(Polar):
                 self.A[4*j + V], self.B[4*j + V] = rows/np.sum(np.max(np.abs(rows), 1))
 
     def static(self):
-        """lambda(0).  With buoyancy the equations are singular at t = 0 itself (the surface condition appears twice): the limit t -> 0 from two small values."""
+        """lambda(0).  With buoyancy the equations are singular at t = 0 itself (the surface condition appears twice): the limit t -> 0 from two small values.
+        Not too small: in a crust the slowest oscillations are not resolved and spoil the solution at t < 1e-5/R^3."""
         if self.frozen is None:
             return float(self(0.).real)
-        d = 1e-6/self.R**3
+        d = 1e-4/self.R**3
         return float(2*self(d).real - self(2*d).real)
 
     def at(self, z):

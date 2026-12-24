@@ -41,7 +41,7 @@ which changes none of its stored frequencies.
 | `foresee_prediction.json` | `foresee.py predict` | predictions for ten new stars, committed before the check |
 | `foresee_check.json` | `foresee.py check` | their outcome, and what remains with the star's own mean and sum (no prediction) |
 | `passage.json`, `passage_curves_*.json`, `passage_fit.json` | `passage.py waves`, `compare`, `fit` | encounters with the pairs; best imitation of a star with two lines by one with a single line |
-| `inspiral.json` | `inspiral.py` | phase shift of an inspiral by the mode of a density jump: from the complete star, with the gravitational field held fixed, from the damping time; 45 published stars again |
+| `inspiral.json` | `inspiral.py` | phase of an inspiral: tides in the pairs below the resonances; shift by the mode of a density jump from the complete star, with the gravitational field held fixed, from the damping time; 45 published stars again |
 
 ## Running it
 

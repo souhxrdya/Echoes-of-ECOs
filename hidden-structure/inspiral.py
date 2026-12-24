@@ -224,19 +224,43 @@ def one_published(args):
                 published=seen, phase_from_published_time=float(2*shift(5*second/seen["time"]/(w**6*tail(w)), 1., q)))
 
 
+def answer(x, w, b, B):
+    """B(x)/B(0) at the frequency x and its first two derivatives.  B(x) = B + sum of b_j x^2/(w_j^2 (w_j^2 - x^2)): in compact stars the terms b_j/w_j^2 alone add up to a few per cent more than B."""
+    d = w**2 - np.square(x)[..., None]
+    return 1 + np.sum(b*np.square(x)[..., None]/w**2/d, -1)/B, np.sum(2*b*x[..., None]/d**2, -1)/B, np.sum(b*(2/d**2 + 8*np.square(x)[..., None]/d**3), -1)/B
+
+
+def advance(end, w, b, B, q=1.):
+    """Phase of the waves, in radians, that the tide in one star (mass 1, companion q) takes from an inspiral up to the orbital frequency end, below the resonances: Newtonian orbit, quadrupole radiation of orbit and star, first order
+    in the response.  Lagrangian of a circular orbit: mu a^2 W^2/2 + q/a + (B/12) (q^2/a^6) (1/4 + 3/4 B(2W)/B(0)).  For a constant response this is the known 39/2 term."""
+    y, v = np.polynomial.legendre.leggauss(80)
+    y, v = end**(1/3)*(1 + y)/2, end**(1/3)*v/2                              # orbital frequency W = y^3
+    W, m, mu, k = y**3, 1 + q, q/(1 + q), B/12
+    f, f1, f2 = answer(2*W, w, b, B)
+    g, g1, g2 = 1/4 + 3/4*f, 3/2*f1, 3*f2                                    # derivatives by W
+    energy = k*q*q/m**2*W*(12*W**2*g + 8*W**3*g1 + W**4*g2)/(-mu*m**(2/3)*W**(-1/3)/3)                                                      # change of dE/dW over dE/dW
+    flux = 4*k*q*(W**2/m)**(5/3)*(2*g + f/mu)
+    return float(np.sum(v*3*y**2*2*W*5/96*W**(-11/3)/(mu*m**(2/3))*(energy - flux)))
+
+
 def pairs():
-    """The matched pairs as partners in a binary of equal masses, tides raised with twice the orbital frequency: resonances over the frequency at contact, (M/R^3)^(1/2) with the radius of each star, and the response of the
-    star with a jump over that of its smooth partner at some distances (in radii of the smooth star), below the resonances.  The response is B + sum of b_j x^2/(w_j^2 (w_j^2 - x^2)): in compact stars the terms b_j/w_j^2 alone add up to a few per cent more than B."""
+    """The matched pairs as partners in a binary of equal masses, tides raised with twice the orbital frequency: resonances over the frequency at contact, (M/R^3)^(1/2) with the radius of each star, the response of the
+    star with a jump over that of its smooth partner at some distances (in radii of the smooth star), below the resonances, and the phase that the tides in both stars of the binary take from the waves up to there: for two smooth
+    stars, and how much it is off for two stars with a jump, slow and rapid conversion."""
     rows, distance = [], [6., 4., 3., 2.5, 2.]
     for name in PAIRS:
+        smooth, jump = matched(name)
         out = []
-        for s in matched(name):
-            p = Fluid(s, 2, 16)
-            out.append((s.c**1.5, *poles(p, 2.4*s.c, .02*s.c**1.5), static_response(p.static(), 2, p.R)))
-        (contact, w, b, B), (_, v, a, A) = out
-        ratio = [float((A + np.sum(a*x*x/v**2/(v**2 - x*x)))/(B + np.sum(b*x*x/w**2/(w**2 - x*x))) - 1) for x in contact*(np.array(distance)/2)**-1.5]
-        rows.append(dict(pair=name, over_contact=[np.sort(w[np.argsort(-b/w**2)[:1]]/contact).tolist(), np.sort(v[np.argsort(-a/v**2)[:2]]/out[1][0]).tolist()], distance=distance, response=ratio))
-        print(f"{name}: resonances over the frequency at contact: smooth {np.round(rows[-1]['over_contact'][0], 3)}, with a jump {np.round(rows[-1]['over_contact'][1], 3)}; response with a jump over smooth - 1 at the distances {distance} R:", " ".join(f"{q:+.1e}" for q in ratio))
+        for s, tau in ((smooth, np.inf), (jump, np.inf), (jump, 0)):
+            p = Fluid(s, 2, 16, tau=tau)
+            out.append((*poles(p, 2.4*s.c, .02*s.c**1.5), static_response(p.static(), 2, p.R)))
+        x, (w, b, _), (v, a, _) = smooth.c**1.5*(np.array(distance)/2)**-1.5, *out[:2]
+        phase = [[2*advance(q/2, *o) for q in x[2:4]] for o in out]
+        rows.append(dict(pair=name, over_contact=[np.sort(w[np.argsort(-b/w**2)[:1]]/smooth.c**1.5).tolist(), np.sort(v[np.argsort(-a/v**2)[:2]]/jump.c**1.5).tolist()], distance=distance,
+                         response=(answer(x, *out[1])[0]/answer(x, *out[0])[0]*out[1][2]/out[0][2] - 1).tolist(), phase_up_to=distance[2:4], phase=phase[0], phase_off_slow=[p - q for p, q in zip(phase[1], phase[0])], phase_off_rapid=[p - q for p, q in zip(phase[2], phase[0])]))
+        r = rows[-1]
+        print(f"{name}: resonances over the frequency at contact: smooth {np.round(r['over_contact'][0], 3)}, with a jump {np.round(r['over_contact'][1], 3)}; response with a jump over smooth - 1 at the distances {distance} R:", " ".join(f"{q:+.1e}" for q in r["response"]),
+              f"; phase by the tides up to {distance[2:4]} R:", " ".join(f"{q:.4f}" for q in r["phase"]), "with a jump", " ".join(f"{q:+.1e}" for q in r["phase_off_slow"]), ", rapid", " ".join(f"{q:+.1e}" for q in r["phase_off_rapid"]))
     return rows
 
 
@@ -289,7 +313,9 @@ if __name__ == "__main__":
               f" {r['phase_from_published_time']:.3g}, published {r['published']['phase']:.3g}; f mode {r['phase'][1]:.3g}, published {r['published']['main']:.3g};"
               f" overlap needed {r['overlap']['needed'][0]:.2g}, with the weight of the current {r['overlap']['current'][0]:.2g}, of 2504.16911 {r['overlap']['theirs'][0]:.2g}, of 2305.08401 {r['overlap']['both kinetic'][0]:.2g}")
     q = np.array([r["overlap"]["theirs"][1]/r["published"]["overlap_main"]*(r["mass"]/1.4)**.5 for r in out["published"]])
-    print(f"arXiv:2504.16911, overlap of the f mode with the weight of its equation (2), here over published times (1.4/M)^(1/2): {q.min():.4f} to {q.max():.4f} for {len(q)} stars")
+    print(f"arXiv:2504.16911, overlap of the f mode with the weight of its equation (2), here times (M/1.4)^(1/2) over published: {q.min():.4f} to {q.max():.4f} for {len(q)} stars")
+    q = np.array([r["overlap"]["theirs"][0]/r["published"]["overlap"]*(r["mass"]/1.4)**.5 if r["published"]["overlap"] else np.inf for r in out["published"]])
+    print(f"    the same for the interface mode: within 25 per cent for {np.sum(np.abs(q - 1) < .25)} of {len(q)}; the others:", ", ".join(f"{r['mass']} jump {r['jump']:.1f}: {v:.2g}" for r, v in zip(out["published"], q) if abs(v - 1) >= .25))
     q = np.array([r["overstated"] for r in out["stars"]])
     print(f"{len(q)} stars: with the field fixed the phase shift of the interface mode is {q[:, 0].min():.2f} to {q[:, 0].max():.2f} times that of the complete star, that of the f mode {q[:, 1].min():.2f} to {q[:, 1].max():.2f};  {time.time() - t0:.0f} s")
     save("inspiral", out)

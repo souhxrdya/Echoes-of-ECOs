@@ -29,6 +29,7 @@ This displacement has a finite norm, so the static state is reached with a finit
 zero. (b) So a pair of stars with identical backgrounds, identical B_l for *all* l and different spectra exists: take one equilibrium with a density jump and let it react slowly or rapidly. The theorem of
 section 13 IR, by which the B_l of all l fix a fluid star, fixes the equilibrium and nothing else. (c) That stratification leaves the Love number unchanged is known for smooth stars (Penner et al. 2011, in full
 relativity); new here are the density jumps, all reaction laws at once and the use as exact pairs. (d) Matter that is not a perfect fluid at rest is different: elastic or anisotropic matter needs its law already for the static response.
+(e) *Check* (`laws.py moments`): the static problem solved with five laws c_f² > c_e² in six stars (limit t → 0+) gives the response of equilibrium within 8e-7, and slow and rapid conversion agree within 1e-12 for l = 2, 3, 4.
 
 ## 2. The first four moments do not see it either  [proved, Newtonian]
 
@@ -165,6 +166,7 @@ and both terms are fixed by the equilibrium: up to the third power of the spread
     |ΔΦ_j| = (75π/4096) Λ_2 φ_j/[q(1+q)],          Σ_j |ΔΦ_j| = (75π/4096) Λ_2/[q(1+q)]      **[first order]**.                 (25)
 
 The first formula is known (Gao and Steinhoff 2026, equation 134; relativistic corrections of the orbit raise it by 7 to 17 per cent). So the inspiral, like the slow tide, sees of each mode its part φ_j only, and static data fix the total for all resonances together. With (10), the damping of the main mode tells how much is left for all others. For two equal stars contact is at ω̃ = 1; a mode with ω̃_j > 1 is not reached.
+Below the resonances the tide in a star enters the orbit through B(2Ω)/B(0) alone (Lagrangian ½μa²Ω² + qM²/a + (B/12)(q²M⁷/a⁶)[¼ + ¾B(2Ω)/B(0)]), and `inspiral.py` integrates the phase of the waves from it; for a constant response this is the known term with the factor 39/2.
 With (12) the static response drops out, and frequency and damping of the mode are all that is needed (M = 1):
 
     |ΔΦ_j| = (375π/4096) γ_j/[ω_j⁶ T(ω_j) q(1+q)].                                                                (26)

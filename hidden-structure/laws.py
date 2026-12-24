@@ -55,8 +55,9 @@ def study_moments(pool):
     for r in rows:                                                          # the first row of the same star with the same resolution is the reference
         q = next(x for x in rows if (x["star"], x["l"], x["n"]) == (r["star"], r["l"], r["n"]) and (x["tau"] == "rapid" or not isinstance(r["star"], str)))
         r["against"] = [x/y - 1 for x, y in zip(r["S"], q["S"])]
+        r["static_against"] = r["B"]/q["B"] - 1                             # the static response itself, solved at t -> 0 and not summed over the modes
         print(r["star"], "l", r["l"], f"{r['law']:15s} {r['tau']:5s} n {r['n']}  S0 S1 S2 S3 over the reference - 1:", " ".join(f"{x:+.1e}" for x in r["against"]),
-              f" S0/B - 1 {r['S'][0]/r['B'] - 1:+.1e}", f" S1/(12 int r^2 dm) {r['strength']:.5f}" if r["strength"] else "", f" spread {r['spread']:.5f}")
+              f" static response {r['static_against']:+.1e};  S0/B - 1 {r['S'][0]/r['B'] - 1:+.1e}", f" S1/(12 int r^2 dm) {r['strength']:.5f}" if r["strength"] else "", f" spread {r['spread']:.5f}")
     return rows
 
 
