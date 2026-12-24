@@ -5,7 +5,7 @@ phase transition and gravastars, without rotation, in linear order. Main result:
 that its space-time has without any motion of matter. The static tidal response, the frequency of the f mode and M/R fix the oscillator; its damping follows from them. Whatever shares these numbers gives
 practically the same wave, also an object of another kind. What they miss are weakly coupled oscillations: p modes, which only fast encounters strike, and that of a phase transition. The error from these can be
 stated in advance if the modes are known, but no finite set of numbers can exclude further ones. The static responses of two multipoles, with the mass, can show that a body is not a fluid star, whatever
-equation of state that star might have.
+equation of state that star might have; those of all multipoles determine a fluid star completely.
 
 Start with [RESULTS.md](RESULTS.md). [DERIVATION.md](DERIVATION.md) has the theory, [LITERATURE.md](LITERATURE.md) the comparison with published work.
 
@@ -19,9 +19,9 @@ imports the solutions of the hole, the orbits and the evolutions of that folder 
 | `interior/matter.py` | equations of state (polytropes, uniform and causal matter, quark matter, piecewise polytropes of Read et al., phase transitions) and the static star |
 | `interior/star.py` | polar and axial perturbations of a star by collocation; response at the surface, its levels and their strengths |
 | `interior/waves.py` | waves of an encounter for any response, models that know one level, modes, closed damping formula |
-| `stars.py`, `ladder.py`, `radii.py`, `transition.py`, `limits.py`, `whirl.py`, `withheld.py`, `in_time.py` | the studies, see the table |
+| `stars.py`, `ladder.py`, `radii.py`, `order.py`, `transition.py`, `limits.py`, `whirl.py`, `withheld.py`, `in_time.py` | the studies, see the table |
 | `plots.py` | the figures, from stored results only |
-| `results/`, `figures/`, `tests/` | all numbers as JSON; six figures; 19 tests |
+| `results/`, `figures/`, `tests/` | all numbers as JSON; six figures; 20 tests |
 
 | Result | Command | Content |
 |---|---|---|
@@ -36,6 +36,7 @@ imports the solutions of the hole, the orbits and the evolutions of that folder 
 | `equal.json` | `ladder.py equal` | waves of different stars with the same static response |
 | `resolution.json` | `ladder.py resolution` | static response, f mode, first p mode and strengths of 21 stars with fewer and with more nodes |
 | `radii_newton.json`, `radii.json` | `radii.py newton`, `bodies` | effective radii of the multipoles l = 2, 3, 4: random layered Newtonian bodies; relativistic stars and gravastars |
+| `order.json` | `order.py` | their order in general relativity: the growth of the radii as a function of three variables, compared for neighbouring multipoles on its whole domain and with five stars; static fields of all multipoles from one function |
 | `two_layers.json`, `transition.json` | `transition.py benchmark`, `stars` | density jump against Newtonian theory; stars with a phase transition |
 | `forecast.json`, `hidden_level.json`, `stable_wall.json`, `absorption.json` | `limits.py forecast`, `hidden`, `wall`, `absorption` | error of a one-level model foreseen; a further level that the static response and the f mode do not show; stable replacement of the loaded wall; absorption factor |
 | `whirl_speeds.json`, `whirl_approach.json` | `whirl.py speeds`, `approach` | encounters close to capture |

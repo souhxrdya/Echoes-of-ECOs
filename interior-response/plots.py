@@ -178,7 +178,7 @@ def radii():
     for rows, color, m, text in ((d["two_layers"], AQUA, "s", "two-layer stars, density steps by factors of 1.01 to 21"), (d["stars"], BLUE, "o", "stars of 23 kinds of matter")):
         rows = [r for r in rows if None not in r["radii"][:2]]
         b.plot([r["over_uniform"] for r in rows], [r["radii"][1]/r["radii"][0] for r in rows], m, ms=5.5, color=color, label=text, **RING)
-    b.plot([], [], color=ORANGE, linewidth=1.5, label="stable gravastars with the B₂ of four stars")
+    b.plot([], [], color=ORANGE, linewidth=1.5, label="stable gravastars with the B₂ of five stars")
     b.legend(loc="lower right", fontsize=8.5, labelcolor=INK, handletextpad=.5)
     note(b, "no fluid star with density\nfalling outwards", (.62, .955), color=INK)
     b.set(xlabel="mode frequency / that of the uniform star with the same B₂", ylabel="R₃/R₂", ylim=(.75, 1.13), xlim=(.6, 1.7), title="Equal B₂: a gravastar misses the frequency or the octupole")

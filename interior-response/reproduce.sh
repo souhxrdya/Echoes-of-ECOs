@@ -17,6 +17,7 @@ run stars.py closed
 for part in newton bodies; do
     run radii.py $part
 done
+run order.py
 for part in benchmark stars; do
     run transition.py $part
 done

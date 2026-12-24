@@ -176,7 +176,7 @@ def bodies(workers=WORKERS):
         more = [dict(body=b, c=c, B=B, radii=uniform.radii(B)) for b, (c, B) in zip(many, pool.map(still, many, chunksize=8))]
         steps = sum(pool.map(weak_steps, (.1, .25, .5, .8, 1.2, 1.5)), [])
         free = [dict(body=b, c=b[1], B=B, radii=uniform.radii(B)) for b, B in zip(grid, pool.map(hollow, grid, chunksize=8))]
-        jobs = [(c, float(uniform.response(0, c)), x) for c in (.15, .20, .25, .30) for x in (.70, .75, .80, .84, .88, .92, .96, 1., 1.05, 1.1, 1.2)]
+        jobs = [(c, float(uniform.response(0, c)), x) for c in (.10, .15, .20, .25, .30) for x in (.70, .75, .80, .84, .88, .92, .96, 1., 1.05, 1.1, 1.2)]
         same = [dict(star=c, size=x, B=B, found=g) for (c, B, x), g in zip(jobs, pool.map(with_static, [(B, c/x) for c, B, x in jobs]))]
         like = [dict(matter=r["matter"], c=r["c"], body=tuple(r["twin"]), B=B, radii=uniform.radii(B)) for r, B in zip(twins, pool.map(hollow, [tuple(r["twin"]) for r in twins]))]
         star, orders = find(MATTER["SLy"], .1766), (2, 3, 4, 5, 6, 8, 10)
@@ -188,7 +188,18 @@ def bodies(workers=WORKERS):
         if r["found"]:
             body, B, w = r.pop("found")
             r.update(body=body, c=body[1], B=B, radii=uniform.radii(B), frequency=w, over_uniform=uniform.compare(w, B))
-    return dict(stars=some[:len(stars)], two_layers=some[len(stars):], random=more, weak_steps=steps, gravastars=free, same_response=same, twins=like, higher=high, rest=uniform.rest)
+    return dict(stars=some[:len(stars)], two_layers=some[len(stars):], random=more, weak_steps=steps, gravastars=free, same_response=same, twins=like, higher=high, rest=uniform.rest, from_statics=from_statics(some[:len(stars)]))
+
+
+def from_statics(rows):
+    """The frequency of the quadrupole mode from static numbers: w over that of the uniform star with the same B_2, minus 1, as a (c0 + c1 C + c2 a + c3 C^2) with a = R_3/R_2 - 1 and C = 1/R_2, or as a constant (B_2 alone).
+    The coefficients always come from the other kinds of matter.  Largest and mean-square error."""
+    a, C = np.array([r["radii"][1]/r["radii"][0] - 1 for r in rows]), np.array([1/r["radii"][0] for r in rows])
+    w, kind, out = np.array([r["over_uniform"] for r in rows]) - 1, np.array([r["body"][0] for r in rows]), {}
+    for name, A in (("B_2", np.ones((len(w), 1))), ("B_2 and B_3", np.column_stack([a, a*C, a*a, a*C*C]))):
+        off = np.concatenate([w[kind == k] - A[kind == k] @ np.linalg.lstsq(A[kind != k], w[kind != k], rcond=None)[0] for k in np.unique(kind)])
+        out[name] = [float(np.abs(off).max()), float(np.sqrt(np.mean(off**2)))]
+    return out
 
 
 def tell(data):
@@ -205,6 +216,8 @@ def tell(data):
             print(f"   frequency over that of the uniform star with the same B: {w.min():.4f} to {w.max():.4f}")
         elif name == "gravastars":
             print(f"   R_2 > R: {(size > 1).sum()}, of these R_3 < R_2: {((size > 1) & (a < 1)).sum()}; R_2 < R: {(size < 1).sum()}, of these R_3 < R_2: {((size < 1) & (a < 1)).sum()}")
+    for name, (most, mean) in data["from_statics"].items():
+        print(f"frequency of the mode from {name}, for kinds of matter not used in the fit: within {100*most:.2f} per cent, mean square {100*mean:.3f}")
     x = np.array([s["missing"] for s in data["weak_steps"]])
     print(f"weak steps, C {min(s['c'] for s in data['weak_steps']):.3f} to {max(s['c'] for s in data['weak_steps']):.3f}, r/R {min(s['depth'] for s in data['weak_steps']):.3f} to {max(s['depth'] for s in data['weak_steps']):.4f}:"
           f" (R_3 - R_2)/(R - R_2) {(1 - x[:, 1]/x[:, 0]).min():.5f} to {(1 - x[:, 1]/x[:, 0]).max():.4f}, (R_4 - R_3)/(R - R_3) {(1 - x[:, 2]/x[:, 1]).min():.5f} to {(1 - x[:, 2]/x[:, 1]).max():.4f}")
