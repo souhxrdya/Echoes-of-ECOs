@@ -288,7 +288,7 @@ with equality only for the uniform star. The condition holds if the density does
 *The star next to a uniform star of radius R₀ ≤ R,* both at the same s.
 (a) Outside R₀ the uniform star is vacuum. There (19) with p, ρ ≥ 0 gives, going inwards, z ≥ z₀ and X ≤ X₀, hence N ≥ N₀, and Y ≤ Y₀ from the equation of Y.
 (b) Inside R₀, (N-N₀)' ≥ (N+N₀)(N-N₀). So N - N₀ changes its sign at most once, from minus to plus outwards.
-(c) Going inwards, let s_X be the point where X first exceeds X₀. Outside it X ≤ X₀, so Y ≤ Y₀ and ln(W/W₀) = 2 ln(X/X₀) + ∫(Y-Y₀)ds, taken from s to 0, is not positive. At s_X itself N - N₀ = Y - Y₀ ≤ 0. By (b) N ≤ N₀ everywhere further in, and there σ = 3(N-N₀) - 2δ/X ≤ 0.
+(c) Going inwards, let s_X be the point where X first exceeds X₀; by (a) it lies inside R₀. If there is none, what follows for the outside holds down to the centre. Outside it X ≤ X₀, so Y ≤ Y₀ and ln(W/W₀) = 2 ln(X/X₀) + ∫(Y-Y₀)ds, taken from s to 0, is not positive. At s_X itself N - N₀ = Y - Y₀ ≤ 0. By (b) N ≤ N₀ everywhere further in, and there σ = 3(N-N₀) - 2δ/X ≤ 0.
 
 *Proof of the order.* Take R₀ = R_l, that is u_l = v_l at s = 0. Then u_l ≥ v_l everywhere: inside s_X by the first identity, outside it because the second gives Wu ≥ W₀v and W ≤ W₀. So J(s), the integral of σ f_l' h_l W₀ from the centre to s, is never positive, and J(0) = 0. For k > l let q be the ratio
 of the weights. The first identity for k gives at s = 0

@@ -10,6 +10,9 @@
 
 First set: the rest of the response is the axial response of a uniform star and of a polytrope (n = 1, or n = 1/2 above M/R = 0.2) of the same M/R, on the assumption that real matter lies between
 them.  The check refuted this above M/R = 0.2.  Second set: the rest is the axial response of the polytrope with the same M/R and the same static response; its index follows from the two numbers.
+
+The frequency of the f mode is an input, so the checks take it from the star they compare with, also for the gravastar with the same numbers.  The committed predictions were made before the layers of nuclear matter were made to meet exactly (interior/matter.py).
+Their input frequencies differ from the present ones by up to 2.3e-5, which is not small against the width of a line; their damping rates differ by up to 1.1e-4 and are used as committed.
 """
 import sys
 import time
@@ -62,8 +65,8 @@ def predict(args):
 
 def check(p):
     q, three = Body(p["matter"], p["c"]), Body(p["matter"], p["c"], 3)
-    obj, m = tuple(p["gravastar"]["object"]), p["gravastar"]["mode"]
-    z, grid = np.load(RUNS/"withheld.npz")["z"], Grid(q.lines() + [tuple(m)])
+    obj, m = twin(q.B, q.z.real, p["c"])
+    z, grid = np.load(RUNS/"withheld.npz")["z"], Grid(q.lines() + [(m.real, -m.imag)])
     e, t = exterior(q.R, grid), -grid.w**2
     waves = [Encounter(z[k], grid) for k in orbits(q.R)]
     exact = [x.change({"polar": through(q.polar(t), e)}) for x in waves]
@@ -71,7 +74,7 @@ def check(p):
                closed=[p["closed"][0]/-q.z.imag, p["closed"][1]/-three.z.imag], orbits=p["orbits"], p_modes=q.lines()[1:], p_levels=q.shares())
     out["size"] = [grid.energy(v)/grid.energy(x.psi) for v, x in zip(exact, waves)]
     out["error"] = [[grid.energy(x.change({"polar": b}) - v)/grid.energy(v) for x, v in zip(waves, exact)]
-                    for b in (through(OneLevel(q.lam0, p["frequency"], q.R, f)(t), e) for f in rests(p["c"]))]
+                    for b in (through(OneLevel(q.lam0, q.z.real, q.R, f)(t), e) for f in rests(p["c"]))]
     b = through(rational(obj)(t), exterior(1/obj[1], grid))
     out["gravastar"] = [grid.energy(x.change({"polar": b}) - v)/grid.energy(v) for x, v in zip(waves, exact)]
     return out
@@ -97,7 +100,7 @@ def check2(p):
     e, t = exterior(q.R, grid), -grid.w**2
     waves = [Encounter(z[k], grid) for k in orbits(q.R)]
     exact = [x.change({"polar": through(q.polar(t), e)}) for x in waves]
-    b = through(OneLevel(q.lam0, p["frequency"], q.R, Response(Axial(Polar(reference(p["c"], p["B"])[1], 2, 24))))(t), e)
+    b = through(OneLevel(q.lam0, q.z.real, q.R, Response(Axial(Polar(reference(p["c"], p["B"])[1], 2, 24))))(t), e)
     error = [grid.energy(x.change({"polar": b}) - v)/grid.energy(v) for x, v in zip(waves, exact)]
     off = {"damping": p["damping"]/-q.z.imag - 1, "damping, l = 3": p["damping3"]/-three.z.imag - 1, "waves": max(error), "frequency from B alone": p["frequency_from_B_alone"]/q.z.real - 1}
     return dict(matter=p["matter"], c=p["c"], damping=-q.z.imag, off=off, within={k: bool(abs(v) <= ALLOWED[k][p["c"] > .25]) for k, v in off.items()},
@@ -112,7 +115,7 @@ def why(p):
     grid = Grid(lines + foreseen)
     e, t = exterior(q.R, grid), -grid.w**2
     also = lambda levels: lambda s: rest(s) - sum(q.polar.g[j]/(q.polar.w[j]**2 + s) for j in levels)                # noqa: E731
-    models = [OneLevel(q.lam0, p["frequency"], q.R, f) for f in (rest, also(first), also(weak))]
+    models = [OneLevel(q.lam0, q.z.real, q.R, f) for f in (rest, also(first), also(weak))]
     out = dict(matter=p["matter"], c=p["c"], index=p["index"], p_modes=lines[1:], p_levels=q.shares(), p_modes_of_reference=foreseen, orbits=[ORBITS[i] for i in k], error=[], with_first_p_level=[], with_p_levels=[], p_lines=[], p_lines_of_reference=[])
     for i in k:
         x = Encounter(z[i], grid)

@@ -29,9 +29,13 @@ from encounter.objects import static
 WORKERS = 3
 
 
-def save(name, data):
+def save(name, data, rows=False):
+    """rows: a dictionary of long lists, one entry of a list per line."""
     (HERE/"results").mkdir(exist_ok=True)
-    text = json.dumps(data, indent=1, default=lambda x: x.tolist() if hasattr(x, "tolist") else str(x))
+    one = lambda v, **k: json.dumps(v, default=lambda x: x.tolist() if hasattr(x, "tolist") else str(x), **k)            # noqa: E731
+    text = one(data, indent=1)
+    if rows:
+        text = "{\n" + ",\n".join(f' "{k}": ' + ("[\n  " + ",\n  ".join(map(one, v)) + "\n ]" if isinstance(v, list) and v else one(v)) for k, v in data.items()) + "\n}"
     (HERE/"results"/f"{name}.json").write_text(text + "\n", encoding="utf-8", newline="\n")
 
 

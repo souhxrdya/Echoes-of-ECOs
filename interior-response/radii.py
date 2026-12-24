@@ -244,5 +244,5 @@ if __name__ == "__main__":
     else:
         data = bodies()
         tell(data)
-        save("radii", data)
+        save("radii", data, rows=True)
     print(f"{time.time() - t0:.0f} s")
