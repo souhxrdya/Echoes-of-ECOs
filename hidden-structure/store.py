@@ -1,6 +1,10 @@
-"""Results of this folder as readable files, and the number of worker processes."""
+"""Results of this folder as readable files, and the number of worker processes.  Every script imports this module before numpy: one thread per process in the linear algebra."""
 import json
+import os
 from pathlib import Path
+
+for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(name, "1")
 
 HERE = Path(__file__).resolve().parent
 WORKERS = 3

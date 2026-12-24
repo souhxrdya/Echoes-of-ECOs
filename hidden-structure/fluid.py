@@ -180,7 +180,7 @@ def modes(p, top=.3, low=0.):
     k = np.argsort(w)
     w, g = w[k], g[k]
     z = [crossing(p, w[j-1] if j else 0., w[j], g[j]) for j in range(len(w)) if w[j] > low]
-    z = np.array([x for x in z if low < x.real < top])
+    z = np.array([x for x in z if low < x.real < top and -x.imag < x.real/2])       # near and above top the search can run off to a root far from the real axis
     B = static_response(p.static() if isinstance(p, Fluid) else float(p(0.).real), l, p.R)
     return z, carried(z, l)/B, B
 
