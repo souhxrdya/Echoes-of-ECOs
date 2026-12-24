@@ -6,6 +6,7 @@
     python withheld.py again      the same five stars with a better reference star, after the check
     python withheld.py predict2   five other stars with the better reference star, before their check
     python withheld.py check2     the complete stars
+    python withheld.py why        after the check: what the p modes, which the model leaves out, contribute to its error, and what the reference star says about them
 
 First set: the rest of the response is the axial response of a uniform star and of a polytrope (n = 1, or n = 1/2 above M/R = 0.2) of the same M/R, on the assumption that real matter lies between
 them.  The check refuted this above M/R = 0.2.  Second set: the rest is the axial response of the polytrope with the same M/R and the same static response; its index follows from the two numbers.
@@ -19,7 +20,7 @@ import numpy as np
 from stars import WORKERS, load, reference, rests, save, with_response
 from interior.star import Axial, Polar, Response
 from interior.waves import Encounter, Exterior, Grid, OneLevel, hole, quadrupole, tail, through
-from ladder import Body, RUNS, rational, twin
+from ladder import Body, RUNS, in_lines, rational, standin, twin
 
 ORBITS = [(7., 0.), (8.2, .15), (5.9, .45), (10., .75)]
 CASES = [("GNH3", .145), ("BGN1H1", .16), ("WFF1", .19), ("FPS", .21), ("ALF4", .27)]
@@ -62,7 +63,7 @@ def predict(args):
 def check(p):
     q, three = Body(p["matter"], p["c"]), Body(p["matter"], p["c"], 3)
     obj, m = tuple(p["gravastar"]["object"]), p["gravastar"]["mode"]
-    z, grid = np.load(RUNS/"withheld.npz")["z"], Grid([(q.z.real, -q.z.imag), tuple(m)])
+    z, grid = np.load(RUNS/"withheld.npz")["z"], Grid(q.lines() + [tuple(m)])
     e, t = exterior(q.R, grid), -grid.w**2
     waves = [Encounter(z[k], grid) for k in orbits(q.R)]
     exact = [x.change({"polar": through(q.polar(t), e)}) for x in waves]
@@ -92,7 +93,7 @@ def predict2(args):
 
 def check2(p):
     q, three = Body(p["matter"], p["c"]), Body(p["matter"], p["c"], 3)
-    z, grid = np.load(RUNS/"withheld.npz")["z"], Grid([(q.z.real, -q.z.imag)])
+    z, grid = np.load(RUNS/"withheld.npz")["z"], Grid(q.lines())
     e, t = exterior(q.R, grid), -grid.w**2
     waves = [Encounter(z[k], grid) for k in orbits(q.R)]
     exact = [x.change({"polar": through(q.polar(t), e)}) for x in waves]
@@ -101,6 +102,25 @@ def check2(p):
     off = {"damping": p["damping"]/-q.z.imag - 1, "damping, l = 3": p["damping3"]/-three.z.imag - 1, "waves": max(error), "frequency from B alone": p["frequency_from_B_alone"]/q.z.real - 1}
     return dict(matter=p["matter"], c=p["c"], damping=-q.z.imag, off=off, within={k: bool(abs(v) <= ALLOWED[k][p["c"] > .25]) for k, v in off.items()},
                 orbits=p["orbits"], size=[grid.energy(v)/grid.energy(x.psi) for v, x in zip(exact, waves)], error=error)
+
+
+def why(p):
+    q, z, k = Body(p["matter"], p["c"]), np.load(RUNS/"withheld.npz")["z"], orbits(1/p["c"])
+    rest, foreseen = standin(p["c"], p["B"])
+    lines, weak = q.lines(), [j for j in q.polar.weak if q.polar.w[j] < .8]
+    grid = Grid(lines + foreseen)
+    e, t = exterior(q.R, grid), -grid.w**2
+    models = [OneLevel(q.lam0, p["frequency"], q.R, f) for f in (rest, lambda s: rest(s) - sum(q.polar.g[j]/(q.polar.w[j]**2 + s) for j in weak))]
+    out = dict(matter=p["matter"], c=p["c"], index=p["index"], p_modes=lines[1:], p_modes_of_reference=foreseen, orbits=[ORBITS[i] for i in k], error=[], with_p_levels=[], p_lines=[], p_lines_of_reference=[])
+    for i in k:
+        x = Encounter(z[i], grid)
+        exact = x.change({"polar": through(q.polar(t), e)})
+        n = grid.energy(exact)
+        for name, m in zip(("error", "with_p_levels"), models):
+            out[name].append(grid.energy(x.change({"polar": through(m(t), e)}) - exact)/n)
+        for name, m in (("p_lines", lines[1:]), ("p_lines_of_reference", foreseen)):
+            out[name].append(in_lines(x, grid, m)**.5/n)
+    return out
 
 
 def again(args):
@@ -132,6 +152,12 @@ if __name__ == "__main__":
             for r in rows:
                 show(r)
             save(name, rows)
+        elif what == "why":
+            rows = list(pool.map(why, load("withheld_prediction_2")))
+            for r in rows:
+                print(r["matter"], r["c"], "p modes", np.round(r["p_modes"], 7).tolist(), "of the reference", np.round(r["p_modes_of_reference"], 7).tolist())
+                print("    orbits", r["orbits"], *[f"{n} {np.round(r[n], 5)}" for n in ("error", "p_lines", "p_lines_of_reference", "with_p_levels")])
+            save("withheld_why", rows)
         else:
             rows = list(pool.map(check, load("withheld_prediction")))
             for r in rows:

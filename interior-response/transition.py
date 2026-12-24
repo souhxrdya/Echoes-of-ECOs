@@ -15,7 +15,7 @@ from stars import WORKERS, nodes_for, save, static_response
 from interior.matter import KM, MATTER, Hybrid, Star, find                   # noqa: F401
 from interior.star import Polar
 from interior.waves import Encounter, Exterior, Grid, OneLevel, mode, outside, through, window
-from ladder import ORBITS, Body, drive, uniform
+from ladder import ORBITS, Body, drive, in_lines, standin
 from encounter.radial import Waves
 
 SECOND = 1/4.92549e-6                                                        # in solar masses
@@ -84,12 +84,12 @@ def star(args):
     z = complex_mode(q, k)
     waves = drive()
     allowed = [i for i, (rp, _) in enumerate(ORBITS) if rp > 1.08*q.R]
-    grid = Grid([(q.z.real, -q.z.imag), (z.real, -z.imag)])
+    grid = Grid(q.lines())
     e = Exterior(q.R).f["polar"]
     e, t = np.column_stack([grid.finer(e[:, j]) for j in range(4)]), -grid.w**2
     x = [Encounter(waves[i], grid) for i in allowed]
     exact = [y.change({"polar": through(q.polar(t), e)}) for y in x]
-    even = uniform(q.c)
+    even = standin(q.c, q.B)[0]
     w2, g = q.polar.w[k]**2, q.polar.g[k]
     models = {"static, frequency": OneLevel(q.lam0, q.z.real, q.R, even)}
     for _ in range(6):                                                      # the level is moved until the frequency of its mode is right
@@ -105,6 +105,7 @@ def star(args):
     a = Waves(2, z.real)
     line = [4*np.pi*-z.imag*abs(a.a_in)**2*z.real**2*np.sum(np.abs(y.horizon[np.argmin(np.abs(grid.w - z.real))][::2])**2) for y in x]
     row["energy in the new line"] = [v/grid.energy(r)**2 for v, r in zip(line, exact)]
+    row["p_lines"] = [in_lines(y, grid, [v for v in q.lines()[1:] if abs(v[0]/z.real - 1) > 1e-3])**.5/grid.energy(r) for y, r in zip(x, exact)]
     times = np.arange(-200., 3000.1, 2.)
     v = models["static, frequency"]
     row["first 3000 M"] = [float(window(grid, y.change({"polar": through(v(t), e)}) - r, r, times)[-1]) for y, r in zip(x, exact)]

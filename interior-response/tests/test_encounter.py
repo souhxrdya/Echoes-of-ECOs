@@ -8,7 +8,7 @@ from stars import static_response
 from interior.waves import Exterior, Grid, Level, through, transform
 from encounter.objects import transfer
 from encounter.radial import Waves, potential
-from ladder import rational
+from ladder import Body, rational
 from limits import absorption, static_field
 from whirl import beat
 
@@ -44,6 +44,24 @@ class Waves_(unittest.TestCase):
         b = through(lam(-grid.w**2), e)
         found = np.sum((grid.weight*grid.w**2*np.abs(b)**2)[near])
         self.assertAlmostEqual(found/(4*np.pi*-z.imag*abs(Waves(2, z.real).a_in)**2*z.real**2), 1, delta=.01)
+
+
+    def test_modes_of_a_star(self):
+        """The grid of a star resolves its narrow p modes: each adds the energy (11), and finer panels change nothing."""
+        q = Body("n=1", .15)
+        lines, outside, size = q.lines(), Exterior(q.R).f["polar"], []
+        self.assertGreater(len(lines), 2)
+        for least in (.8, .4):
+            grid = Grid(lines, least=least)
+            e, t = np.column_stack([grid.finer(outside[:, k]) for k in range(4)]), -grid.w**2
+            b = through(q.polar(t), e)
+            size.append(grid.energy(b))
+            for w, g in lines[1:3]:
+                j = int(np.argmin(np.abs(q.polar.w - w)))
+                near = np.abs(grid.w - w) < 300*g                           # elsewhere the f mode moves if the level is taken away
+                added = np.sum((grid.weight*grid.w**2*np.abs(b - through(q.polar(t, [j]), e))**2)[near])
+                self.assertAlmostEqual(added/(4*np.pi*g*abs(Waves(2, w).a_in)**2*w**2), 1, delta=.01)
+        self.assertAlmostEqual(size[1]/size[0], 1, delta=1e-7)
 
 
 class Interior(unittest.TestCase):

@@ -182,7 +182,9 @@ OTHERS = {1.2: [(533.7, 8.55e-3, 5.7e7, 5.0e7), (906.8, 2.21e-3, 9.2e6, 7.4e6), 
                 (1628.6, 2.51e-2, 2.4e4, 1.9e4), (1824.3, 2.14e-3, 1.4e5, 9.9e4)],
           1.5: [(645.3, 1.37e-3, 3.7e7, 3.1e7), (804.0, 9.57e-2, 1.4e5, 1.1e5), (1098.4, 3.97e-4, 5.3e6, 3.8e6), (1424.2, 1.13e-3, 3.9e5, 2.5e5), (1651.8, 3.83e-2, 4.7e3, 2.2e3),
                 (1695.7, 405., .38, .23)]}
-SUN = 4.925490947e-6                                                        # s
+# Saketh, Ghosh and Andersson, arXiv 2606.14405, table I (matter BSk22): mass, radius in km, real and imaginary part of the f mode per km, strength A of k2(w) at this resonance
+SCATTERED = [(1.4, 13.04, .03447, 1.2646e-5, .1036), (1.6, 12.98, .03628, 1.58536e-5, .09187), (1.98, 12.59, .04034, 2.14998e-5, .06781)]
+SUN, KM = 4.925490947e-6, 1.476625038                                       # s, km
 
 
 def reference(c, B):
@@ -195,15 +197,19 @@ def reference(c, B):
         low[0] = .6*star.centre
         p = Polar(star, 2, 18)
         return np.log(static_response(float(p(0.).real), 2, p.R)/B), star
-    n0, n1 = .5, .6
-    f0, star = miss(n0)
-    for _ in range(20):
+
+    def nearest(n, down):
+        """The same at n, or at the first of down(n), down(down(n)), ... for which a star this compact exists."""
         for _ in range(30):
             try:
-                f1, star = miss(n1)
-                break
-            except ValueError:                                              # no star of this index is that compact
-                n1 = (n0 + n1)/2
+                return n, *miss(n)
+            except ValueError:
+                n = down(n)
+        raise ValueError(f"no polytrope with M/R = {c}")
+    n0, f0, star = nearest(.5, lambda n: .7*n)
+    n1 = 1.2*n0
+    for _ in range(20):
+        n1, f1, star = nearest(n1, lambda n: (n0 + n)/2)
         if abs(f1) < 1e-6:
             return n1, star
         n0, f0, n1 = n1, f1, max(n1 - f1*(n1 - n0)/(f1 - f0), 0.)
@@ -226,6 +232,25 @@ def rests(c, l=2):
     return [Response(Axial(Polar(find(MATTER[m], c), l, 24))) for m in ("uniform", "n=1" if c <= .2 else "n=0.5")]
 
 
+def unseen(args):
+    """Damping of a published star from M/R and the real frequency alone.  The static response is that of the polytrope n = 1/2 with the same frequency."""
+    mass, km, w, g, strength = args
+    m, c = mass*KM, mass*KM/km
+    w, g = w*m, g*m
+    f = lambda b: np.log(with_response(("n=0.5", float(np.exp(b)), 2))["mode"][0]/w)                # noqa: E731
+    b0 = np.log(11*strength/c**5)
+    b1 = b0 + .02
+    f0, f1 = f(b0), f(b1)
+    while abs(f1) > 1e-7:
+        b0, f0, b1 = b1, f1, b1 - f1*(b1 - b0)/(f1 - f0)
+        f1 = f(b1)
+    B = float(np.exp(b1))
+    index, star = reference(c, B)
+    u, du, d, dd = static(2, 1/c, "polar")
+    two = OneLevel((du + B*dd)/(u + B*d), w, 1/c, Response(Axial(Polar(star, 2, 24))))
+    return dict(mass=mass, c=c, w=w, B=B, index=index, damping=two.gamma/g, closed=quadrupole(B, w)*tail(w)/g, flat=quadrupole(B, w)/g, strength_over_k2=12*strength/c**5/B)
+
+
 def closed():
     """Damping B w^(2l+2)/(2 (2l-1)!! (2l+1)!!) times the tail factor over the true one."""
     out = {"stars": [], "gravastars": [], "published": []}
@@ -244,13 +269,17 @@ def closed():
     out["fundamental"] = []                                                 # these two modes with the complete outside: M/R, Lambda and the frequency are all that is used
     for m, km in ((1.2, 12.99), (1.5, 12.93)):
         f, lam, _, true = max(OTHERS[m], key=lambda x: x[1])
-        w, R = 2*np.pi*f*m*SUN, km/(m*1.476625038)
+        w, R = 2*np.pi*f*m*SUN, km/(m*KM)
         u, du, d, dd = static(2, R, "polar")
         lam0 = (du + 18*lam*dd)/(u + 18*lam*d)
         index, star = reference(1/R, 18*lam)
         rest = Response(Axial(Polar(star, 2, 24)))
         out["fundamental"].append(dict(mass=m, c=1/R, w=w, published=true, index=index, predicted=m*SUN/OneLevel(lam0, w, R, rest).gamma, other_rests=[m*SUN/OneLevel(lam0, w, R, r).gamma for r in rests(1/R)]))
         print(out["fundamental"][-1])
+    with ProcessPoolExecutor(WORKERS) as pool:
+        out["from M/R and frequency"] = list(pool.map(unseen, SCATTERED))
+    for x in out["from M/R and frequency"]:
+        print("from M/R and frequency alone:", x)
     for x in out["stars"] + out["gravastars"]:
         print(f"{x.get('matter', ''):8s} {x.get('c') or x['object']} l {x.get('l', 2)}  w {x['w']:.5f}  flat {x['flat']:.4f}  closed {x['closed']:.4f}  with B - B_still {x.get('moving', 0):.4f}")
     for x in out["published"]:
@@ -269,15 +298,16 @@ if __name__ == "__main__":
     elif what == "closed":
         closed()
     elif what == "equal":
-        kinds, values = ("SLy", "APR4", "H4", "MS1", "ALF2", "ENG", "MPA1", "n=0.5", "n=1", "uniform"), (1e5, 3e4, 1e4, 3e3, 1e3, 3e2, 1e2)
+        soft, apart = ("PS", "BPAL12"), ("n=0.5", "n=1", "uniform")
+        kinds, values = ("SLy", "APR4", "H4", "MS1", "ALF2", "ENG", "MPA1") + soft + apart, (1e5, 3e4, 1e4, 3e3, 1e3, 3e2, 1e2)
         with ProcessPoolExecutor(WORKERS) as pool:
             rows = [r for r in pool.map(with_response, [(k, B, 2) for B in values for k in kinds]) if r]
         for B in values:
             r = {x["matter"]: x for x in rows if abs(x["B"]/B - 1) < 1e-5}
-            real = np.array([x["mode"] for k, x in r.items() if k not in ("n=0.5", "n=1", "uniform")])
+            real = np.array([x["mode"] for k, x in r.items() if k not in soft + apart])
             middle = (real.max(0) + real.min(0))/2
             print(f"B {B:8.0f} C {min(x['c'] for x in r.values()):.3f}-{max(x['c'] for x in r.values()):.3f}  {len(real)} laws: w {middle[0]:.6f} +- {(np.ptp(real[:, 0])/2/middle[0]):.1e}  gamma {middle[1]:.4e} +- {(np.ptp(real[:, 1])/2/middle[1]):.1e}  others",
-                  {k: [f"{y/m - 1:+.1e}" for y, m in zip(r[k]["mode"], middle)] for k in ("n=0.5", "n=1", "uniform") if k in r})
+                  {k: [f"{y/m - 1:+.1e}" for y, m in zip(r[k]["mode"], middle)] for k in soft + apart if k in r})
         save("stars_equal", rows)
     elif what == "reference":
         jobs = [x for x in load("stars") if x["matter"] in Pieces.TABLE or x["matter"] in ("quark", "causal")]

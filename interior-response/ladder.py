@@ -50,14 +50,28 @@ class Body:
         d = 1e-5/self.R**2
         self.slope = float((self.polar(d) - self.polar(-d))/(2*d))
 
+    def lines(self, top=.78):
+        """(frequency, width) of all modes in the band.  Every grid has to know them: the line of a p mode is far narrower than the panels, and its energy is lost without a trace if no node hits it.
+        The mode of a weak level lies at z^2 = w^2 - g/(rest(z) - outside(z)), next to the level; a search that starts at the level may end at a different mode."""
+        p, out = self.polar, [(self.z.real, -self.z.imag)]
+        for j in p.weak:
+            w, g = p.w[j], p.g[j]
+            if w < top and g/w**2 > 1e-8*p.g[p.fluid]/p.w[p.fluid]**2:
+                z = complex(w)
+                for _ in range(6):
+                    z = np.sqrt(w*w - g/(p(-z*z, [j]) - outside(p.l, z, self.R)))
+                out.append((z.real, -z.imag))
+        return out
+
 
 def uniform(c):
     return Response(Axial(Polar(find(MATTER["uniform"], c), 2, 24)))
 
 
 def standin(c, B):
-    """Axial response of the polytrope with this compactness and static response."""
-    return Response(Axial(Polar(reference(c, B)[1], 2, 24)))
+    """Axial response of the polytrope with this compactness and static response, and the weak modes of this polytrope."""
+    p = Body("reference", c, star=reference(c, B)[1])
+    return p.axial, p.lines()[1:]
 
 
 def static_edge(B, r):
@@ -76,13 +90,13 @@ def star(args):
     R = q.R
     allowed = [k for k, (rp, _) in enumerate(ORBITS) if rp > 1.08*R]
     out = Exterior(R)
-    weak = [(q.polar.w[j], q.polar.g[j]/q.polar.w[j]**2*1e-3) for j in q.polar.weak if q.polar.w[j] < .78]
-    grid = Grid([(q.z.real, -q.z.imag)] + [(mode(q.polar, 2, R, w - 1e-6j).real, max(g, 1e-7)) for w, g in weak[:1]])
+    like, foreseen = standin(c, q.B)
+    grid = Grid(q.lines() + foreseen)
     e = {p: np.column_stack([grid.finer(out.f[p][:, k]) for k in range(4)]) for p in out.f}
     t = -grid.w**2
     waves = [Encounter(z[k], grid) for k in allowed]
     exact = {"polar": through(q.polar(t), e["polar"]), "axial": through(q.axial(t), e["axial"])}
-    like, even = standin(c, q.B), uniform(c)
+    even = uniform(c)
     n = q.slope - q.polar.g[q.polar.fluid]/q.polar.w[q.polar.fluid]**4
     models = {"static": {"polar": through(q.lam0, e["polar"]), "axial": through(float(q.axial(0.)), e["axial"])}}
     two, crude = (OneLevel(q.lam0, q.z.real, R, f) for f in (like, even))
@@ -103,18 +117,16 @@ def star(args):
                axial_share=[(grid.energy(x.change({"axial": exact["axial"]}))/grid.energy(x.change(exact)))**2 for x in waves],
                gamma=dict(two=two.gamma/-q.z.imag, uniform_star=crude.gamma/-q.z.imag, wrong_radius=three.gamma/-q.z.imag),
                error={k: errors(grid, waves, exact, v) for k, v in models.items()})
-    # share of the energy that follows from the mode alone
-    a_in = []
-    from encounter.radial import Waves
-    m = Waves(2, q.z.real)
-    line = [4*np.pi*-q.z.imag*abs(m.a_in)**2*q.z.real**2*np.sum(np.abs(at_mode(x, grid, q.z.real))[::2]**2) for x in waves]
-    row["line_formula"] = [v/grid.energy(x.change({"polar": exact["polar"]}))**2 for v, x in zip(line, waves)]
+    total = [grid.energy(x.change({"polar": exact["polar"]})) for x in waves]
+    row["line_formula"] = [in_lines(x, grid, q.lines()[:1])/n**2 for x, n in zip(waves, total)]
+    row["p_lines"] = [in_lines(x, grid, q.lines()[1:])**.5/n for x, n in zip(waves, total)]            # what the model leaves out, for the star itself
+    row["p_lines_of_reference"] = [in_lines(x, grid, foreseen)**.5/n for x, n in zip(waves, total)]     # and as the polytrope with the same M/R and B has it
     return row
 
 
-def at_mode(x, grid, w):
-    """Psi_H at one frequency: the nearest node, on panels as narrow as the line."""
-    return x.horizon[np.argmin(np.abs(grid.w - w))]
+def in_lines(x, grid, lines):
+    """Energy (11) that an encounter leaves in modes (frequency, width), polar harmonics; the grid has to know the lines."""
+    return float(sum(4*np.pi*g*abs(Waves(2, w).a_in)**2*w**2*np.sum(np.abs(x.horizon[np.argmin(np.abs(grid.w - w))][::2])**2) for w, g in lines))
 
 
 # gravastars with two numbers of a star
@@ -171,10 +183,9 @@ TIMES = np.arange(-200., 3000.1, 2.)
 
 
 def compare(q, others):
-    """Change of the wave by a star q against that by other objects [(lambda polar, lambda axial, radius, mode)], for all orbits outside all of them."""
+    """Change of the wave by a star q against that by other objects [(lambda polar, lambda axial, radius, lines)], for all orbits outside all of them."""
     z = drive()
-    lines = [(q.z.real, -q.z.imag)] + [(m.real, -m.imag) for *_, m in others]
-    grid = Grid(lines)
+    grid = Grid(q.lines() + [x for *_, lines in others for x in lines])
     far = max([q.R] + [r for _, _, r, _ in others])
     allowed = [k for k, (rp, _) in enumerate(ORBITS) if rp > 1.05*far]
     waves, t = [Encounter(z[k], grid) for k in allowed], -grid.w**2
@@ -202,7 +213,7 @@ def twins(args):
     if obj is None:
         return dict(matter=name, c=c, twin=None)
     r = 1/obj[1]
-    row = compare(q, [(rational(obj), rational(obj, "axial"), r, z)])[0]
+    row = compare(q, [(rational(obj), rational(obj, "axial"), r, [(z.real, -z.imag)])])[0]
     return dict(matter=name, c=c, R=q.R, B=q.B, mode=[q.z.real, -q.z.imag], twin=obj, twin_R=r, twin_B=static_response(rational(obj)(0.).real, 2, r), twin_mode=[z.real, -z.imag],
                 stable=stable(obj), gamma=z.imag/q.z.imag, **row)
 
@@ -220,7 +231,7 @@ def same_response(args):
             break
         f1 = f(c1)
     a, b = Body("SLy", .1766), Body(name, float(c1))
-    row = compare(a, [(b.polar, b.axial, b.R, b.z)])[0]
+    row = compare(a, [(b.polar, b.axial, b.R, b.lines())])[0]
     return dict(matter=name, c=float(c1), B=b.B, reference=dict(matter="SLy", c=.1766, B=a.B, mode=[a.z.real, -a.z.imag]), mode=[b.z.real, -b.z.imag], **row)
 
 
@@ -239,7 +250,7 @@ def octupole(args):
     r = 1/obj[1]
     lam = rational(obj, "polar", l)
     m = lowest(lambda t: complex(lam(t)), l, r, first_level(lam, r))
-    grid = Grid([(q.z.real, -q.z.imag), (m.real, -m.imag)], l)
+    grid = Grid(q.lines() + [(m.real, -m.imag)], l)
     t, b = -grid.w**2, []
     for polar, axial, a in ((q.polar, q.axial, q.R), (lam, rational(obj, "axial", l), r)):
         e = Exterior(a, l)
@@ -298,7 +309,7 @@ if __name__ == "__main__":
             save("twins", rows)
         elif what == "equal":
             B = Body("SLy", .1766).B
-            rows = list(pool.map(same_response, [(m, B) for m in ("H4", "MS1", "APR4", "ALF2", "n=0.5", "uniform")]))
+            rows = list(pool.map(same_response, [(m, B) for m in ("H4", "MS1", "APR4", "ALF2", "PS", "BPAL12", "n=0.5", "uniform")]))
             tell(rows)
             save("equal", rows)
         elif what == "octupole":

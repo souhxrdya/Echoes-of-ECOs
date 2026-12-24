@@ -133,8 +133,19 @@ in (8a) B is replaced by B - B_still. B_still is negative, for realistic matter 
 due to moving matter. (8b) removes most of the dependence on the matter: the ratio to the true rate varies among seven models of nuclear matter by 1.3 instead of 3.6 per cent at M/R = 0.25. Its mean (1.02 at 0.15, 0.99 at 0.20, 0.92 at
 0.25) still falls with compactness because of the terms of order w².
 
-(8b) is exact for w → 0 at fixed M/R. The first correction is a logarithm: γ/(8b) - 1 → 2β_l w² ln(1/w) + O(w²) with β₂ = 214/105 and β₃ = 26/21, the running of the multipoles that is known from tails of tails (Goldberger and Ross,
-arXiv 0912.4254). For one level at R = 4 equation (8) gives 4.10 instead of 4.08 between w = 0.01 and 0.005 (l = 2), and 2.57 instead of 2.48 between 0.04 and 0.02 (l = 3) **[numerical]**.
+(8b) is exact for w → 0 at fixed M/R. The first correction is a logarithm, γ/(8b) - 1 → 2β_l w² ln(1/w) + O(w²) with
+
+    β_l = 2 [15 l²(l+1)² + 13 l(l+1) + 24]/[(2l+1) l(l+1) (4l(l+1) - 3)],     β₂ = 214/105,   β₃ = 26/21.
+
+The reason lies outside the star. In the field of a mass a slow wave passes the barrier with the power ν = l - β_l w² + ... instead of l, ν being the renormalized angular momentum of Mano, Suzuki and Takasugi, so that the damping goes
+like w^(2ν+2). This is the running of the multipoles found for binaries by Goldberger and Ross (arXiv 0912.4254, l = 2) and for all l and every object by Ivanov, Li, Parra-Martinez and Zhou (arXiv 2504.07862). For one level at R = 4
+equation (8) gives 4.10 instead of 4.08 between w = 0.01 and 0.005 (l = 2), and 2.57 instead of 2.48 between 0.04 and 0.02 (l = 3) **[numerical]**.
+
+*Relation to a fit at the resonance.* Saketh, Ghosh and Andersson (arXiv 2606.14405, their equation 72) obtain γ = (2/15) A w (wR)⁵ (1 + 2πw) with the strength A of k₂(w) fitted next to the resonance. That is (8a) with the first
+order of the tail factor and A in the place of k₂. For their three stars A is 10 to 35 per cent larger than the static k₂, since it takes up whatever the formula leaves out. (8) works with the static response; that is what
+turns the relation into a prediction.
+
+*Which ρ.* If only M/R and B of a star are known, ρ is taken from the polytrope that has the same M/R and the same B. B fixes its index, so this adds no number.
 
 *Error.* If ρ is wrong by a constant δ, then in first order
 
@@ -157,6 +168,10 @@ The orbit enters through the wave of the hole at one frequency, the object throu
 response decides how much energy the mode takes up. Two narrow lines of one frequency that differ in width differ by |δγ|/(√2 γ) in the energy norm. If a model leaves out other lines, the squares add:
 
     error² ≈ (δγ/γ)²/2 + Σ_(lines left out) E_k/E.                                                               (12)
+
+In a star the lines left out are those of the p modes. In a fluid that is hardly compressed in the mode the f mode takes up nearly the whole static response; the first p mode carries a share of 1e-3 for soft and 2e-5 for
+very compact stars **[numerical]**, its line is as many times weaker and narrower, and it lies at two to three times the frequency. Slow encounters do not reach it, since |Psi_H|² falls exponentially with w; fast ones do. On a
+frequency grid the line has to be looked for: if no node hits it, its energy is missing without any sign of an error (`Body.lines` in `ladder.py`).
 
 ## 6. How many numbers
 
@@ -194,7 +209,9 @@ to the order at which both are defined.
 
 *The place.* r_s is fixed by a third static number, the second derivative λ₂ = (1/2) d²λ/dt²(0), which is negative for every body without absorption: λ₂ = -Σ g_n/w_n⁶. Carry (14) outwards to the edge R. For r_s = R its λ₂ is
 zero. For r_s → r_B it goes to -∞: there the wall's 1/(d - k t) has the second-order term k²/d³, which (14) lacks. In between λ₂ is continuous, so some r_s gives the value of the body. Hence for every body without absorption whose
-outer static field, continued inwards, vanishes at some r_B < R, and whose norm exceeds that of the sphere (k > 0), there is a stable surface with the same three static numbers. Its error is of the order t³.
+outer static field, continued inwards, vanishes at some r_B < R, and whose norm exceeds that of the sphere (k > 0), there is a stable surface with the same three static numbers. Its error is of the order t³. It has no
+memory of the levels themselves. Gravastar (0.30, 1.5), for instance, keeps a narrow mode of its shell at 0.8706 - 0.0156i, next to its first level at 0.866; the surface does not have it, which does not matter as long as the source
+contains no such frequencies (`in_time.py surface`) **[numerical]**.
 
 ## 9. Encounters close to capture
 

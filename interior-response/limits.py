@@ -87,23 +87,23 @@ def hidden(args):
         f = new(p)
         a = complex(f(-q.z**2)) - target
         return [float(f(0.) - q.lam0)*R, a.real*R, a.imag*R/(-q.z.imag/q.z.real)]
-    x, info, ok, text = fsolve(miss, [0., 0., 0.], full_output=True, xtol=1e-13)
-    p = start + x*np.array([1/R, w*w, g])
+    found = fsolve(miss, [0., 0., 0.], xtol=1e-13)
+    p = start + found*np.array([1/R, w*w, g])
     f = new(p)
     b0 = lowest(lambda t: complex(f(t)), 2, R, np.sqrt(p[1]))
     steep = g_a/abs(complex(lam(-w_a**2)) - outside(2, w_a, R))              # the mode lies this far below w_a^2 in w^2
     guess = np.sqrt(w_a**2 - steep) - 1j*steep*outside(2, w_a, R).imag/abs(complex(lam(-w_a**2)) - outside(2, w_a, R))/(2*w_a)
     m = mode(lambda t: complex(f(t)), 2, R, guess)
-    grid = Grid([(q.z.real, -q.z.imag), (m.real, -m.imag)])
+    grid = Grid(q.lines() + [(m.real, -m.imag)])
     e, t = table(Exterior(R).f["polar"], grid), -grid.w**2
     z = np.load(RUNS/"hole.npz")["z"][1]                                    # parabolic, 6.5 M
-    x = Encounter(z, grid)
-    a, b = x.change({"polar": through(lam(t), e)}), x.change({"polar": through(f(t), e)})
+    wave = Encounter(z, grid)
+    a, b = wave.change({"polar": through(lam(t), e)}), wave.change({"polar": through(f(t), e)})
     times = np.arange(-200., 6000.1, 3.)
     late = window(grid, b - a, a, times)
-    at, h = Waves(2, m.real), x.horizon[np.argmin(np.abs(grid.w - m.real))]
+    at, h = Waves(2, m.real), wave.horizon[np.argmin(np.abs(grid.w - m.real))]
     line = 4*np.pi*-m.imag*abs(at.a_in)**2*m.real**2*np.sum(np.abs(h[::2])**2)
-    return dict(matter=name, c=c, level=w_a, share=share, solved=bool(np.max(np.abs(miss(x))) < 1e-10), kept=dict(static=float(f(0.)*R - q.lam0*R), mode=abs(b0 - q.z)/abs(q.z)), mode=[m.real, -m.imag],
+    return dict(matter=name, c=c, level=w_a, share=share, solved=bool(np.max(np.abs(miss(found))) < 1e-10), kept=dict(static=float(f(0.)*R - q.lam0*R), mode=abs(b0 - q.z)/abs(q.z)), mode=[m.real, -m.imag],
                 positive=bool(p[2] > 0 and p[1] > 0), whole=grid.energy(b - a)/grid.energy(a), from_width=float(np.sqrt(line)/grid.energy(a)),
                 window={str(s): float(late[np.argmin(np.abs(times - s))]) for s in (50, 100, 300, 1000, 3000, 6000)},
                 at_level=float(np.max(np.abs(b - a)[:, -1])/np.max(np.abs(a[np.abs(grid.w - m.real) < .01][:, -1]))))
@@ -143,7 +143,7 @@ def wall(obj):
     exact = through(lam(t), table(Exterior(r).f["polar"], grid))
     size = [y.change({"polar": exact}) for y in waves]
     k = left(r_b)/float(static_field(B, r_b)[1])**2                         # Psi = - k t Psi_x at the sphere
-    out = dict(object=obj, B=B, edge=r, sphere=r_b, distance=x(r) - x(r_b), k=k, share_inside_sphere=left(r_b)/norm, models={}, surfaces={})
+    out = dict(object=obj, B=B, level=first_level(lam, r), edge=r, sphere=r_b, distance=x(r) - x(r_b), k=k, share_inside_sphere=left(r_b)/norm, models={}, surfaces={})
     e = table(Exterior(r_b).f["polar"], grid)
     tests = {"sphere": -e[:, 0]/e[:, 2], "loaded wall": -(e[:, 0] + k*t*e[:, 1])/(e[:, 2] + k*t*e[:, 3])}
     at = lambda part: 2 + (r_b - 2)**(1 - part)*(r - 2)**part               # noqa: E731   between the sphere and the edge, in ln(r - 2)
@@ -186,28 +186,30 @@ def wall(obj):
 
 
 def absorption(args):
-    """Energy absorbed by a surface at tortoise coordinate x that reflects the fraction rho, over that of the hole for the same incoming wave, from the flux at the surface."""
-    x, rho = args
-
-    def ratio(w):
+    """Energy absorbed by a surface at tortoise coordinate x that reflects the fraction rho, over that of the hole for the same incoming wave, from the flux at the surface:
+    at the low frequency 0.04/|x|, or averaged over one spacing of the resonances from start on (64 values: the error of the mean is about 2 rho^64)."""
+    x, start = args
+    spacing, ratios = np.pi/abs(x), {rho: [] for rho in RHO}
+    for w in [.04/abs(x)] if start is None else start + spacing*(np.arange(64) + .5)/64:
         q, near = Waves(2, w, inside=2.0001), 2.0002                         # out = up e^(iwx) + down e^(-iwx) near the horizon
         o, do = (complex(np.ravel(v)[0]) for v in q.out(np.array([near])))
         up, down = ((o + s*do/(1j*w))/2*np.exp(-s*1j*w*float(tortoise(near))) for s in (1, -1))
         u, du = up*np.exp(1j*w*x) + down*np.exp(-1j*w*x), 1j*w*(up*np.exp(1j*w*x) - down*np.exp(-1j*w*x))
-        lam = -1j*w*(1 - rho)/(1 + rho)
-        return abs(q.wronskian())**2*-lam.imag/(w*abs(du - lam*u)**2)
-    spacing = np.pi/abs(x)
-    means = {str(w): float(np.mean([ratio(w + spacing*(k + .5)/24) for k in range(24)])) for w in (.05, .10, .15)}
-    return dict(x=x, rho=rho, low=ratio(.002), low_formula=(1 - rho)/(1 + rho), first_pass=1 - rho**2, mean_over_one_spacing=means)
+        for rho in RHO:
+            lam = -1j*w*(1 - rho)/(1 + rho)
+            ratios[rho].append(abs(q.wronskian())**2*-lam.imag/(w*abs(du - lam*u)**2))
+    return dict(x=x, average_from=start, ratio={str(r): float(np.mean(v)) for r, v in ratios.items()},
+                formula={str(r): {"low frequency": (1 - r)/(1 + r), "first pass": 1 - r**2} for r in RHO})
 
 
 HARD = [("GS", .30, .9), ("GS", .30, 1.5), ("GS", .40, 1.2), ("GS", .40, 2.), ("GS", .4273, 3.), ("GS", .45, 6.)]
+RHO = (.5, -.5, .9)
 HIDDEN = [("SLy", .1766, w, s) for w in (.05, .15, .20) for s in (1e-1, 1e-2, 1e-3)]
 
 
 if __name__ == "__main__":
     what, t0 = sys.argv[1], time.time()
-    jobs = {"forecast": (forecast, SOFT), "hidden": (hidden, HIDDEN), "wall": (wall, HARD), "absorption": (absorption, [(x, rho) for x in (-20., -100.) for rho in (.5, -.5, .9)])}
+    jobs = {"forecast": (forecast, SOFT), "hidden": (hidden, HIDDEN), "wall": (wall, HARD), "absorption": (absorption, [(x, w) for x in (-20., -100.) for w in (None, .05, .10, .15)])}
     with ProcessPoolExecutor(WORKERS) as pool:
         rows = list(pool.map(*jobs[what]))
     for r in rows:
