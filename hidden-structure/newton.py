@@ -183,7 +183,8 @@ def seen(s, ells):
 
 def excess(rng, count=20000, shells=300):
     """Checks of DERIVATION, section 10.  e: mass inside r minus that of a ball with the density at r; e_l: the point mass in a uniform ball that gives R_l.  r d e_l/dr = (2l - 2 + 3 e_l/m)(e - e_l).  If the density does not
-    rise outwards, e_2 <= e_3 <= ... <= e, and no body with the same R_l1 and R_l2 has a smaller R_l3, l3 > l2, or a smaller radius than a point mass in a uniform ball."""
+    rise outwards, e_2 <= e_3 <= ... <= e, and no body with the same R_l1 and R_l2 has a smaller R_l3, l3 > l2, or a smaller radius than a point mass in a uniform ball.  The point mass that gives the moment int r^(2l-2) dm obeys the
+    same equation with the rate 2l - 2; it is at most e_l, and equal to it in first order of the contrast."""
     import sympy as sp
     ells = np.arange(2, 13)
     p, z, mu, y = sp.symbols("p z mu y", positive=True)                      # p = 2l - 2, z = e_l/m, mu = e/m, y = exp((2l+1) ln(R/R^))
@@ -194,6 +195,9 @@ def excess(rng, count=20000, shells=300):
     H = (k - nu)**2*(1 + 3/k)*y/nu + nu*(1 - 3/k)/y
     algebra = [sp.simplify(q) for q in (sp.diff(sp.log(E), z)/k - slope, 3*(1 - mu)*z + (1 - 3*(1 - mu)*G(E))/slope - (p + 3*z)*(mu - z), (p + 3*z)*G(E) - (p + 6*z)/(3*(1 - z)),
                                         (p + 3*z)*k*y*sp.diff(G(E*y), y) - H)]
+    r, rho, m, M = sp.symbols("r rho m M", positive=True)                    # M = int r^p dm = 3 (m - e) r^p/k for a ball with the point mass e
+    e = m - k/3*M*r**-p
+    algebra.append(sp.simplify(r*sp.diff(e, r) + 4*sp.pi*r**3*rho*(sp.diff(e, m) + r**p*sp.diff(e, M)) - p*(m - 4*sp.pi/3*rho*r**3 - e)))
     q, v, x = np.meshgrid(np.linspace(5, 80, 151), np.linspace(.01, 3, 120), np.append(0, np.geomspace(1e-4, 5, 80)), indexing="ij")                        # 2l + 1, 3(1 - z), ln(R/R^)
     bend = 2 + 6*v**2/q**3 + 2*x*(q - v)*(2 + 3/q + 3*v/q**2) + x**2*(q - v)**2*(1 + 3/q) - v**2*np.exp(-2*q*x)*(6/q**3 + 6*x/q**2 - x**2*(1 - 3/q))                 # d^2 H/dk^2 times nu exp(-k x)
 
@@ -212,18 +216,25 @@ def excess(rng, count=20000, shells=300):
             e.append(np.sum(step*b**3)*seen(-log_radii(b, step, ells), ells))
         want = (2*ells - 2 + 3*e[0]/m)*(m - step[-1] - e[0])
         worst = max(worst, float(np.max(np.abs((4*e[1] - e[2] - 3*e[0])/(2*d) - want))/m))
-    order, further, size, used = np.inf, np.inf, np.inf, 0
+    order, further, size, used, below, mean = np.inf, np.inf, np.inf, 0, np.inf, np.zeros(len(ells))
     for _ in range(count):
         a, step = body()
         y = log_radii(a, step, ells)
         order = min(order, float(np.min(np.diff(np.append(seen(-y, ells), 1 - step[-1]/np.sum(step*a**3))))))
+        mass = 1 - np.sum(step*a**(2*ells[:, None] + 1), axis=1)/np.sum(step*a**3)                                                                      # the point mass that gives int r^(2l-2) dm
+        below, mean = min(below, float(np.min(seen(-y, ells) - mass))), np.maximum(mean, (1 - mass)*np.exp(-(2*ells - 2)*y))
         i = np.sort(rng.choice(len(ells), 3, replace=False))
         x = y[i[1]] - y[i[0]]
         if x > 1e-5:
             v, used = same_pair(x, ells[i]), used + 1
             further, size = min(further, float((y[i[2]] - y[i[1]])/(v[2] - v[1]))), min(size, float(y[i[0]]/v[0]))
-    out.update(equation=worst, smallest_step_of_the_seen_mass=order, bodies=used, further_over_bound=further, radius_over_bound=size, rising=[])
+    a, first = np.array([.3, .6, .8, 1.]), []
+    for q in (1e-2, 1e-3, 1e-4):                                             # response against moment for a small contrast
+        step = np.array([q, 2*q, q, 1.])
+        first.append([q, (seen(-log_radii(a, step, ells), ells)/(1 - np.sum(step*a**(2*ells[:, None] + 1), axis=1)/np.sum(step*a**3)) - 1)[:3].tolist()])
+    out.update(equation=worst, smallest_step_of_the_seen_mass=order, bodies=used, further_over_bound=further, radius_over_bound=size, least_above_moment=below, largest_mean=mean.tolist(), contrast=first, rising=[])
     print(f"    equation within {worst:.1e}; smallest step with l {order:.1e}; {used} bodies with falling density, any three of l = 2 ... 12: ln(R_l3/R_l2) over the least value {further:.9f}, ln(R/R_l1) {size:.9f}")
+    print(f"    moments int r^(2l-2) dm: smallest (e_l - its point mass)/m {below:.1e}; largest mean w^2 over that of the uniform star with the same M and B_l, l = 2 ... 5: {np.round(mean[:4], 6)}; e_l over that point mass - 1 at the contrast", [(q, float(f"{v[0]:.2g}")) for q, v in first])
     for x in (.01, .03, .1):                                                 # a density that rises outwards: point mass, empty space up to b, shell with the mean density inside
         shell = lambda b: log_radii(np.array([1e-3, b, 1.]), np.array([1e9, -1/b**3, 1/b**3]))                                                         # noqa: E731
         b = brentq(lambda b: np.diff(shell(b))[0] - x, .1, .9999)            # noqa: B023

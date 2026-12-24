@@ -68,7 +68,7 @@ class Newton(unittest.TestCase):
         self.assertGreater(min(np.diff([rate(s, q) for q in k], axis=0).min(), np.diff(rate(s, 5.)).min()), 0)
 
     def test_bound_of_the_mean_and_of_three_multipoles(self):
-        self.assertAlmostEqual(largest_mean(2), 1.00056, places=5)
+        self.assertAlmostEqual(largest_mean(2), ((35/39)**.5*8575/8112)**.4, places=10)                                    # the constant of Ragazzo 2020
         self.assertAlmostEqual(largest_mean(3), 1., places=9)
         rng = np.random.default_rng(3)
         for _ in range(300):
@@ -78,7 +78,9 @@ class Newton(unittest.TestCase):
 
     def test_excess_mass_that_a_multipole_sees(self):
         v = excess(np.random.default_rng(5), 600, 20)
-        self.assertEqual(v["algebra"], ["0"]*4)
+        self.assertEqual(v["algebra"], ["0"]*5)
+        self.assertGreater(v["least_above_moment"], -1e-12)
+        self.assertLess(max(v["largest_mean"]), largest_mean(2) + 1e-12)
         self.assertGreater(v["least_curvature"], 2 - 1e-12)                  # exactly 2 where ln(R/R^) = 0
         self.assertLess(v["equation"], 1e-4)
         self.assertGreater(v["smallest_step_of_the_seen_mass"], -1e-12)

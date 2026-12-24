@@ -193,7 +193,7 @@ Let q be the mean of ω² over that of the uniform star with the same M and B_l,
 
     dq/d ln m = [(2l+1)/3] e^((2l-2)s) - q [1 + (2l-2) G_l(s)],     q = 1 at the centre,                          (14)
 
-because Ē = S_1/S_0 and S_1 ~ ∫r^(2l-2)dm, S_0 ~ R_l^(2l+1). q cannot pass the largest value of the ratio of the two terms: q ≤ 1.00056 for l = 2, q ≤ 1 for l ≥ 3, if s ≥ 0, that is if the density nowhere exceeds the mean density inside.
+because Ē = S_1/S_0 and S_1 ~ ∫r^(2l-2)dm, S_0 ~ R_l^(2l+1). q cannot pass the largest value of the ratio of the two terms: q ≤ 1.00056 for l = 2, q ≤ 1 for l ≥ 3, if s ≥ 0, that is if the density nowhere exceeds the mean density inside. (For l = 2 the constant is known from Ragazzo 2020, see (18e).)
 The lowest mode lies below the mean, so ω_1² ≤ 1.00056 · (4/5) M/R_2³ for the lowest quadrupole mode of any such star. There is no lower bound from B_l alone. (14) also explains why the relation between frequency and deformability is
 tight: value and slope of its right side vanish together at the uniform star. (That the relation is stationary near incompressible matter is known: Chan et al. 2014.)
 
@@ -278,16 +278,29 @@ So Δ(δ) ≥ 0 for δ ≥ 0. Φ tends to 0 at the centre and does not fall whil
 They approach R faster than R_l does, for a finite density at the surface like 1/l² or better instead of 1/l. (c) The bounds are sharp: a small dense core in a uniform ball comes as close as one likes.
 
 *The condition is needed.* ρ ≤ ρ̄ is enough for the order of the radii (section 9), but not for (18b) and (18c): a dense core, empty space up to 0.518 R and above it a shell with the mean density inside gives ln(R_3/R_2) = 0.01 and only 0.418 of the least ln(R_4/R_3); for ln(R_3/R_2) = 0.03 and 0.1 it is 0.619 and 0.858 **[numerical]**.
-*There is no simple bound from above:* a dense core in a very dilute envelope makes R_4/R_3 much larger than R_3/R_2 (ratio of the logarithms up to 4.5 in random bodies).
+*There is no simple bound from above:* a dense core in a very dilute envelope makes R_4/R_3 much larger than R_3/R_2 (ratio of the logarithms up to 13.9 in the same random bodies).
 
-*Checks* (`newton.py radii`). The four identities of the proof by computer algebra; (18a) for 300 random bodies and l = 2 to 12 within 1.6e-5 by finite differences; the order of the e_l and the bounds (18b), (18c) for any three of l = 2 to 12 in 18 377 random bodies of two to six layers, and (18c) for l = 2, 3, 4 in 54 951: least ratio 1.000000000.
+**Moment of inertia and mean frequency.** The moments of mass ∫r^(2l-2)dm fit into the same picture. A uniform ball with a point mass has 3(1-μ) m r^(2l-2)/(2l+1); the point mass ē_l that gives the moment of any body obeys
+
+    r dē_l/dr = (2l - 2) (e - ē_l),                                                                              (18d)
+
+which is (18a) without its nonlinear part. For l = 2 this is the moment of inertia; for every l it is the total strength S_1 of the resonances (section 2). So S_1 and S_0 = B_l see the excess mass with the same delay, up to second order in the contrast of density. This is why the relations between moment of inertia, deformability and
+frequency are stationary at uniform density, and so tight (known: Chan et al. 2014 for all l, Sham et al. 2015, by expansion), and it says what they are worth as a source of information: beside B_2, neither the moment of inertia nor the mean frequency adds anything in first order. B_3, with a shorter delay, does.
+If the density does not rise outwards, e - e_l ≥ 0 and therefore ē_l ≤ e_l. With q of section 8, for which 1 - ē_l/m = q e^(-(2l-2)S_l(μ_l)),
+
+    (1 - μ_l) e^((2l-2)S_l(μ_l))  ≤  q  ≤  1.00056 (l = 2),  1 (l ≥ 3):                                          (18e)
+
+if besides M and B_l also R is known, the mean of ω² is at least that of a point mass in a uniform ball. For R_2/R = 0.8, 0.85, 0.9, 0.95 the lower limit is 0.858, 0.922, 0.966, 0.992. For l = 2 both limits are those that Ragazzo (2020) proved between the moment of inertia and the rigidity against rotation, 1/k_2; his upper constant
+(35/39)^(1/2)·8575/8112 is 1.00056^(5/2).
+
+*Checks* (`newton.py radii`). The five identities by computer algebra; (18a) for 300 random bodies and l = 2 to 12 within 1.6e-5 by finite differences; the order of the e_l, ē_l ≤ e_l and the bounds (18b), (18c) for any three of l = 2 to 12 in 18 377 random bodies of two to six layers, and (18c) for l = 2, 3, 4 in 54 951: least ratio 1.000000000.
 
 **General relativity.** With m² = W e^(3s) the string equation (18) IR gives (18a) word for word for u_l = l - 1 + 3μ_l, with the independent variable s and the excess
 
-    μ = (1 - N)/2 + δ/(3X),     (mμ)'/m = (20π/3) r²(ρ + 3p/2) + (4π/3) r²(ρ+p)/c_e² - (5/4) X²                  (18d)
+    μ = (1 - N)/2 + δ/(3X),     (mμ)'/m = (20π/3) r²(ρ + 3p/2) + (4π/3) r²(ρ+p)/c_e² - (5/4) X²                  (18f)
 
 (δ, N, X of (19) IR). So wherever mμ grows the slopes keep the order μ_2 ≤ μ_3 ≤ ..., and as long as also μ ≤ 1, which is needed for m to grow, they obey (18c) with -S_l(μ_l) in place of ln(R_l/r) **[proved]**. Both hold throughout stars of quark matter, the uniform star and the second star of the first pair. In
-polytropes μ exceeds 1 by less than 0.02 in the last per cent of the radius. In the crust of a star of nuclear matter, where the density is small and the matter too stiff for it, the last term of (18d) wins: mμ falls from 0.96 or 0.97 R on, and there the slopes break (18c), down to 0.37 of the bound for l up to 12
+polytropes μ exceeds 1 by less than 0.02 in the last per cent of the radius. In the crust of a star of nuclear matter, where the density is small and the matter too stiff for it, the last term of (18f) wins: mμ falls from 0.96 or 0.97 R on, and there the slopes break (18c), down to 0.37 of the bound for l up to 12
 (`bounds.py slopes`, 16 stars). For the *radii* R_l, which compare with a relativistic uniform star, no violation was found: 1266 random stars lie above (18c) for l = 2, 3, 4 by 0.1 per cent (M/R below 0.05) to 5.5 per cent (above 0.3), and (18b) holds too **[numerical]**. A proof has to use the relativistic map from u_l
 to R_l; it is missing.
 
