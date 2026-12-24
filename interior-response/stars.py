@@ -5,6 +5,7 @@
     python stars.py octupole      the same for l = 3 and 4
     python stars.py weak          first order in the compactness against the closed formula
     python stars.py equal         mode of different stars that share the static response
+    python stars.py reference     damping from static response, frequency and M/R alone, with the polytrope that has the same M/R and static response
     python stars.py closed        damping from the closed formula, for all stars and gravastars above and for published modes of two other stars
 """
 import json
@@ -20,7 +21,7 @@ import numpy as np
 from scipy.optimize import brentq
 
 from interior import HERE
-from interior.matter import MATTER, Polytrope, Star, find
+from interior.matter import MATTER, Pieces, Polytrope, Star, find
 from interior.star import Axial, Polar, Response
 from interior.waves import OneLevel, lowest, quadrupole, tail
 from encounter.objects import static
@@ -155,7 +156,7 @@ def weak(args):
 
 
 def with_response(args):
-    """The star of one kind of matter with a given static response, and its mode."""
+    """The star of one kind of matter with a given static response, and its mode; None if it does not exist up to the maximum mass."""
     name, B, l = args
     matter = MATTER[name]
 
@@ -165,6 +166,8 @@ def with_response(args):
     a, b = .05, .0575
     while f(b) > 0:
         a, b = b, 1.15*b
+        if Star(matter, b, 1e-11).mass < Star(matter, a, 1e-11).mass:
+            return None
     star = Star(matter, brentq(f, a, b, xtol=1e-11))
     polar = Response(Polar(star, l, nodes_for(matter)))
     z = lowest(polar, l, polar.R, polar.w[polar.fluid])
@@ -182,8 +185,44 @@ OTHERS = {1.2: [(533.7, 8.55e-3, 5.7e7, 5.0e7), (906.8, 2.21e-3, 9.2e6, 7.4e6), 
 SUN = 4.925490947e-6                                                        # s
 
 
+def reference(c, B):
+    """The polytrope with the compactness c and the static response B (l = 2) of a star; stands for a star of which only these two numbers are known.  Returns its index
+    (0: uniform density) and the star."""
+    low = [None]
+
+    def miss(n):
+        star = find(Polytrope(n) if n else MATTER["uniform"], c, low=low[0])
+        low[0] = .6*star.centre
+        p = Polar(star, 2, 18)
+        return np.log(static_response(float(p(0.).real), 2, p.R)/B), star
+    n0, n1 = .5, .6
+    f0, star = miss(n0)
+    for _ in range(20):
+        for _ in range(30):
+            try:
+                f1, star = miss(n1)
+                break
+            except ValueError:                                              # no star of this index is that compact
+                n1 = (n0 + n1)/2
+        if abs(f1) < 1e-6:
+            return n1, star
+        n0, f0, n1 = n1, f1, max(n1 - f1*(n1 - n0)/(f1 - f0), 0.)
+    raise ValueError(f"no polytrope with M/R = {c} and B = {B}")
+
+
+def known(args):
+    """What follows for a star of the table from M/R and B alone (frequency of the reference polytrope), and from M/R, B and the frequency (damping)."""
+    x, c, w = args, args["c"], args["mode"][0]
+    n, star = reference(c, x["B"])
+    p = Polar(star, 2, 24)
+    polar = Response(p)
+    z = lowest(polar, 2, p.R, polar.w[polar.fluid])
+    m = OneLevel(x["lam0R"]*c, w, 1/c, Response(Axial(p)))
+    return dict(matter=x["matter"], c=c, B=x["B"], index=n, frequency=z.real/w, damping=m.gamma/x["mode"][1], both=-z.imag/x["mode"][1], shift_over_width=(z.real - w)/x["mode"][1])
+
+
 def rests(c, l=2):
-    """Axial responses of a uniform star and of a polytrope of the same M/R; real matter lies between them."""
+    """Axial responses of a uniform star and of a polytrope of the same M/R (used for the first set of withheld.py)."""
     return [Response(Axial(Polar(find(MATTER[m], c), l, 24))) for m in ("uniform", "n=1" if c <= .2 else "n=0.5")]
 
 
@@ -191,8 +230,9 @@ def closed():
     """Damping B w^(2l+2)/(2 (2l-1)!! (2l+1)!!) times the tail factor over the true one."""
     out = {"stars": [], "gravastars": [], "published": []}
     for x in load("stars") + load("stars_l3_l4"):
-        w, g = x["mode"]
-        out["stars"].append(dict(matter=x["matter"], c=x["c"], l=x["l"], w=w, flat=quadrupole(x["B"], w, x["l"])/g, closed=quadrupole(x["B"], w, x["l"])*tail(w, x["l"])/g))
+        (w, g), B, l = x["mode"], x["B"], x["l"]
+        still = static_response(x["axial"]*x["c"], l, 1/x["c"])             # static response of the star without motion of matter
+        out["stars"].append(dict(matter=x["matter"], c=x["c"], l=l, w=w, flat=quadrupole(B, w, l)/g, closed=quadrupole(B, w, l)*tail(w, l)/g, still=still/B, moving=quadrupole(B - still, w, l)*tail(w, l)/g))
     for x in load("twins"):
         w, g = x["twin_mode"]
         out["gravastars"].append(dict(object=x["twin"], w=w, flat=quadrupole(x["twin_B"], w)/g, closed=quadrupole(x["twin_B"], w)*tail(w)/g))
@@ -207,10 +247,12 @@ def closed():
         w, R = 2*np.pi*f*m*SUN, km/(m*1.476625038)
         u, du, d, dd = static(2, R, "polar")
         lam0 = (du + 18*lam*dd)/(u + 18*lam*d)
-        out["fundamental"].append(dict(mass=m, c=1/R, w=w, published=true, predicted=[m*SUN/OneLevel(lam0, w, R, r).gamma for r in rests(1/R)]))
-        print(f"{m}: M/R {1/R:.4f}, damping time between {out['fundamental'][-1]['predicted'][0]:.4f} and {out['fundamental'][-1]['predicted'][1]:.4f} s, published {true}")
+        index, star = reference(1/R, 18*lam)
+        rest = Response(Axial(Polar(star, 2, 24)))
+        out["fundamental"].append(dict(mass=m, c=1/R, w=w, published=true, index=index, predicted=m*SUN/OneLevel(lam0, w, R, rest).gamma, other_rests=[m*SUN/OneLevel(lam0, w, R, r).gamma for r in rests(1/R)]))
+        print(out["fundamental"][-1])
     for x in out["stars"] + out["gravastars"]:
-        print(f"{x.get('matter', ''):8s} {x.get('c') or x['object']} l {x.get('l', 2)}  w {x['w']:.5f}  flat {x['flat']:.4f}  closed {x['closed']:.4f}")
+        print(f"{x.get('matter', ''):8s} {x.get('c') or x['object']} l {x.get('l', 2)}  w {x['w']:.5f}  flat {x['flat']:.4f}  closed {x['closed']:.4f}  with B - B_still {x.get('moving', 0):.4f}")
     for x in out["published"]:
         print(f"{x['mass']} {x['frequency']:7.1f} Hz  published {x['published'][0]:.2g} {x['published'][1]:.2g} s   quadrupole formula {x['flat']:.3g}  with tail {x['closed']:.3g}")
     save("closed", out)
@@ -229,14 +271,21 @@ if __name__ == "__main__":
     elif what == "equal":
         kinds, values = ("SLy", "APR4", "H4", "MS1", "ALF2", "ENG", "MPA1", "n=0.5", "n=1", "uniform"), (1e5, 3e4, 1e4, 3e3, 1e3, 3e2, 1e2)
         with ProcessPoolExecutor(WORKERS) as pool:
-            rows = list(pool.map(with_response, [(k, B, 2) for B in values for k in kinds if not (k == "n=1" and B < 2e3)]))
+            rows = [r for r in pool.map(with_response, [(k, B, 2) for B in values for k in kinds]) if r]
         for B in values:
             r = {x["matter"]: x for x in rows if abs(x["B"]/B - 1) < 1e-5}
             real = np.array([x["mode"] for k, x in r.items() if k not in ("n=0.5", "n=1", "uniform")])
             middle = (real.max(0) + real.min(0))/2
-            print(f"B {B:8.0f} C {min(x['c'] for x in r.values()):.3f}-{max(x['c'] for x in r.values()):.3f}  seven laws: w {middle[0]:.6f} +- {(np.ptp(real[:, 0])/2/middle[0]):.1e}  gamma {middle[1]:.4e} +- {(np.ptp(real[:, 1])/2/middle[1]):.1e}  others",
+            print(f"B {B:8.0f} C {min(x['c'] for x in r.values()):.3f}-{max(x['c'] for x in r.values()):.3f}  {len(real)} laws: w {middle[0]:.6f} +- {(np.ptp(real[:, 0])/2/middle[0]):.1e}  gamma {middle[1]:.4e} +- {(np.ptp(real[:, 1])/2/middle[1]):.1e}  others",
                   {k: [f"{y/m - 1:+.1e}" for y, m in zip(r[k]["mode"], middle)] for k in ("n=0.5", "n=1", "uniform") if k in r})
         save("stars_equal", rows)
+    elif what == "reference":
+        jobs = [x for x in load("stars") if x["matter"] in Pieces.TABLE or x["matter"] in ("quark", "causal")]
+        with ProcessPoolExecutor(WORKERS) as pool:
+            rows = list(pool.map(known, jobs))
+        for r in rows:
+            print(f"{r['matter']:7s} C {r['c']:.4f} index {r['index']:.4f}  damping {r['damping']:.5f}  the polytrope itself: frequency {r['frequency']:.5f}, damping {r['both']:.5f}")
+        save("reference", rows)
     elif what == "weak":
         jobs = [(m, 2) for m in ("uniform", "n=0.25", "n=0.5", "n=0.75", "n=1", "n=1.5")] + [(m, 3) for m in ("uniform", "n=0.5", "n=1")] + [(m, 4) for m in ("uniform", "n=1")]
         with ProcessPoolExecutor(WORKERS) as pool:

@@ -1,12 +1,12 @@
-"""Response of stars: published numbers, exact limits, positivity.  About a minute."""
+"""Response of stars: published numbers, exact limits, positivity.  About two minutes."""
 import unittest
 
 import numpy as np
 
 import stars
-from interior.matter import MATTER, Hybrid, Star, find
+from interior.matter import MATTER, Hybrid, Polytrope, Star, find
 from interior.star import Axial, Polar, Response
-from interior.waves import OneLevel, lowest
+from interior.waves import OneLevel, lowest, quadrupole, tail
 from transition import layers, newton
 
 
@@ -26,6 +26,24 @@ class Stars(unittest.TestCase):
         for l in (2, 3):
             row = stars.weak(("n=0.5", l))
             self.assertAlmostEqual(row["limit"], row["formula"], delta=1e-3)
+
+    def test_closed_formula(self):
+        """(8b) against (8) at low frequency: equal for w -> 0, first correction 2 (214/105) w^2 log(1/w), the running of the quadrupole."""
+        u, du, d, dd = stars.static(2, 4., "polar")
+        B, still = 3*4.**5, -.2*4.**5
+        rho, lam0 = ((du + b*dd)/(u + b*d) for b in (still, B))
+        off = []
+        for w in (.01, .005):
+            formula = quadrupole(B - still, w)*tail(w)
+            off.append((OneLevel(lam0, w, 4., lambda t: rho + 0*t, guess=formula/w).gamma/formula - 1)/w**2)
+        self.assertLess(off[1]*.005**2, 5e-4)
+        self.assertAlmostEqual((off[1] - off[0])/np.log(2), 428/105, delta=.05)
+
+    def test_reference(self):
+        """M/R and the static response determine the polytrope."""
+        star = find(Polytrope(.8), .2)
+        p = Polar(star, 2, 24)
+        self.assertAlmostEqual(stars.reference(.2, stars.static_response(float(p(0.).real), 2, p.R))[0], .8, delta=1e-4)
 
     def test_two_layers(self):
         """A density jump: both modes of an incompressible star, extrapolated to M/R = 0, against Newtonian theory."""

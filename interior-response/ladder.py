@@ -14,7 +14,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from scipy.optimize import brentq
 
-from stars import HERE, WORKERS, load, nodes_for, save, static_response
+from stars import HERE, WORKERS, load, nodes_for, reference, save, static_response
 from interior.matter import MATTER, find
 from interior.star import Axial, Polar, Response
 from interior.waves import Encounter, Exterior, Grid, Level, OneLevel, hole, lowest, mode, outside, rate_in_time, through, window
@@ -55,6 +55,11 @@ def uniform(c):
     return Response(Axial(Polar(find(MATTER["uniform"], c), 2, 24)))
 
 
+def standin(c, B):
+    """Axial response of the polytrope with this compactness and static response."""
+    return Response(Axial(Polar(reference(c, B)[1], 2, 24)))
+
+
 def static_edge(B, r):
     u, du, d, dd = static(2, float(r), "polar")
     return (du + B*dd)/(u + B*d)
@@ -77,12 +82,13 @@ def star(args):
     t = -grid.w**2
     waves = [Encounter(z[k], grid) for k in allowed]
     exact = {"polar": through(q.polar(t), e["polar"]), "axial": through(q.axial(t), e["axial"])}
-    even = uniform(c)
+    like, even = standin(c, q.B), uniform(c)
     n = q.slope - q.polar.g[q.polar.fluid]/q.polar.w[q.polar.fluid]**4
     models = {"static": {"polar": through(q.lam0, e["polar"]), "axial": through(float(q.axial(0.)), e["axial"])}}
-    two = OneLevel(q.lam0, q.z.real, R, even)
-    models["static, frequency"] = {"polar": through(two(t), e["polar"]), "axial": through(even(t), e["axial"])}
-    far = 1.15*R                                                            # the same two numbers, a wrong radius
+    two, crude = (OneLevel(q.lam0, q.z.real, R, f) for f in (like, even))
+    models["static, frequency"] = {"polar": through(two(t), e["polar"]), "axial": through(like(t), e["axial"])}
+    models["static, frequency, uniform star"] = {"polar": through(crude(t), e["polar"]), "axial": through(even(t), e["axial"])}
+    far = 1.15*R                                                            # the same two numbers, a wrong radius, uniform star
     out2 = Exterior(far)
     e2 = {p: np.column_stack([grid.finer(out2.f[p][:, k]) for k in range(4)]) for p in out2.f}
     even2 = uniform(1/far)
@@ -95,7 +101,7 @@ def star(args):
     size = [grid.energy(x.change(exact))/grid.energy(x.psi) for x in waves]
     row = dict(matter=name, c=c, R=R, B=q.B, mode=[q.z.real, -q.z.imag], n_over_R=n/R, orbits=[ORBITS[k] for k in allowed], size=size,
                axial_share=[(grid.energy(x.change({"axial": exact["axial"]}))/grid.energy(x.change(exact)))**2 for x in waves],
-               gamma=dict(two=two.gamma/-q.z.imag, wrong_radius=three.gamma/-q.z.imag),
+               gamma=dict(two=two.gamma/-q.z.imag, uniform_star=crude.gamma/-q.z.imag, wrong_radius=three.gamma/-q.z.imag),
                error={k: errors(grid, waves, exact, v) for k, v in models.items()})
     # share of the energy that follows from the mode alone
     a_in = []

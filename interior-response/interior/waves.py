@@ -4,6 +4,7 @@ R(w) = b(w) Psi_H(w),  b = -(inn' - lambda inn)/(out' - lambda out) at r; inn, o
 The waves of the hole are smooth and live on the coarse panels of close-encounter/encounters.py; panels are halved towards narrow lines of the object.
 """
 import numpy as np
+from scipy.special import spherical_jn
 
 from . import HERE                                                          # puts close-encounter on the path
 from study import load as _                                                 # noqa: F401  (first: other stages have a study.py too)
@@ -186,9 +187,21 @@ def tail(w, l=2):
     return np.prod([1 + (e/k)**2 for k in range(1, l + 1)])*2*np.pi*e/(1 - np.exp(-2*np.pi*e))
 
 
+def transform(grid, f, u):
+    """int f exp(-i w u) dw/(2 pi) at the times u, f given on the grid (nodes, m).  Exact at any time for the polynomial on each panel, through
+    int exp(-i z x) P_n(x) dx = 2 (-i)^n j_n(z) on [-1, 1]; the plain sum over the nodes fails for u > 24/(width of the panel), here from u = 300 on."""
+    u, n = np.asarray(u, float), np.arange(P)
+    out = np.zeros((len(u), f.shape[1]), complex)
+    for k, (a, b, _) in enumerate(grid.fine):
+        z = u*(b - a)/2
+        j = spherical_jn(n[:, None], np.abs(z))*np.where(z < 0, (-1.)**n[:, None], 1)
+        out += np.exp(-1j*u*(a + b)/2)[:, None]*(b - a)*((j*(-1j)**n[:, None]).T @ (INV @ f[k*P:(k+1)*P]))
+    return out/(2*np.pi)
+
+
 def rate_in_time(grid, r, u):
     """d/du of the wave at the times u for all m; negative frequencies from r_m(-w) = (-1)^m conj(r_-m(w))."""
-    a = np.exp(-1j*np.outer(u, grid.w)) @ ((grid.weight*-1j*grid.w)[:, None]*r)/(2*np.pi)
+    a = transform(grid, -1j*grid.w[:, None]*r, u)
     return a + (-1.)**grid.m*np.conj(a[:, ::-1])
 
 

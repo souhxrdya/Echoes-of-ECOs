@@ -3,8 +3,12 @@
     python withheld.py waves      waves of the hole for four new orbits (kept in runs/, not tracked)
     python withheld.py predict    from the static response, the frequency of the f mode and M/R alone; the damping of the star is neither used nor shown
     python withheld.py check      the complete stars
+    python withheld.py again      the same five stars with a better reference star, after the check
+    python withheld.py predict2   five other stars with the better reference star, before their check
+    python withheld.py check2     the complete stars
 
-The rest of the response is taken from the axial response of a uniform star and of a polytrope (n = 1, or n = 1/2 above M/R = 0.2) of the same M/R: real matter lies between them.
+First set: the rest of the response is the axial response of a uniform star and of a polytrope (n = 1, or n = 1/2 above M/R = 0.2) of the same M/R, on the assumption that real matter lies between
+them.  The check refuted this above M/R = 0.2.  Second set: the rest is the axial response of the polytrope with the same M/R and the same static response; its index follows from the two numbers.
 """
 import sys
 import time
@@ -12,12 +16,16 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from stars import WORKERS, load, rests, save
+from stars import WORKERS, load, reference, rests, save, with_response
+from interior.star import Axial, Polar, Response
 from interior.waves import Encounter, Exterior, Grid, OneLevel, hole, quadrupole, tail, through
 from ladder import Body, RUNS, rational, twin
 
 ORBITS = [(7., 0.), (8.2, .15), (5.9, .45), (10., .75)]
 CASES = [("GNH3", .145), ("BGN1H1", .16), ("WFF1", .19), ("FPS", .21), ("ALF4", .27)]
+SECOND = [("PS", .13), ("BPAL12", .17), ("H7", .18), ("BBB2", .235), ("AP1", .28)]
+# allowed relative errors of the second set, fixed before its check from results/reference.json and the repeated first set, for M/R up to 0.25 and above
+ALLOWED = {"damping": (.005, .010), "damping, l = 3": (.005, .010), "waves": (.005, .010), "frequency from B alone": (.001, .001)}
 
 
 def orbits(R):
@@ -68,6 +76,44 @@ def check(p):
     return out
 
 
+def predict2(args):
+    name, c = args
+    q, three = Body(name, c), Body(name, c, 3)
+    B, w = q.B, q.z.real                                                     # what is used of the star, with M/R
+    index, star = reference(c, B)
+    rest, rest3 = (Response(Axial(Polar(star, l, 24))) for l in (2, 3))
+    m = OneLevel(q.lam0, w, q.R, rest)
+    z, grid = np.load(RUNS/"withheld.npz")["z"], Grid([(w, m.gamma)])
+    waves, b = [Encounter(z[k], grid) for k in orbits(q.R)], through(m(-grid.w**2), exterior(q.R, grid))
+    return dict(matter=name, c=c, B=B, frequency=w, B3=three.B, frequency3=three.z.real, index=index, damping=m.gamma,
+                damping3=OneLevel(three.lam0, three.z.real, q.R, rest3, 3, guess=1e-5).gamma, frequency_from_B_alone=with_response(("n=0.5", B, 2))["mode"][0],
+                orbits=[ORBITS[k] for k in orbits(q.R)], size=[grid.energy(x.change({"polar": b}))/grid.energy(x.psi) for x in waves])
+
+
+def check2(p):
+    q, three = Body(p["matter"], p["c"]), Body(p["matter"], p["c"], 3)
+    z, grid = np.load(RUNS/"withheld.npz")["z"], Grid([(q.z.real, -q.z.imag)])
+    e, t = exterior(q.R, grid), -grid.w**2
+    waves = [Encounter(z[k], grid) for k in orbits(q.R)]
+    exact = [x.change({"polar": through(q.polar(t), e)}) for x in waves]
+    b = through(OneLevel(q.lam0, p["frequency"], q.R, Response(Axial(Polar(reference(p["c"], p["B"])[1], 2, 24))))(t), e)
+    error = [grid.energy(x.change({"polar": b}) - v)/grid.energy(v) for x, v in zip(waves, exact)]
+    off = {"damping": p["damping"]/-q.z.imag - 1, "damping, l = 3": p["damping3"]/-three.z.imag - 1, "waves": max(error), "frequency from B alone": p["frequency_from_B_alone"]/q.z.real - 1}
+    return dict(matter=p["matter"], c=p["c"], damping=-q.z.imag, off=off, within={k: bool(abs(v) <= ALLOWED[k][p["c"] > .25]) for k, v in off.items()},
+                orbits=p["orbits"], size=[grid.energy(v)/grid.energy(x.psi) for v, x in zip(exact, waves)], error=error)
+
+
+def again(args):
+    return check2(predict2(args))
+
+
+def show(r):
+    if "off" in r:
+        print(r["matter"], r["c"], " ".join(f"{k} {v:+.2e} ({'within' if r['within'][k] else 'OUTSIDE'});" for k, v in r["off"].items()), "waves", np.round(r["error"], 5), "R/Psi", np.round(r["size"], 4), flush=True)
+    else:
+        print(r["matter"], r["c"], f"B {r['B']:.5g} w {r['frequency']:.6f} ({r['frequency_from_B_alone']:.6f} from B alone) index {r['index']:.3f} damping {r['damping']:.5e}, l = 3 {r['damping3']:.5e} R/Psi", np.round(r["size"], 4), flush=True)
+
+
 if __name__ == "__main__":
     what, t0 = sys.argv[1], time.time()
     with ProcessPoolExecutor(WORKERS) as pool:
@@ -79,6 +125,13 @@ if __name__ == "__main__":
                 print(r["matter"], r["c"], f"B {r['B']:.5g} w {r['frequency']:.6f}  damping between {r['damping'][1]:.4e} and {r['damping'][0]:.4e};  l = 3: {r['damping3'][1]:.4e} and {r['damping3'][0]:.4e};  closed formula {r['closed'][0]:.4e}, {r['closed'][1]:.4e}")
                 print("    orbits", r["orbits"], "R/Psi", np.round(r["size"][0], 4), "model against model", np.round(r["model against model"], 4), "gravastar", r["gravastar"])
             save("withheld_prediction", rows)
+        elif what in ("again", "predict2", "check2"):
+            f, todo, name = {"again": (again, CASES, "withheld_again"), "predict2": (predict2, SECOND, "withheld_prediction_2"),
+                             "check2": (check2, load("withheld_prediction_2") if what == "check2" else None, "withheld_check_2")}[what]
+            rows = list(pool.map(f, todo))
+            for r in rows:
+                show(r)
+            save(name, rows)
         else:
             rows = list(pool.map(check, load("withheld_prediction")))
             for r in rows:

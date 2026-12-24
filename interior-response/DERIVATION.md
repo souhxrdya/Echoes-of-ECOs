@@ -122,7 +122,19 @@ B w₁²/(w₁² + t). Together, with C_l² = 4^l e^(2πw) |Γ(l+1-2iw)|²/(2l+1
     γ = B w^(2l+2)/[2 (2l-1)!! (2l+1)!!] · e^(2πw) |Γ(l+1-2iw)|²/l!²,                                            (8a)
 
 for l = 2: γ = (B w⁶/90) (1 + 4w²)(1 + w²) 4πw/(1 - e^(-4πw)), with w = M Re ω. The last factor is the power that the field of the mass adds to a wave on its way out, the tail factor known from waveforms of
-binaries (Damour, Iyer and Nagar, arXiv 0811.2069). (8a) has no free number. It leaves out terms of relative order M/R (the small part of B that does not belong to the f mode) and w²; (8) contains both.
+binaries (Damour, Iyer and Nagar, arXiv 0811.2069). (8a) has no free number. It leaves out terms of relative order M/R and w²; (8) contains both.
+
+*What radiates.* The terms of order M/R can be kept. For w → 0 the outgoing wave at the surface is D + iεU with ε = (2l+1) C_l² w^(2l+1) and the exact static solutions. Let B_still be the static response that belongs to
+ρ(0), that is of a star whose matter does not move: ρ(0) = (U' + B_still D')/(U + B_still D). Then Im L = (2l+1) ε/D², d₀/d = (B - B_still) D/(U + BD), d - d₀ = (2l+1)/(D (U + BD)), and (8) becomes
+
+    γ = (ε w/2) (B - B_still):                                                                                   (8b)
+
+in (8a) B is replaced by B - B_still. B_still is negative, for realistic matter -0.03 B at M/R = 0.12 and -0.2 B at 0.30. So the f mode carries a little more than the whole static response and radiates in proportion to the part that is
+due to moving matter. (8b) removes most of the dependence on the matter: the ratio to the true rate varies among seven models of nuclear matter by 1.3 instead of 3.6 per cent at M/R = 0.25. Its mean (1.02 at 0.15, 0.99 at 0.20, 0.92 at
+0.25) still falls with compactness because of the terms of order w².
+
+(8b) is exact for w → 0 at fixed M/R. The first correction is a logarithm: γ/(8b) - 1 → 2β_l w² ln(1/w) + O(w²) with β₂ = 214/105 and β₃ = 26/21, the running of the multipoles that is known from tails of tails (Goldberger and Ross,
+arXiv 0912.4254). For one level at R = 4 equation (8) gives 4.10 instead of 4.08 between w = 0.01 and 0.005 (l = 2), and 2.57 instead of 2.48 between 0.04 and 0.02 (l = 3) **[numerical]**.
 
 *Error.* If ρ is wrong by a constant δ, then in first order
 

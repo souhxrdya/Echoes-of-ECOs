@@ -5,7 +5,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 from stars import static_response
-from interior.waves import Exterior, Grid, Level, through
+from interior.waves import Exterior, Grid, Level, through, transform
 from encounter.objects import transfer
 from encounter.radial import Waves, potential
 from ladder import rational
@@ -83,11 +83,23 @@ class Interior(unittest.TestCase):
         self.assertAlmostEqual((lam[0] + lam[1])/2, dy/y, delta=1e-6)
         self.assertAlmostEqual((lam[1] - lam[0])/2e-4, slope, delta=1e-5)
 
+    def test_late_times(self):
+        """The transform to time holds at any time: a Gaussian line, whose transform is known, and a narrow resonance against a much finer grid."""
+        grid = Grid([])
+        u = np.array([-400., 0., 150., 700., 5000.])
+        f = transform(grid, np.exp(-(grid.w - .39)**2/.005)[:, None], u)[:, 0]
+        exact = np.sqrt(.005/np.pi)/2*np.exp(-.39j*u - .005*u**2/4)
+        np.testing.assert_allclose(f, exact, atol=1e-7)
+        line = lambda g: (1/(g.w - .1 + 1e-4j))[:, None]                     # noqa: E731
+        coarse, fine = (transform(g, line(g), u) for g in (Grid([(.1, 1e-4)]), Grid([(.1, 1e-4)], least=.2)))
+        np.testing.assert_allclose(coarse, fine, atol=1e-6)
+
     def test_absorption(self):
         """A partly reflecting surface absorbs (1 - rho)/(1 + rho) of what the hole does at low frequency and as much as the hole on average over its resonances."""
-        row = absorption((-100., .5))
-        self.assertAlmostEqual(row["mean_over_one_spacing"]["0.05"], 1, delta=.05)
-        self.assertAlmostEqual(absorption((-10., .5))["low"], 1/3, delta=.01)
+        low, mean = absorption((-100., None))["ratio"], absorption((-100., .05))["ratio"]
+        for rho in (.5, -.5, .9):
+            self.assertAlmostEqual(low[str(rho)]*(1 + rho)/(1 - rho), 1, delta=.02)
+            self.assertAlmostEqual(mean[str(rho)], 1, delta=.05)
 
 
 if __name__ == "__main__":
