@@ -303,8 +303,8 @@ if besides M and B_l also R is known, the mean of ω² is at least that of a poi
 
 (δ, N, X of (19) IR). So as far as mμ grows from the centre on, the slopes keep the order μ_2 ≤ μ_3 ≤ ..., and as long as also μ ≤ 1, which is needed for m to grow, they obey (18c) with -S_l(μ_l) in place of ln(R_l/r) **[proved]**. Both hold throughout stars of quark matter, the uniform star and the second star of the first pair. In
 polytropes μ exceeds 1 by less than 0.02 in the last per cent of the radius. In the crust of a star of nuclear matter, where the density is small and the matter too stiff for it, the last term of (18f) wins: mμ falls from 0.96 or 0.97 R on, and there the slopes break (18c), down to 0.37 of the bound for l up to 12
-(`bounds.py slopes`, 16 stars; there (18a) with (18f), integrated through the six stars of the pairs, gives the μ_l that follow from B_2, B_3, B_4 within 1.1e-6). For the *radii* R_l, which compare with a relativistic uniform star, no violation was found: 1266 random stars lie above (18c) for l = 2, 3, 4 by 0.1 per cent (M/R below 0.05) to 5.5 per cent (above 0.3), and (18b) holds too **[numerical]**. A proof has to use the relativistic map from u_l
-to R_l; it is missing.
+(`bounds.py slopes`, 16 stars; there (18a) with (18f), integrated through the six stars of the pairs, gives the μ_l that follow from B_2, B_3, B_4 within 1.1e-6). For the *radii* R_l, which compare with a relativistic uniform star, no violation was found: 1266 random stars lie above (18c) for l = 2, 3, 4 by 0.1 per cent (M/R below 0.05) to 5.5 per cent (above 0.3), and (18b) holds too; in fifteen of the 16 stars above (not the uniform one, where both are equalities) all pairs and triples of l = 2 to 12
+keep (18b) and (18c), also in those with a crust **[numerical]**. A proof has to use the relativistic map from u_l to R_l; it is missing.
 
 ## 11. High multipoles  [proved]
 

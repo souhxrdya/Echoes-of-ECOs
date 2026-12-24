@@ -10,6 +10,7 @@
 import sys
 import time
 import warnings
+from itertools import combinations
 from concurrent.futures import ProcessPoolExecutor
 
 import store                                                                 # noqa: F401  before numpy
@@ -205,8 +206,14 @@ def one_slopes(name):
     do the slopes at the surface obey the bound with three multipoles?"""
     s = matched(name[0])[name[1]] if name[0] in ("polytrope", "crust", "heavy") else find(MATTER[name[0]], name[1] or 1.4, of="c" if name[1] else "mass")
     ells, n = np.arange(2, 13), 4000
-    B, _ = responses(s, ells, 1e-11)
-    mu = (np.array([slope_outside(int(l), v, 1/s.c) for l, v in zip(ells, B)]) - ells + 1)/3
+    B, R = responses(s, ells, 1e-11)
+    mu, w = (np.array([slope_outside(int(l), v, 1/s.c) for l, v in zip(ells, B)]) - ells + 1)/3, np.log(R*s.c)
+    radii = None                                                             # the bounds on the radius and on a third R_l for all pairs and triples; they are equalities for the uniform star
+    if s.matter is not MATTER["uniform"]:
+        radii = [min(float(w[i]/same_pair(w[j] - w[i], ells[[i, j]])[0]) for i, j in combinations(range(len(ells)), 2)), np.inf]
+        for i, j, k in combinations(range(len(ells)), 3):
+            v = same_pair(w[j] - w[i], ells[[i, j, k]])
+            radii[1] = min(radii[1], float((w[k] - w[j])/(v[2] - v[1])))
     y, over = np.array([float(point(q, np.array([l]))[0]) for q, l in zip(mu, ells)]), []
     for i in [(i, i + 1, i + 2) for i in range(len(ells) - 2)] + [(0, 1, 10), (0, 4, 10), (0, 9, 10)]:
         a, b, c = y[list(i)]
@@ -220,7 +227,7 @@ def one_slopes(name):
     excess = (1 - z + X)/2 + (m/r - 4*np.pi/3*r**2*rho)/X
     grows = 20*np.pi/3*r**2*(rho + 1.5*p) + 4*np.pi/3*r**2*(rho + p)/np.maximum(c2, 1e-300) - 1.25*X**2                                                       # (m mu)'/m
     first = lambda q: float(r[q].min()/s.radius) if q.any() else None        # noqa: E731
-    return dict(star=list(name), c=s.c, seen=mu.tolist(), least_over_bound=min(over), falls_from=first(grows < 0), above_one_from=first(excess > 1), largest=float(excess.max()))
+    return dict(star=list(name), c=s.c, seen=mu.tolist(), least_over_bound=min(over), radii_over_bound=radii, falls_from=first(grows < 0), above_one_from=first(excess > 1), largest=float(excess.max()))
 
 
 def through(s, out, ells=(2, 3, 4)):
@@ -255,7 +262,8 @@ def slopes():
         rows = list(pool.map(one_slopes, SOME))
     for r in rows:
         print(f"{r['star'][0]:9s} {r['star'][1] if r['star'][1] is not None else '':4}  M/R {r['c']:.4f}: mu_l at the surface rises with l: {bool(np.all(np.diff(r['seen']) > 0))}; three slopes, least value over the bound {r['least_over_bound']:.4f}; excess mass",
-              "rises everywhere" if r["falls_from"] is None else f"falls from {r['falls_from']:.4f} R on", "" if r["above_one_from"] is None else f"; mu > 1 from {r['above_one_from']:.4f} R on, up to {r['largest']:.4f}")
+              "rises everywhere" if r["falls_from"] is None else f"falls from {r['falls_from']:.4f} R on", "" if r["above_one_from"] is None else f"; mu > 1 from {r['above_one_from']:.4f} R on, up to {r['largest']:.4f}",
+              f"; effective radii, all pairs and triples of l = 2 ... 12: ln(R/R_l1) and ln(R_l3/R_l2) at least {r['radii_over_bound'][0]:.4f} and {r['radii_over_bound'][1]:.4f} of the least values" if r["radii_over_bound"] else "")
     curves = {}
     for name in ("polytrope", "crust", "heavy"):
         two, ells = matched(name), np.array([2, 3, 4])
