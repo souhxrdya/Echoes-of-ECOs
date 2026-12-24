@@ -207,8 +207,8 @@ give the same number without any integral over the star (26). Orbit and radiatio
   exceed 0.1. Among the stars with a jump below the critical one the largest is 0.25: a large Λ_2 can make up for a part φ of one per cent.
 - *If the gravitational field is held fixed*, the phase shift of the interface mode comes out 1.06 to 26 times too large (median 3.3) for 37 hybrid stars of 1.4 solar masses, more so the closer the interface is to the surface; that of the f mode 0.93 to 1.46 times.
 - *Published phase shifts of complete stars.* **(a)** Zhong, Miao, Pan and Yang (arXiv:2611.22417, figure 5; 18 stars). One constant of their matter is not given and was fitted here to the nine frequencies of each of the two families. All frequencies then agree within 0.7 Hz (828 to 1469 Hz). Their phase shifts, which span a factor of 220, are larger than those found here by 1.20 to 1.49; divided by the tail factor T(ω) the ratio is 0.957 to 1.013,
-  and the figure can be read to about 2 per cent. Their formula is (26) without T. **(b)** Pereira et al. (arXiv:2504.16911; 27 stars of 1.4, 1.8 and 2.0 solar masses). The frequencies agree within 2.5 per cent, but the phase shifts of the interface mode are 13 to 170 times (1.8 solar masses) and 120 to 1900 times (2.0) those found here; for 1.4 solar masses they agree within a factor of 1.6 for strong transitions and scatter between 0.08 and 1.5e5 times for weak ones. From their own damping times (26) gives the values
-  found here, within 21 per cent for 25 of the 27 stars. The difference comes from the integral used for the coupling. It contains a power of the lapse too much, and this spoils the cancellation that makes the coupling of a weak transition small ((27), (28); *proved* for a field held fixed). That this is the
+  and the figure can be read to about 2 per cent. Their formula is (26) without T. **(b)** Pereira et al. (arXiv:2504.16911; 27 stars of 1.4, 1.8 and 2.0 solar masses). The frequencies agree within 2.6 per cent, but the phase shifts of the interface mode are 12 to 170 times (1.8 solar masses) and 120 to 2000 times (2.0) those found here; for 1.4 solar masses they agree within a factor of 1.6 for strong transitions and scatter between 0.08 and 1.6e5 times for weak ones. From their own damping times (26) gives the values
+  found here, within 22 per cent for 25 of the 27 stars. The difference comes from the integral used for the coupling. It contains a power of the lapse too much, and this spoils the cancellation that makes the coupling of a weak transition small ((27), (28); *proved* for a field held fixed). That this is the
   integral behind their numbers was checked: with their weight the overlap of the f mode comes out as in their figure 2 for all 27 stars within 0.3 per cent, up to a common factor (M/1.4 solar masses)^(1/2), and that of the interface mode within 25 per cent for 18 stars. For the nine others, all but one with density jumps of 0.4 or less, it differs by factors of up to 30; no reason was found for that.
 
 ![Phase shifts by the interface mode](figures/inspiral.png)
@@ -269,11 +269,11 @@ The greatest change of the responses in per cent (`bounds.py reach`; four kinds 
 
 | inside | part of the mass | Λ_2 | Λ_3 | Λ_4 |
 |---|---|---|---|---|
-| 0.2 R | 1.7 to 2.7 per cent | 0.11 to 0.20 | 0.003 to 0.005 | 0.0001 to 0.0002 |
-| 0.3 R | 5.7 to 8.7 | 0.8 to 1.4 | 0.05 to 0.09 | 0.003 to 0.006 |
-| 0.4 R | 13 to 19 | 3.3 to 5.0 | 0.4 to 0.6 | 0.05 to 0.08 |
-| 0.5 R | 25 to 33 | 9 to 13 | 1.7 to 2.6 | 0.4 to 0.6 |
-| 0.6 R | 40 to 51 | 20 to 26 | 6 to 8 | 2.0 to 2.9 |
+| 0.2 R | 1.7 to 2.8 per cent | 0.11 to 0.20 | 0.0028 to 0.0054 | 0.00008 to 0.0002 |
+| 0.3 R | 5.7 to 8.7 | 0.8 to 1.4 | 0.04 to 0.09 | 0.003 to 0.007 |
+| 0.4 R | 13 to 20 | 3.2 to 5.0 | 0.36 to 0.61 | 0.04 to 0.09 |
+| 0.5 R | 24 to 34 | 9 to 13 | 1.7 to 2.7 | 0.37 to 0.60 |
+| 0.6 R | 39 to 51 | 20 to 26 | 6.1 to 8.5 | 2.0 to 2.9 |
 
 A measurement of Λ_2 to 1 per cent says nothing about the arrangement of the matter inside 0.2 R, and next to nothing up to 0.3 R; one to 10 per cent says next to nothing about the inner half of the radius, which holds a quarter to a third of the mass. Further multipoles do not help, they reach less deep.
 
@@ -339,6 +339,7 @@ Two weak modes in the table of Gao and Steinhoff (2611.14243) next to the f mode
 | short proof of the order | Newtonian gravity only |
 | what a multipole sees (18a); least further R_l and least radius from any two R_l (18b), (18c) | proved in Newtonian gravity for a density that does not rise outwards; numerical in general relativity |
 | least radius from two outer fields (18g) | proved in general relativity if the relativistic excess mass grows up to the surface; with a crust of nuclear matter numerical, for low multipoles |
+| what a rearrangement inside a radius can change (21a), (21b); depth at which two stars begin to differ (21c) | proved in general relativity for a density that does not exceed the mean density inside; the table is a calculation with the two extreme cores |
 | moment of inertia and mean frequency agree with B_l in first order (18d), limits of the mean (18e) | proved in Newtonian gravity; in relativity seen in the three pairs |
 | ranges in the tables of sections 3 and 4 | numerical optimization and random samples: at least this wide |
 | exceptional point at a finite conversion time | numerical |
