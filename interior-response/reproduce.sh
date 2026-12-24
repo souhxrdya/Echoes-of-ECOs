@@ -1,5 +1,6 @@
 #!/bin/sh
-# Computes every result and figure of this folder again with three processes. Run from this folder. It overwrites results/ and figures/. Stops at the first command that fails.
+# Computes every result and figure of this folder again with three processes. Run from this folder. It overwrites results/ and figures/, except the two files of predictions,
+# which are records of the commits 763eacd and f756a9a and are only compared. Stops at the first command that fails.
 set -e
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 start=$(date +%s)

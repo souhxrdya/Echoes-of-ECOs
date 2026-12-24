@@ -25,7 +25,7 @@ Psi_x/Psi at the surface the complete linear response of the object. Numbers in 
    nuclear matter differ from it by less than 1 per cent. The left end of (20) also means that the static response of a fluid star cannot approach that of a black hole, zero: B > 1.183.
 6. **Among fluid stars, statics determine dynamics.** The static fields of all multipoles obey one equation (18), that of a string which stands for the star; the multipole only sets the frequency at which the string is probed. With a theorem of Krein the B_l of all l
    determine a fluid star completely, and with it, if the matter has one equation of state, its modes and waves; no finite number of them does. The first ones go far: for kinds of matter not used in the fit, B alone gives the frequency of the f mode within
-   2.8 per cent and B with its counterpart for l = 3 within 0.27. For the seven models of nuclear matter, equal B means equal frequency within ±0.035 per cent; the first 1000M of the wave then agree within 0.7 per cent, and later the stars get out
+   2.8 per cent and B with its counterpart for l = 3 within 0.27, as long as the density has no strong jump (with one the error reaches 11 per cent, section 12). For the seven models of nuclear matter, equal B means equal frequency within ±0.035 per cent; the first 1000M of the wave then agree within 0.7 per cent, and later the stars get out
    of step, because the line is as narrow as this spread.
 7. **What the numbers miss can be computed, but not excluded.** Weakly coupled oscillations add faint lines: p modes, and the oscillation of the interface at a phase transition. The error of the model equals the root of the energy
    in the missing lines, (12). For any finite set of static numbers and mode frequencies there are stable, conservative interiors that share all of them and still differ (section 6 of the derivation).
@@ -43,7 +43,7 @@ Psi_x/Psi at the surface the complete linear response of the object. Numbers in 
 | star of nuclear matter, speed at infinity up to 0.3 | M/R, B, w | 0.03 to 0.5; softest matter up to 1.1 |
 | the same, speed 0.45 to 0.75 | M/R, B, w | 0.2 to 1.9; two softest 3.0 |
 | | and frequency and strength of the first p level | up to 0.6 (five stars) |
-| star with a phase transition | M/R, B, w, and frequency and share of the interface mode | 0.06 to 0.81 (three stars) |
+| star with a phase transition | M/R, B, w, and frequency and strength of the interface mode | 0.06 to 0.81 (three stars) |
 | gravastar with a narrow level in the band | M/R, B, w, γ, and the slope of its axial response | 0.002 to 0.14 (four objects) |
 | stiff object, all levels above the band | M/R, B and two further static numbers | 0.00005 to 1.9 (four objects) |
 | any stable body without absorption | no finite set is enough | each level in the band that is not listed adds a line with the energy (11) |
@@ -200,7 +200,7 @@ whose density jumps by a factor of 1.3 to 21 leave this range (17.4 per cent low
 
 *What all static numbers determine.* That one equation has the form of the equation of a string, and l only sets the frequency at which the string is probed. The responses of all multipoles, or of the even ones alone, determine the string (a theorem of Krein), and the string determines density and pressure
 at every radius. So two fluid stars with the same mass and the same B_l for all l are the same star, also if their density jumps; and if the matter has one equation of state, they have the same modes and waves. No finite number of B_l does this. In practice the first ones go far: for kinds of
-matter that were not used in the fit, B_2 alone gives the frequency of the f mode within 2.8 per cent, B_2 and B_3 within 0.27 (69 stars of 23 kinds).
+matter that were not used in the fit, B_2 alone gives the frequency of the f mode within 2.8 per cent, B_2 and B_3 within 0.27 (69 stars of 23 kinds, none with a density jump; with strong jumps the relation fails, section 12).
 
 So distinguishing an object from a hole, identifying its numbers and identifying the object are three different things. The numbers of one multipole follow from the wave and leave the kind of object open. Relations between
 multipoles can exclude whole classes of objects; (20) is one that holds for any fluid. Only all multipoles together identify the object, and that only among fluids.
@@ -234,13 +234,13 @@ frequency and strength of its first p level, are enough for the fast encounters 
 
 *Stars with a phase transition* have a further oscillation, of the interface:
 
-| Star | Mode of the interface | Share of the static response | Error with B and w | also with this mode | B and w, first 3000M |
-|---|---|---|---|---|---|
-| MS1, jump 0.5 (M/R = 0.174, 1.68 solar masses) | 1.11 kHz, 770 s | 6.9e-04 | 3.3 to 13 | 0.12 to 0.81 | 0.46 to 0.57 |
-| MS1, jump 1.0 (M/R = 0.135, 1.20 solar masses) | 1.45 kHz, 9.84 s | 8.3e-03 | 24 to 36 | 0.12 to 0.20 | 9.7 to 12 |
-| SLy, jump 0.3 (M/R = 0.193, 1.45 solar masses) | 1.07 kHz, 4.4 h | 3.4e-04 | 1.1 to 13 | 0.064 to 0.58 | 0.16 to 0.33 |
+| Star | Mode of the interface | Its level over the f level, g/w² | Part of B it carries | Error with B and w | also with this mode | B and w, first 3000M |
+|---|---|---|---|---|---|---|
+| MS1, jump 0.5 (M/R = 0.174, 1.68 solar masses) | 1.11 kHz, 770 s | 6.9e-04 | 0.31 per cent | 3.3 to 13 | 0.12 to 0.81 | 0.46 to 0.57 |
+| MS1, jump 1.0 (M/R = 0.135, 1.20 solar masses) | 1.45 kHz, 9.84 s | 8.3e-03 | 8.2 per cent | 24 to 36 | 0.12 to 0.20 | 9.7 to 12 |
+| SLy, jump 0.3 (M/R = 0.193, 1.45 solar masses) | 1.07 kHz, 4.4 h | 3.4e-04 | 0.086 per cent | 1.1 to 13 | 0.064 to 0.58 | 0.16 to 0.33 |
 
-The model with M/R, B and w then errs by up to 36 per cent of R, through the missing line: (12) gives each of these 17 errors within half a per cent of its value. With the frequency of the second mode and its share of the static response
+The model with M/R, B and w then errs by up to 36 per cent of R, through the missing line: (12) gives each of these 17 errors within half a per cent of its value. With the frequency of the second mode and the strength of its level
 the error falls to 0.064 to 0.81 per cent, and what is left on the fast orbits are again p modes. The weaker the coupling, the later the line shows: the
 damping times are 10 s to 4.4 hours.
 
@@ -336,6 +336,14 @@ allowed error was read off have 0.5 to 1.
   quadratically with the number of nodes. Now each layer has one law up to both of its ends and the layers meet exactly; everything with such stars was computed again from a fresh copy of the repository. The predictions of section 11 were made with
   the first version and stay as they are. The frequency of the f mode is one of their inputs, and for GNH3 the correction moves it by 7 per cent of the half width of the line; the old input against the new star would add 5 per cent to the error of the
   waves. So the check puts the frequency of the present star into the model and into the search for its gravastar. Damping rates are compared as committed. No verdict in section 11 depends on this.
+- *Which mode is the main one (24 December 2026).* A review pointed out that the code chose the level with the largest g/w⁴, although the text spoke of the static response, g/w², and that the search for its mode assumed that no other mode lies below it. Neither
+  quantity is right. The levels belong to a surface that is held fixed, and where two modes are close to each other the strength is divided between them differently from the way it is divided between the levels. The question is which mode carries the static response seen from
+  outside; for l = 2 a mode carries the part 90γ/(w⁶ T(w) B) of it, T(w) being the tail factor in (8a) (`hidden-structure/DERIVATION.md`). The code now finds the modes below and above the strongest level and takes the one with the largest part. For every star of this
+  folder it is the same mode as before, to the last digit, so no stored frequency or damping changes; the level chosen before was not the one next to the mode for 5 of the 120 stars of two layers (g/w² would miss 6). But for a star whose B is divided evenly the old rule picks
+  the wrong mode: for the star of two phases in `hidden-structure/bodies.py` it returned the one that carries 32 per cent of B, 13 per cent too low (now a test). The table of section 7 gave the strength of the level as "share of the static response" of the interface mode. The mode carries
+  2.5 to 10 times more; both are listed now.
+- *Range of the relation between w, B_2 and B_3 (24 December 2026).* The 0.27 per cent hold for matter without density jumps. Applied to the 120 stars of two layers in `radii.json`, 28 are off by more than 0.27 per cent, 8 by more than 1 and 4 by more than 5, at most 10.9 per cent; among those with
+  R_3/R_2 in the range of the fit at most 4.6. `hidden-structure/` finds the reason: the static responses fix the mean of w², not how it is divided between two modes, and the division depends on how fast matter changes its phase.
 - *Resolution.* Six more nodes in every layer change the static response of 21 stars by at most 8e-9, the f mode by 4e-9 in frequency and 2e-8 in damping, and the first p mode by 7e-8 in frequency and 2e-6 in width (`resolution.json`).
 - All statements are for a test body, linear order, no rotation, barotropic perfect fluids. Stratification adds g modes and a crust adds shear modes; both are weakly coupled levels in the sense of section 7. Viscosity makes λ complex.
 - The polar and the axial response were compared up to the frequency 1.5/R. The levels of space-time (w modes) begin at 4/R for nuclear matter with M/R = 0.15 and at 2.1/R with 0.30. The waves were computed up to w = 0.78 with the complete response of the stars.

@@ -21,7 +21,7 @@ imports the solutions of the hole, the orbits and the evolutions of that folder 
 | `interior/waves.py` | waves of an encounter for any response, models that know one level, modes, closed damping formula |
 | `stars.py`, `ladder.py`, `radii.py`, `order.py`, `transition.py`, `limits.py`, `whirl.py`, `withheld.py`, `in_time.py` | the studies, see the table |
 | `plots.py` | the figures, from stored results only |
-| `results/`, `figures/`, `tests/` | all numbers as JSON; six figures; 20 tests |
+| `results/`, `figures/`, `tests/` | all numbers as JSON; six figures; 21 tests |
 
 | Result | Command | Content |
 |---|---|---|
@@ -49,7 +49,8 @@ imports the solutions of the hole, the orbits and the evolutions of that folder 
 ## Running it
 
 Used here: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, mpmath 1.3.0, matplotlib 3.10.3 (figures only), sympy 1.13.3 (`order.py algebra` only), Windows 11 with four cores. Run everything from this folder. The two test modules take less than a minute each, `reproduce.sh` a little
-less than an hour with three processes. It writes over `results/` and `figures/`, also over the two files of predictions, which are records of the commits `763eacd` and `f756a9a`: run it in a copy of the repository.
+less than an hour with three processes. It writes over `results/` and `figures/`, so run it in a copy of the repository. The two files of predictions are records of the commits `763eacd` and `f756a9a`; the scripts compare
+with them and never write over them.
 
 ```
 python -m unittest tests.test_response

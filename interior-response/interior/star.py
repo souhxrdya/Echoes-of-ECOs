@@ -4,6 +4,8 @@ Polar waves: Psi is the Zerilli-Moncrief function.  Unknowns H1, K, W, V of Lind
 flow is irrotational, which gives V' without dividing by w, so the equations stay regular in the static limit.  Axial waves: the matter does not move.
 Everything is linear in t: collocation on several domains gives one matrix A + t B per star.  Units: mass of the star 1.
 """
+from functools import cached_property
+
 import numpy as np
 from numpy.polynomial import chebyshev
 from scipy.linalg import eig
@@ -197,7 +199,8 @@ class Axial(Interior):
 
 
 class Response:
-    """lambda(t) = - sum over levels g/(w^2 + t) + a smooth rest, for -top^2 < t < 0: fast to evaluate.  fluid: the level that carries most of the static response."""
+    """lambda(t) = - sum over levels g/(w^2 + t) + a smooth rest, for -top^2 < t < 0: fast to evaluate.
+    fluid: the level just above the outgoing mode that carries most of the static response; weak: the other oscillations of the fluid."""
 
     def __init__(self, inside, top=.84, order=36):
         self.inside, self.R, self.l = inside, inside.R, inside.l
@@ -208,8 +211,24 @@ class Response:
         self.low, self.high = -top**2, 1e-3
         at = self.low + (self.high - self.low)*(x + 1)/2
         self.rest = chebyshev.chebfit(x, np.array([inside(z).real for z in at]) + self._sum(at), order - 1)
-        self.fluid = int(np.argmax(self.g/self.w**4)) if len(self.g) else None
-        self.weak = tuple(j for j in range(len(self.w)) if j != self.fluid and self.g[j] < .05*self.w[j]**3)            # other oscillations of the fluid
+
+    @cached_property
+    def modes(self):
+        from .waves import resonances
+        return resonances(self)
+
+    @cached_property
+    def fluid(self):
+        return max(self.modes, key=lambda m: m[1])[2] if len(self.g) else None
+
+    @property
+    def mode(self):
+        """Complex frequency of the outgoing mode that carries most of the static response."""
+        return max(self.modes, key=lambda m: m[1])[0]
+
+    @cached_property
+    def weak(self):
+        return tuple(j for j in range(len(self.w)) if j != self.fluid and self.g[j] < .05*self.w[j]**3)
 
     def _sum(self, t, skip=()):
         return sum(g/(w*w + t) for j, (g, w) in enumerate(zip(self.g, self.w)) if j not in skip)

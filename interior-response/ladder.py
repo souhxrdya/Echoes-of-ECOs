@@ -45,9 +45,7 @@ class Body:
         self.B = static_response(self.lam0, l, self.R)
         k = self.polar.fluid
         self.extra = [j for j in self.polar.weak if self.polar.w[j] < self.polar.w[k]]                # oscillations below the f mode
-        self.z = lowest(lambda t: self.polar(t, self.extra), l, self.R, self.polar.w[k])
-        if self.extra:
-            self.z = mode(self.polar, l, self.R, self.z)
+        self.z = self.polar.mode                                            # the outgoing mode that carries most of the static response
         d = 1e-5/self.R**2
         self.slope = float((self.polar(d) - self.polar(-d))/(2*d))
 

@@ -94,12 +94,43 @@ def mode(lam, l, r, guess, parity="polar", tol=1e-13):
 
 
 def lowest(lam, l, r, level, parity="polar"):
-    """The mode that belongs to the first level: lambda falls to minus infinity there and crosses the real part of the outgoing solution once before."""
+    """The mode that belongs to the first level: lambda falls to minus infinity there and crosses the real part of the outgoing solution once before.  Not for responses with a level below the given one: see resonances()."""
     from scipy.optimize import brentq
     miss = lambda w: float(np.real(lam(-w*w) - outside(l, w, r, parity)))   # noqa: E731
     w = brentq(miss, .02*level, level*(1 - 1e-9), xtol=1e-9)
     steep = (miss(w*(1 + 1e-4)) - miss(w*(1 - 1e-4)))/(2e-4*w)
     return mode(lam, l, r, w + 1j*np.imag(outside(l, w, r, parity))/steep, parity)
+
+
+def resonances(p):
+    """Outgoing modes of a star with the response p (star.Response): (complex frequency, part of the static response that it carries, level above it), in order of frequency, up to the mode above the strongest level.
+    Only frequencies well below the top of the potential barrier (0.37 for l = 2): beyond it lie the modes of the space-time, for which the parts have no meaning.
+
+    One mode lies below every level.  A mode carries 2 (2l-1)!! (2l+1)!! gamma/(w^(2l+2) T(w)) of B, up to one factor for all modes of a star.  The strengths of the levels, which belong to a clamped surface,
+    do not say which mode is the strong one where two are close: in the star with a sharp transition of hidden-structure/bodies.py the two levels carry 1 and 99 per cent, the two modes 32 and 68."""
+    from scipy.optimize import brentq
+    l, r, out = p.l, p.R, []
+    miss = lambda w: float(p(-w*w)) - outside(l, w, r).real                 # noqa: E731
+    for j in range(min(int(np.argmax(p.g/p.w**2)) + 2, len(p.w))):
+        low, level = p.w[j-1] if j else 0., p.w[j]
+        a, b = low + 1e-7*(level - low) if j else 1e-2*level, level - 1e-9*(level - low)
+        if miss(a) > 0 > miss(b):
+            w = brentq(miss, a, b, xtol=1e-15, rtol=1e-13)
+            d = 1e-4*min(w - low, level - w)
+            z = w + 1j*outside(l, w, r).imag/((miss(w + d) - miss(w - d))/(2*d))
+        else:                                                               # closer to its level than the bracket
+            z = level*(1 - 1e-9) - 1e-14j
+        for _ in range(60):
+            h = 1e-6*abs(level - z) + 1e-12*abs(z)
+            up, down, here = (p(-x*x) - outside(l, x, r) for x in (z + h, z - h, z))
+            z, step = z - here*2*h/(up - down), abs(here*2*h/(up - down))
+            if step < 1e-13*abs(z):
+                break
+        if out and z.real > .15*l:
+            break
+        out.append((complex(z), -z.imag/(z.real**(2*l + 2)*tail(z.real, l)), j))
+    total = sum(m[1] for m in out)
+    return [(z, float(share/total), j) for z, share, j in out]
 
 
 class Level:

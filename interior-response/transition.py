@@ -98,7 +98,8 @@ def star(args):
         w2 += z.real**2 - found.real**2
     models["static, two frequencies, share"] = two
     row = dict(star=label, mass=s.mass, c=s.c, core=s.marks[0]/s.radius, B=q.B, f_mode=[q.z.real, -q.z.imag], new_mode=[z.real, -z.imag], kHz=[v.real/s.mass*SECOND/2e3/np.pi for v in (q.z, z)],
-               seconds=[s.mass/SECOND/-v.imag for v in (q.z, z)], share_of_static=(g/w2)/(q.polar.g[q.polar.fluid]/q.polar.w[q.polar.fluid]**2), negative=float(min(q.polar.g)), orbits=[ORBITS[i] for i in allowed],
+               seconds=[s.mass/SECOND/-v.imag for v in (q.z, z)], share_of_static=(g/w2)/(q.polar.g[q.polar.fluid]/q.polar.w[q.polar.fluid]**2),
+               carried=[next(p for _, p, j in q.polar.modes if j == n) for n in (q.polar.fluid, k)], negative=float(min(q.polar.g)), orbits=[ORBITS[i] for i in allowed],
                size=[grid.energy(r)/grid.energy(y.psi) for r, y in zip(exact, x)], error={}, gamma={n: v.gamma/-q.z.imag for n, v in models.items()})
     for n, v in models.items():
         row["error"][n] = [grid.energy(y.change({"polar": through(v(t), e)}) - r)/grid.energy(r) for y, r in zip(x, exact)]

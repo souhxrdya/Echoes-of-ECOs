@@ -78,7 +78,7 @@ def study(args):
     R = p.R
     polar, axial = Response(p), Response(Axial(p))
     k = polar.fluid
-    z = lowest(polar, l, R, polar.w[k])
+    z = polar.mode
     space = {j for j, (w, g) in enumerate(zip(polar.w, polar.g)) if j != k and g*R > .01*w*w and any(abs(w/v - 1) < .03 for v in axial.w)}      # the axial response has them too
     fluid = tuple(j for j in range(len(polar.w)) if j not in space)
     lam0, d = float(polar(0.)), 1e-5/R**2
@@ -174,7 +174,7 @@ def with_response(args):
             return None
     star = Star(matter, brentq(f, a, b, xtol=1e-11))
     polar = Response(Polar(star, l, nodes_for(matter)))
-    z = lowest(polar, l, polar.R, polar.w[polar.fluid])
+    z = polar.mode
     return dict(matter=name, B=static_response(float(polar(0.)), l, polar.R), l=l, c=star.c, mode=[z.real, -z.imag])
 
 
@@ -226,7 +226,7 @@ def known(args):
     n, star = reference(c, x["B"])
     p = Polar(star, 2, 24)
     polar = Response(p)
-    z = lowest(polar, 2, p.R, polar.w[polar.fluid])
+    z = polar.mode
     m = OneLevel(x["lam0R"]*c, w, 1/c, Response(Axial(p)))
     return dict(matter=x["matter"], c=c, B=x["B"], index=n, frequency=z.real/w, damping=m.gamma/x["mode"][1], both=-z.imag/x["mode"][1], shift_over_width=(z.real - w)/x["mode"][1])
 

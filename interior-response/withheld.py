@@ -1,10 +1,10 @@
 """Predictions for matter, compactness and orbits that were not used before.  l = 2 (damping also for l = 3).
 
     python withheld.py waves      waves of the hole for four new orbits (kept in runs/, not tracked)
-    python withheld.py predict    from the static response, the frequency of the f mode and M/R alone; the damping of the star is neither used nor shown
+    python withheld.py predict    from the static response, the frequency of the f mode and M/R alone; the damping of the star is neither used nor shown (never writes over the committed file)
     python withheld.py check      the complete stars
     python withheld.py again      the same five stars with a better reference star, after the check
-    python withheld.py predict2   five other stars with the better reference star, before their check
+    python withheld.py predict2   five other stars with the better reference star, before their check (never writes over the committed file)
     python withheld.py check2     the complete stars
     python withheld.py why        after the check: what the p modes, which the model leaves out, contribute to its error, and what the reference star says about them
 
@@ -20,7 +20,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from stars import WORKERS, load, reference, rests, save, with_response
+from stars import HERE, WORKERS, load, reference, rests, save, with_response
 from interior.star import Axial, Polar, Response
 from interior.waves import Encounter, Exterior, Grid, OneLevel, hole, quadrupole, tail, through
 from ladder import Body, RUNS, in_lines, rational, standin, twin
@@ -132,6 +132,14 @@ def again(args):
     return check2(predict2(args))
 
 
+def record(name, rows):
+    """The two files of predictions belong to the commits 763eacd and f756a9a, made before the exact calculation.  An existing file stays as it is; what comes out now is only compared with it."""
+    if not (HERE/"results"/f"{name}.json").exists():
+        return save(name, rows)
+    off = [float(np.max(np.abs(np.divide(b["damping"], a["damping"]) - 1))) for a, b in zip(load(name), rows)]
+    print(f"{name}.json is a record and was not touched; damping rates now against then:", " ".join(f"{x:.1e}" for x in off))
+
+
 def show(r):
     if "off" in r:
         print(r["matter"], r["c"], " ".join(f"{k} {v:+.2e} ({'within' if r['within'][k] else 'OUTSIDE'});" for k, v in r["off"].items()), "waves", np.round(r["error"], 5), "R/Psi", np.round(r["size"], 4), flush=True)
@@ -149,14 +157,14 @@ if __name__ == "__main__":
             for r in rows:
                 print(r["matter"], r["c"], f"B {r['B']:.5g} w {r['frequency']:.6f}  damping between {r['damping'][1]:.4e} and {r['damping'][0]:.4e};  l = 3: {r['damping3'][1]:.4e} and {r['damping3'][0]:.4e};  closed formula {r['closed'][0]:.4e}, {r['closed'][1]:.4e}")
                 print("    orbits", r["orbits"], "R/Psi", np.round(r["size"][0], 4), "model against model", np.round(r["model against model"], 4), "gravastar", r["gravastar"])
-            save("withheld_prediction", rows)
+            record("withheld_prediction", rows)
         elif what in ("again", "predict2", "check2"):
             f, todo, name = {"again": (again, CASES, "withheld_again"), "predict2": (predict2, SECOND, "withheld_prediction_2"),
                              "check2": (check2, load("withheld_prediction_2") if what == "check2" else None, "withheld_check_2")}[what]
             rows = list(pool.map(f, todo))
             for r in rows:
                 show(r)
-            save(name, rows)
+            (record if what == "predict2" else save)(name, rows)
         elif what == "why":
             rows = list(pool.map(why, load("withheld_prediction_2")))
             for r in rows:

@@ -321,8 +321,9 @@ convergent Σ 1/l. So the two stars have the same u(Λ) for all Λ.
 So 1/(W(0) u(Λ)) is the characteristic function of the string, and this function belongs to one string only (Krein; Kac and Krein 1974; Dym and McKean 1976). So W(s) is the same.
 (iv) The last equation of (19) gives δ = X [3(z-X) - (ln W)']/2. With it the others are a system of first order for z, X and r, known at the sphere outside, and have one solution going inwards. ∎
 
-*Consequences.* (a) Cold matter with one equation of state: the profile gives p(ρ) up to the central pressure, hence the speed of sound, all modes and every wave. The statics of all multipoles contain the dynamics of such a star. This is why a few static numbers come so close: over 69 stars of 23 kinds of matter
-B_2 alone gives the frequency of the f mode within 2.8 per cent, B_2 and B_3 within 0.27 per cent (`radii.json`; a fit with four coefficients, taken each time from the other 22 kinds).
+*Consequences.* (a) Cold matter with one equation of state that it follows at every moment: the profile gives p(ρ) up to the central pressure, hence the speed of sound, all modes and every wave. The statics of all multipoles contain the dynamics of such a star. This is why a few static numbers come so close: over 69 stars of 23 kinds of matter
+B_2 alone gives the frequency of the f mode within 2.8 per cent, B_2 and B_3 within 0.27 per cent (`radii.json`; a fit with four coefficients, taken each time from the other 22 kinds). None of these stars has a density jump. How fast matter changes its phase or its composition is not in the profile, and no static number
+shows it (`hidden-structure/`).
 
 (b) No finite number of data suffices, also if mode frequencies are among them: they are continuous functions of the profile, and a continuous map from more than n parameters to n numbers is never one-to-one.
 

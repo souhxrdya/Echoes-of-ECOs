@@ -14,6 +14,18 @@ from ladder import Body, speed
 from transition import layers, newton
 
 
+class Choice(unittest.TestCase):
+    def test_two_strong_modes(self):
+        """A star with a sharp transition whose static response is divided between two modes, one part to two: the stronger one is taken, although the weaker one lies below it and its level is weak."""
+        centre = .11570914526553042
+        star = Star(Hybrid(MATTER["causal"], .4300510379002712*centre, 2.6009963596728816, 1.), centre)
+        q = Body("two phases", star.c, star=star)
+        parts = [m[1] for m in q.polar.modes]
+        np.testing.assert_allclose(parts[:2], (.3207, .6793), atol=2e-3)
+        np.testing.assert_allclose((q.polar.modes[0][0].real, q.z.real, -q.z.imag), (.03517075, .04064095, 6.123e-6), rtol=1e-4)
+        self.assertLess(q.polar.g[0]/q.polar.w[0]**2, .02*q.polar.g[1]/q.polar.w[1]**2)
+
+
 class Stars(unittest.TestCase):
     def test_published_star(self):
         """Love number, slope, frequency and damping of a polytrope and of a star of layered matter against McLoughlin and Solon, table II."""
