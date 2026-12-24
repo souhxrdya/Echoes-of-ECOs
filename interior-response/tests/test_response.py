@@ -1,0 +1,68 @@
+"""Response of stars: published numbers, exact limits, positivity.  About a minute."""
+import unittest
+
+import numpy as np
+
+import stars
+from interior.matter import MATTER, Hybrid, Star, find
+from interior.star import Axial, Polar, Response
+from interior.waves import OneLevel, lowest
+from transition import layers, newton
+
+
+class Stars(unittest.TestCase):
+    def test_published_star(self):
+        """Love number, slope, frequency and damping of a polytrope against McLoughlin and Solon, table II."""
+        row = stars.study(("n=1", .15, 2))
+        R = 1/.15
+        u, _, d, _ = stars.static(2, R, "polar")
+        mine = row["B"]/R**5/12, row["slope_R"]*R*(u + row["B"]*d)**2/5/R**7, row["mode"][0]*R, 1e5*row["mode"][1]*R
+        np.testing.assert_allclose(mine, stars.PUBLISHED["n=1", .15], rtol=1e-5)
+        self.assertAlmostEqual(row["damping"][0], 1, delta=.012)              # damping from the static response, the frequency and the axial response
+        self.assertAlmostEqual(row["from_static"][0], 1, delta=.004)          # frequency from static numbers
+
+    def test_first_order(self):
+        """Polar minus axial response for small compactness against the closed formula, l = 2 and 3."""
+        for l in (2, 3):
+            row = stars.weak(("n=0.5", l))
+            self.assertAlmostEqual(row["limit"], row["formula"], delta=1e-3)
+
+    def test_two_layers(self):
+        """A density jump: both modes of an incompressible star, extrapolated to M/R = 0, against Newtonian theory."""
+        (one, strengths), (two, _) = (layers(.5, .6, c) for c in (.001, .002))
+        np.testing.assert_allclose(2*np.array(one) - two, newton(2, .6, .5), rtol=2e-5)
+        self.assertTrue(np.all(strengths > 0))
+
+    def test_positive(self):
+        """Im lambda/Im t > 0 at complex t, and positive strengths, for a polytrope and for a star with a phase transition."""
+        low = MATTER["n=0.5"]
+        hybrid = Star(Hybrid(low, .10, .6, .8), .16)
+        for star in (find(low, .20), hybrid):
+            p = Polar(star, 2, 20)
+            rng = np.random.default_rng(1)
+            for size, angle in zip(10**rng.uniform(-3, 1.5, 20), rng.uniform(.02, np.pi - .02, 20)):
+                t = size/p.R**2*np.exp(1j*angle)
+                self.assertGreater((p(t)/t.imag).imag, 0)
+            t, g = p.levels((6/p.R)**2)
+            self.assertGreater(len(g), 2)
+            self.assertTrue(np.all(np.abs(t.imag) < 1e-6*np.abs(t.real)) and np.all(g.real > 0))
+
+    def test_sum_over_levels(self):
+        """The slope at t = 0 is the sum of g/w^4: no linear term.  What is missing after many levels falls like one over the last frequency."""
+        p = Polar(find(MATTER["uniform"], .15), 2, 40)
+        slope = float((p(1e-5/p.R**2) - p(-1e-5/p.R**2)).real/2e-5*p.R**2)
+        t, g = p.levels((40/p.R)**2)
+        missing = 1 - np.cumsum(g.real/t.real**2)/slope
+        k = np.searchsorted(-t.real, (20/p.R)**2)
+        self.assertLess(missing[-1], .02)
+        self.assertAlmostEqual(missing[-1]/missing[k], .5, delta=.08)
+
+    def test_axial_frequency(self):
+        """Axial levels do not involve the matter: a uniform star at small compactness has those of flat space, zeros of j_2."""
+        p = Polar(find(MATTER["uniform"], .002, low=.0005), 2, 24)
+        t, _ = Axial(p).levels((10/p.R)**2)
+        np.testing.assert_allclose(np.sqrt(-t.real)*p.R, [5.7634592, 9.0950113], rtol=5e-3)
+
+
+if __name__ == "__main__":
+    unittest.main()

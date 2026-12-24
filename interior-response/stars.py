@@ -1,0 +1,246 @@
+"""Response of fluid stars at their surface.  Mass 1.
+
+    python stars.py benchmark     Love number, fundamental mode and slope against published values
+    python stars.py table         levels, modes, polar against axial response and the damping that follows, l = 2, many kinds of matter
+    python stars.py octupole      the same for l = 3 and 4
+    python stars.py weak          first order in the compactness against the closed formula
+    python stars.py equal         mode of different stars that share the static response
+    python stars.py closed        damping from the closed formula, for all stars and gravastars above and for published modes of two other stars
+"""
+import json
+import os
+import sys
+import time
+
+for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(v, "1")
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+from scipy.optimize import brentq
+
+from interior import HERE
+from interior.matter import MATTER, Polytrope, Star, find
+from interior.star import Axial, Polar, Response
+from interior.waves import OneLevel, lowest, quadrupole, tail
+from encounter.objects import static
+
+WORKERS = 3
+
+
+def save(name, data):
+    (HERE/"results").mkdir(exist_ok=True)
+    text = json.dumps(data, indent=1, default=lambda x: x.tolist() if hasattr(x, "tolist") else str(x))
+    (HERE/"results"/f"{name}.json").write_text(text + "\n", encoding="utf-8", newline="\n")
+
+
+def load(name):
+    return json.loads((HERE/"results"/f"{name}.json").read_text(encoding="utf-8"))
+
+
+def nodes_for(matter):
+    return 18 if matter.breaks else 24
+
+
+def static_response(lam0, l, r):
+    """B of U + B D from the logarithmic derivative at r."""
+    u, du, d, dd = static(l, float(r), "polar")
+    return (du - lam0*u)/(lam0*d - dd)
+
+
+def moments(star, l):
+    """Mass-weighted means of x^(2l-2) and x^(2l), x = r/R."""
+    ends = [0.] + [m for m in star.marks if 1e-3*star.radius < m] + [star.radius]
+    g, w = np.polynomial.legendre.leggauss(40)
+    r = np.concatenate([(a + b)/2 + (b - a)/2*g for a, b in zip(ends[:-1], ends[1:])])
+    w = np.concatenate([(b - a)/2*w for a, b in zip(ends[:-1], ends[1:])])
+    h, _ = star.profile(r)
+    dm = w*4*np.pi*r*r*star.matter(h)[1]
+    x = r/star.radius
+    return [float(np.sum(dm*x**k)/np.sum(dm)) for k in (2*l - 2, 2*l)]
+
+
+def first_order(s, q, l=2):
+    """Limit of (polar response without fluid levels - axial response) R/C for small C."""
+    return -12/((l - 1)*l*(l + 2)) + (l + 1)*(l + 2)*(2*l + 1)/((l - 1)*(2*l + 3))*s - (l + 2)*(l + 3)/l*q
+
+
+def study(args):
+    name, c, l = args
+    matter = MATTER[name]
+    star = find(matter, c)
+    p = Polar(star, l, nodes_for(matter))
+    R = p.R
+    polar, axial = Response(p), Response(Axial(p))
+    k = polar.fluid
+    z = lowest(polar, l, R, polar.w[k])
+    space = {j for j, (w, g) in enumerate(zip(polar.w, polar.g)) if j != k and g*R > .01*w*w and any(abs(w/v - 1) < .03 for v in axial.w)}      # the axial response has them too
+    fluid = tuple(j for j in range(len(polar.w)) if j not in space)
+    lam0, d = float(polar(0.)), 1e-5/R**2
+    slope = lambda f: float((f(d) - f(-d))/(2*d))                           # noqa: E731
+    without = lambda t: polar(t, skip=fluid)                                # noqa: E731
+    own = OneLevel(lam0, z.real, R, axial, l)
+    others = [OneLevel(lam0, z.real, R, Response(Axial(Polar(find(MATTER[m], c), l, 24))), l) for m in ("uniform", "n=0.5") if m == "uniform" or c <= .3]
+    # the f mode from static numbers alone: one level with the static value and slope that the axial response lacks
+    d0 = float(axial(0.)) - lam0
+    w2 = d0/(slope(polar) - slope(axial))
+    from_static = lowest(lambda t: axial(t) - d0*w2/(w2 + t), l, R, np.sqrt(w2))
+    hot = np.linspace(0, 1.5, 16)
+    s, q = moments(star, l)
+    return dict(matter=name, c=c, l=l, B=static_response(lam0, l, R), lam0R=lam0*R, slope_R=slope(polar)/R, mode=[z.real, -z.imag],
+                levels=[[w*R, g*R**3] for w, g in zip(polar.w, polar.g)][:12], axial_levels=[w*R for w in axial.w[:3]], fluid=k, space=sorted(space),
+                slope_share=float(polar.g[k]/polar.w[k]**4/slope(polar)),
+                polar_rest=float(without(0.)*R), axial=float(axial(0.)*R), polar_rest_slope=slope(without)/R, axial_slope=slope(axial)/R,
+                band=float(R*np.max(np.abs(without(-(hot/R)**2) - axial(-(hot/R)**2)))),
+                damping=[x.gamma/-z.imag for x in [own] + others], from_static=[from_static.real/z.real, from_static.imag/z.imag], moments=[s, q], first_order=first_order(s, q, l)*c)
+
+
+STARS = [(m, c, 2) for m, cs in (("uniform", (.05, .10, .15, .20, .25, .30, .33)), ("quark", (.10, .15, .20, .25)), ("causal", (.10, .15, .20, .25, .30, .35)),
+                                 ("n=0.5", (.05, .10, .15, .20, .25, .30)), ("n=1", (.05, .10, .15, .20)), ("n=1.5", (.05, .10, .13)),
+                                 ("SLy", (.12, .15, .1766, .20, .25, .30)), ("APR4", (.15, .20, .25, .30)), ("H4", (.12, .15, .20, .25)), ("MS1", (.12, .15, .20, .25)),
+                                 ("ALF2", (.15, .20, .25)), ("ENG", (.15, .20, .25, .30)), ("MPA1", (.15, .20, .25, .30))) for c in cs]
+
+
+def show(rows):
+    for r in rows:
+        print(f"{r['matter']:8s} C {r['c']:<6} l {r['l']} B/R^5 {r['B']*r['c']**(2*r['l'] + 1):9.5f} w {r['mode'][0]:.6f} g {r['mode'][1]:.4e}  rest {r['polar_rest']:.4f} axial {r['axial']:.4f} (1st order {r['first_order']:+.4f})  "
+              f"band {r['band']:.4f}  from static {r['from_static'][0]:.4f} {r['from_static'][1]:.4f}  damping {' '.join(f'{x:.4f}' for x in r['damping'])}  share {r['slope_share']:.3f}  space {[round(r['levels'][j][0], 3) for j in r['space'] if j < len(r['levels'])]} axial {[round(x, 3) for x in r['axial_levels'][:2]]} negative {sum(g < 0 for _, g in r['levels'])}", flush=True)
+
+
+def run(name, jobs):
+    t = time.time()
+    with ProcessPoolExecutor(WORKERS) as pool:
+        rows = list(pool.map(study, jobs))
+    show(rows)
+    save(name, rows)
+    print(f"{time.time() - t:.0f} s")
+
+
+# McLoughlin and Solon, arXiv:2611.33285, table II: k2, their g2/R^7, Re w R, 1e5 gamma R
+PUBLISHED = {("n=0.5", .05): (.323807, 70.4679, .233992, .758710), ("n=0.5", .10): (.224908, 24.6037, .330561, 4.77948), ("n=0.5", .15): (.148811, 11.1717, .402253, 12.3347),
+             ("n=0.5", .20): (.0920820, 5.51651, .458114, 21.1272), ("n=0.5", .25): (.0514871, 2.76730, .499769, 26.9514), ("n=0.5", .30): (.0239166, 1.33050, .525252, 24.8979),
+             ("n=1", .05): (.179190, 28.3972, .275424, 1.12983), ("n=1", .10): (.117101, 9.44134, .389343, 6.89141), ("n=1", .15): (.0707513, 3.99596, .474140, 16.9596),
+             ("n=1", .20): (.0372906, 1.75005, .541126, 26.6487), ("n=1.5", .05): (.0917059, 10.3522, .328007, 1.66924), ("n=1.5", .10): (.0531912, 3.09285, .466087, 9.62389),
+             ("n=1.5", .13): (.0352425, 1.64245, .532738, 16.5994), ("SLy", .15): (.0898142, 5.51705, .451533, 15.7061), ("SLy", .1766): (.0761666, 4.30595, .474753, 20.3339),
+             ("SLy", .20): (.0635330, 3.40248, .492936, 23.9794), ("SLy", .25): (.0381787, 1.94720, .524034, 28.2872), ("SLy", .30): (.0178675, .997925, .541981, 24.1680)}
+
+
+def benchmark():
+    """Largest relative difference from the published numbers; reads the table."""
+    out = []
+    for r in load("stars"):
+        key = (r["matter"], r["c"])
+        if r["l"] == 2 and key in PUBLISHED:
+            R = 1/r["c"]
+            u, _, d, _ = static(2, R, "polar")
+            mine = r["B"]/R**5/12, r["slope_R"]*R*(u + r["B"]*d)**2/5/R**7, r["mode"][0]*R, 1e5*r["mode"][1]*R
+            out.append(dict(matter=key[0], c=key[1], mine=mine, published=PUBLISHED[key], relative=[a/b - 1 for a, b in zip(mine, PUBLISHED[key])]))
+            print(key, " ".join(f"{x:+.1e}" for x in out[-1]["relative"]))
+    save("benchmark", out)
+
+
+def weak(args):
+    """Polar response without fluid levels minus axial response over C at three small C, and the limit C -> 0."""
+    name, l = args
+    d, cs = [], np.array([.005, .01, .02])
+    for c in cs:
+        p = Polar(find(EXTRA[name], c, low=.3*c, top=.4), l, 22)
+        t, g = p.levels(((l + 3.2)/p.R)**2)
+        d.append(((p(0.).real + np.sum(g.real/-t.real))*p.R - Axial(p)(0.).real*p.R)/c)
+    z = np.array(d)
+    for k in range(1, 3):
+        z = np.array([(cs[i + k]*z[i] - cs[i]*z[i + 1])/(cs[i + k] - cs[i]) for i in range(len(z) - 1)])
+    s, q = moments(find(EXTRA[name], 1e-4, low=2e-5, top=.4), l)
+    return dict(matter=name, l=l, c=cs, difference=d, limit=float(z[0]), formula=first_order(s, q, l), moments=[s, q])
+
+
+def with_response(args):
+    """The star of one kind of matter with a given static response, and its mode."""
+    name, B, l = args
+    matter = MATTER[name]
+
+    def f(h):
+        p = Polar(Star(matter, h, 1e-11), l, 18)
+        return np.log(static_response(float(p(0.).real), l, p.R)/B)
+    a, b = .05, .0575
+    while f(b) > 0:
+        a, b = b, 1.15*b
+    star = Star(matter, brentq(f, a, b, xtol=1e-11))
+    polar = Response(Polar(star, l, nodes_for(matter)))
+    z = lowest(polar, l, polar.R, polar.w[polar.fluid])
+    return dict(matter=name, B=static_response(float(polar(0.)), l, polar.R), l=l, c=star.c, mode=[z.real, -z.imag])
+
+
+EXTRA = {**MATTER, "n=0.25": Polytrope(.25), "n=0.75": Polytrope(.75)}
+
+
+# Gao and Steinhoff, arXiv 2611.14243, table I: frequency in Hz, tidal deformability of the mode, damping time in s from the quadrupole formula and from the complete star
+OTHERS = {1.2: [(533.7, 8.55e-3, 5.7e7, 5.0e7), (906.8, 2.21e-3, 9.2e6, 7.4e6), (1158.1, 2.91e-3, 1.6e6, 1.2e6), (1351.0, 1.31e-2, 1.4e5, 9.9e4), (1552.7, 1610., .50, .35),
+                (1628.6, 2.51e-2, 2.4e4, 1.9e4), (1824.3, 2.14e-3, 1.4e5, 9.9e4)],
+          1.5: [(645.3, 1.37e-3, 3.7e7, 3.1e7), (804.0, 9.57e-2, 1.4e5, 1.1e5), (1098.4, 3.97e-4, 5.3e6, 3.8e6), (1424.2, 1.13e-3, 3.9e5, 2.5e5), (1651.8, 3.83e-2, 4.7e3, 2.2e3),
+                (1695.7, 405., .38, .23)]}
+SUN = 4.925490947e-6                                                        # s
+
+
+def rests(c, l=2):
+    """Axial responses of a uniform star and of a polytrope of the same M/R; real matter lies between them."""
+    return [Response(Axial(Polar(find(MATTER[m], c), l, 24))) for m in ("uniform", "n=1" if c <= .2 else "n=0.5")]
+
+
+def closed():
+    """Damping B w^(2l+2)/(2 (2l-1)!! (2l+1)!!) times the tail factor over the true one."""
+    out = {"stars": [], "gravastars": [], "published": []}
+    for x in load("stars") + load("stars_l3_l4"):
+        w, g = x["mode"]
+        out["stars"].append(dict(matter=x["matter"], c=x["c"], l=x["l"], w=w, flat=quadrupole(x["B"], w, x["l"])/g, closed=quadrupole(x["B"], w, x["l"])*tail(w, x["l"])/g))
+    for x in load("twins"):
+        w, g = x["twin_mode"]
+        out["gravastars"].append(dict(object=x["twin"], w=w, flat=quadrupole(x["twin_B"], w)/g, closed=quadrupole(x["twin_B"], w)*tail(w)/g))
+    for m, rows in OTHERS.items():
+        for f, lam, flat, true in rows:
+            w = 2*np.pi*f*m*SUN
+            mine = m*SUN/quadrupole(18*lam, w)
+            out["published"].append(dict(mass=m, frequency=f, w=w, published=[flat, true], flat=mine, closed=mine/tail(w)))
+    out["fundamental"] = []                                                 # these two modes with the complete outside: M/R, Lambda and the frequency are all that is used
+    for m, km in ((1.2, 12.99), (1.5, 12.93)):
+        f, lam, _, true = max(OTHERS[m], key=lambda x: x[1])
+        w, R = 2*np.pi*f*m*SUN, km/(m*1.476625038)
+        u, du, d, dd = static(2, R, "polar")
+        lam0 = (du + 18*lam*dd)/(u + 18*lam*d)
+        out["fundamental"].append(dict(mass=m, c=1/R, w=w, published=true, predicted=[m*SUN/OneLevel(lam0, w, R, r).gamma for r in rests(1/R)]))
+        print(f"{m}: M/R {1/R:.4f}, damping time between {out['fundamental'][-1]['predicted'][0]:.4f} and {out['fundamental'][-1]['predicted'][1]:.4f} s, published {true}")
+    for x in out["stars"] + out["gravastars"]:
+        print(f"{x.get('matter', ''):8s} {x.get('c') or x['object']} l {x.get('l', 2)}  w {x['w']:.5f}  flat {x['flat']:.4f}  closed {x['closed']:.4f}")
+    for x in out["published"]:
+        print(f"{x['mass']} {x['frequency']:7.1f} Hz  published {x['published'][0]:.2g} {x['published'][1]:.2g} s   quadrupole formula {x['flat']:.3g}  with tail {x['closed']:.3g}")
+    save("closed", out)
+
+
+if __name__ == "__main__":
+    what = sys.argv[1]
+    if what == "table":
+        run("stars", STARS)
+    elif what == "octupole":
+        run("stars_l3_l4", [(m, c, l) for l in (3, 4) for m, c in (("uniform", .15), ("uniform", .25), ("n=1", .10), ("n=1", .15), ("SLy", .15), ("SLy", .25), ("H4", .15))])
+    elif what == "benchmark":
+        benchmark()
+    elif what == "closed":
+        closed()
+    elif what == "equal":
+        kinds, values = ("SLy", "APR4", "H4", "MS1", "ALF2", "ENG", "MPA1", "n=0.5", "n=1", "uniform"), (1e5, 3e4, 1e4, 3e3, 1e3, 3e2, 1e2)
+        with ProcessPoolExecutor(WORKERS) as pool:
+            rows = list(pool.map(with_response, [(k, B, 2) for B in values for k in kinds if not (k == "n=1" and B < 2e3)]))
+        for B in values:
+            r = {x["matter"]: x for x in rows if abs(x["B"]/B - 1) < 1e-5}
+            real = np.array([x["mode"] for k, x in r.items() if k not in ("n=0.5", "n=1", "uniform")])
+            middle = (real.max(0) + real.min(0))/2
+            print(f"B {B:8.0f} C {min(x['c'] for x in r.values()):.3f}-{max(x['c'] for x in r.values()):.3f}  seven laws: w {middle[0]:.6f} +- {(np.ptp(real[:, 0])/2/middle[0]):.1e}  gamma {middle[1]:.4e} +- {(np.ptp(real[:, 1])/2/middle[1]):.1e}  others",
+                  {k: [f"{y/m - 1:+.1e}" for y, m in zip(r[k]["mode"], middle)] for k in ("n=0.5", "n=1", "uniform") if k in r})
+        save("stars_equal", rows)
+    elif what == "weak":
+        jobs = [(m, 2) for m in ("uniform", "n=0.25", "n=0.5", "n=0.75", "n=1", "n=1.5")] + [(m, 3) for m in ("uniform", "n=0.5", "n=1")] + [(m, 4) for m in ("uniform", "n=1")]
+        with ProcessPoolExecutor(WORKERS) as pool:
+            rows = list(pool.map(weak, jobs))
+        for r in rows:
+            print(f"{r['matter']:8s} l {r['l']}: limit {r['limit']:.5f} formula {r['formula']:.5f}")
+        save("weak", rows)

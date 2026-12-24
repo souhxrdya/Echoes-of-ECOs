@@ -1,0 +1,94 @@
+"""Identities behind the waves: exact difference, energy of a line, bounds with a gap, finite circling, stable replacement of the loaded wall.  About a minute."""
+import unittest
+
+import numpy as np
+from scipy.integrate import solve_ivp
+
+from stars import static_response
+from interior.waves import Exterior, Grid, Level, through
+from encounter.objects import transfer
+from encounter.radial import Waves, potential
+from ladder import rational
+from limits import absorption, static_field
+from whirl import beat
+
+
+class Waves_(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.outside = Exterior(4.)
+
+    def test_gravastar(self):
+        """b from lambda at the surface against the matching of close-encounter/."""
+        obj = ("GS", .25, .5)
+        lam = rational(obj)
+        for k in (30, 90, 150):
+            w = self.outside.w[k]
+            for p in ("polar", "axial"):
+                mine = through(rational(obj, p)(np.array([-w*w])), self.outside.f[p][k:k+1])[0]
+                self.assertAlmostEqual(abs(mine/transfer(obj, Waves(2, w), p) - 1), 0, delta=1e-8)
+        self.assertGreater(static_response(lam(0.).real, 2, 4.), 0)
+
+    def test_difference(self):
+        """Exact difference of two responses, equation (2)."""
+        e, a, b = self.outside.f["polar"], .3, -.2 + .1j
+        w = e[:, 1]*e[:, 2] - e[:, 0]*e[:, 3]
+        np.testing.assert_allclose(through(b, e) - through(a, e), -w*(b - a)/((e[:, 3] - a*e[:, 2])*(e[:, 3] - b*e[:, 2])), rtol=1e-9)
+
+    def test_line(self):
+        """Energy in a narrow line, equation (11), with Psi_H = 1."""
+        z = .15 - 2e-5j
+        lam, grid = Level(.1, z, 4., .5), Grid([(z.real, -z.imag)])
+        e = np.column_stack([grid.finer(self.outside.f["polar"][:, k]) for k in range(4)])
+        near = np.abs(grid.w - z.real) < .01
+        b = through(lam(-grid.w**2), e)
+        found = np.sum((grid.weight*grid.w**2*np.abs(b)**2)[near])
+        self.assertAlmostEqual(found/(4*np.pi*-z.imag*abs(Waves(2, z.real).a_in)**2*z.real**2), 1, delta=.01)
+
+
+class Interior(unittest.TestCase):
+    def test_gap(self):
+        """What lies beyond the last known level: bounds (13) and the disc at complex t for random positive strengths."""
+        rng = np.random.default_rng(2)
+        for _ in range(200):
+            x, p = 1 + rng.exponential(3, 6), rng.dirichlet(np.ones(6))
+            w2 = rng.uniform(.01, .95)
+            r = np.sum(p*x/(x - w2))
+            self.assertTrue(1 <= r <= 1/(1 - w2) + 1e-12)
+            t = rng.uniform(.1, 5)*np.exp(1j*rng.uniform(.1, 3))
+            c, end = np.sum(p*x/(x + t)), 1/(1 + t)                          # between the arc from 1 to 1/(1 + t) and its chord
+            self.assertLessEqual(abs(c - (.5 + .5j/np.tan(np.angle(t)))), .5/np.sin(np.angle(t)) + 1e-12)
+            self.assertGreaterEqual(((c - 1)*np.conj(end - 1)).imag, -1e-12)
+
+    def test_circling(self):
+        """Formula (16) against the integral over the spectrum of a finite wave train and a resonance."""
+        g, d, T = .02, .07, 90.
+        w = np.linspace(-60, 60, 1200001)
+        full = np.sum((T*np.sinc(w*T/2/np.pi))**2/((w - d)**2 + g*g))*(w[1] - w[0])/(2*np.pi)
+        limit = dict(ratio=1., frequency=.3)
+        self.assertAlmostEqual(beat(limit, T, complex(.3 + d, -g))**2*T/(g*g + d*d)/full, 1, delta=1e-5)
+
+    def test_replacement(self):
+        """A surface with inertia at r_s carries the static response and the norm of the object: the waves between r_s and the edge give lambda and its slope back."""
+        B, slope, edge, rs = -20., 1.4, 3., 2.5
+        y, dy = static_field(B, edge)
+        q = np.linspace(rs, edge, 20001)
+        f = static_field(B, q)[0]**2/(1 - 2/q)
+        inside = slope*y**2 - np.sum((f[1:] + f[:-1])/2)*(q[1] - q[0])
+        u, du = static_field(B, rs)
+        lam = []
+        for t in (-1e-4, 1e-4):
+            v = solve_ivp(lambda r, z: [z[1]/(1 - 2/r), (potential(2, r, "polar") + t)*z[0]/(1 - 2/r)], (rs, edge), [1., du/u + inside/u**2*t], rtol=1e-12, atol=1e-14).y[:, -1]
+            lam.append(v[1]/v[0])
+        self.assertAlmostEqual((lam[0] + lam[1])/2, dy/y, delta=1e-6)
+        self.assertAlmostEqual((lam[1] - lam[0])/2e-4, slope, delta=1e-5)
+
+    def test_absorption(self):
+        """A partly reflecting surface absorbs (1 - rho)/(1 + rho) of what the hole does at low frequency and as much as the hole on average over its resonances."""
+        row = absorption((-100., .5))
+        self.assertAlmostEqual(row["mean_over_one_spacing"]["0.05"], 1, delta=.05)
+        self.assertAlmostEqual(absorption((-10., .5))["low"], 1/3, delta=.01)
+
+
+if __name__ == "__main__":
+    unittest.main()
