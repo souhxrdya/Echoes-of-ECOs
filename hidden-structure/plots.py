@@ -85,6 +85,28 @@ def sees():
     finish(fig, "sees")
 
 
+def reach():
+    """Greatest change of three static responses if the matter inside a radius is arranged in another way."""
+    data = load("bounds_reach")
+    size = lambda r, i: np.array([100*max(abs(b - 1) for b in c["B_over_star"][i]) for c in r["cores"]])                                               # noqa: E731
+    x = np.array([c["r_over_R"] for c in data[0]["cores"]])
+    fig, ax = plt.subplots(figsize=(7.4, 4.6), layout="constrained")
+    for i, color in enumerate((BLUE, ORANGE, AQUA)):
+        every = np.array([size(r, i) for r in data])
+        ax.fill_between(x, every.min(0), every.max(0), color=color, alpha=.18, linewidth=0)
+        ax.plot(x, every[0], color=color, linewidth=2.2)
+        note(ax, f"ℓ = {i + 2}", ((.31, 1.75), (.41, .19), (.51, .15))[i], color=INK, ha=("right", "left", "left")[i])
+    mass = {c["r_over_R"]: 100*c["m_over_M"] for c in data[0]["cores"]}
+    ticks = (.1, .2, .3, .4, .5, .6, .7, .8)
+    ax.set_xticks(ticks, [f"{t}\n{mass[t]:.0f} %" if mass[t] >= 1 else f"{t}\n{mass[t]:.1f} %" for t in ticks])
+    ax.set_yscale("log")
+    ax.set(xlim=(.1, .8), ylim=(1e-3, 100), xlabel="radius r over that of the star, and part of the mass inside r", ylabel="greatest change of Λ$_ℓ$ in per cent")
+    ax.set_yticks((1e-3, 1e-2, .1, 1, 10, 100), ("0.001", "0.01", "0.1", "1", "10", "100"))
+    note(ax, "line: SLy, 1.4 solar masses\nshaded: five kinds of matter", (.79, 2.2e-3), color=INK, ha="right")
+    ax.set_title("How deep a static tide can see: the matter inside r is arranged in any other way,\nits mass and everything outside r stay as they are", loc="left", fontsize=10.5)
+    finish(fig, "reach")
+
+
 def crossing():
     """The two resonances while the core grows, and what they share."""
     rows = [r for r in load("crossing_core") if r["jump"] == 2.6]
@@ -322,5 +344,5 @@ def foresee():
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ("pairs", "sees", "crossing", "needed", "inspiral", "response", "waves", "region", "surface", "window", "foresee"):
+    for name in sys.argv[1:] or ("pairs", "sees", "reach", "crossing", "needed", "inspiral", "response", "waves", "region", "surface", "window", "foresee"):
         globals()[name]()

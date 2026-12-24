@@ -8,11 +8,13 @@ sys.path.insert(0, str(HERE))
 
 import store                                                                 # noqa: E402, F401  before numpy
 import numpy as np                                                           # noqa: E402
+from scipy.integrate import solve_ivp                                        # noqa: E402
 
 from bodies import matched                                                   # noqa: E402
-from bounds import curve                                                     # noqa: E402
+from bounds import cores, curve, farthest, innermost, least_size, local, meeting, outwards, slope_outside, through      # noqa: E402
 from fluid import MATTER, Fluid, find, moments, poles, static_response       # noqa: E402
 from inspiral import advance                                                 # noqa: E402
+from multipoles import responses                                             # noqa: E402
 from newton import excess, fourth_moment, largest_mean, log_radii, rate, solid, three_moments, threshold, two_layers, weak      # noqa: E402
 
 
@@ -41,6 +43,42 @@ class Inspiral(unittest.TestCase):
             m, W, Lambda = 1 + q, 1e-3, 400.
             known = -39/(128*q/m**2)*16/13*(1 + 12*q)*Lambda/m**5*(m*W)**(5/3)
             self.assertAlmostEqual(advance(W, np.array([1e6]), np.array([0.]), 18*Lambda, q)/known, 1., places=12)
+
+
+class Radius(unittest.TestCase):
+    def test_least_radius_from_two_outer_fields(self):
+        """(18g) becomes (18b) in weak gravity, lies below the radius, and its equation gives the slopes of the outer fields."""
+        ells = np.array([2, 3])
+        for c, near in ((.005, 4e-4), (.1, .01)):
+            star = find(MATTER["n=1"], c, low=1e-3)
+            B, R = responses(star, ells)
+            r = meeting(ells, B, 1/star.c)*star.c
+            self.assertLess(abs(r - R[0]*star.c*np.exp(least_size(np.log(R[1]/R[0])))), near)
+            self.assertGreater(r, R[0]*star.c)
+            self.assertLess(r, 1.)
+            self.assertGreater(farthest(2, B[0], 1/star.c)*star.c, 1.)
+        want = [(slope_outside(int(l), b, 12.) - l + 1)/3 for l, b in zip(ells, B)]                                       # (18a) through the star and on to r = 12 M
+        self.assertLess(np.abs(through(star, 12., ells)[1] - want).max(), 1e-8)
+
+
+class Depth(unittest.TestCase):
+    def test_how_far_a_change_inside_is_seen(self):
+        """(21a): two cores with the same mass inside 0.5 R, uniform and dense, under the same outer layers; (21b) and the range of B_l."""
+        star, l = find(MATTER["n=1"], .1766), 3                              # no kinks in the matter: one integration from r_c to R
+        a, y = innermost(star)
+        rc, law = .5*star.radius, star.law(.5*star.radius)
+
+        def both(t, y):
+            z = local(np.exp(t), y[0], y[1], law)[1]
+            return np.append(outwards(t, y[:5], law, np.array([l, l])), (2*l - 2 + 3*(y[3] + y[4]))/z)
+        y = solve_ivp(outwards, (np.log(a), np.log(rc)), y, args=(law, np.array([], int)), rtol=1e-11, atol=1e-13, method="DOP853").y[:, -1]
+        W = local(rc, y[0], y[1], law)[2]**2*np.exp(y[0])/rc
+        end = solve_ivp(both, (np.log(rc), np.log(star.radius)), [*y, 0., 1., 0.], rtol=1e-11, atol=1e-13, method="DOP853").y[:, -1]
+        W /= local(star.radius, 0., end[1], None)[2]**2/star.radius
+        self.assertLess(abs((end[4] - end[3])/(W*np.exp(-end[5])) - 1), 1e-8)
+        _, B, change, most = cores(star, .5)
+        for (uniform, dense), a, b in zip(B, change, most):
+            self.assertTrue(dense < 1 < uniform and 0 < a < b)
 
 
 class Newton(unittest.TestCase):

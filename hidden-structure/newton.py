@@ -312,7 +312,7 @@ def weak(a, l=2, field=1):
 
 def split():
     """For which density jumps can two modes share the static response equally?  And how weak is the second mode for a small jump?"""
-    out = dict(threshold=[], largest=[], weak=[])
+    out = dict(threshold=[], largest=[], small=[], weak=[])
     a = np.concatenate([np.linspace(.005, .3, 600), np.linspace(.3, .995, 1200)])
     for l in (2, 3, 4, 5, 6):
         def interface_minus_surface(x):
@@ -327,6 +327,11 @@ def split():
             i = int(np.argmax(v))
             out["largest"].append(dict(l=l, jump=jump, second=float(v[i]), core=float(a[i])))
             print(f"l = {l}, jump {jump}: at most {v[i]:.4f} of the static response in the second mode, core {a[i]:.3f}")
+    for l in (2, 3):
+        for jump in (.1, .3, .6, 1., 1.5, 2.6, 7.):
+            v = [float(two_layers(x, jump, l)[1].min()) for x in (.02, .04, .1, .2, .3)]
+            out["small"].append(dict(l=l, jump=jump, core=[.1, .2, .3], second=v[2:], exponent=float(np.log2(v[1]/v[0]))))
+            print(f"l = {l}, jump {jump}: a core of 0.1, 0.2, 0.3 R gives {v[2]:.1e}, {v[3]:.1e}, {v[4]:.1e} of the static response to the second mode; for small cores as the power {out['small'][-1]['exponent']:.2f} of the radius")
     fine = np.linspace(.2, .97, 7701)
     for l in (2, 3, 4):
         part = fine**(2*l + 1)*(1 - fine**3 - 3*(1 - fine**(2*l + 1))/(2*l + 1))**2*(2*l + 1)/(2*l - 2)                 # weak^2/w^2 over the response of the uniform star, over jump^3

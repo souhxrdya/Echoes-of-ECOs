@@ -303,8 +303,22 @@ if besides M and B_l also R is known, the mean of ω² is at least that of a poi
 
 (δ, N, X of (19) IR). So as far as mμ grows from the centre on, the slopes keep the order μ_2 ≤ μ_3 ≤ ..., and as long as also μ ≤ 1, which is needed for m to grow, they obey (18c) with -S_l(μ_l) in place of ln(R_l/r) **[proved]**. Both hold throughout stars of quark matter, the uniform star and the second star of the first pair. In
 polytropes μ exceeds 1 by less than 0.02 in the last per cent of the radius. In the crust of a star of nuclear matter, where the density is small and the matter too stiff for it, the last term of (18f) wins: mμ falls from 0.96 or 0.97 R on, and there the slopes break (18c), down to 0.37 of the bound for l up to 12
-(`bounds.py slopes`, 16 stars; there (18a) with (18f), integrated through the six stars of the pairs, gives the μ_l that follow from B_2, B_3, B_4 within 1.1e-6). For the *radii* R_l, which compare with a relativistic uniform star, no violation was found: 1266 random stars lie above (18c) for l = 2, 3, 4 by 0.1 per cent (M/R below 0.05) to 5.5 per cent (above 0.3), and (18b) holds too; in fifteen of the 16 stars above (not the uniform one, where both are equalities) all pairs and triples of l = 2 to 12
+(`bounds.py slopes`, 16 stars; there (18a) with (18f), integrated through the six stars of the pairs, gives the μ_l that follow from B_2, B_3, B_4 within 1e-9). For the *radii* R_l, which compare with a relativistic uniform star, no violation was found: 1266 random stars lie above (18c) for l = 2, 3, 4 by 0.1 per cent (M/R below 0.05) to 5.5 per cent (above 0.3), and (18b) holds too; in fifteen of the 16 stars above (not the uniform one, where both are equalities) all pairs and triples of l = 2 to 12
 keep (18b) and (18c), also in those with a crust **[numerical]**. A proof has to use the relativistic map from u_l to R_l; it is missing.
+
+**A least radius in general relativity.** The bound on the radius can be proved if the slopes themselves are compared, not the R_l. *Let mμ of (18f) grow from the centre to the surface.* (A density that drops, inside or at the surface, raises it.) As above, μ_l1 ≤ μ_l2 ≤ μ at the surface, for l_1 < l_2. Outside, (18a) goes on with
+
+    μ_v = (1 + z + X)/2 > 1,     (mμ_v)'/m = -(5/4) X²,
+
+and the two outer fields, hence μ_l1(r) and μ_l2(r), are known functions of r > 2M and of B_l1, B_l2 (which are positive, so that the fields have no zero there). Follow them from the surface inwards, as if there were no matter. The difference D = μ_v - μ_l2 falls with r wherever it is zero, because there (mD)' = (mμ_v)'. So it changes its sign once at most, from plus to minus; D(R) ≥ 0,
+and D > 0 for all r < R. The difference w = μ_l2 - μ_l1 rises with r wherever it is zero and D > 0, because there w' = 2(l_2-l_1) D. So for r < R it changes its sign once at most, from minus to plus. It is negative at r = 2M, where all u_l vanish, and w(R) ≥ 0. Therefore
+
+    R ≥ r*(B_l1, B_l2),     r*: the least radius at which the slopes u_l = d ln f_l/ds of the two outer fields differ by l_2 - l_1  **[proved]**.   (18g)
+
+In weak gravity this is (18b); the difference is of the order M/R. In the same way D(R) ≥ 0 gives a *greatest* radius from a single multipole: the place where μ_l reaches μ_v. In weak gravity it is at infinity, and also in relativity it is far out: for l = 2 at 1.3 R (uniform star with M/R = 0.4) to 6.7 R (polytrope with 0.05).
+
+*The condition is needed.* Of 582 random stars of two or three layers 317 fulfil it, and all of them keep the order for l = 2 to 12. Of the 265 others, with an envelope much more dilute than the inside, 20 break it, for the pair (2, 3) two; there the place r* lies up to 4 per cent outside the star or does not exist. In a crust of nuclear matter the order ends at l = 52 to 56. Below that (18g) holds in every star
+examined: for fifteen kinds of nuclear matter and 1.4 solar masses r* is 0.850 to 0.880 R from l = 2, 3 and 0.873 to 0.902 R from l = 3, 4, and 0.93 and 0.97 R for the second star of the first pair **[numerical]** (`bounds.py slopes`).
 
 ## 11. High multipoles  [proved]
 
@@ -323,9 +337,25 @@ c(ε) e^(-4ε(√Λ+K)) with c(ε) > 0, because there is matter above them, and 
 depth s_l = ln(R/R_l)/z_s in the vacuum field, the same identity gives v - u ≤ C Λ e^(-2 s_l √Λ (1-o(1))). Hence s_l ≤ 2ε + o(1) for every ε. In the other direction (21) gives B_l ≤ C Λ R^(2l+1), so limsup R_l ≤ R. For the rates insert
 ln(W₀/W) = 6 z_s ∫(ρ/ρ̄) d|s| and f, h ~ e^(-√Λ|s|) into (21). ∎
 
-*Consequences.* (a) The static responses of high multipoles measure the radius of the star, and then the density at its surface or, if that vanishes, the exponent n of the envelope, without an equation of state. (b) A density jump at the depth s_i
-changes B_l by a relative amount of order e^(-(2l+1)s_i): high multipoles know nothing of the core. Two stars whose B_l agree for *all* large l to better than e^(-(2l+1)s) have the same envelope down to s. (c) So information about the
+*Consequences.* (a) The static responses of high multipoles measure the radius of the star, and then the density at its surface or, if that vanishes, the exponent n of the envelope, without an equation of state. (b) High multipoles know nothing of the core, see (21c). (c) So information about the
 interior sits in the low multipoles, and the pairs of this study are possible because there are few of them.
+
+**How deep a multipole reaches.** Let two stars of the same mass be equal outside r_c, that is down to the depth s_c = ∫dr/(rz) from r_c to R. There W is the same, so W (f_1' f_2 - f_1 f_2') does not change from r_c to R, and
+
+    [u_l - u_l'](R) = [u_l - u_l'](r_c) · W(r_c) f_1(r_c) f_2(r_c) / [W(R) f_1(R) f_2(R)].                       (21a)
+
+If the density does not exceed the mean density inside, u_l ≥ l-1 (section 10), so both f fall inwards at least like e^(-(l-1)s). Hence, whatever is done with the matter inside r_c, as long as its mass and the pressure on it stay,
+
+    |u_l - u_l'|(R) ≤ |u_l - u_l'|(r_c) · [W(r_c)/W(R)] e^(-2(l-1)s_c);     weak gravity: |μ_l - μ_l'| ≤ (m_c/M)² (r_c/R)^(2l-5).     (21b)
+
+Two solutions of (18a) keep their order from r_c to R. So the extreme cores give the exact range of B_l: a uniform one, with μ_l = 0 at r_c in weak gravity and slightly more in relativity, and a point mass, with μ_l = 1; the densest core possible in general relativity, surrounded by vacuum, has slightly more. `bounds.py reach` integrates both.
+
+In the other direction: *the depth at which two stars begin to differ can be read from the high multipoles.* Let s_c be this depth, and let the difference of the two W keep one sign in a layer below it, however thin, as it does for matter whose law is piecewise analytic. The estimate used in the proof above, now below r_c, gives
+|u_l - u_l'|(r_c) ≥ c(ε) e^(-ε(2l+1)) for every ε > 0. With (21a)
+
+    ln|B_l/B_l' - 1|/(2l+1) → -s_c     (l → ∞)  **[proved]**.                                                      (21c)
+
+(Without the assumption on the sign this is the local form of the theorem of Borg and Marchenko, Simon 1999; for coefficients with jumps Eckhardt et al. 2013.)
 
 ## 12. Any static perfect fluid  [proved]
 

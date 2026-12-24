@@ -29,7 +29,7 @@ done
 for part in moments radii centre split elastic; do
     run newton.py $part
 done
-for part in surface radius third fourth slopes gravastars; do
+for part in surface radius third fourth slopes reach gravastars; do
     run bounds.py $part
 done
 run foresee.py check

@@ -4,7 +4,8 @@
     python bounds.py radius      least radius of any static fluid with given B_2 ... B_l, and range of the next multipole at known radius
     python bounds.py third       least Lambda_3 of a fluid with given Lambda_2: table, fit, and distance of nuclear stars from it; least radius from Lambda_2 and Lambda_3
     python bounds.py fourth      the bounds on R_4 and on the radius from R_2 and R_3 in random relativistic stars with small dense cores (about six minutes)
-    python bounds.py slopes      how far the proof of the bounds with three multipoles reaches in general relativity
+    python bounds.py slopes      how far the proof of the bounds with two and three multipoles reaches in general relativity, and the bound on the radius that is proved there
+    python bounds.py reach       how much a static response can change if the matter inside a given radius is arranged in another way
     python bounds.py gravastars  the grid of gravastars of interior-response against all tests, then against the frequency of fluid stars
 """
 import sys
@@ -16,7 +17,6 @@ from concurrent.futures import ProcessPoolExecutor
 import store                                                                 # noqa: F401  before numpy
 import numpy as np
 from scipy.integrate import solve_ivp
-from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq, linprog
 from scipy.special import gammaln
 
@@ -166,12 +166,15 @@ def least_size(a):
     return -float(same_pair(a)[0])
 
 
-def one_random(seed):
+def random_layers(seed):
     rng = np.random.default_rng(seed)
     hc, n = 10**rng.uniform(-2, .1), rng.integers(1, 3)
-    steps = sorted([[float(1 - 10**rng.uniform(-2.5, -.05)), float(10**rng.uniform(0, 4)), float(rng.choice([1., 1/3, np.inf]))] for _ in range(n)])
+    return layered(hc, sorted([[float(1 - 10**rng.uniform(-2.5, -.05)), float(10**rng.uniform(0, 4)), float(rng.choice([1., 1/3, np.inf]))] for _ in range(n)]))
+
+
+def one_random(seed):
     try:
-        s = layered(hc, steps)
+        s = random_layers(seed)
         if s.c < .01:
             return None
         R = np.log(responses(s, (2, 3, 4), 1e-11)[1])
@@ -198,7 +201,45 @@ def fourth(count=1500):
     return out
 
 
+HIGH = np.unique(np.concatenate([np.arange(2, 13), np.arange(14, 41, 2), np.arange(44, 141, 4)]))
 SOME = [(n, None) for n in ("SLy", "MS1", "FPS", "H7")] + [("n=1", .1), ("n=1", .2), ("n=1.5", .05), ("quark", .2), ("causal", .3), ("uniform", .4)] + [(n, i) for n in ("polytrope", "crust", "heavy") for i in (0, 1)]
+
+
+def vacuum(r):
+    """The excess mu outside a star, r in units of its mass: 1 in weak gravity."""
+    z = np.sqrt(1 - 2/r)
+    return (1 + z + 1/(r*z))/2
+
+
+def meeting(ells, B, top):
+    """Radius in units of the mass where two outer fields have the same mu_l, so that their slopes d ln f/ds differ by l_2 - l_1: a least radius of the star.  None if there is no such place below top."""
+    f = lambda r: np.diff([(slope_outside(int(l), b, r) - l + 1)/3 for l, b in zip(ells, B)], axis=0)[0]                                                 # noqa: E731
+    r = 2 + (top - 2)*np.geomspace(1e-6, 1, 1500)
+    v = f(r)
+    cross = np.nonzero((v[:-1] < 0) != (v[1:] < 0))[0]
+    if len(cross) > 1:
+        raise RuntimeError("more than one crossing")
+    return brentq(f, r[cross[0]], r[cross[0] + 1], xtol=1e-13) if len(cross) else None
+
+
+def farthest(l, B, start):
+    """Radius in units of the mass outside a star of the radius start where mu_l has caught up with the excess of the vacuum: a largest radius."""
+    f, r = lambda r: vacuum(r) - (slope_outside(int(l), B, r) - l + 1)/3, start                                                                            # noqa: E731
+    while f(r) > 0:
+        r *= 1.05
+    return brentq(f, r/1.05, r, xtol=1e-11)
+
+
+def one_layers(seed):
+    """The slopes at the surface of a random star of layers (as in fourth): [M/R, does the excess mass grow all the way, least mu_(l+1) - mu_l, excess outside - mu_12, mu_3 - mu_2]."""
+    try:
+        s = random_layers(seed)
+    except (RuntimeError, ValueError):
+        return None
+    if s.c < .01:
+        return None
+    curves, mu = through(s, 0., np.arange(2, 13))
+    return [s.c, bool((np.diff(curves["excess"])/curves["mass"][1:]).min() > -1e-8), float(np.diff(mu).min()), float(vacuum(1/s.c) - mu[-1]), float(mu[1] - mu[0])]
 
 
 def one_slopes(name):
@@ -227,43 +268,78 @@ def one_slopes(name):
     excess = (1 - z + X)/2 + (m/r - 4*np.pi/3*r**2*rho)/X
     grows = 20*np.pi/3*r**2*(rho + 1.5*p) + 4*np.pi/3*r**2*(rho + p)/np.maximum(c2, 1e-300) - 1.25*X**2                                                       # (m mu)'/m
     first = lambda q: float(r[q].min()/s.radius) if q.any() else None        # noqa: E731
-    return dict(star=list(name), c=s.c, seen=mu.tolist(), least_over_bound=min(over), radii_over_bound=radii, falls_from=first(grows < 0), above_one_from=first(excess > 1), largest=float(excess.max()))
+    high = through(s, 0., HIGH)[1]
+    turn = np.nonzero(np.diff(high) < 0)[0]
+    least = None if s.matter is MATTER["uniform"] else [meeting(ells[i:i+2], B[i:i+2], 1/s.c) for i in range(len(ells) - 1)]
+    return dict(star=list(name), c=s.c, least_radius=least and [v*s.c for v in least], largest_radius=[farthest(l, v, 1/s.c)*s.c for l, v in zip(ells, B)], order_ends_at=int(HIGH[turn[0]]) if len(turn) else None,
+                seen=mu.tolist(), least_over_bound=min(over), radii_over_bound=radii, falls_from=first(grows < 0), above_one_from=first(excess > 1), largest=float(excess.max()))
+
+
+def local(r, h, m, law):
+    """Density, z, X and the excess mu = (1 - N)/2 + delta/(3 X) at the radius r; law: that of the matter, None outside."""
+    p, rho = (np.asarray(v, float) for v in law(np.maximum(h, 1e-14))[:2]) if law else (0., 0.)
+    z = np.sqrt(1 - 2*m/r)
+    X = (m/r + 4*np.pi*r**2*p)/z
+    return rho, z, X, (1 - z + X)/2 + (m/r - 4*np.pi/3*r**2*rho)/X
+
+
+def outwards(t, y, law, l):
+    """d/d ln r of enthalpy, mass, s (proper length over r) and of mu_l for the multipoles l."""
+    r, q = np.exp(t), y[3:]
+    rho, z, X, e = local(r, y[0], y[1], law)
+    return np.concatenate([[-X/z, 4*np.pi*r**3*rho, 1/z], ((2*l - 2)*(e - q) - 3*q*(1 + q - 2*e))/z])
+
+
+def innermost(s):
+    """A radius well inside the innermost layer, with enthalpy, mass and s = 0 there."""
+    a, (p, rho, _) = 3e-3*(list(s.marks) + [s.radius])[0], (float(v) for v in s.matter(np.array(s.centre)))
+    return a, [s.centre - 2*np.pi/3*(rho + 3*p)*a*a, 4*np.pi/3*rho*a**3, 0.]
 
 
 def through(s, out, ells=(2, 3, 4)):
     """Excess mass m mu and what the multipoles see of it, m mu_l, from the centre to the radius out >= R outside the star; the unit is m(out).  Second value: mu_l(out)."""
-    l, edges, grid, mass, seen, start = np.array(ells), [2e-3*s.radius] + list(s.marks) + [s.radius] + ([out*s.mass] if out > 1.0001/s.c else []), [], [], [], np.zeros(len(ells))
-    for i, (a, b) in enumerate(zip(edges[:-1], edges[1:])):
-        x = np.log(np.unique(np.concatenate([np.geomspace(a, b, 60), np.linspace(a, b, 100)[1:-1]])))
-        r = np.exp(x + 1e-9*(b/a - 1)*np.cos(np.linspace(0, np.pi, len(x))))                                                                         # not on the edges themselves
-        if i < len(s.laws):
-            h, m = s.profile(r)
-            p, rho, _ = np.array([[float(v) for v in s.laws[i](np.array(max(g, 1e-14)))] for g in h]).T
-            phi = np.log(1 - 2*s.c)/2 - h
-        else:
-            p, rho, m = 0., 0., np.full(len(r), s.mass)
-            phi = np.log(1 - 2*m/r)/2
-        z = np.sqrt(1 - 2*m/r)
-        X = (m/r + 4*np.pi*r**2*p)/z
-        excess, proper = CubicSpline(x, (1 - z + X)/2 + (m/r - 4*np.pi/3*r**2*rho)/X), CubicSpline(x, 1/z)                                            # ds/d ln r = 1/z
-        rate = lambda t, y: ((2*l - 2)*(excess(t) - y) - 3*y*(1 + y - 2*excess(t)))*proper(t)                                                        # noqa: B023, E731
-        y = solve_ivp(rate, (x[0], x[-1]), start, t_eval=x, rtol=1e-10, atol=1e-13, method="LSODA").y
-        length = proper.antiderivative()(x) + (grid[-1][1] if grid else 0.)
-        weight = X*np.exp(-phi/2)*r**-.5*np.exp(1.5*length)
-        grid.append((r/s.mass, length[-1]))
-        mass.append(np.vstack([weight*excess(x), weight*y]))
+    l, inner = np.array(ells), list(s.marks) + [s.radius]
+    a, start = innermost(s)
+    start, grid, mass, seen = np.concatenate([start, np.zeros(len(l))]), [], [], []                                                                      # an error of mu_l at the start dies out
+    for low, high in zip([a] + inner, inner + ([out*s.mass] if out > 1.0001/s.c else [])):
+        law = s.law((low + high)/2) if high <= s.radius else None
+        x = np.log(np.unique(np.concatenate([np.geomspace(low, high, 60), np.linspace(low, high, 100)[1:-1]])))
+        y = solve_ivp(outwards, (x[0], x[-1]), start, t_eval=x, rtol=1e-9, atol=1e-11, method="DOP853", args=(law, l)).y
+        r = np.exp(x)
+        _, _, X, e = local(r, y[0], y[1], law)
+        weight = X*np.exp((y[0] + 3*y[2])/2)*r**-.5                          # m = (W e^(3s))^(1/2), up to a constant
+        grid.append(r/s.mass)
+        mass.append(np.vstack([weight*e, weight*y[3:], weight]))
         seen.append(weight[-1])
         start = y[:, -1]
-    return dict(r=np.concatenate([g for g, _ in grid]).tolist(), excess=(np.concatenate([m[0] for m in mass])/seen[-1]).tolist(), seen=(np.concatenate([m[1:] for m in mass], axis=1)/seen[-1]).tolist()), start
+    mass = np.concatenate(mass, axis=1)/seen[-1]
+    return dict(r=np.concatenate(grid).tolist(), excess=mass[0].tolist(), seen=mass[1:-1].tolist(), mass=mass[-1].tolist()), start[3:]
 
 
-def slopes():
+def one_least(name):
+    """Least radius over the radius from B_2, B_3 and from B_3, B_4 for nuclear matter at 1.4 solar masses."""
+    s = find(MATTER[name], 1.4, of="mass")
+    B = responses(s, (2, 3, 4), 1e-11)[0]
+    return [meeting((2, 3), B[:2], 1/s.c)*s.c, meeting((3, 4), B[1:], 1/s.c)*s.c]
+
+
+def slopes(count=600):
     with ProcessPoolExecutor(WORKERS) as pool:
         rows = list(pool.map(one_slopes, SOME))
+        some = [r for r in pool.map(one_layers, range(count), chunksize=8) if r]
+        nuclear = list(pool.map(one_least, NUCLEAR))
     for r in rows:
         print(f"{r['star'][0]:9s} {r['star'][1] if r['star'][1] is not None else '':4}  M/R {r['c']:.4f}: mu_l at the surface rises with l: {bool(np.all(np.diff(r['seen']) > 0))}; three slopes, least value over the bound {r['least_over_bound']:.4f}; excess mass",
               "rises everywhere" if r["falls_from"] is None else f"falls from {r['falls_from']:.4f} R on", "" if r["above_one_from"] is None else f"; mu > 1 from {r['above_one_from']:.4f} R on, up to {r['largest']:.4f}",
               f"; effective radii, all pairs and triples of l = 2 ... 12: ln(R/R_l1) and ln(R_l3/R_l2) at least {r['radii_over_bound'][0]:.4f} and {r['radii_over_bound'][1]:.4f} of the least values" if r["radii_over_bound"] else "")
+        print(f"          least radius from l, l + 1 = 2, 3; 3, 4; 11, 12: {[round(r['least_radius'][i], 4) for i in (0, 1, -1)] if r['least_radius'] else 'any'} R; largest from l = 2, 3, 4, 12: {[round(r['largest_radius'][i], 2) for i in (0, 1, 2, -1)]} R;",
+              "mu_l rises up to l = 140" if r["order_ends_at"] is None else f"mu_l rises up to l = {r['order_ends_at']}")
+    print("least radius from B_2, B_3 and from B_3, B_4 over R at 1.4 solar masses:", {n: np.round(v, 4).tolist() for n, v in zip(NUCLEAR, nuclear)})
+    layers = []
+    for grows in (True, False):
+        c, _, order, below, low = np.array([r for r in some if r[1] == grows]).T
+        layers.append(dict(excess_mass_grows=grows, stars=len(c), out_of_order=int((order < 0).sum()), out_of_order_2_3=int((low < 0).sum()), c=[c.min(), c.max()], least_rise=order.min(), least_below_vacuum=below.min()))
+        print(f"{len(c)} random stars of layers whose excess mass {'grows all the way' if grows else 'falls somewhere'}, M/R {c.min():.3f} to {c.max():.3f}: mu_l out of order at the surface for l = 2 ... 12 in {layers[-1]['out_of_order']}, for l = 2, 3 in {layers[-1]['out_of_order_2_3']}; least mu_(l+1) - mu_l {order.min():.1e}, least distance of mu_12 from the excess outside {below.min():.1e}")
     curves = {}
     for name in ("polytrope", "crust", "heavy"):
         two, ells = matched(name), np.array([2, 3, 4])
@@ -273,7 +349,41 @@ def slopes():
         print(f"{name}: mu_2 ... mu_4 at r = {out:.4f} M, outside both stars:", *(np.round(e, 6) for e in ends), f"; from B_l they differ by at most {np.abs(np.array(ends) - np.array(want)).max():.1e}; excess at half that radius",
               [round(float(np.interp(out/2, c["r"], c["excess"])), 4) for c in curves[name]])
     short = lambda q: [float(f"{v:.5g}") for v in q]                         # noqa: E731
-    return dict(stars=rows, inside=[dict(pair="polytrope", star=n, r=short(c["r"]), excess=short(c["excess"]), seen=[short(q) for q in c["seen"]]) for n, c in zip(("smooth", "two phases"), curves["polytrope"])])
+    return dict(stars=rows, nuclear=dict(zip(NUCLEAR, nuclear)), layers=layers, inside=[dict(pair="polytrope", star=n, r=short(c["r"]), excess=short(c["excess"]), seen=[short(q) for q in c["seen"]]) for n, c in zip(("smooth", "two phases"), curves["polytrope"])])
+
+
+# ---------------------------------------------------------------- what lies too deep
+def cores(s, x, ells=(2, 3, 4)):
+    """The star s with everything inside x R replaced by other matter with the same mass and the same pressure at x R.  Per multipole: B_l over that of s for a core of uniform density and for one with all its mass in the centre,
+    the difference of u_l at the surface between the two, and the most it can be, (21b)."""
+    l, (a, y), rc = np.repeat(ells, 3), innermost(s), x*s.radius
+    y, ends = np.concatenate([y, np.zeros(3*len(ells))]), sorted({a, rc, s.radius, *s.marks})
+    for low, high in zip(ends[:-1], ends[1:]):
+        law = s.law((low + high)/2)
+        if low == rc:
+            inside, W, depth = y[1]/s.mass, local(rc, y[0], y[1], law)[2]**2*np.exp(y[0])/rc, y[2]
+            y[3::3] = 0.
+            y[4::3] = [max(1., (slope_outside(int(k), lowest_response(int(k)), rc/y[1]) - k + 1)/3) for k in ells]                                       # the densest core that is possible
+        y = solve_ivp(outwards, (np.log(low), np.log(high)), y, method="DOP853", rtol=1e-11, atol=1e-13, args=(law, l)).y[:, -1]
+    u = (l - 1 + 3*y[3:]).reshape(-1, 3)                                     # uniform core, dense core, the star itself
+    B = np.array([[response(int(k), v, 1/s.c) for v in row] for k, row in zip(ells, u)])
+    most = 3*W*s.radius*(1 - 2*s.c)/s.c**2*np.exp(-2*(np.array(ells) - 1)*(y[2] - depth))                                                                 # W(R) = X^2/R with exp(-Phi) = 1 at R; the core is a little beyond mu_l = 1 at most
+    return inside, (B[:, :2]/B[:, 2:]).tolist(), (u[:, 1] - u[:, 0]).tolist(), most.tolist()
+
+
+def reach():
+    out = []
+    for name, value, of in (("SLy", 1.4, "mass"), ("APR4", 1.4, "mass"), ("MS1", 1.4, "mass"), ("GNH3", 1.4, "mass"), ("n=1", .1, "c")):
+        s = find(MATTER[name], value, of=of)
+        rows = []
+        for x in np.arange(.1, .81, .05):
+            m, B, du, most = cores(s, x)
+            rows.append(dict(r_over_R=round(float(x), 2), m_over_M=m, B_over_star=B, change=du, most=most))
+        out.append(dict(matter=name, c=s.c, cores=rows))
+        for r in rows[2::2]:
+            print(f"{name:5s} inside {r['r_over_R']} R ({100*r['m_over_M']:.1f} per cent of the mass): change of B_2, B_3, B_4 in per cent", ", ".join(f"{100*(b - 1):+.2g} to {100*(a - 1):+.2g}" for a, b in r["B_over_star"]),
+                  "; largest change of u_l over its bound", [round(a/b, 2) for a, b in zip(r["change"], r["most"])])
+    return out
 
 
 # ---------------------------------------------------------------- gravastars
@@ -327,5 +437,5 @@ def gravastars():
 if __name__ == "__main__":
     for what in sys.argv[1:]:
         t0 = time.time()
-        save("bounds_" + what, dict(surface=surface, radius=radius_and_next, third=third, fourth=fourth, slopes=slopes, gravastars=gravastars)[what]())
+        save("bounds_" + what, dict(surface=surface, radius=radius_and_next, third=third, fourth=fourth, slopes=slopes, reach=reach, gravastars=gravastars)[what]())
         print(f"{what}: {time.time() - t0:.0f} s", flush=True)
