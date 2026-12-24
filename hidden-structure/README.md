@@ -34,8 +34,8 @@ which changes none of its stored frequencies.
 | `laws_moments.json`, `laws_window.json` | `laws.py moments`, `window` | what does not depend on the reaction of the matter |
 | `laws_rate.json`, `laws_layer.json` | `laws.py rate`, `layer` | resonances against the conversion time; a density jump as the limit of a thin layer |
 | `damping.json` | `damping.py` | the sum over the damping of all resonances |
-| `newton_*.json` | `newton.py moments`, `radii`, `centre`, `split`, `elastic` | Newtonian bodies: closed forms, one equation per effective radius, range of the mean frequency at given static responses, the two modes of two uniform layers, solid spheres and shells |
-| `bounds_*.json` | `bounds.py surface`, `radius`, `third`, `fourth`, `gravastars` | large multipoles, bounds on radius and further multipoles, the test for a fluid at rest, gravastars |
+| `newton_*.json` | `newton.py moments`, `radii`, `centre`, `split`, `elastic` | Newtonian bodies: closed forms, one equation per effective radius, the excess mass that a multipole sees and the bounds from two multipoles, range of the mean frequency at given static responses, the two modes of two uniform layers, solid spheres and shells |
+| `bounds_*.json` | `bounds.py surface`, `radius`, `third`, `fourth`, `slopes`, `gravastars` | large multipoles, bounds on radius and further multipoles, the test for a fluid at rest, how far the proof with three multipoles reaches in general relativity, gravastars |
 | `audit_stars.json`, `audit_relation.json` | `audit.py stars`, `relation` | the 189 stars of `interior-response/` again: strongest resonance, and what B_2 and B_3 predict |
 | `neighbours.json` | `neighbours.py` | weak modes next to a strong one in published data |
 | `foresee_prediction.json` | `foresee.py predict` | predictions for ten new stars, committed before the check |

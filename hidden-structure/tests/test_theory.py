@@ -13,7 +13,7 @@ from bodies import matched                                                   # n
 from bounds import curve                                                     # noqa: E402
 from fluid import MATTER, Fluid, find, moments, poles, static_response       # noqa: E402
 from inspiral import advance                                                 # noqa: E402
-from newton import fourth_moment, largest_mean, log_radii, rate, solid, three_moments, threshold, two_layers, weak      # noqa: E402
+from newton import excess, fourth_moment, largest_mean, log_radii, rate, solid, three_moments, threshold, two_layers, weak      # noqa: E402
 
 
 class ReactionLaw(unittest.TestCase):
@@ -75,6 +75,15 @@ class Newton(unittest.TestCase):
             v = log_radii(np.append(np.sort(rng.random(3)), 1.), 10**rng.uniform(-3, 3, 4))
             if v[1] - v[0] > 1e-5:
                 self.assertGreater((v[2] - v[1])/curve(v[1] - v[0]), 1 - 1e-7)
+
+    def test_excess_mass_that_a_multipole_sees(self):
+        v = excess(np.random.default_rng(5), 600, 20)
+        self.assertEqual(v["algebra"], ["0"]*4)
+        self.assertGreater(v["least_curvature"], 2 - 1e-12)                  # exactly 2 where ln(R/R^) = 0
+        self.assertLess(v["equation"], 1e-4)
+        self.assertGreater(v["smallest_step_of_the_seen_mass"], -1e-12)
+        self.assertGreater(min(v["further_over_bound"], v["radius_over_bound"]), 1 - 1e-7)
+        self.assertLess(max(q["over_bound"] for q in v["rising"]), .9)       # the bound needs a density that does not rise outwards
 
     def test_jump_that_an_avoided_crossing_needs(self):
         self.assertAlmostEqual(threshold(2), (3 + 321**.5)/12, places=12)

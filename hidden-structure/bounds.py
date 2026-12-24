@@ -2,8 +2,9 @@
 
     python bounds.py surface     R_l for l up to 96: approach to the true radius for finite and for vanishing density at the surface
     python bounds.py radius      least radius of any static fluid with given B_2 ... B_l, and range of the next multipole at known radius
-    python bounds.py third       least Lambda_3 of a fluid with given Lambda_2: table, fit, and distance of nuclear stars from it
-    python bounds.py fourth      the bound on R_4 from R_2 and R_3 in random relativistic stars with small dense cores (about four minutes)
+    python bounds.py third       least Lambda_3 of a fluid with given Lambda_2: table, fit, and distance of nuclear stars from it; least radius from Lambda_2 and Lambda_3
+    python bounds.py fourth      the bounds on R_4 and on the radius from R_2 and R_3 in random relativistic stars with small dense cores (about six minutes)
+    python bounds.py slopes      how far the proof of the bounds with three multipoles reaches in general relativity
     python bounds.py gravastars  the grid of gravastars of interior-response against all tests, then against the frequency of fluid stars
 """
 import sys
@@ -123,31 +124,43 @@ def third():
         B, R = responses(s, (2, 3, 4))
         least = uniform_response(3, R[0])
         slope = (np.log(uniform_response(3, R[0]*1.001)) - np.log(uniform_response(3, R[0]/1.001)))/(np.log(uniform_response(2, R[0]*1.001)) - np.log(uniform_response(2, R[0]/1.001)))
-        rows.append(dict(matter=name, mass=1.4, c=s.c, Lambda=[B[0]/18, B[1]/50, B[2]/262.5], over_least=B[1]/least - 1, slope=slope, R=R.tolist()))
-        print(f"{name:7s} 1.4 solar masses: Lambda_2 {B[0]/18:8.2f} Lambda_3 {B[1]/50:9.2f}, {100*(B[1]/least - 1):.2f} per cent above the least value; d ln(least Lambda_3)/d ln Lambda_2 = {slope:.4f}")
-    q = np.array([x["over_least"] for x in rows])
-    print(f"nuclear matter: {100*q.min():.1f} to {100*q.max():.1f} per cent above the least Lambda_3")
+        size = R[0]*np.exp(least_size(np.log(R[1]/R[0])))*s.c
+        rows.append(dict(matter=name, mass=1.4, c=s.c, Lambda=[B[0]/18, B[1]/50, B[2]/262.5], over_least=B[1]/least - 1, slope=slope, R=R.tolist(), R_over_R=(R*s.c).tolist(), least_radius_over_R=float(size)))
+        print(f"{name:7s} 1.4 solar masses: Lambda_2 {B[0]/18:8.2f} Lambda_3 {B[1]/50:9.2f}, {100*(B[1]/least - 1):.2f} per cent above the least value; d ln(least Lambda_3)/d ln Lambda_2 = {slope:.4f}; over the radius: R_2 ... R_4",
+              np.round(R*s.c, 4), f"least radius from R_2 and R_3 {size:.4f}")
+    q, size = np.array([x["over_least"] for x in rows]), np.array([[x["R_over_R"][0], x["R_over_R"][1], x["least_radius_over_R"]] for x in rows])
+    print(f"nuclear matter: {100*q.min():.1f} to {100*q.max():.1f} per cent above the least Lambda_3; R_2, R_3 and the least radius over R from", size.min(0).round(3), "to", size.max(0).round(3))
     return dict(fit=fit.tolist(), largest_error=float(np.abs(off).max()), nuclear=rows)
 
 
 L3 = np.array([2, 3, 4])
 
 
-def point(mu):
-    """Newton: ln(R_l/R), l = 2, 3, 4, of a point mass mu in the centre of a uniform ball of mass 1 - mu."""
-    return (np.log(1 - mu) - np.log(1 + 3*mu/(2*L3 - 2)))/(2*L3 + 1)
+def point(mu, ells=L3):
+    """Newton: ln(R_l/R) of a point mass mu in the centre of a uniform ball of mass 1 - mu."""
+    return (np.log(1 - mu) - np.log(1 + 3*mu/(2*ells - 2)))/(2*ells + 1)
 
 
-def curve(a):
-    """ln(R_4/R_3) of that body when ln(R_3/R_2) = a."""
+def same_pair(a, ells=L3):
+    """ln(R_l/R) of the body of this kind that has ln(R_l2/R_l1) = a for the first two l."""
     if not a > 0:
-        return 0. if a == 0 else np.nan
-    at = lambda t: point(-np.expm1(-t))                                      # noqa: E731
+        return np.zeros(len(ells)) if a == 0 else np.full(len(ells), np.nan)
+    at = lambda t: point(-np.expm1(-t), ells)                                # noqa: E731
     f, hi = lambda t: at(t)[1] - at(t)[0] - a, 1.                            # noqa: E731
     while f(hi) < 0:
         hi *= 2
-    v = at(brentq(f, 1e-13, hi, xtol=1e-14, rtol=1e-13, maxiter=400))
+    return at(brentq(f, 1e-13, hi, xtol=1e-14, rtol=1e-13, maxiter=400))
+
+
+def curve(a):
+    """ln(R_4/R_3) of that body when ln(R_3/R_2) = a: the least value."""
+    v = same_pair(a)
     return float(v[2] - v[1])
+
+
+def least_size(a):
+    """ln(R/R_2) of that body when ln(R_3/R_2) = a: the least value."""
+    return -float(same_pair(a)[0])
 
 
 def one_random(seed):
@@ -158,10 +171,11 @@ def one_random(seed):
         s = layered(hc, steps)
         if s.c < .01:
             return None
-        a, b = np.diff(np.log(responses(s, (2, 3, 4), 1e-11)[1]))
+        R = np.log(responses(s, (2, 3, 4), 1e-11)[1])
+        a, b = np.diff(R)
     except (RuntimeError, ValueError):
         return None
-    return dict(c=s.c, core=s.marks[0]/s.radius, step32=float(a), step43=float(b), over=float(b/curve(a))) if a > 1e-5 else None
+    return dict(c=s.c, core=s.marks[0]/s.radius, step32=float(a), step43=float(b), over=float(b/curve(a)), size=float(-(np.log(s.c) + R[0])/least_size(a))) if a > 1e-5 else None
 
 
 def fourth(count=1500):
@@ -170,8 +184,8 @@ def fourth(count=1500):
     out = dict(random=len(rows), by_compactness=[], earlier={}, curve=[[a, curve(a)] for a in (1e-3, 3e-3, .01, .03, .1, .2, .4)])
     for lo, hi in ((.01, .05), (.05, .1), (.1, .2), (.2, .3), (.3, .45)):
         some = [r for r in rows if lo <= r["c"] < hi]
-        out["by_compactness"].append(dict(c=[lo, hi], stars=len(some), smallest=min(r["over"] for r in some)))
-        print(f"M/R {lo} to {hi}: {len(some)} stars, smallest ln(R_4/R_3) over the bound {out['by_compactness'][-1]['smallest']:.5f}")
+        out["by_compactness"].append(dict(c=[lo, hi], stars=len(some), smallest=min(r["over"] for r in some), smallest_size=min(r["size"] for r in some)))
+        print(f"M/R {lo} to {hi}: {len(some)} stars, smallest ln(R_4/R_3) over the bound {out['by_compactness'][-1]['smallest']:.5f}, smallest ln(R/R_2) over the bound {out['by_compactness'][-1]['smallest_size']:.5f}")
     for name in ("stars", "two_layers", "random"):
         r = np.log(np.array([x["radii"] for x in earlier("radii")[name] if None not in x["radii"]]))
         a, b = r[:, 1] - r[:, 0], r[:, 2] - r[:, 1]
@@ -179,6 +193,41 @@ def fourth(count=1500):
         out["earlier"][name] = dict(stars=int(k.sum()), smallest=float(np.min(b[k]/np.array([curve(x) for x in a[k]]))))
         print(name, "of interior-response:", out["earlier"][name])
     return out
+
+
+SOME = [(n, None) for n in ("SLy", "MS1", "FPS", "H7")] + [("n=1", .1), ("n=1", .2), ("n=1.5", .05), ("quark", .2), ("causal", .3), ("uniform", .4)] + [(n, i) for n in ("polytrope", "crust", "heavy") for i in (0, 1)]
+
+
+def one_slopes(name):
+    """In general relativity the slopes u_l = l - 1 + 3 mu_l obey the equation of the Newtonian mu_l, with the excess mu = (1 - N)/2 + delta/(3X) and m^2 = W exp(3s) (DERIVATION, section 10).  Where does m mu fall outwards, and
+    do the slopes at the surface obey the bound with three multipoles?"""
+    s = matched(name[0])[name[1]] if name[0] in ("polytrope", "crust", "heavy") else find(MATTER[name[0]], name[1] or 1.4, of="c" if name[1] else "mass")
+    ells, n = np.arange(2, 13), 4000
+    B, _ = responses(s, ells, 1e-11)
+    mu = (np.array([slope_outside(int(l), v, 1/s.c) for l, v in zip(ells, B)]) - ells + 1)/3
+    y, over = np.array([float(point(q, np.array([l]))[0]) for q, l in zip(mu, ells)]), []
+    for i in [(i, i + 1, i + 2) for i in range(len(ells) - 2)] + [(0, 1, 10), (0, 4, 10), (0, 9, 10)]:
+        a, b, c = y[list(i)]
+        v = same_pair(b - a, ells[list(i)])
+        over.append(float((c - b)/(v[2] - v[1])))
+    r = np.linspace(1e-3, 1 - 1e-6, n)*s.radius
+    h, m = s.profile(r)
+    p, rho, c2 = np.array([[float(v) for v in s.law(q)(np.array(max(g, 1e-14)))] for q, g in zip(r, h)]).T
+    z = np.sqrt(1 - 2*m/r)
+    X = (m/r + 4*np.pi*r**2*p)/z
+    excess = (1 - z + X)/2 + (m/r - 4*np.pi/3*r**2*rho)/X
+    grows = 20*np.pi/3*r**2*(rho + 1.5*p) + 4*np.pi/3*r**2*(rho + p)/np.maximum(c2, 1e-300) - 1.25*X**2                                                       # (m mu)'/m
+    first = lambda q: float(r[q].min()/s.radius) if q.any() else None        # noqa: E731
+    return dict(star=list(name), c=s.c, seen=mu.tolist(), least_over_bound=min(over), falls_from=first(grows < 0), above_one_from=first(excess > 1), largest=float(excess.max()))
+
+
+def slopes():
+    with ProcessPoolExecutor(WORKERS) as pool:
+        rows = list(pool.map(one_slopes, SOME))
+    for r in rows:
+        print(f"{r['star'][0]:9s} {r['star'][1] if r['star'][1] is not None else '':4}  M/R {r['c']:.4f}: mu_l at the surface rises with l: {bool(np.all(np.diff(r['seen']) > 0))}; three slopes, least value over the bound {r['least_over_bound']:.4f}; excess mass",
+              "rises everywhere" if r["falls_from"] is None else f"falls from {r['falls_from']:.4f} R on", "" if r["above_one_from"] is None else f"; mu > 1 from {r['above_one_from']:.4f} R on, up to {r['largest']:.4f}")
+    return rows
 
 
 # ---------------------------------------------------------------- gravastars
@@ -232,5 +281,5 @@ def gravastars():
 if __name__ == "__main__":
     for what in sys.argv[1:]:
         t0 = time.time()
-        save("bounds_" + what, dict(surface=surface, radius=radius_and_next, third=third, fourth=fourth, gravastars=gravastars)[what]())
+        save("bounds_" + what, dict(surface=surface, radius=radius_and_next, third=third, fourth=fourth, slopes=slopes, gravastars=gravastars)[what]())
         print(f"{what}: {time.time() - t0:.0f} s", flush=True)

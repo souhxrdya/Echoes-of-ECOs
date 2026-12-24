@@ -1,7 +1,7 @@
 """Newtonian bodies of uniform layers (sums of uniform balls): where the statements about static responses and moments can be proved and tried out at no cost.  Mass 1.
 
     python newton.py moments    closed forms of the first four moments against the relativistic solver at small M/R, without and with buoyancy, for slow and for rapid conversion
-    python newton.py radii      the equation of one effective radius, its form near uniform density, and the bound on R_4 from R_2 and R_3
+    python newton.py radii      the equation of one effective radius, its form near uniform density, the excess mass that a multipole sees, and the bounds on further radii from two of them
     python newton.py centre     mean w^2: the bound from M and B_l alone, and its range among stars with the B_2 ... B_l of a polytrope (about two minutes)
     python newton.py split      two incompressible layers: the density jump that an avoided crossing of the two modes needs
     python newton.py elastic    uniform solid spheres and fluid spheres with a solid shell: what rigidity does to the order of the radii
@@ -16,7 +16,7 @@ from scipy.integrate import solve_ivp
 from scipy.linalg import eigh
 from scipy.optimize import brentq, minimize
 
-from bounds import L3, curve
+from bounds import L3, curve, same_pair
 from store import WORKERS, save
 
 
@@ -158,7 +158,7 @@ def radii():
             row.append(float(((d[2] - d[1]) - slope*(d[1] - d[0]))/x**3/(1 - x*x)**2))
         out["variation"].append(dict(mu=mu, step32=float(a0), change=row))
         print(f"   point mass {mu}: change of ln R_4 at fixed R_2, R_3 by a small drop at depths 0.05 to 0.97 (>= 0 if the bound holds), scaled: {min(row):.2e} to {max(row):.2e}")
-    least, count = np.inf, 0
+    least, most, count = np.inf, 0., 0
     for _ in range(60000):
         n = rng.integers(2, 7)
         x = np.sort(rng.random(n)**rng.choice([.3, 1, 2]))
@@ -168,8 +168,68 @@ def radii():
         if a > 1e-6:
             count += 1
             least = min(least, (v[2] - v[1])/curve(a))
-    out["random"] = dict(stars=count, smallest=float(least))
-    print(f"{count} random bodies: smallest ln(R_4/R_3) over the bound {least:.9f}")
+            most = max(most, (v[2] - v[1])/a if a > 1e-3 else 0.)
+    out["random"] = dict(stars=count, smallest=float(least), largest_ratio=float(most))
+    print(f"{count} random bodies: smallest ln(R_4/R_3) over the bound {least:.9f}; largest ln(R_4/R_3)/ln(R_3/R_2) with ln(R_3/R_2) > 0.001: {most:.2f}")
+    out["excess"] = excess(rng)
+    return out
+
+
+def seen(s, ells):
+    """The point mass in a uniform ball of mass 1 for which ln(R/R_l) = s: the excess mass that multipole l sees."""
+    p, E = 2*np.asarray(ells) - 2, np.exp((2*np.asarray(ells) + 1)*np.asarray(s))
+    return p*(E - 1)/(p*E + 3)
+
+
+def excess(rng, count=20000, shells=300):
+    """Checks of DERIVATION, section 10.  e: mass inside r minus that of a ball with the density at r; e_l: the point mass in a uniform ball that gives R_l.  r d e_l/dr = (2l - 2 + 3 e_l/m)(e - e_l).  If the density does not
+    rise outwards, e_2 <= e_3 <= ... <= e, and no body with the same R_l1 and R_l2 has a smaller R_l3, l3 > l2, or a smaller radius than a point mass in a uniform ball."""
+    import sympy as sp
+    ells = np.arange(2, 13)
+    p, z, mu, y = sp.symbols("p z mu y", positive=True)                      # p = 2l - 2, z = e_l/m, mu = e/m, y = exp((2l+1) ln(R/R^))
+    k, E = p + 3, (p + 3*z)/(p*(1 - z))                                      # E = exp((2l+1) S_l(z))
+    G = lambda E: E/3 - 3/k**2*(E - 2 + 1/E)                                 # noqa: E731
+    slope = 1/((p + 3*z)*(1 - z))                                            # dS_l/dz
+    nu = 3*(1 - z)
+    H = (k - nu)**2*(1 + 3/k)*y/nu + nu*(1 - 3/k)/y
+    algebra = [sp.simplify(q) for q in (sp.diff(sp.log(E), z)/k - slope, 3*(1 - mu)*z + (1 - 3*(1 - mu)*G(E))/slope - (p + 3*z)*(mu - z), (p + 3*z)*G(E) - (p + 6*z)/(3*(1 - z)),
+                                        (p + 3*z)*k*y*sp.diff(G(E*y), y) - H)]
+    q, v, x = np.meshgrid(np.linspace(5, 80, 151), np.linspace(.01, 3, 120), np.append(0, np.geomspace(1e-4, 5, 80)), indexing="ij")                        # 2l + 1, 3(1 - z), ln(R/R^)
+    bend = 2 + 6*v**2/q**3 + 2*x*(q - v)*(2 + 3/q + 3*v/q**2) + x**2*(q - v)**2*(1 + 3/q) - v**2*np.exp(-2*q*x)*(6/q**3 + 6*x/q**2 - x**2*(1 - 3/q))                 # d^2 H/dk^2 times nu exp(-k x)
+
+    def body():
+        n = rng.integers(2, 7)
+        a = np.sort(rng.random(n)**rng.uniform(.3, 2))
+        a[-1] = 1.
+        return a, 10**rng.uniform(-3, 2, n)
+    out, d, worst = dict(algebra=[str(q) for q in algebra], least_curvature=float(bend.min())), 1e-4, 0.
+    print("excess mass that a multipole sees: algebra leaves", *algebra, f"; least curvature {out['least_curvature']:.6f} (>= 2)")
+    for _ in range(shells):                                                  # a thin shell with the density at the surface on top
+        a, step = body()
+        m, e = np.sum(step*a**3), []
+        for t in (0, d, 2*d):
+            b = np.append(a[:-1], np.exp(t))
+            e.append(np.sum(step*b**3)*seen(-log_radii(b, step, ells), ells))
+        want = (2*ells - 2 + 3*e[0]/m)*(m - step[-1] - e[0])
+        worst = max(worst, float(np.max(np.abs((4*e[1] - e[2] - 3*e[0])/(2*d) - want))/m))
+    order, further, size, used = np.inf, np.inf, np.inf, 0
+    for _ in range(count):
+        a, step = body()
+        y = log_radii(a, step, ells)
+        order = min(order, float(np.min(np.diff(np.append(seen(-y, ells), 1 - step[-1]/np.sum(step*a**3))))))
+        i = np.sort(rng.choice(len(ells), 3, replace=False))
+        x = y[i[1]] - y[i[0]]
+        if x > 1e-5:
+            v, used = same_pair(x, ells[i]), used + 1
+            further, size = min(further, float((y[i[2]] - y[i[1]])/(v[2] - v[1]))), min(size, float(y[i[0]]/v[0]))
+    out.update(equation=worst, smallest_step_of_the_seen_mass=order, bodies=used, further_over_bound=further, radius_over_bound=size, rising=[])
+    print(f"    equation within {worst:.1e}; smallest step with l {order:.1e}; {used} bodies with falling density, any three of l = 2 ... 12: ln(R_l3/R_l2) over the least value {further:.9f}, ln(R/R_l1) {size:.9f}")
+    for x in (.01, .03, .1):                                                 # a density that rises outwards: point mass, empty space up to b, shell with the mean density inside
+        shell = lambda b: log_radii(np.array([1e-3, b, 1.]), np.array([1e9, -1/b**3, 1/b**3]))                                                         # noqa: E731
+        b = brentq(lambda b: np.diff(shell(b))[0] - x, .1, .9999)            # noqa: B023
+        v = shell(b)
+        out["rising"].append(dict(step32=x, empty_up_to=float(b), over_bound=float((v[2] - v[1])/curve(x))))
+        print(f"    density that rises outwards but stays at the mean density inside: ln(R_3/R_2) = {x}, empty up to {b:.3f} R: ln(R_4/R_3) is {out['rising'][-1]['over_bound']:.3f} of the least value for falling densities")
     return out
 
 
