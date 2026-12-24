@@ -4,7 +4,8 @@ How much must be known about the inside of a compact object to predict the wave 
 phase transition and gravastars, without rotation, in linear order. Main result: for polar waves of one multipole a neutron star is, over the band of an encounter, one strong oscillator in front of the response
 that its space-time has without any motion of matter. The static tidal response, the frequency of the f mode and M/R fix the oscillator; its damping follows from them. Whatever shares these numbers gives
 practically the same wave, also an object of another kind. What they miss are weakly coupled oscillations: p modes, which only fast encounters strike, and that of a phase transition. The error from these can be
-stated in advance if the modes are known, but no finite set of numbers can exclude further ones.
+stated in advance if the modes are known, but no finite set of numbers can exclude further ones. The static responses of two multipoles, with the mass, can show that a body is not a fluid star, whatever
+equation of state that star might have.
 
 Start with [RESULTS.md](RESULTS.md). [DERIVATION.md](DERIVATION.md) has the theory, [LITERATURE.md](LITERATURE.md) the comparison with published work.
 
@@ -18,9 +19,9 @@ imports the solutions of the hole, the orbits and the evolutions of that folder 
 | `interior/matter.py` | equations of state (polytropes, uniform and causal matter, quark matter, piecewise polytropes of Read et al., phase transitions) and the static star |
 | `interior/star.py` | polar and axial perturbations of a star by collocation; response at the surface, its levels and their strengths |
 | `interior/waves.py` | waves of an encounter for any response, models that know one level, modes, closed damping formula |
-| `stars.py`, `ladder.py`, `transition.py`, `limits.py`, `whirl.py`, `withheld.py`, `in_time.py` | the studies, see the table |
+| `stars.py`, `ladder.py`, `radii.py`, `transition.py`, `limits.py`, `whirl.py`, `withheld.py`, `in_time.py` | the studies, see the table |
 | `plots.py` | the figures, from stored results only |
-| `results/`, `figures/`, `tests/` | all numbers as JSON; five figures; 17 tests |
+| `results/`, `figures/`, `tests/` | all numbers as JSON; six figures; 19 tests |
 
 | Result | Command | Content |
 |---|---|---|
@@ -33,7 +34,8 @@ imports the solutions of the hole, the orbits and the evolutions of that folder 
 | `ladder_stars.json` | `ladder.py stars` | waves of 12 stars on eight orbits against models that know one to four numbers |
 | `twins.json`, `octupole.json`, `curves.json` | `ladder.py twins`, `octupole`, `curves` | stars against gravastars with the same two numbers; the same for l = 3; the two responses |
 | `equal.json` | `ladder.py equal` | waves of different stars with the same static response |
-| `resolution.json` | `ladder.py resolution` | static response, f mode, first p mode and strengths of 21 stars with more nodes |
+| `resolution.json` | `ladder.py resolution` | static response, f mode, first p mode and strengths of 21 stars with fewer and with more nodes |
+| `radii_newton.json`, `radii.json` | `radii.py newton`, `bodies` | effective radii of the multipoles l = 2, 3, 4: random layered Newtonian bodies; relativistic stars and gravastars |
 | `two_layers.json`, `transition.json` | `transition.py benchmark`, `stars` | density jump against Newtonian theory; stars with a phase transition |
 | `forecast.json`, `hidden_level.json`, `stable_wall.json`, `absorption.json` | `limits.py forecast`, `hidden`, `wall`, `absorption` | error of a one-level model foreseen; a further level that the static response and the f mode do not show; stable replacement of the loaded wall; absorption factor |
 | `whirl_speeds.json`, `whirl_approach.json` | `whirl.py speeds`, `approach` | encounters close to capture |

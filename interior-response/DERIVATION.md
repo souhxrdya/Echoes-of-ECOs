@@ -173,7 +173,7 @@ response decides how much energy the mode takes up. Two narrow lines of one freq
     error² ≈ (δγ/γ)²/2 + Σ_(lines left out) E_k/E.                                                               (12)
 
 In a star the lines left out are those of the p modes. In a fluid that is hardly compressed in the mode the f mode takes up nearly the whole static response; the first p mode carries a share between 1e-3 for soft matter
-and 1e-6 for very compact stars and lies at 2.5 to 3.6 times the frequency **[numerical]**. Its line is only 6 to 710 times narrower than that of the f mode, since a coupling of given size radiates in proportion to the sixth power of the frequency. Slow encounters do not reach it, since |Psi_H|² falls exponentially with w; fast ones do. On a
+and 1e-6 for very compact stars and lies at 2.5 to 3.6 times the frequency **[numerical]**. Its line is only 6 to 720 times narrower than that of the f mode, since a coupling of given size radiates in proportion to the sixth power of the frequency. Slow encounters do not reach it, since |Psi_H|² falls exponentially with w; fast ones do. On a
 frequency grid the line has to be looked for: if no node hits it, its energy is missing without any sign of an error (`Body.lines` in `ladder.py`).
 
 ## 6. How many numbers
@@ -241,3 +241,31 @@ A surface at depth x_s behind the barrier that reflects the fraction ϱ of the a
 Three limits are in use. For w|x_s| → 0 the barrier reflects with -1 and the factor is (1-ϱ)/(1+ϱ). For a pulse shorter than the time 2|x_s| the first pass alone counts, 1 - ϱ². Averaged over one spacing of the resonances the factor
 is 1 (Poisson kernel) as long as little leaves through the barrier in one round trip: a weakly absorbing surface then takes up as much as a horizon, in narrow lines. Which of the three applies depends on the order in which low frequency, long
 time and large depth are taken.
+
+## 11. Static responses of one fluid body  [proved in Newtonian gravity; numerical in general relativity]
+
+*Statement.* Let R_l be the radius of the uniform star that has the mass of the body and its static response B_l; in Newtonian gravity k_l R^(2l+1) = 3 R_l^(2l+1)/(4(l-1)). If the density does not rise outwards,
+
+    R_2 ≤ R_3 ≤ R_4 ≤ ... ≤ R,                                                                                  (18)
+
+with equality only for the uniform star. A fluid in stable equilibrium meets the condition: heavier fluid above lighter fluid overturns.
+
+*Proof.* Let R_l(r) belong to the matter inside r. Radau's equation r η' = l(l+1) - η(η-1) - 6D(η+1) with D = density/mean density inside r and k_l = (l+1-η)/(2(l+η)) becomes, with x = R_l(r)/r and t = 2l+1,
+
+    d ln R_l/d ln r = D G_t(x),     G_t(x) = x^(-t) - (9/t²)(x^(-t/2) - x^(t/2))².                                (19)
+
+η is continuous where the density jumps, so (19) holds for layered bodies too.
+(a) G_t(1) = 1 and D ≤ 1. Hence d ln x/d ln r = D - 1 ≤ 0 at x = 1, and x, which starts at 1 in the centre, never exceeds 1: R_l ≤ R.
+(b) At equal x < 1, G_t grows with t: put x^(-t) = e^(2u) and a = -ln x; then G = e^(2u) - 9a² sinh²u/u² and, at fixed a, dG/du = 2e^(2u) - (72/t²) sinh u (cosh u - sinh u/u) > (2 - 18/t²) e^(2u) > 0 for t > 3.
+(c) So R_(l+1)(r) grows at least as fast as the equation for R_l demands at its place. Both start as r in the centre (replace the density inside a small radius by its mean, which keeps it from rising outwards, and let the radius go
+to zero). By the comparison theorem for first-order equations R_(l+1)(r) ≥ R_l(r) for all r. ∎
+
+The bound (a) for each l alone is classical (l-2 ≤ η ≤ l+1). Near the uniform star (19) gives R_l/R = 1 - ∫(1-D)(r/R)^(2l+1) dr/r: every multipole sees the lack of matter with a weight that lies closer to the surface the larger l is.
+For a light envelope of mass μ ≪ M around a small core R_l^t = (t² - 9)/(3t) (μ/M) <r^t>, the mean taken over the mass of the envelope; there (18) is Lyapunov's inequality between moments, helped by the small factor μ/M.
+
+If the density rises outwards somewhere, (18) can fail: with a uniform inside of 0.001 of the density of the layer around it, R_3/R_2 = 0.985, 0.976 and 0.976 for a layer that begins at 0.5, 0.9 and 0.99 R (`radii.py newton`). Such a fluid would overturn. A shell
+that keeps its shape by its own stiffness need not, and can go much further: for the gravastars that share B_2 and the mode frequency with a star R_3/R_2 lies between 0.90 and 0.91.
+
+In general relativity the quantities inside r do not define a body in vacuum, since the pressure at r is not zero, and this proof does not carry over. The numerical evidence is in `radii.json`. Next to the
+uniform star, where equality is reached, it covers weak density steps at seven depths from 0.18 to 0.999 R for M/R from 0.147 to 0.423: all differences are positive and change smoothly from depth to depth, and a weak density gradient
+of any shape is a sum of such steps.

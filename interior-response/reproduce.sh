@@ -14,6 +14,9 @@ for part in waves stars twins equal octupole curves resolution; do
     run ladder.py $part
 done
 run stars.py closed
+for part in newton bodies; do
+    run radii.py $part
+done
 for part in benchmark stars; do
     run transition.py $part
 done

@@ -158,7 +158,34 @@ def twins():
     finish(fig, "twins")
 
 
-FIGURES = {f.__name__: f for f in (damping, response, twins, capture, ladder)}
+def radii():
+    """Left: the effective radius of every multipole.  Right: stars and gravastars with equal static response, by frequency and octupole."""
+    d = load("radii")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4.7), layout="constrained")
+    h = d["higher"]
+    a.axhline(1, **DASH)
+    for k, color, m, text, at in (("gravastar", ORANGE, "D", "gravastar with the same B₂ and frequency", (3.1, 1.09)), ("star", BLUE, "o", "neutron star (SLy, M/R = 0.1766)", (4.2, .835))):
+        a.plot(h["l"], np.array(h["radii"][k])/h["R"][k], color=color, linewidth=1.5)
+        a.plot(h["l"], np.array(h["radii"][k])/h["R"][k], m, ms=6.5, color=color, **RING)
+        note(a, text, at, color=INK)
+    note(a, "true surface of the body", (1.75, .981))
+    a.set(xlabel="multipole l", ylabel="effective radius / true radius", xticks=h["l"], ylim=(.8, 1.22), xlim=(1.6, 10.4), title="Effective radii reach the surface from below or from above")
+    b.axhspan(.7, 1, color="#f4f4f4", zorder=0, linewidth=0)
+    b.axhline(1, **DASH)
+    for c in sorted({r["star"] for r in d["same_response"]}):
+        rows = [r for r in d["same_response"] if r["star"] == c and "body" in r]
+        b.plot([r["over_uniform"] for r in rows], [r["radii"][1]/r["radii"][0] for r in rows], color=ORANGE, linewidth=1.5)
+    for rows, color, m, text in ((d["two_layers"], AQUA, "s", "two-layer stars, density steps by factors of 1.01 to 21"), (d["stars"], BLUE, "o", "stars of 23 kinds of matter")):
+        rows = [r for r in rows if None not in r["radii"][:2]]
+        b.plot([r["over_uniform"] for r in rows], [r["radii"][1]/r["radii"][0] for r in rows], m, ms=5.5, color=color, label=text, **RING)
+    b.plot([], [], color=ORANGE, linewidth=1.5, label="stable gravastars with the B₂ of four stars")
+    b.legend(loc="lower right", fontsize=8.5, labelcolor=INK, handletextpad=.5)
+    note(b, "no fluid star with density\nfalling outwards", (.62, .955), color=INK)
+    b.set(xlabel="mode frequency / that of the uniform star with the same B₂", ylabel="R₃/R₂", ylim=(.75, 1.13), xlim=(.6, 1.7), title="Equal B₂: a gravastar misses the frequency or the octupole")
+    finish(fig, "radii")
+
+
+FIGURES = {f.__name__: f for f in (damping, response, twins, radii, capture, ladder)}
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or FIGURES:

@@ -2,12 +2,14 @@
 import unittest
 
 import numpy as np
+from scipy.special import spherical_jn
 
+import radii
 import stars
 from interior.matter import MATTER, Hybrid, Pieces, Polytrope, Star, find
 from interior.star import Axial, Polar
 from interior.waves import OneLevel, quadrupole, tail
-from ladder import Body
+from ladder import Body, speed
 from transition import layers, newton
 
 
@@ -85,6 +87,21 @@ class Stars(unittest.TestCase):
         k = np.searchsorted(-t.real, (20/p.R)**2)
         self.assertLess(missing[-1], .02)
         self.assertAlmostEqual(missing[-1]/missing[k], .5, delta=.08)
+
+    def test_effective_radii(self):
+        """R_2 <= R_3 <= R_4 <= R for fluids.  Layers against the exact Love numbers of the polytrope n = 1; random layered bodies; a relativistic star; the gravastar with the same quadrupole response has it the other way round."""
+        r = np.linspace(0, 1, 2001)[1:]
+        rho = np.sinc(r - r[0]/2)
+        for l, x in zip(radii.L, radii.newton(r[None], rho[None])[0]):
+            y = np.pi*spherical_jn(l, np.pi, True)/spherical_jn(l, np.pi)
+            self.assertAlmostEqual(3/(4*(l - 1))*x**(2*l + 1), (l - y)/(2*(l + 1 + y)), delta=2e-6)
+        self.assertGreater(radii.random_bodies(500)[0].min(), 1 - 1e-12)
+        star, uniform = (stars.with_response((m, 5321., 2)) for m in ("n=1", "uniform"))
+        B3 = [Body(x["matter"], x["c"], 3).B for x in (star, uniform)]
+        shell = radii.hollow(("GS", .2449, speed(5321., .2449)))
+        self.assertAlmostEqual(shell[0], 5321., delta=1e-3)
+        self.assertGreater(B3[0], 1.2*B3[1])
+        self.assertLess(shell[1], .5*B3[1])
 
     def test_axial_frequency(self):
         """Axial levels do not involve the matter: a uniform star at small compactness has those of flat space, zeros of j_2."""
