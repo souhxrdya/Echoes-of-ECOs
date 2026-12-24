@@ -193,7 +193,7 @@ Let q be the mean of ω² over that of the uniform star with the same M and B_l,
 
     dq/d ln m = [(2l+1)/3] e^((2l-2)s) - q [1 + (2l-2) G_l(s)],     q = 1 at the centre,                          (14)
 
-because Ē = S_1/S_0 and S_1 ~ ∫r^(2l-2)dm, S_0 ~ R_l^(2l+1). q cannot pass the largest value of the ratio of the two terms: q ≤ 1.00056 for l = 2, q ≤ 1 for l ≥ 3, if s ≥ 0, that is if the density nowhere exceeds the mean density inside. (For l = 2 the constant is known from Ragazzo 2020, see (18e).)
+because Ē = S_1/S_0 and S_1 ~ ∫r^(2l-2)dm, S_0 ~ R_l^(2l+1). q cannot pass the largest value of the ratio of the two terms: q ≤ 1.00056 for l = 2, q ≤ 1 for l ≥ 3, if s ≥ 0, which holds if the density nowhere exceeds the mean density inside (section 9). (For l = 2 the constant is known from Ragazzo 2020, see (18e); a density ~ r^(-2/3) attains it.)
 The lowest mode lies below the mean, so ω_1² ≤ 1.00056 · (4/5) M/R_2³ for the lowest quadrupole mode of any such star. There is no lower bound from B_l alone. (14) also explains why the relation between frequency and deformability is
 tight: value and slope of its right side vanish together at the uniform star. (That the relation is stationary near incompressible matter is known: Chan et al. 2014.)
 
@@ -209,10 +209,11 @@ Let R_l(r) be the radius of the uniform ball that has the mass m(r) and the resp
 
     d ln R_l/d ln m = G_l(s),     s = ln(r/R_l),     G_l(s) = e^((2l+1)s)/3 - 12 sinh²[(2l+1)s/2]/(2l+1)².         (16)
 
-(i) G_l(0) = 1/3, and ds/d ln m = 1/D - G_l(s) ≥ 0 at s = 0 if ρ ≤ ρ̄. So s ≥ 0: R_l ≤ r. (ii) For s > 0, G_l(s) rises with l: with y = (2l+1)s, ∂G/∂ ln y at fixed s is y e^y/3 - 6s²[y sinh y - 2(cosh y - 1)]/y², and
-6s² = 6y²/(2l+1)² ≤ 6y²/25, so the second term is at most (6/25) y sinh y < y e^y/3. (iii) All R_l start equal at the centre. Where R_l = R_l' with l' > l, R_l' grows at least as fast; so it never falls below. ∎
+(i) G_l rises with s: with k = 2l+1 its derivative is k e^(ks)/3 - 6 sinh(ks)/k > 0. Further G_l(0) = 1/3, and ds/d ln m = 1/D - G_l(s) with 1/D ≥ 1/3 if ρ ≤ ρ̄. Were s < 0 at some place, then G_l(s) < 1/3 and s would be still lower further in, down to the centre; but there s → 0.
+So s ≥ 0: R_l ≤ r. (ii) For s > 0, G_l(s) rises with l: with y = (2l+1)s, ∂G/∂ ln y at fixed s is y e^y/3 - 6s²[y sinh y - 2(cosh y - 1)]/y², and
+6s² = 6y²/(2l+1)² ≤ 6y²/25, so the second term is at most (6/25) y sinh y < y e^y/3. (iii) All R_l start equal at the centre. Were R_l' < R_l for some l' > l at some place, then ln(r/R_l') > ln(r/R_l) ≥ 0, and by (i) and (ii) R_l' grows there at least as fast as R_l; so ln(R_l'/R_l) would be at least as negative all the way in, and could not start from 0. ∎
 
-Hence R_2 ≤ R_3 ≤ ... ≤ R. Only one thing about the matter is used: nowhere is the density larger than the mean density inside. Since G_l also rises with s, each R_l is a rising functional of r(m): move every shell of a body outwards, and all R_l grow.
+Hence R_2 ≤ R_3 ≤ ... ≤ R. Only one thing about the matter is used: nowhere is the density larger than the mean density inside. Since G_l rises with s, each R_l is a rising functional of r(m): move every shell of a body outwards, and all R_l grow.
 The proof of (20) IR for full relativity was read again step by step for this study; no gap was found beyond those closed in the commit d41bc94. A proof as short as this one was not found for relativity: with the variable
 N of section 12 IR one obtains R_l ≤ R in two lines, but not the order.
 
@@ -222,7 +223,7 @@ N of section 12 IR one obtains R_l ≤ R in two lines, but not the order.
 
 the moments of one positive function (Hausdorff). So the sequence ln(R/R_l) is not only falling but completely monotone in l, and for a density that falls once, at x, ln(R_4/R_3)/ln(R_3/R_2) = (1 + 2x²)/3.
 
-## 10. The excess mass that a multipole sees, and three multipoles  [proved, Newtonian]
+## 10. The excess mass that a multipole sees, and bounds from two multipoles  [proved, Newtonian; general relativity: (18f) to (18h)]
 
 **The equation.** Let e(r) = m - (4π/3)ρr³ be the *excess mass*: a uniform ball with the density ρ(r) and the point mass e in its centre has the mass m(r) of the part inside r. μ = e/m = 1 - ρ/ρ̄. Since de = -(4π/3) r³ dρ, e grows outwards if and only if the density does
 not rise outwards. For a uniform ball with a point mass, a fraction μ of the total, in its centre
@@ -235,18 +236,18 @@ Now assign to the part of any body inside r, for each l, the point mass e_l = μ
 
 (Mathematically this is Radau's classical equation: his variable is η_l = u - 1 = l - 2 + 3μ_l. New is the choice of the unknown, which turns the density into a source.)
 
-Each multipole follows the excess mass with a delay, in ln r, of about 1/(2l-2), and B_l is the value it has reached at the surface. The excess mass counts by how much, and over which volume, the density rises towards the centre. For small μ (18a) gives
+Each multipole follows the excess mass with a delay, in ln r, of about 1/(2l-2), and B_l is the value it has reached at the surface. The excess mass counts by how much, and over which volume, the density rises towards the centre. If the density does not rise outwards, (18a) and (18d), (18e) below give
 
-    e(R) - e_l(R) = ∫ (r/R)^(2l-2) de(r)   [first order].
+    0 ≤ e(R) - e_l(R) ≤ ∫ (r/R)^(2l-2) de(r),
 
-So every multipole sees the *whole* rise of the density, however deep it lies. At which *depth* it takes place enters only through these moments, and hardly at all if it lies deep: a rise at r = R/2 changes e - e_l by 1/4, 1/16 and 1/64 of its size for l = 2, 3, 4. This is why a density jump can be exchanged for a
+on the right with equality in first order, where μ is small at every radius. So every multipole sees the *whole* rise of the density, however deep it lies. At which *depth* it takes place enters only through e - e_l, and hardly at all if it lies deep: a rise at r = R/2 changes e - e_l by at most 1/4, 1/16 and 1/64 of its size for l = 2, 3, 4. This is why a density jump can be exchanged for a
 smooth rise further out without a trace in the first few static responses.
 
 **Order.** Let the density not rise outwards, and be bounded at the centre. Then e - e_l and, for k > l, w = e_k - e_l obey
 
     r d(e - e_l)/dr = r de/dr - (2l-2+3μ_l)(e - e_l),     r dw/dr = 2(k-l)(e - e_k) + [3(μ-μ_k) - (2l-2+3μ_l)] w,
 
-so both stay positive: e_2 ≤ e_3 ≤ ... ≤ e, everywhere in the body.
+two linear equations with sources that are not negative, whose solutions without a source grow like r^(-(2l-2)) towards the centre. There e and all e_l vanish, so neither difference can be negative: e_2 ≤ e_3 ≤ ... ≤ e, everywhere in the body.
 
 **A least radius from two multipoles.** Take l_1 < l_2 and let μ̂, R̂ belong to the point mass in a uniform ball that has the same R_l1 and R_l2. μ̂ is unique, since X(μ) = S_l1 - S_l2 rises from 0 to ∞. From ln(R_l2/R_l1) = S_l1(μ_l1) - S_l2(μ_l2) ≤ X(μ_l1) follows μ̂ ≤ μ_l1, and with it
 
@@ -274,13 +275,13 @@ It is convex for k ≥ 5: with φ = (k-ν)²(1+3/k), φ'' = 2 + 6ν²/k³ and φ
 
     H'' ≥ (e^(kδ)/ν) [φ'' + 2δφ' - ν²(6/k³ + 6δ/k²)] = (e^(kδ)/ν) [2 + 2δ(2k - 2ν + 3 - 6ν²/k²)] ≥ 2 e^(kδ)/ν > 0.
 
-So Δ(δ) ≥ 0 for δ ≥ 0. Φ tends to 0 at the centre and does not fall while it is negative: it is never negative. ∎
+So Δ(δ) ≥ 0 for δ ≥ 0. Φ tends to 0 at the centre and does not fall while it is negative: it is never negative. ∎ (If the density is infinite at the centre, cut it off at K and let K → ∞: B_l depends continuously on m(r).)
 
 *Consequences.* (a) (18c) is stronger than R_l3 ≥ R_l2: ln(R_4/R_3)/ln(R_3/R_2) is at least 1/3, 0.340 at ln(R_3/R_2) = 0.01, 0.399 at 0.1 and 0.499 at 0.4. (b) (18c) says that the μ̂ of the pair (l_2, l_3) is at least that of (l_1, l_2). So the radii R̂ of neighbouring pairs rise, R̂(R_2,R_3) ≤ R̂(R_3,R_4) ≤ ... ≤ R.
-They approach R faster than R_l does, for a finite density at the surface like 1/l² or better instead of 1/l. (c) The bounds are sharp: a small dense core in a uniform ball comes as close as one likes.
+They approach R faster than R_l does: if the density at the surface and its slope are finite, (2l+1)² ln(R/R̂) → -d ln ρ/d ln r there, against (2l+1) ln(R/R_l) → ln(ρ̄/ρ) (section 11). (c) The bounds are sharp: a small dense core in a uniform ball comes as close as one likes.
 
 *The condition is needed.* ρ ≤ ρ̄ is enough for the order of the radii (section 9), but not for (18b) and (18c): a dense core, empty space up to 0.518 R and above it a shell with the mean density inside gives ln(R_3/R_2) = 0.01 and only 0.418 of the least ln(R_4/R_3) and 0.579 of the least ln(R/R_2); for ln(R_3/R_2) = 0.1 it is 0.858 and 0.722 **[numerical]**.
-*There is no simple bound from above:* a dense core in a very dilute envelope makes R_4/R_3 much larger than R_3/R_2 (ratio of the logarithms up to 13.9 in the same random bodies).
+*There is no bound from above:* for a core of radius a in an envelope whose density goes to zero, ln(R_4/R_3)/ln(R_3/R_2) tends to 0.907 (R/a)² if a is small.
 
 **Moment of inertia and mean frequency.** The moments of mass ∫r^(2l-2)dm fit into the same picture. A uniform ball with a point mass has 3(1-μ) m r^(2l-2)/(2l+1); the point mass ē_l that gives the moment of any body obeys
 
@@ -292,7 +293,7 @@ If the density does not rise outwards, e - e_l ≥ 0 and therefore ē_l ≤ e_l.
 
     (1 - μ_l) e^((2l-2)S_l(μ_l))  ≤  q  ≤  1.00056 (l = 2),  1 (l ≥ 3):                                          (18e)
 
-if besides M and B_l also R is known, the mean of ω² is at least that of a point mass in a uniform ball. For R_2/R = 0.8, 0.85, 0.9, 0.95 the lower limit is 0.858, 0.922, 0.966, 0.992. For l = 2 both limits are those that Ragazzo (2020) proved between the moment of inertia and the rigidity against rotation, 1/k_2; his upper constant
+if besides M and B_l also R is known, the mean of ω² is at least that of a point mass in a uniform ball. For R_2/R = 0.8, 0.85, 0.9, 0.95 the lower limit is 0.858, 0.922, 0.966, 0.992. (It needs the condition on the density: a point mass, empty space up to 0.856 R and a shell with the mean density inside reach 0.828 of it.) For l = 2 both limits are those that Ragazzo (2020) proved between the moment of inertia and the rigidity against rotation, 1/k_2; his upper constant
 (35/39)^(1/2)·8575/8112 is 1.00056^(5/2).
 
 *Checks* (`newton.py radii`). The five identities by computer algebra; (18a) for 300 random bodies and l = 2 to 12 within 1.6e-5 by finite differences; the order of the e_l, ē_l ≤ e_l and the bounds (18b), (18c) for any three of l = 2 to 12 in 18 377 random bodies of two to six layers, and (18c) for l = 2, 3, 4 in 54 951: least ratio 1.000000000.
@@ -304,21 +305,68 @@ if besides M and B_l also R is known, the mean of ω² is at least that of a poi
 (δ, N, X of (19) IR). So as far as mμ grows from the centre on, the slopes keep the order μ_2 ≤ μ_3 ≤ ..., and as long as also μ ≤ 1, which is needed for m to grow, they obey (18c) with -S_l(μ_l) in place of ln(R_l/r) **[proved]**. Both hold throughout stars of quark matter, the uniform star and the second star of the first pair. In
 polytropes μ exceeds 1 by less than 0.02 in the last per cent of the radius. In the crust of a star of nuclear matter, where the density is small and the matter too stiff for it, the last term of (18f) wins: mμ falls from 0.96 or 0.97 R on, and there the slopes break (18c), down to 0.37 of the bound for l up to 12
 (`bounds.py slopes`, 16 stars; there (18a) with (18f), integrated through the six stars of the pairs, gives the μ_l that follow from B_2, B_3, B_4 within 1e-9). For the *radii* R_l, which compare with a relativistic uniform star, no violation was found: 1266 random stars lie above (18c) for l = 2, 3, 4 by 0.1 per cent (M/R below 0.05) to 5.5 per cent (above 0.3), and (18b) holds too; in fifteen of the 16 stars above (not the uniform one, where both are equalities) all pairs and triples of l = 2 to 12
-keep (18b) and (18c), also in those with a crust **[numerical]**. A proof has to use the relativistic map from u_l to R_l; it is missing.
+keep (18b) and (18c), also in those with a crust **[numerical]**. A proof for the R_l has to use the relativistic map from u_l to R_l; it is missing. But the outer fields can be compared without them, and then both bounds can be proved.
 
-**A least radius in general relativity.** The bound on the radius can be proved if the slopes themselves are compared, not the R_l. *Let mμ of (18f) grow from the centre to the surface.* (A density that drops, inside or at the surface, raises it.) As above, μ_l1 ≤ μ_l2 ≤ μ at the surface, for l_1 < l_2. Outside, (18a) goes on with
+**A least radius in general relativity.** Let the density be finite at the centre and not rise outwards, l_1 < l_2, and *let μ_l1 ≤ (1+z)/2 wherever mμ falls outwards*. (In weak gravity mμ = e never falls.)
 
-    μ_v = (1 + z + X)/2 > 1,     (mμ_v)'/m = -(5/4) X²,
+(i) *Where mμ falls, μ > (1+z)/2.* With a = 4πr²ρ and b = 4πr²p the excess is μ = (1+z+X)/2 - (b + a/3)/X. If (18f) is negative, a + 3b/2 < (3/4)X², since the matter term with c_e² is not negative. So b + a/3 ≤ (2/3)(a + 3b/2) < X²/2.
 
-and the two outer fields, hence μ_l1(r) and μ_l2(r), are known functions of r > 2M and of B_l1, B_l2 (which are positive, so that the fields have no zero there). Follow them from the surface inwards, as if there were no matter. The difference D = μ_v - μ_l2 falls with r wherever it is zero, because there (mD)' = (mμ_v)'. So it changes its sign once at most, from plus to minus; D(R) ≥ 0,
-and D > 0 for all r < R. The difference w = μ_l2 - μ_l1 rises with r wherever it is zero and D > 0, because there w' = 2(l_2-l_1) D. So for r < R it changes its sign once at most, from minus to plus. It is negative at r = 2M, where all u_l vanish, and w(R) ≥ 0. Therefore
+(ii) *The lower multipole never overtakes the excess, μ_l1 ≤ μ in the whole star.* By (18a) [m(μ-μ_l1)]' = (mμ)' - m(l_1-1+u_l1)(μ-μ_l1), and u_l > 0. Near the centre mμ grows, so there μ_l1 ≤ μ (as in weak gravity, the solutions without a source are excluded). For μ - μ_l1 to become negative further out, mμ would have to fall at some place where μ_l1 > μ; by (i) there μ_l1 > (1+z)/2,
+against the assumption. A drop of the density raises μ and does no harm.
+
+(iii) *So the order holds, μ_l1 ≤ μ_l2.* For w = μ_l2 - μ_l1
+
+    (mw)' = m {2(l_2-l_1)(μ-μ_l1) + [3(μ-μ_l1) - (2l_2-2+3μ_l2)] w},
+
+a linear equation with a source that is not negative by (ii), and w vanishes at the centre.
+
+(iv) *Outside.* (18a) goes on with
+
+    μ_v = (1+z+X)/2 > 1,     (mμ_v)'/m = -(5/4)X²,
+
+and the outer fields, hence μ_l1(r) and μ_l2(r), are known functions of r > 2M and of B_l1, B_l2 (which are positive, so that the fields have no zero there). Follow them from the surface inwards, as if there were no matter. D = μ_v - μ_l1 falls with r wherever it is zero, because there (mD)' = (mμ_v)'. So it changes its sign once at most, from plus to minus; D(R) ≥ 0 by (ii), a last drop of the density at the surface only adding to it, and D > 0 for all r < R.
+w rises with r wherever it is zero and D > 0, because there w' = 2(l_2-l_1)D. So for r < R it changes its sign once at most, from minus to plus. It is negative at r = 2M, where all u_l vanish, and w(R) ≥ 0 by (iii). Therefore
 
     R ≥ r*(B_l1, B_l2),     r*: the least radius at which the slopes u_l = d ln f_l/ds of the two outer fields differ by l_2 - l_1  **[proved]**.   (18g)
 
-In weak gravity this is (18b); the difference is of the order M/R. In the same way D(R) ≥ 0 gives a *greatest* radius from a single multipole: the place where μ_l reaches μ_v. In weak gravity it is at infinity, and also in relativity it is far out: for l = 2 at 1.3 R (uniform star with M/R = 0.4) to 6.7 R (polytrope with 0.05).
+In weak gravity this is (18b); the difference is of the order M/R. In the same way D(R) ≥ 0 gives a *greatest* radius from the single multipole l_1: the place where μ_l1 reaches μ_v. In weak gravity it is at infinity, and also in relativity it is far out: for l = 2 at 1.3 R (uniform star with M/R = 0.4) to 6.7 R (polytrope with 0.05).
 
-*The condition is needed.* Of 582 random stars of two or three layers 317 fulfil it, and all of them keep the order for l = 2 to 12. Of the 265 others, with an envelope much more dilute than the inside, 20 break it, for the pair (2, 3) two; there the place r* lies up to 4 per cent outside the star or does not exist. In a crust of nuclear matter the order ends at l = 52 to 56. Below that (18g) holds in every star
-examined: for fifteen kinds of nuclear matter and 1.4 solar masses r* is 0.850 to 0.880 R from l = 2, 3 and 0.873 to 0.902 R from l = 3, 4, and 0.93 and 0.97 R for the second star of the first pair **[numerical]** (`bounds.py slopes`).
+*The same condition from outside.* Let mμ have a single maximum and the density vanish at the surface. Then the condition on μ_l1 can be replaced by one on B_l1 and B_l2 alone: r* must be smaller than the greatest radius of l_1. For beyond the maximum μ - μ_l1 can change its sign only from plus to minus. Either it does not, and (iii) and (iv) hold; or
+D(R) < 0, and R lies beyond that greatest radius. In both cases R ≥ r* **[proved]**.
+
+*When does the condition hold?* Always if mμ grows up to the surface, so in quark matter, in the polytropes n = 1 and in the second star of the first pair. In a crust of nuclear matter mμ falls, for fifteen kinds with 1.4 solar masses from 0.963 to 0.976 R on, and it does not turn again. There μ exceeds (1+z)/2 by at least 0.081, and (1+z)/2 exceeds μ_l
+by at least 0.322, 0.159, 0.074 and 0.021 for l = 2, 3, 4 and 5. So (18g) covers all of them with l_1 ≤ 5 and any l_2, and the crust and heavy pairs with l_1 ≤ 4. For larger l_1 the second form applies: the least radii from l, l + 1 up to 12 are at most 0.941 R, the greatest ones at least 1.086 R **[numerical check of the conditions]**.
+
+*It is needed.* In 277 of 582 random stars of layers (M/R from 0.01 to 0.41) mμ falls somewhere. The condition holds in 3903 of the 5238 combinations of a star and l_1 = 2 ... 10, and in all of these R ≥ r* and the order hold for every l_2 up to 12. Where it fails, 19 stars are smaller than some r*, three of them for l_1 = 2; in these stars mμ falls
+over a wide range, not only in a crust.
+
+**A least third multipole in general relativity.** Let l_1 < l_2 < l_3, let the conditions of (18g) hold for l_1, and let inside the star μ ≤ μ_v(m(r)/r), the excess of a vacuum with the same mass inside, that is X ≤ 2z(1 + ρ/3p). Then
+
+    at the radius r*(B_l1, B_l2), where μ_l1 = μ_l2 = μ̂, the outer field of l_3 has μ_l3 ≤ μ̂  **[proved]**.          (18h)
+
+So M, B_l1 and B_l2 set a least value of B_l3, that of the field with the slope u_l3 = l_3 - 1 + 3μ̂ at r*. (It is one inequality between three responses. Read in another way it sets a greatest B_l2 for given B_l1 and B_l3, and a least B_l1 for given B_l2 and B_l3.) The least radii of neighbouring pairs rise, r*(B_2,B_3) ≤ r*(B_3,B_4) ≤ ..., as far as the condition holds for the lower multipole of each pair. The condition on the pressure is no restriction for p ≤ ρ and m/r ≤ 0.32: Buchdahl's argument for the part inside r gives X < 1 + z,
+and (1+z)/(2z) ≤ 4/3 for z ≥ 3/5.
+
+*Proof.* For every r in the star take the vacuum fields with the mass m(r) that have the slopes u_l(r) at r, and follow them inwards. They have no zero outside r = 2m: at the centre u_l = l - 1 lies below the slope l + 2 of the field that is regular at 2m, matter lowers u_l against the vacuum (μ ≤ μ_v), and more mass raises the slope of the regular field.
+At r, μ_l1 ≤ μ ≤ μ_v and μ_l1 ≤ μ_l2 by (ii) and (iii). So by (iv) μ_l1 and μ_l2 meet once, at a radius r̂(r) ≤ r, with a value μ̂(r). Let Ψ(r) = μ̂ - μ_l3(r̂). At the surface r̂ = r*, and Ψ ≥ 0 is (18h).
+
+(a) *What one more layer does.* From r to r + dr the mass grows by dm, and the slopes fall behind those in the vacuum by 6(μ_v-μ)u_l ds. Compare the two vacua at equal s, counted from r: the one with more mass has the larger y = m/r, δy = yq with q = dm/m at r and dq/ds = (y/z)q, and therefore the larger excess, δμ_v = y δy/(2z³) ≥ 0.
+From u_l' = (l-1)(l+2) - u_l² - (3-6μ_v)u_l, with the integrating factor W f_l², μ_l changes at the old place r̂ by ε_l,
+
+    -ε_l = (2/W(r̂)) [(μ_v-μ) ds (W f_l f_l')(r) + ∫ W δμ_v f_l f_l' ds],     from r̂ to r,   f_l(r̂) = 1.
+
+(b) *-ε_l is convex in l.* f_l = 1 + u_l(r̂) W(r̂) ∫ds/W + (l-1)(l+2) ∫(1/W) ∫W f_l. Solved by iteration, f_l and f_l' are sums of products of u_l(r̂) = l - 1 + 3μ̂ and (l-1)(l+2) with positive coefficients. Both are positive, rise with l and are convex; so are their products, hence f_l f_l' and -ε_l.
+
+(c) *The new meeting place.* Where all μ_l are equal, (18a) gives dμ_l/ds = 2(l-1)(μ_v-μ̂) + a term without l. So l_1 and l_2 now meet further out by dŝ = (ε_l1-ε_l2)/[2(l_2-l_1)(μ_v-μ̂)] ≥ 0, and there
+
+    μ_l3 - μ̂ = ε_l3 - ε_l1 - (ε_l2-ε_l1)(l_3-l_1)/(l_2-l_1) ≤ 0,
+
+because ε_l is concave. This was for Ψ = 0. If Ψ < 0, the field of l_3 is steeper at r̂, which makes -ε_l3 still larger, and the move by dŝ adds KΨ dŝ with K = 6μ_v - 2l_3 - 1 - 3(μ_l3+μ̂). So dΨ ≥ KΨ dŝ wherever Ψ < 0. Near the centre K → 5 - 2l_3 < 0 and Ψ → 0; further out K and dŝ/dr are bounded. So Ψ never becomes negative. ∎
+
+In weak gravity μ_v = 1, δμ_v = 0 and r̂ = R̂. This is then a second and shorter proof of (18c): *a layer of matter changes the multipoles by amounts that are convex in l.*
+
+*Checks* (`bounds.py slopes`). In the 3903 combinations B_l3 is at least 1.00003 times its least value, for all l_2 < l_3 up to 12. A separate program followed the fields inwards from several depths of 557 random stars with ordered slopes and found μ_l3 < μ̂ everywhere. Formula (a) agrees with the direct difference of two vacua within 1e-6 (tests).
+Without the condition on l_1 (18h) is not true: in one random star a B_l3 is only 0.84 of the least value. For the nuclear stars of 1.4 solar masses B_4 is 1.063 to 1.099 times the least value from B_2 and B_3, for the pairs 1.087 to 1.127. For them (18c) with the relativistic R_l, which is only numerical, is sharper (1.043 to 1.083); for gravastars (18h) is (RESULTS, section 10).
 
 ## 11. High multipoles  [proved]
 
@@ -355,7 +403,7 @@ In the other direction: *the depth at which two stars begin to differ can be rea
 
     ln|B_l/B_l' - 1|/(2l+1) → -s_c     (l → ∞)  **[proved]**.                                                      (21c)
 
-(Without the assumption on the sign this is the local form of the theorem of Borg and Marchenko, Simon 1999; for coefficients with jumps Eckhardt et al. 2013.)
+Two Newtonian bodies of layers, equal outside 0.7 R, give for l = 2, 8, 32, 128 the values -0.475, -0.407, -0.373, -0.361 and between l = 64 and 128 the rate -0.35684, against ln 0.7 = -0.35667 **[numerical]**. (Without the assumption on the sign this is the local form of the theorem of Borg and Marchenko, Simon 1999; for coefficients with jumps Eckhardt et al. 2013.)
 
 ## 12. Any static perfect fluid  [proved]
 

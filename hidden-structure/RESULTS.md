@@ -18,14 +18,14 @@ Numbers in brackets are equations of [DERIVATION.md](DERIVATION.md). Every state
    the equilibrium and nothing else. And with finite accuracy they do not reach the centre: whatever is done to the matter inside 0.3 R of a neutron star of 1.4 solar masses, its mass kept, changes Λ_2 by 1.1 per cent at most and Λ_3 by 0.07 *(from an exact formula, section 9)*.
 5. **The equilibrium still sets the frame** *(proved in Newtonian gravity; numerical in relativity)*. It fixes the mean and the spread of ω², weighted with the parts of B. Every resonance of every reaction law lies in the window (6). Two
    equal resonances cannot come closer than (7).
-6. **The damping of all resonances together is fixed by static data** (10). This is an exact relation in general relativity with positive terms only. In all 28 cases calculated the lines supply 98.9 to 99.8 per cent of it, whether there is one or two.
+6. **The damping of all resonances together is fixed by static data** (10). This is an exact relation in general relativity with positive terms only. In all 28 cases calculated the lines supply 98.9 to 99.9 per cent of it, whether there is one or two.
    The damping of the single mode is tight because it uses up nearly the whole sum. A mode that is damped too slowly reveals a hidden partner.
 7. **Predictions made before the calculation failed in part.** For ten new stars the presence and strength of the hidden mode came out right in nine; its frequency was off by 4 to 29 per cent, more than the 1 per cent allowed, in all nine. Its position
    follows only if the mean of ω² is known far better than B_2 and B_3 fix it.
 8. **The order of the effective radii has a short proof in Newtonian gravity**, and R_l tends to R for large l *(both proved, the second in general relativity)*, at a rate that shows the density at the surface. One picture stands
-   behind both: each multipole sees by how much the density rises towards the centre, but with a delay of about 1/(2l-2) in ln r, so *where* deep inside it rises is lost. Hence two multipoles set a least value for every further one and for the radius of the star *(proved in Newtonian gravity for a density that does not rise outwards;
-   in general relativity proved for the radius of stars without a crust, else numerical)*. The moment of inertia has the same delay as B_2 and adds nothing in first order: the stars of a pair agree in it to 5e-4 or better.
-9. **A test for "not a fluid at rest" needs two numbers**, Λ_2 and Λ_3, and a formula (23) without any equation of state. Of 403 gravastars 201 pass it, and 44 of these share seven static multipoles with some fluid; one frequency excludes all 201.
+   behind both: each multipole sees by how much the density rises towards the centre, but with a delay of about 1/(2l-2) in ln r, so *where* deep inside it rises is lost. Hence two multipoles set a least value for every further one and for the radius of the star *(proved for a density that does not rise outwards,
+   in general relativity with a condition on the most dilute layers that all neutron stars examined meet)*. The moment of inertia has the same delay as B_2 and adds nothing in first order: the stars of a pair agree in it to 5.3e-4 or better.
+9. **A test for "not a fluid at rest" needs two numbers**, Λ_2 and Λ_3, and a formula (23) without any equation of state. Of 403 gravastars 201 pass it. Λ_4 and the inequality (18h) leave 50, and 43 of these share seven static multipoles with some fluid; one frequency excludes all 201.
    Solid shells can violate the order by less than one per cent.
 10. **In an inspiral, too, a resonance shows only its part of the static response**, and its frequency and damping time alone give the phase shift (26). Up to a distance of 2.5 radii the tides in two stars with nuclear envelopes shift the phase of the waves by 1.6 and 4.6 radians, and the partners of a pair differ in this by 0.02. Two sets of published phase shifts for the mode of a density jump were repeated.
     One agrees up to the tail factor T. The other gives, for stars of 1.8 and 2.0 solar masses, 12 to 12 000 times what follows from its own damping times; the integral used there for the coupling contains a power of the lapse too much, which spoils a cancellation (28).
@@ -107,7 +107,7 @@ incompressible layers is not reached, because a part of it sits in sound waves o
 | review pair, slow against rapid | 5e-7 | 3e-5 | 1.7e-3 | 6e-2 |
 | crust pair, slow against rapid | 6e-6 | 2e-4 | 4e-3 | 6e-2 |
 
-**The window.** With the mean and the relative variance δ of ω², every resonance obeys (ω²/mean - 1)² ≤ δ(1-φ)/φ, whatever the reaction law (6). 24 laws were tried for each of three smooth stars: 403 resonances, the largest reaches 1.002 of the bound (relativity violates it by that
+**The window.** With the mean and the relative variance δ of ω², every resonance obeys (ω²/mean - 1)² ≤ δ(1-φ)/φ, whatever the reaction law (6). 24 laws were tried for each of three smooth stars: 403 resonances, the largest reaches 1.0022 of the bound (relativity violates it by that
 much), and the mean moves by at most 1.3e-4. Two modes that carry everything are apart by at least 2√δ of the mean: the avoided crossing of section 2 has √δ = 0.146.
 
 ![Window of the equilibrium, and the way from slow to rapid conversion](figures/window.png)
@@ -116,10 +116,10 @@ much), and the mean moves by at most 1.3e-4. Two modes that carry everything are
 
 | given | mean of ω² over that of the polytrope | relative variance (polytrope 0.0145) |
 |---|---|---|
-| B_2 | 0.310 to 1.002 | no limit found |
+| B_2 | 0.311 to 1.002 | no limit found |
 | B_2, B_3 | 0.989 to 1.0009 | up to 0.30 |
-| B_2, B_3, B_4 | 0.990 to 1.0004 | up to 0.23 |
-| B_2 ... B_5 | 0.9997 to 1.0001 | up to 0.016 |
+| B_2, B_3, B_4 | 0.9904 to 1.0004 | up to 0.23 |
+| B_2 ... B_5 | 0.99974 to 1.00005 | up to 0.0156 |
 
 The mean is soon fixed by static responses; the spread, which allows a split, is not before the fifth multipole. For one multipole the upper end is a theorem: the mean of ω² is at most 1.00056 times (l ≥ 3: 1 times) that of the uniform star with the same M and B_l (14). If also the radius is known and the density does not rise outwards, there is a lower limit, for l = 2 for example 0.922 at R_2/R = 0.85 (18e). For l = 2 both limits are
 known in another form (Ragazzo 2020, moment of inertia against k_2).
@@ -127,7 +127,7 @@ known in another form (Ragazzo 2020, moment of inertia against k_2).
 **What recovers the missing part.** The centre of all lines gives ∫r² dm. Their spread is a second property of the density; it says how far two strong lines would be apart (7), and static responses fix it only from the fifth multipole on. Whether there *are* two strong lines, or one with faint ones far above it that make up the same spread,
 is the one thing the density does not say. Two strong lines mean that matter keeps its phase or its composition over a period, about 0.5 ms. No static measurement contains this.
 
-**What does not recover it: the moment of inertia.** In weak gravity it is, up to a factor, the total strength S_1 for l = 2, and to first order in the contrast of density it repeats what B_2 says (18d); this is the reason behind the tight relation between the two. In full relativity the stars of the three pairs agree in it within 5e-4, 1.4e-4 and 2e-5
+**What does not recover it: the moment of inertia.** In weak gravity it is, up to a factor, the total strength S_1 for l = 2, and to first order in the contrast of density it repeats what B_2 says (18d); this is the reason behind the tight relation between the two. In full relativity the stars of the three pairs agree in it within 5.3e-4, 1.4e-4 and 2.1e-5
 (`scale.py`), those of the first pair although their radii differ by 8 per cent. The next independent static number after B_2 is B_3, not the moment of inertia.
 
 ## 4. How special are such stars?
@@ -241,12 +241,12 @@ frequency, 10 in damping. **Outcome:**
 
 | | |
 |---|---|
-| frequency of the single line at rapid conversion | within in 10 of 10 (0.5 to 0.9 per cent, all too high) |
+| frequency of the single line at rapid conversion | within in 10 of 10 (0.46 to 0.91 per cent, all too high) |
 | part of the hidden line | nine within 0.0054 (true parts 0.016 to 0.118 of B_2), one star "no hidden line" although it has one of 0.020; no limit had been set for this |
 | frequency of the hidden line | **outside in 9 of 9** (+4 to +29 per cent) |
 | damping of the hidden line | **outside in 9 of 9** (+33 to +374 per cent) |
 
-*Why it failed.* An error of the mean moves the hidden line by 1/(1-p) times as much, and the hidden parts were small. The mean had been taken from smooth stars with the same B_2 and B_3; it came out 0.5 to 0.9 per cent too high, since B_2 and B_3 do not fix it better for stars with jumps (section 3). With the mean of the star itself, which only a calculation
+*Why it failed.* An error of the mean moves the hidden line by 1/(1-p) times as much, and the hidden parts were small. The mean of ω² had been taken from smooth stars with the same B_2 and B_3; it came out 0.4 to 0.9 per cent too high, since B_2 and B_3 do not fix it better for stars with jumps (section 3). With the mean of the star itself, which only a calculation
 knows, the errors would have been 1 to 5 per cent (after the fact): further weak modes enter as well. So damping can show *that* a mode is hidden and how strong it is. It shows *where* only if the hidden part is large.
 
 ![Hidden modes foreseen and found](figures/foresee.png)
@@ -259,7 +259,7 @@ shows that nothing but "density ≤ mean density inside" is used. *Proved.*
 **Near uniform density** ln(R/R_l) are the moments of one positive function (17), so all their differences alternate in sign. *First order.*
 
 **What a multipole sees.** Write R_l as the point mass e_l that a uniform ball needs in its centre to have the same response. It follows the excess mass e = m - (4π/3)ρr³, which says by how much the density inside exceeds that at r, with a delay: r de_l/dr = (2l-2+3e_l/m)(e - e_l) (18a). So every static response contains the whole rise of the density towards the
-centre. The depth at which it takes place enters only through (r/R)^(2l-2): a rise at half the radius lowers e_l below e by 1/4, 1/16, 1/64 of its size for l = 2, 3, 4. This is the reason why a jump deep inside can replace a smooth rise further out in the pairs. *Proved in Newtonian gravity.* The figure shows it for the first pair with the relativistic form of the equation, (18a) with (18f), which holds for the field outside as well; integrated through all six stars it gives what follows from
+centre. The depth at which it takes place enters only through (r/R)^(2l-2): a rise at half the radius lowers e_l below e by at most 1/4, 1/16, 1/64 of its size for l = 2, 3, 4. This is the reason why a jump deep inside can replace a smooth rise further out in the pairs. *Proved in Newtonian gravity.* The figure shows it for the first pair with the relativistic form of the equation, (18a) with (18f), which holds for the field outside as well; integrated through all six stars it gives what follows from
 their B_2, B_3, B_4 within 1e-9.
 
 ![Excess mass and what three multipoles see of it](figures/sees.png)
@@ -283,18 +283,26 @@ A resonance of the core is hidden in the same way: its part of B_l falls like (r
 In the other direction, the depth at which two stars begin to differ is the rate at which their B_l become equal for large l (21c) *(proved)*.
 
 **Two multipoles bound the others and the radius.** If the density does not rise outwards, no body with given R_2 and R_3 has a smaller R_4, or any smaller higher R_l, than a point mass in a uniform ball (18c), and its radius is at least that of this ball (18b). *Proved in Newtonian gravity*, for any two multipoles.
-The condition is needed: a body whose density rises outwards, but stays at the mean density inside, reaches 0.42 of the least ln(R_4/R_3) and 0.58 of the least ln(R/R_2). *In general relativity these two bounds are numerical:* 1266 random stars stay above the least R_4, by 0.1 per cent (weak gravity) to 5.5 per cent (M/R above 0.3), and fifteen other stars above
-all bounds from l = 2 to 12. For fifteen kinds of nuclear matter and 1.4 solar masses R_2 is 0.82 to 0.87 of the radius, R_3 0.84 to 0.88, and the least radius that follows from both 0.86 to 0.90.
+The condition is needed: a body whose density rises outwards, but stays at the mean density inside, reaches 0.42 of the least ln(R_4/R_3) and 0.58 of the least ln(R/R_2).
 
-*Proved in general relativity* is a slightly weaker bound on the radius, if the relativistic excess mass grows outwards up to the surface: the radius is at least the place where the slopes of the two outer fields differ by l_2 - l_1 (18g). Quark matter, polytropes with n = 1 and the second star of the first pair fulfil the condition; a crust of nuclear matter does not, its density is too small for
-the field there. All 317 random stars of layers that fulfil the condition keep the bound. Of 265 with a more dilute envelope 20 break it for some l up to 12, and two for l = 2 and 3. In stars of nuclear matter it holds up to l = 52, far more than could ever be measured. For the fifteen kinds of nuclear matter (18g) gives 0.850 to 0.880 of the radius from B_2 and B_3 and 0.873 to 0.902 from B_3 and B_4 (`bounds.py slopes`). The same argument sets a greatest radius from one multipole, which weak gravity does not know. It is far out, 1.3 (M/R = 0.4) to 6.7 R (0.05) for l = 2 and 1.05 to 1.29 R for l = 12.
+*Proved in general relativity* are the same two bounds for the outer fields themselves. Follow the fields of two multipoles from the star inwards, as if there were no matter, to the radius r* at which their slopes differ by l_2 - l_1. The star is at least as large as r* (18g), and at r* the field of every higher multipole has at most the slope that continues this series, which sets a least value for its response (18h).
+The reason is one property of the equations: a layer of matter changes the outer fields of the multipoles by amounts that are convex in l. So M, Λ_2 and Λ_3 alone, without any equation of state, give a least radius and a least Λ_4. For fifteen kinds of nuclear matter at 1.4 solar masses the least radius is 0.850 to 0.880 of the true one from Λ_2 and Λ_3, and 0.872 to 0.902 from Λ_3 and Λ_4; the true Λ_4 is 1.063 to 1.099 times its least value.
+
+![Outer fields followed inwards](figures/inwards.png)
+
+Two conditions belong to the proof. In the most dilute layers the relativistic excess mass can fall, and there the lower multipole must not have caught up with it, μ_l1 ≤ (1+z)/2, which is about 0.9 in a neutron star. All fifteen kinds of nuclear matter meet this for l_1 up to 5, the crust and heavy pairs up to 4. And the pressure must not be extreme; p ≤ ρ and m/r ≤ 0.32 at every radius are enough. The first condition is needed: of 582 random stars, 19 that break it are smaller than r* for some pair of
+multipoles up to 12 (three for l_1 = 2), and one has a response of 0.84 of the least value. Where the conditions hold (3903 combinations of a star and l_1) there is no exception.
+Under the same condition there is a greatest radius from one multipole, which weak gravity does not know. It is far out, 1.3 (M/R = 0.4) to 6.7 R (0.05) for l = 2 and 1.05 to 1.29 R for l = 12 (`bounds.py slopes`).
+
+*With the radii R_l* in place of the fields the bounds (18b), (18c) are numerical in general relativity: 1266 random stars stay above the least R_4, by 0.1 per cent (weak gravity) to 5.5 per cent (M/R above 0.3), and fifteen other stars above all bounds from l = 2 to 12. For the fifteen kinds of nuclear matter and 1.4 solar masses
+R_2 is 0.821 to 0.871 of the radius, R_3 0.841 to 0.881, and the least radius that follows from both 0.860 to 0.896.
 
 **High multipoles.** R_l → R whenever matter reaches the surface *(proved in general relativity)*. With a finite density there, (2l+1) ln(R/R_l) tends to a constant that gives the density at the surface over the mean density (19); with a density that vanishes like depthⁿ it grows as n ln(2l+1) (20). At l = 96 computed and expected values agree
 within 1 per cent. A jump at the depth s changes B_l only by e^(-(2l+1)s): high multipoles know the envelope, not the core. For a measurement this is of little use, since only the lowest multipoles have a chance to be seen.
 
 ![Approach to the true radius](figures/surface.png)
 
-**Any static fluid**, also with density inversions: the responses of all l are values of one function with a positive representation (22). A linear programme then gives the smallest radius that fits measured B_l: from B_2, B_3, B_4 between 0.81 and 0.91 of the true radius for five stars. If the density nowhere exceeds the mean density inside, R_4 itself is such a bound, and a better one, 0.84 to 0.99; if it does not rise outwards, (18b) with R_3 and R_4 gives 0.89 to 0.99. Without
+**Any static fluid**, also with density inversions: the responses of all l are values of one function with a positive representation (22). A linear programme then gives the smallest radius that fits measured B_l: from B_2, B_3, B_4 between 0.807 and 0.907 of the true radius for five stars. If the density nowhere exceeds the mean density inside, R_4 itself is such a bound, and a better one, 0.84 to 0.99; if it does not rise outwards, (18b) with R_3 and R_4 gives 0.89 to 0.99. Without
 these conditions the bounds between multipoles are weak: at known radius, B_2 allows a B_3 of up to 2 to 4 times the true value and, except for quark matter, does not fix its sign.
 
 ## 10. A test for matter that is not a fluid at rest
@@ -304,8 +312,8 @@ B_2 and the frequency of a star 60 to 67 per cent below. The mass hardly enters,
 
 ![What a static fluid can have](figures/region.png)
 
-*Gravastars.* Of 403 on the grid of `interior-response`, 297 have a B_2 that a fluid can have, 201 also R_3 ≥ R_2, and all of these also R_4 ≥ R_3 (found, not explained). The bound of section 9 on R_4 from R_2 and R_3, in general relativity a numerical one, removes 106 more, 95 remain. For 44 of these there is a static fluid of
-the same radius with the same B_2 ... B_8, so static data alone cannot exclude them. **One frequency does:** ω² of all 201 lies between 1.76 and 5.62 times that of the uniform star with the same M and B_2, fluid stars lie between 0.68 and 1.10.
+*Gravastars.* Of 403 on the grid of `interior-response`, 297 have a B_2 that a fluid can have, 201 also R_3 ≥ R_2, and all of these also R_4 ≥ R_3 (found, not explained). The inequality (18h) between Λ_2, Λ_3 and Λ_4, proved for fluids under the conditions of section 9, removes 151 more (for 65 of them the slopes of l = 2 and l = 3 meet at no radius, so no such fluid exists whatever Λ_4 is): 50 remain, and
+the multipoles up to l = 8 remove no further one. (The numerical bound on R_4 from R_2 and R_3 leaves 95, among them these 50.) For 43 of the 50 there is a static fluid of the same radius with the same B_2 ... B_8, if its density may also rise outwards. So static data alone cannot exclude them. **One frequency does:** ω² of all 201 lies between 1.76 and 5.62 times that of the uniform star with the same M and B_2, fluid stars lie between 0.68 and 1.10.
 
 A body that passes the test is not thereby a fluid star, and nothing here says that Λ_3 can be measured well enough.
 
@@ -337,8 +345,8 @@ Two weak modes in the table of Gao and Steinhoff (2611.14243) next to the f mode
 | two strong modes need a density jump larger than the one that interrupts the sequence of masses | proved for two uniform layers in Newtonian gravity (small core); numerical for nuclear envelopes and random hybrid stars |
 | order of the radii; R_l → R with its rates | proved in general relativity |
 | short proof of the order | Newtonian gravity only |
-| what a multipole sees (18a); least further R_l and least radius from any two R_l (18b), (18c) | proved in Newtonian gravity for a density that does not rise outwards; numerical in general relativity |
-| least radius from two outer fields (18g) | proved in general relativity if the relativistic excess mass grows up to the surface; with a crust of nuclear matter numerical, for low multipoles |
+| what a multipole sees (18a); least radius and least further R_l from any two R_l (18b), (18c) | proved in Newtonian gravity for a density that does not rise outwards; for the R_l numerical in general relativity |
+| least radius (18g) and least further response (18h) from two outer fields | proved in general relativity for a density that does not rise outwards, if μ_l1 ≤ (1+z)/2 where the relativistic excess mass falls, (18h) also if μ ≤ μ_v; that the stars of nuclear matter examined meet this is a numerical check |
 | what a rearrangement inside a radius can change (21a), (21b); depth at which two stars begin to differ (21c) | proved in general relativity for a density that does not exceed the mean density inside; the table is a calculation with the two extreme cores |
 | moment of inertia and mean frequency agree with B_l in first order (18d), limits of the mean (18e) | proved in Newtonian gravity; in relativity seen in the three pairs |
 | ranges in the tables of sections 3 and 4 | numerical optimization and random samples: at least this wide |
@@ -346,5 +354,5 @@ Two weak modes in the table of Gao and Steinhoff (2611.14243) next to the f mode
 | phase shift of an inspiral from frequency and damping alone (26) | first order in the width of the line, Newtonian orbit; agrees with the residues of the static response within 14 per cent, for modes with less than 1e-4 of it within 2.5 |
 | weight of an overlap integral (27); one more power of the lapse spoils it (28) | proved in general relativity for a field held fixed |
 
-**Open.** A proof of the bounds from two multipoles in general relativity that includes stars with a crust and the third multipole, and of the order there as short as the Newtonian one. The window in general relativity with an error bound. Rotation, which couples multipoles and splits the lines. Elastic matter with density gradients. A realistic conversion rate. Whether the split can be seen in the merger of two stars or in its remnant, where
+**Open.** A proof in general relativity of (18b), (18c) for the radii R_l, and of their order there as short as the Newtonian one. Whether (18h) can be made as sharp as (18c). The window in general relativity with an error bound. Rotation, which couples multipoles and splits the lines. Elastic matter with density gradients. A realistic conversion rate. Whether the split can be seen in the merger of two stars or in its remnant, where
 the frequencies are high, was not studied.

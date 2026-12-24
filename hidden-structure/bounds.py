@@ -4,7 +4,8 @@
     python bounds.py radius      least radius of any static fluid with given B_2 ... B_l, and range of the next multipole at known radius
     python bounds.py third       least Lambda_3 of a fluid with given Lambda_2: table, fit, and distance of nuclear stars from it; least radius from Lambda_2 and Lambda_3
     python bounds.py fourth      the bounds on R_4 and on the radius from R_2 and R_3 in random relativistic stars with small dense cores (about six minutes)
-    python bounds.py slopes      how far the proof of the bounds with two and three multipoles reaches in general relativity, and the bound on the radius that is proved there
+    python bounds.py slopes      the least radius and the least third multipole that are proved in general relativity: do stars meet the conditions, and how close do they come (about ten minutes)
+    python bounds.py inwards     the outer fields of one star followed inwards, for the figure
     python bounds.py reach       how much a static response can change if the matter inside a given radius is arranged in another way
     python bounds.py gravastars  the grid of gravastars of interior-response against all tests, then against the frequency of fluid stars
 """
@@ -211,13 +212,14 @@ def vacuum(r):
     return (1 + z + 1/(r*z))/2
 
 
-def meeting(ells, B, top):
-    """Radius in units of the mass where two outer fields have the same mu_l, so that their slopes d ln f/ds differ by l_2 - l_1: a least radius of the star.  None if there is no such place below top."""
+def meeting(ells, B, top, unknown=False):
+    """Radius in units of the mass where two outer fields have the same mu_l, so that their slopes d ln f/ds differ by l_2 - l_1: a least radius of the star.  None if there is no such place below top.  Below the surface there is
+    one at most; if the radius is unknown, the fields may meet again further out than the largest radius, and the least one counts."""
     f = lambda r: np.diff([(slope_outside(int(l), b, r) - l + 1)/3 for l, b in zip(ells, B)], axis=0)[0]                                                 # noqa: E731
     r = 2 + (top - 2)*np.geomspace(1e-6, 1, 1500)
     v = f(r)
     cross = np.nonzero((v[:-1] < 0) != (v[1:] < 0))[0]
-    if len(cross) > 1:
+    if len(cross) > 1 and not unknown:
         raise RuntimeError("more than one crossing")
     return brentq(f, r[cross[0]], r[cross[0] + 1], xtol=1e-13) if len(cross) else None
 
@@ -230,16 +232,55 @@ def farthest(l, B, start):
     return brentq(f, r/1.05, r, xtol=1e-11)
 
 
+def thirds(ells, B, top, unknown=False):
+    """(18h) for all l_1 < l_2 < l_3 in ells.  Where the slopes of the outer fields of l_1 and l_2 meet, u_l - l is the same for both; the least B_l3 has the same value there.  First list, per l_1: the least B_l3 over this least
+    value, less 1.  Second list: the largest r* of l_1 with any l_2, None if the fields do not meet."""
+    low, far = [None]*(len(ells) - 2), [2.]*(len(ells) - 2)
+    for i, j in combinations(range(len(ells) - 1), 2):
+        r = meeting(ells[[i, j]], [B[i], B[j]], top, unknown)
+        far[i] = None if r is None or far[i] is None else max(far[i], r)
+        if r is not None:
+            u = slope_outside(int(ells[i]), B[i], r) - ells[i]
+            v = min(B[k]/response(int(ells[k]), ells[k] + u, r) for k in range(j + 1, len(ells))) - 1
+            low[i] = float(v) if low[i] is None else min(low[i], float(v))
+    return low, far
+
+
+def overtaking(s, ells):
+    """The conditions of (18g) and (18h) in the star s.  from: radius over R from which on the excess mass m mu falls somewhere; excess: least mu - (1 + z)/2 where it falls (positive: proved); room: per multipole the least
+    (1 + z)/2 - mu_l there (positive: the condition); below: the least mu - mu_l in the whole star; mu: mu_l at the surface; turns: how often the excess mass turns from growing to falling or back; pressure: the least difference
+    between the excess in a vacuum with the mass inside r and mu (not negative: the condition of (18h))."""
+    l, inner = np.array(ells), list(s.marks) + [s.radius]
+    a, start = innermost(s)
+    start, parts = np.concatenate([start, np.zeros(len(l))]), []
+    for low, high in zip([a] + inner, inner):
+        law = s.law((low + high)/2)
+        x = np.log(np.unique(np.concatenate([np.geomspace(low, high, 60), np.linspace(low, high, 100)[1:-1], high - (high - low)*np.geomspace(1e-6, .1, 25)])))
+        y = solve_ivp(outwards, (x[0], x[-1]), start, t_eval=x, rtol=1e-11, atol=1e-13, method="DOP853", args=(law, l)).y
+        r = np.exp(x)
+        rho, z, X, e = local(r, y[0], y[1], law)
+        p, _, c2 = (np.asarray(v, float) for v in law(np.maximum(y[0], 1e-14)))
+        with np.errstate(divide="ignore"):                                   # incompressible matter: c2 infinite
+            grows = 20*np.pi/3*r**2*(rho + 1.5*p) + 4*np.pi/3*r**2*(rho + p)/np.maximum(c2, 1e-300) - 1.25*X**2                                             # (18f)
+        parts.append(np.vstack([r/s.radius, grows, e - (1 + z)/2, vacuum(r/y[1]) - e, (1 + z)/2 - y[3:], e - y[3:]]))
+        start = y[:, -1]
+    r, grows, excess, pressure, *rest = np.concatenate(parts, axis=1)
+    fall, n = grows < 0, len(l)
+    least = lambda q: float(q[fall].min()) if fall.any() else None           # noqa: E731
+    return {"from": least(r), "turns": int((fall[1:] != fall[:-1]).sum()), "excess": least(excess), "room": [least(q) for q in rest[:n]], "below": [float(q.min()) for q in rest[n:]], "mu": start[3:].tolist(), "pressure": float(pressure.min())}
+
+
 def one_layers(seed):
-    """The slopes at the surface of a random star of layers (as in fourth): [M/R, does the excess mass grow all the way, least mu_(l+1) - mu_l, excess outside - mu_12, mu_3 - mu_2]."""
+    """M/R, the conditions of (18g) and (18h) and the distance from (18h) for a random star of layers (as in fourth)."""
     try:
         s = random_layers(seed)
     except (RuntimeError, ValueError):
         return None
     if s.c < .01:
         return None
-    curves, mu = through(s, 0., np.arange(2, 13))
-    return [s.c, bool((np.diff(curves["excess"])/curves["mass"][1:]).min() > -1e-8), float(np.diff(mu).min()), float(vacuum(1/s.c) - mu[-1]), float(mu[1] - mu[0])]
+    ells = np.arange(2, 13)
+    v = overtaking(s, ells)
+    return s.c, v, thirds(ells, [response(int(l), l - 1 + 3*q, 1/s.c) for l, q in zip(ells, v["mu"])], 1e3, True)
 
 
 def one_slopes(name):
@@ -316,11 +357,13 @@ def through(s, out, ells=(2, 3, 4)):
     return dict(r=np.concatenate(grid).tolist(), excess=mass[0].tolist(), seen=mass[1:-1].tolist(), mass=mass[-1].tolist()), start[3:]
 
 
-def one_least(name):
-    """Least radius over the radius from B_2, B_3 and from B_3, B_4 for nuclear matter at 1.4 solar masses."""
-    s = find(MATTER[name], 1.4, of="mass")
-    B = responses(s, (2, 3, 4), 1e-11)[0]
-    return [meeting((2, 3), B[:2], 1/s.c)*s.c, meeting((3, 4), B[1:], 1/s.c)*s.c]
+def one_least(star):
+    """For nuclear matter at 1.4 solar masses or a star of the pairs, over the radius: the least radius from l, l + 1 = 2, 3 up to 11, 12 and the largest radius from l = 2 ... 11; the distance from (18h); and the conditions."""
+    s = matched(star[0])[star[1]] if isinstance(star, tuple) else find(MATTER[star], 1.4, of="mass")
+    ells = np.arange(2, 13)
+    B = responses(s, ells, 1e-11)[0]
+    return dict(least=[meeting(ells[i:i+2], B[i:i+2], 1/s.c)*s.c for i in range(len(ells) - 1)], largest=[farthest(int(l), b, 1/s.c)*s.c for l, b in zip(ells[:-1], B)],
+                fourth=thirds(ells[:3], B[:3], 1/s.c)[0][0], third=thirds(ells, B, 1/s.c)[0], **overtaking(s, ells))
 
 
 def slopes(count=600):
@@ -328,18 +371,34 @@ def slopes(count=600):
         rows = list(pool.map(one_slopes, SOME))
         some = [r for r in pool.map(one_layers, range(count), chunksize=8) if r]
         nuclear = list(pool.map(one_least, NUCLEAR))
+        pairs = list(pool.map(one_least, [(n, k) for n in ("polytrope", "crust", "heavy") for k in (0, 1)]))
     for r in rows:
         print(f"{r['star'][0]:9s} {r['star'][1] if r['star'][1] is not None else '':4}  M/R {r['c']:.4f}: mu_l at the surface rises with l: {bool(np.all(np.diff(r['seen']) > 0))}; three slopes, least value over the bound {r['least_over_bound']:.4f}; excess mass",
               "rises everywhere" if r["falls_from"] is None else f"falls from {r['falls_from']:.4f} R on", "" if r["above_one_from"] is None else f"; mu > 1 from {r['above_one_from']:.4f} R on, up to {r['largest']:.4f}",
               f"; effective radii, all pairs and triples of l = 2 ... 12: ln(R/R_l1) and ln(R_l3/R_l2) at least {r['radii_over_bound'][0]:.4f} and {r['radii_over_bound'][1]:.4f} of the least values" if r["radii_over_bound"] else "")
         print(f"          least radius from l, l + 1 = 2, 3; 3, 4; 11, 12: {[round(r['least_radius'][i], 4) for i in (0, 1, -1)] if r['least_radius'] else 'any'} R; largest from l = 2, 3, 4, 12: {[round(r['largest_radius'][i], 2) for i in (0, 1, 2, -1)]} R;",
               "mu_l rises up to l = 140" if r["order_ends_at"] is None else f"mu_l rises up to l = {r['order_ends_at']}")
-    print("least radius from B_2, B_3 and from B_3, B_4 over R at 1.4 solar masses:", {n: np.round(v, 4).tolist() for n, v in zip(NUCLEAR, nuclear)})
-    layers = []
-    for grows in (True, False):
-        c, _, order, below, low = np.array([r for r in some if r[1] == grows]).T
-        layers.append(dict(excess_mass_grows=grows, stars=len(c), out_of_order=int((order < 0).sum()), out_of_order_2_3=int((low < 0).sum()), c=[c.min(), c.max()], least_rise=order.min(), least_below_vacuum=below.min()))
-        print(f"{len(c)} random stars of layers whose excess mass {'grows all the way' if grows else 'falls somewhere'}, M/R {c.min():.3f} to {c.max():.3f}: mu_l out of order at the surface for l = 2 ... 12 in {layers[-1]['out_of_order']}, for l = 2, 3 in {layers[-1]['out_of_order_2_3']}; least mu_(l+1) - mu_l {order.min():.1e}, least distance of mu_12 from the excess outside {below.min():.1e}")
+    print("least radius from B_2, B_3 and from B_3, B_4 over R at 1.4 solar masses:", {n: np.round(v["least"][:2], 4).tolist() for n, v in zip(NUCLEAR, nuclear)})
+    for what, q in (("fifteen kinds of nuclear matter, 1.4 solar masses", nuclear), ("six stars of the pairs", pairs)):
+        fall = [v for v in q if v["from"] is not None]
+        room = np.array([v["room"] for v in fall])
+        print(f"{what}: the excess mass falls in {len(fall)}, turning {sorted({v['turns'] for v in fall})} times, from {min(v['from'] for v in fall):.4f} to {max(v['from'] for v in fall):.4f} R on; there mu - (1 + z)/2 is at least {min(v['excess'] for v in fall):.4f} and (1 + z)/2 - mu_l for l = 2, 3, 4 at least",
+              np.round(room.min(0)[:3], 4), "; positive in all of them for l up to", int(np.max(np.arange(2, 13)[(room.min(0) > 0)])), "; mu - mu_l at least", f"{min(min(v['below']) for v in q):.1e}",
+              f"; least radius from l, l + 1 at most {max(max(v['least']) for v in q):.4f} R, largest radius from l at least {min(min(v['largest']) for v in q):.4f} R; B_4 is {1 + min(v['fourth'] for v in q):.4f} to {1 + max(v['fourth'] for v in q):.4f} times",
+              f"the least value from B_2 and B_3 (18h), any third multipole at least {1 + min(min(v['third']) for v in q):.5f} times; excess of the vacuum - mu at least {min(v['pressure'] for v in q):.1e}")
+    c, mu, below = np.array([r[0] for r in some]), np.array([r[1]["mu"] for r in some]), np.array([r[1]["below"] for r in some])
+    falls = np.array([r[1]["from"] is not None for r in some])
+    room = np.array([r[1]["room"] if q else [np.inf]*11 for r, q in zip(some, falls)])
+    wrong = np.array([[np.any(m[i + 1:] < m[i]) for i in range(10)] for m in mu])                                                                          # is some mu_l2 at the surface smaller than mu_l1?
+    layers = dict(stars=len(c), c=[c.min(), c.max()], excess_mass_falls=int(falls.sum()), least_excess=min(r[1]["excess"] for r, q in zip(some, falls) if q), condition=(room >= 0).sum(0).tolist(), never_overtaken=(below > -1e-9).sum(0).tolist(),
+                  out_of_order=int(wrong.any(1).sum()), out_of_order_2_3=int((mu[:, 1] < mu[:, 0]).sum()), out_of_order_although_growing=int(wrong[~falls].any(1).sum()), out_of_order_against_the_theorem=int((wrong & (room[:, :10] >= 0)).sum()),
+                  overtaken_against_the_theorem=int(((below < -1e-9) & (room >= 0)).sum()))
+    third, far = [np.array([[np.nan if v is None else v for v in r[2][k]] for r in some]) for k in (0, 1)]                                                  # nan: the fields do not meet
+    met = room[:, :9] >= 0
+    both, small = met & (np.array([r[1]["pressure"] for r in some]) > -1e-9)[:, None], ~(far*c[:, None] <= 1 + 1e-9)                                        # small: the star is smaller than some r*
+    layers.update(least_pressure=min(r[1]["pressure"] for r in some), checked=int(both.sum()), smaller_than_r_star=int(small.any(1).sum()), smaller_than_r_star_l_2=int(small[:, 0].sum()), smaller_against_the_theorem=int((small & met).sum()),
+                  third_least=float(third[both].min()), third_least_without_condition=float(np.nanmin(third)))
+    print("random stars of layers, l = 2 ... 12:", layers)
     curves = {}
     for name in ("polytrope", "crust", "heavy"):
         two, ells = matched(name), np.array([2, 3, 4])
@@ -349,7 +408,21 @@ def slopes(count=600):
         print(f"{name}: mu_2 ... mu_4 at r = {out:.4f} M, outside both stars:", *(np.round(e, 6) for e in ends), f"; from B_l they differ by at most {np.abs(np.array(ends) - np.array(want)).max():.1e}; excess at half that radius",
               [round(float(np.interp(out/2, c["r"], c["excess"])), 4) for c in curves[name]])
     short = lambda q: [float(f"{v:.5g}") for v in q]                         # noqa: E731
-    return dict(stars=rows, nuclear=dict(zip(NUCLEAR, nuclear)), layers=layers, inside=[dict(pair="polytrope", star=n, r=short(c["r"]), excess=short(c["excess"]), seen=[short(q) for q in c["seen"]]) for n, c in zip(("smooth", "two phases"), curves["polytrope"])])
+    return dict(stars=rows, nuclear=dict(zip(NUCLEAR, nuclear)), pairs=pairs, layers=layers, inside=[dict(pair="polytrope", star=n, r=short(c["r"]), excess=short(c["excess"]), seen=[short(q) for q in c["seen"]]) for n, c in zip(("smooth", "two phases"), curves["polytrope"])])
+
+
+def inwards():
+    """The outer fields of a star of nuclear matter followed inwards as if there were no matter, against the true ones: the picture behind (18g) and (18h)."""
+    s, ells = find(MATTER["SLy"], 1.4, of="mass"), np.array([2, 3, 4])
+    B, x = responses(s, ells, 1e-11)[0], np.linspace(.6, 1.2, 121)
+    true, mu = through(s, 0., ells)
+    r, mass, seen = (np.array(true[k]) for k in ("r", "mass", "seen"))
+    keep = (r*s.c > .6) & (np.arange(len(r)) % 3 == 0)
+    meet = [meeting(ells[i:i+2], B[i:i+2], 1/s.c) for i in (0, 1)]
+    at = [[(float(slope_outside(int(l), b, r)) - l + 1)/3 for l, b in zip(ells, B)] for r in meet]
+    print("slopes at the surface", np.round(mu, 4), "; the fields of l = 2, 3 and of 3, 4 meet at", np.round(np.array(meet)*s.c, 4), "R, mu_2, mu_3, mu_4 there", np.round(at, 4).tolist())
+    return dict(matter="SLy", c=s.c, x=x.tolist(), vacuum=vacuum(x/s.c).tolist(), fields=[((slope_outside(int(l), b, x/s.c) - l + 1)/3).tolist() for l, b in zip(ells, B)],
+                true_x=(r[keep]*s.c).tolist(), true=(seen/mass)[:, keep].tolist(), meet=[q*s.c for q in meet], at=at)
 
 
 # ---------------------------------------------------------------- what lies too deep
@@ -422,6 +495,7 @@ def gravastars():
     for i, (B, f) in zip(np.nonzero(order)[0], more):
         c, R = grid[i]["c"], [size(l, v) for l, v in zip(ells, B)]
         rows.append(dict(c=c, v2=grid[i]["body"][2], left=bool(left[i]), R_over_R=[v*c for v in R], w=f, over_uniform=float(f**2*R[0]**3/uniform(1/R[0]))))
+        rows[-1]["fourth"], rows[-1]["further"] = thirds(ells[:3], B[:3], 1e3, True)[0][0], thirds(ells, B, 1e3, True)[0]                                                       # (18h); None: the slopes meet nowhere outside, as they do for every star
         if left[i]:
             rows[-1]["misfit"] = misfit(ells, np.array([slope_outside(int(l), v, 1/c) for l, v in zip(ells, B)]))
     q = [g["over_uniform"] for g in rows]
@@ -431,11 +505,16 @@ def gravastars():
     m = np.array([g["misfit"] for g in rows if g["left"]])
     print(f"of the {left.sum()} left, {(m < 1e-6).sum()} have B_2 ... B_8 of some static fluid of the same radius; largest misfit {m.max():.1e}")
     print("all seven radii rise:", sum(bool(np.all(np.diff(g["R_over_R"]) > 0)) for g in rows if g["left"]))
-    return dict(counts=[len(grid), int(np.isfinite(r[:, 0]).sum()), int(order.sum()), int((order & (b >= 0)).sum()), int(left.sum())], rows=rows, fluids=[min(stars), max(stars)])
+    keep = lambda q: q is not None and q >= 0                                # noqa: E731
+    four, seven = [np.array([test(g) for g in rows]) for test in (lambda g: keep(g["fourth"]), lambda g: all(keep(q) for q in g["further"]))]
+    fluid = np.array([g.get("misfit", 1.) < 1e-6 for g in rows])
+    proved = dict(meet=sum(g["fourth"] is not None for g in rows), fourth=int(four.sum()), also_numerical=int((four & [g["left"] for g in rows]).sum()), all_seven=int(seven.sum()), fluid_and_fourth=int((four & fluid).sum()), fluid_and_all_seven=int((seven & fluid).sum()))
+    print("with the inequality proved in general relativity, (18h):", proved)
+    return dict(counts=[len(grid), int(np.isfinite(r[:, 0]).sum()), int(order.sum()), int((order & (b >= 0)).sum()), int(left.sum())], proved=proved, rows=rows, fluids=[min(stars), max(stars)])
 
 
 if __name__ == "__main__":
     for what in sys.argv[1:]:
         t0 = time.time()
-        save("bounds_" + what, dict(surface=surface, radius=radius_and_next, third=third, fourth=fourth, slopes=slopes, reach=reach, gravastars=gravastars)[what]())
+        save("bounds_" + what, dict(surface=surface, radius=radius_and_next, third=third, fourth=fourth, slopes=slopes, inwards=inwards, reach=reach, gravastars=gravastars)[what]())
         print(f"{what}: {time.time() - t0:.0f} s", flush=True)

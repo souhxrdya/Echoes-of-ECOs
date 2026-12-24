@@ -11,7 +11,7 @@ import numpy as np                                                           # n
 from scipy.integrate import solve_ivp                                        # noqa: E402
 
 from bodies import matched                                                   # noqa: E402
-from bounds import cores, curve, farthest, innermost, least_size, local, meeting, outwards, slope_outside, through      # noqa: E402
+from bounds import cores, curve, farthest, innermost, least_size, local, meeting, outwards, overtaking, slope_outside, thirds, through, vacuum      # noqa: E402
 from fluid import MATTER, Fluid, find, moments, poles, static_response       # noqa: E402
 from inspiral import advance                                                 # noqa: E402
 from multipoles import responses                                             # noqa: E402
@@ -60,6 +60,45 @@ class Radius(unittest.TestCase):
         want = [(slope_outside(int(l), b, 12.) - l + 1)/3 for l, b in zip(ells, B)]                                       # (18a) through the star and on to r = 12 M
         self.assertLess(np.abs(through(star, 12., ells)[1] - want).max(), 1e-8)
 
+    def test_condition_in_a_star_with_a_crust(self):
+        """The excess mass falls in the crust only, where (18f) says; there mu > (1 + z)/2, mu_2 and mu_3 are smaller, no multipole overtakes the excess, and the slopes are in order."""
+        star = find(MATTER["SLy"], .1766)
+        v, curves = overtaking(star, np.arange(2, 13)), through(star, 0.)[0]
+        self.assertLess(abs(curves["r"][int(np.argmax(curves["excess"]))]*star.c - v["from"]), .004)
+        self.assertTrue(v["excess"] > .1 and v["room"][0] > .3 and v["room"][1] > .2 and min(v["below"]) > -1e-9 and np.all(np.diff(v["mu"]) > 0))
+        ells = np.array([2, 3, 4])
+        low, far = thirds(ells, responses(star, ells, 1e-11)[0], 1/star.c)                                                                                      # (18h), (18g)
+        self.assertTrue(v["pressure"] > -1e-12 and .05 < low[0] < .12 and .85 < far[0]*star.c < .88)
+
+    def test_a_layer_of_matter_changes_the_multipoles_by_convex_amounts(self):
+        """Step (a) of the proof of (18h): the change of mu_l where all of them were equal, from the formula and from two vacua; it is concave in l, and mu_l3 falls below mu_l1 = mu_l2 at their new meeting place."""
+        l, m, meet, end, step = np.arange(2., 9.), .2, .4, .3, 2e-6
+        lam, excess = (l - 1)*(l + 2), lambda y: vacuum(1/y)
+
+        def along(s, v, mass):                                               # r, u_l, ln f_l, ln W, integral of W d(mu_v) f f' for q = 1 at the end
+            y = mass/v[0]
+            w = 3 - 6*excess(y)
+            return np.concatenate([[v[0]*np.sqrt(1 - 2*y)], lam - v[1:8]**2 - w*v[1:8], v[1:8], [w]])
+        go = lambda span, start, mass: solve_ivp(along, span, start, args=(mass,), rtol=1e-13, atol=1e-15, method="DOP853", dense_output=True)                   # noqa: E731
+        out = go((0, end), np.concatenate([[1.], l - 1 + 3*meet, np.zeros(8)]), m)
+        (r, u), (a, b) = (out.y[0, -1], out.y[1:8, -1]), (.3, .1)            # the layer: a = 4 pi r^2 rho, b = 4 pi r^2 p
+        y = m/r
+        z = np.sqrt(1 - 2*y)
+        X = (y + b)/z
+        lag = excess(y) - ((1 + z + X)/2 - (b + a/3)/X)
+        new = [go((end, 0), np.concatenate([[r], u*(1 - 6*lag*h), np.zeros(8)]), m + a*r*z*h).y[1:8, -1] for h in (step, -step)]
+        change = (new[0] - new[1])/(6*step)
+
+        def weight(s, v):                                                    # q = d ln m - d ln r at equal s, and the integral
+            o = out.sol(s)
+            y = m/o[0]
+            z = np.sqrt(1 - 2*y)
+            return np.concatenate([[y/z*v[0]], np.exp(o[15] + 2*o[8:15])*o[1:8]*y**2*v[0]/(2*z**3)])
+        part = -solve_ivp(weight, (end, 0), np.concatenate([[a*r*z/m], np.zeros(7)]), rtol=1e-11, atol=1e-14, method="DOP853").y[1:, -1]
+        want = -2*(lag*np.exp(out.y[15, -1] + 2*out.y[8:15, -1])*u + part)
+        self.assertLess(np.abs(change/want - 1).max(), 1e-6)
+        self.assertTrue(np.all(np.diff(want) < 0) and np.all(np.diff(want, 2) < 0))
+
 
 class Depth(unittest.TestCase):
     def test_how_far_a_change_inside_is_seen(self):
@@ -79,6 +118,26 @@ class Depth(unittest.TestCase):
         _, B, change, most = cores(star, .5)
         for (uniform, dense), a, b in zip(B, change, most):
             self.assertTrue(dense < 1 < uniform and 0 < a < b)
+
+    def test_where_two_stars_begin_to_differ(self):
+        """(21c) for two Newtonian bodies of layers with the same mass, equal outside 0.7 R, with 60 digits."""
+        from mpmath import log, lu_solve, matrix, mp, mpf, pi
+
+        def response(radii, density, l):
+            n, a, d = len(radii), [mpf(x) for x in radii], [mpf(x) for x in density] + [mpf(0)]
+            jump, k, A, b = [d[i] - d[i + 1] for i in range(n)], 4*pi/(2*l + 1), matrix(n, n), matrix(n, 1)
+            for i in range(n):
+                gravity = 4*pi/3*sum(jump[j]*a[j]**3 if j < i else d[i]*a[i]**3 for j in range(i + 1))/a[i]**2             # mass inside a_i: the jumps below it and a ball of the density there
+                for j in range(n):
+                    A[i, j] = (i == j) - k*jump[j]*a[j]**2*min(a[i], a[j])**l/max(a[i], a[j])**(l + 1)/gravity
+                b[i] = a[i]**l/gravity
+            x = lu_solve(A, b)                                               # displacements of the surfaces in a tide r^l
+            return sum(k*jump[j]*a[j]**(l + 2)*x[j] for j in range(n))
+        with mp.workdps(60):
+            core, rc = mpf("0.4"), mpf("0.7")
+            dense = (3*rc**3 - mpf("2.5")*(rc**3 - core**3))/core**3
+            a, b = (log(abs(response((rc, "0.85", 1), (3, 2, 1), l)/response((core, rc, "0.85", 1), (dense, "2.5", 2, 1), l) - 1)) for l in (64, 128))
+            self.assertLess(abs((b - a)/128/log(rc) - 1), 1e-3)              # rate per 2l + 1
 
 
 class Newton(unittest.TestCase):

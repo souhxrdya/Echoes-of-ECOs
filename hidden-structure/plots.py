@@ -107,6 +107,32 @@ def reach():
     finish(fig, "reach")
 
 
+def inwards():
+    """The outer fields of a nuclear star followed inwards as if there were no matter: least radius, and least response of the next multipole."""
+    d = load("bounds_inwards")
+    x = np.array(d["x"])
+    fig, ax = plt.subplots(figsize=(8.2, 5.), layout="constrained")
+    ax.axvspan(1, 1.1, color="#f3f3f3", linewidth=0, zorder=0)
+    for i, color in enumerate((BLUE, ORANGE, AQUA)):
+        ax.plot(x, d["fields"][i], color=color, linewidth=2.3)
+        ax.plot(d["true_x"], d["true"][i], color=color, linewidth=1.3, dashes=(3, 2))
+        note(ax, f"ℓ = {i + 2}", (1.093, d["fields"][i][int(np.argmin(np.abs(x - 1.093)))] - .028), color=INK, ha="right", va="top")
+    for r, at in zip(d["meet"], (d["at"][0][0], d["at"][1][1])):
+        ax.plot([r, r], [-.3, at], color=SOFT, linewidth=1, dashes=(2, 2), zorder=1.5)
+        ax.plot(r, at, "o", ms=8, color=INK, **RING, zorder=5)
+    ax.axvline(1, color=SOFT, linewidth=1)
+    note(ax, f"least radius: {d['meet'][0]:.3f} R from Λ$_2$ and Λ$_3$,\n{d['meet'][1]:.3f} R from Λ$_3$ and Λ$_4$", (d["meet"][1] + .005, -.27), color=INK)
+    note(ax, "where ℓ = 2 and ℓ = 3 meet, ℓ = 4 lies\nbelow them: this sets a least Λ$_4$", (.908, .02), color=INK)
+    ax.plot([d["meet"][0] + .002, .905], [d["at"][0][2], .06], color=SOFT, linewidth=.9)
+    note(ax, "dashed: true fields in the star", (.79, .68), color=INK)
+    note(ax, "solid: outer fields, followed inwards\nas if there were no matter", (1.006, -.1), color=INK)
+    note(ax, "outside", (1.006, 1.0))
+    note(ax, "star", (.994, 1.0), ha="right")
+    ax.set(xlim=(.75, 1.1), ylim=(-.3, 1.05), xlabel="radius over that of the star", ylabel="slope of the field, μ$_ℓ$ = (d ln f$_ℓ$/ds - ℓ + 1)/3")
+    ax.set_title("What the outer field alone says about the radius and the next multipole (SLy, 1.4 solar masses)", loc="left", fontsize=10.5)
+    finish(fig, "inwards")
+
+
 def crossing():
     """The two resonances while the core grows, and what they share."""
     rows = [r for r in load("crossing_core") if r["jump"] == 2.6]
@@ -344,5 +370,5 @@ def foresee():
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ("pairs", "sees", "reach", "crossing", "needed", "inspiral", "response", "waves", "region", "surface", "window", "foresee"):
+    for name in sys.argv[1:] or ("pairs", "sees", "inwards", "reach", "crossing", "needed", "inspiral", "response", "waves", "region", "surface", "window", "foresee"):
         globals()[name]()
