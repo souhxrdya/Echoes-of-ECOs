@@ -1,17 +1,20 @@
 """Newtonian bodies of uniform layers (sums of uniform balls): where the statements about static responses and moments can be proved and tried out at no cost.  Mass 1.
 
-    python newton.py moments    closed forms of the first three moments against the relativistic solver at small M/R, and the fourth for slow and rapid conversion
+    python newton.py moments    closed forms of the first four moments against the relativistic solver at small M/R, without and with buoyancy, for slow and for rapid conversion
     python newton.py radii      the equation of one effective radius, its form near uniform density, and the bound on R_4 from R_2 and R_3
     python newton.py centre     mean w^2: the bound from M and B_l alone, and its range among stars with the B_2 ... B_l of a polytrope (about two minutes)
+    python newton.py split      two incompressible layers: the density jump that an avoided crossing of the two modes needs
     python newton.py elastic    uniform solid spheres and fluid spheres with a solid shell: what rigidity does to the order of the radii
 """
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
+import store                                                                 # noqa: F401  before numpy
 import numpy as np
 from scipy.integrate import solve_ivp
-from scipy.optimize import minimize
+from scipy.linalg import eigh
+from scipy.optimize import brentq, minimize
 
 from bounds import L3, curve
 from store import WORKERS, save
@@ -47,6 +50,22 @@ def three_moments(a, step, l=2):
     return np.array([(l + 1)*(l + 2)/(l*(l - 1))*3/(2*l - 2)*powers(a, step, [l])[0], n*l*np.sum(step*a**(2*l + 1)), n*l*l*(step @ pair @ step)])
 
 
+def fourth_moment(a, step, l=2):
+    """S3 = n int rho |grad chi|^2, chi = g l r^(l-1) + the potential of the matter that the flow grad(r^l Y) moves; the flow has no change of volume, so no law of reaction enters, also not at a density step."""
+    step = step/(4*np.pi/3*np.sum(step*a**3))
+    inner, rho = np.append(0., a[:-1]), np.cumsum(step[::-1])[::-1]
+    x, v = np.polynomial.legendre.leggauss(8)
+    r = (a + inner)[:, None]/2 + (a - inner)[:, None]/2*x
+    mass = (np.append(0., np.cumsum(4*np.pi/3*rho*(a**3 - inner**3))[:-1]) - 4*np.pi/3*rho*inner**3)[:, None] + 4*np.pi/3*rho[:, None]*r**3
+    below = np.append(0., np.cumsum(step*a**(2*l + 1))[:-1])[:, None]*r**(-l - 1.)
+    above = np.cumsum(step[::-1])[::-1][:, None]*r**l
+    k = 4*np.pi*l/(2*l + 1)
+    chi = l*mass*r**(l - 3.) - k*(below + above)
+    dchi = l*(4*np.pi*rho[:, None]*r**(l - 1.) + (l - 3)*mass*r**(l - 4.)) - k*(-(l + 1)*below + l*above)/r
+    n = 4*np.pi*(l + 1)*(l + 2)/(l*(l - 1)*(2*l + 1))
+    return n*float(np.sum(rho[:, None]*(dchi**2 + l*(l + 1)*(chi/r)**2)*r*r*v*(a - inner)[:, None]/2))
+
+
 def moments():
     from fluid import Fluid, Hybrid, MATTER, Star, find
     from fluid import moments as sums
@@ -56,36 +75,31 @@ def moments():
     def layers(h):
         return Star(Hybrid(Hybrid(MATTER["uniform"], .3*h, .8, np.inf), .7*h, 1.5, np.inf), h, 1e-12)
 
-    def one(name, star, law, tau, l):
-        w, b = poles(Fluid(star, l, 26, frozen=law, tau=tau), 40*star.c**1.5, .02*star.c**1.5)
-        S = np.array(sums(w, b)[0][:3])                                      # in units of the mass
-        if name == "three layers":
-            a = np.append(np.sort(star.marks), star.radius)
-            rho = np.array([float(star.law((p + q)/2)(np.array(1e-9))[1]) for p, q in zip(np.append(0, a[:-1]), a)])
-            want = three_moments(a/star.mass, rho - np.append(rho[1:], 0.), l)
-        else:
-            x = np.linspace(0, 1, 1201)[1:]
-            h, _ = star.profile(np.append(1e-6, x[:-1])*star.radius)
-            rho = np.append(star.matter(h)[1], 0.)
-            middle = (x + np.append(0, x[:-1]))/2*star.radius
-            want = three_moments(middle/star.mass, rho[:-1] - rho[1:], l)
-        return S/want
-    for name, make, law, tau in (("three layers", layers, None, np.inf), ("three layers", layers, None, 0), ("n = 1", lambda h: find(MATTER["n=1"], h, low=.3*h), None, np.inf), ("n = 1, buoyancy", lambda h: find(MATTER["n=1"], h, low=.3*h), lambda c2, x: 2*c2, np.inf)):
+    def layered(star, n):
+        """Radii and steps of the density: n equal shells, and the jumps where they are."""
+        edge = np.unique(np.concatenate([np.linspace(0, 1, n + 1)[1:]*star.radius, star.marks]))
+        middle = (edge + np.append(0., edge[:-1]))/2
+        h, _ = star.profile(middle)
+        rho = np.array([float(star.law(r)(np.array(max(q, 1e-12)))[1]) for r, q in zip(middle, h)])
+        return edge/star.mass, rho - np.append(rho[1:], 0.)
+
+    def one(star, law, tau, l):
+        top = min(40*star.c**1.5, 2.6*star.c)
+        w, b = poles(Fluid(star, l, 30, frozen=law, tau=tau), top, .02*star.c**1.5)
+        a, step = layered(star, 1 if star.matter.v2 == np.inf else 1500) if hasattr(star.matter, "v2") else layered(star, 1500)
+        return np.array(sums(w, b)[0])/np.append(three_moments(a, step, l), fourth_moment(a, step, l))
+    polytrope = lambda h: find(MATTER["n=1"], h, low=.3*h)                   # noqa: E731
+    jump = lambda h: Star(Hybrid(MATTER["n=1"], .5*h, 1.2, .6*h), h, 1e-12)  # noqa: E731
+    double = lambda c2, x: 2*c2                                              # noqa: E731
+    for name, make, law, tau in (("three layers", layers, None, np.inf), ("three layers", layers, None, 0), ("n = 1", polytrope, None, np.inf), ("n = 1, buoyancy", polytrope, double, np.inf),
+                                 ("n = 1, jump 1.2", jump, None, np.inf), ("n = 1, jump 1.2", jump, None, 0)):
         for l in (2, 3):
-            h = .004
+            h = .006 if "jump" in name else .004
             s1, s2 = make(h), make(h/2)
-            r1, r2 = one(name, s1, law, tau, l), one(name, s2, law, tau, l)
+            r1, r2 = one(s1, law, tau, l), one(s2, law, tau, l)
             limit = r2 + (r2 - r1)*s2.c/(s1.c - s2.c)
             rows.append(dict(star=name, conversion="slow" if tau else "rapid", l=l, c=[s1.c, s2.c], ratio=[r1.tolist(), r2.tolist()], limit=limit.tolist()))
-            print(f"{name:16s} {rows[-1]['conversion']:5s} l {l}: S0, S1, S2 of the relativistic solver over the closed forms at M/R {s2.c:.4f}:", np.round(r2, 5), " extrapolated to 0:", np.round(limit, 6), flush=True)
-    for h, v2 in ((.02, .012), (.01, .006), (.005, .003)):                  # soft matter: the p modes, which carry a part of the fourth moment, lie within the band
-        s = Star(Hybrid(MATTER["n=1"], .5*h, 1.2, v2), h, 1e-12)
-        S = []
-        for tau in (np.inf, 0):
-            w, b = poles(Fluid(s, 2, 30, tau=tau), min(30*s.c**1.5, 2.4*s.c), .02*s.c**1.5)
-            S.append(sums(w, b)[0])
-        rows.append(dict(star="polytropic envelope, jump 1.2", c=s.c, slow_over_rapid=[x/y - 1 for x, y in zip(*S)]))
-        print(f"density jump in soft matter, M/R {s.c:.4f}: S0 ... S3 slow over rapid - 1:", " ".join(f"{x:+.1e}" for x in rows[-1]["slow_over_rapid"]), flush=True)
+            print(f"{name:16s} {rows[-1]['conversion']:5s} l {l}: S0 ... S3 of the relativistic solver over the closed forms at M/R {s2.c:.4f}:", np.round(r2, 5), " extrapolated to 0:", np.round(limit, 6), flush=True)
     return rows
 
 
@@ -199,6 +213,63 @@ def centre():
     return dict(largest_mean=top, rows=rows)
 
 
+def two_layers(a, jump, l=2, field=1):
+    """Two incompressible layers without conversion, core of the radius a (R = 1), densities 1 + jump and 1: the two w^2 in units of 4 pi G times the density outside, and their parts of the static response.
+    Potential flow; the energy of displaced surfaces in their own field and in that of the star.  field=0 leaves out their own field (Cowling approximation)."""
+    r, D = np.array([a, 1.]), np.array([jump, 1.])
+    g = np.array([(1 + jump)*a**3, 1 + jump*a**3])/3/r**2
+    K = np.diag(D*g*r**2) - field*np.outer(D*r**2, D*r**2)*np.array([[1/a, a**l], [a**l, 1.]])/(2*l + 1)
+    flow = np.linalg.inv(np.array([[l*a**(l - 1), -(l + 1)*a**(-l - 2)], [l, -(l + 1)]]))                          # potential r^l and r^(-l-1) from the two displacements
+    M = np.array([-a**2*np.array([a**l, a**(-l - 1)]) @ flow, np.array([1., 1.]) @ flow])
+    M[0, 0] += (1 + jump)*a**3/l
+    w2, x = eigh(K, (M + M.T)/2)
+    b = (D*r**(l + 2) @ x)**2/w2
+    return w2, b/b.sum()
+
+
+def threshold(l):
+    """Density ratio core/envelope above which the interface of a small core oscillates faster than the surface: (l+1)(x-1)[(2l-2)x + 3] = 2(l-1)[(l+1)x + l]."""
+    a, b, c = (l + 1)*(2*l - 2), (l + 1)*3 - (l + 1)*(2*l - 2) - 2*(l - 1)*(l + 1), -3*(l + 1) - 2*l*(l - 1)
+    return (-b + np.sqrt(b*b - 4*a*c))/(2*a)
+
+
+def weak(a, l=2, field=1):
+    """Coupling of the interface mode to a tide r^l for a small jump, over jump^2, displacement normalised to one in the kinetic energy (density outside = 1)."""
+    n = 2*l + 1
+    return a**(n/2)*np.sqrt(l*(l + 1)*(1 - a**n)/n)*(1 - a**3 - 3*field*(1 - a**n)/n)/(1 - 3*field/n)
+
+
+def split():
+    """For which density jumps can two modes share the static response equally?  And how weak is the second mode for a small jump?"""
+    out = dict(threshold=[], largest=[], weak=[])
+    a = np.concatenate([np.linspace(.005, .3, 600), np.linspace(.3, .995, 1200)])
+    for l in (2, 3, 4, 5, 6):
+        def interface_minus_surface(x):
+            w2, part = two_layers(.02, x - 1, l)                             # noqa: B023
+            return w2[np.argmin(part)] - w2[np.argmax(part)]
+        small = brentq(interface_minus_surface, 1.3, 4.)
+        out["threshold"].append(dict(l=l, density_ratio=threshold(l), small_core=small))
+        print(f"l = {l}: density ratio needed {threshold(l):.6f}, from the two modes of a core of 0.02 R {small:.6f}")
+    for l in (2, 3):
+        for jump in (.1, .2, .3, .4, .5, .6, .65, .7, .72, .74, .75, .8, .9, 1., 1.05, 1.2, 1.5, 2., 2.6, 4., 7., 10.):
+            v = np.array([two_layers(x, jump, l)[1].min() for x in a])
+            i = int(np.argmax(v))
+            out["largest"].append(dict(l=l, jump=jump, second=float(v[i]), core=float(a[i])))
+            print(f"l = {l}, jump {jump}: at most {v[i]:.4f} of the static response in the second mode, core {a[i]:.3f}")
+    fine = np.linspace(.2, .97, 7701)
+    for l in (2, 3, 4):
+        part = fine**(2*l + 1)*(1 - fine**3 - 3*(1 - fine**(2*l + 1))/(2*l + 1))**2*(2*l + 1)/(2*l - 2)                 # weak^2/w^2 over the response of the uniform star, over jump^3
+        fixed, full = weak(fine, l, 0), weak(fine, l)
+        k = int(np.argmax(fixed))
+        solver = []
+        for x, field in ((x, field) for x in (.3, .5, .7, .9) for field in (0, 1)):
+            w2, second = two_layers(x, 1e-4, l, field)
+            solver.append(float(np.sqrt(second[0]*w2[0]/(1/3 - field/(2*l + 1)))/1e-8/weak(x, l, field) - 1))         # 1/(1/3 - field/(2l+1)): response of the uniform star
+        out["weak"].append(dict(l=l, largest_part_over_jump3=float(part.max()), core=float(fine[part.argmax()]), peak_with_fixed_field=float(fine[k]), peak=float(fine[full.argmax()]), complete_over_fixed_field_there=float(full[k]/fixed[k]), solver=solver))
+        print(f"l = {l}, small jump: second mode at most {part.max():.5f} jump^3, core {fine[part.argmax()]:.3f}; coupling with the field held fixed largest at {fine[k]:.3f}, the complete one there {full[k]/fixed[k]:.4f} of it and largest at {fine[full.argmax()]:.3f}; formula against the two modes at jump 1e-4: {max(map(abs, solver)):.1e}")
+    return out
+
+
 def solid(l, a, mu):
     """Response of a sphere of uniform density, fluid inside a and solid outside, over that of the fluid sphere.  mu: shear modulus over density x surface gravity x radius.  Static, incompressible.
 
@@ -233,6 +304,18 @@ def elastic():
             falls = [int(l) for l, q in zip(ells[:-1], np.diff(x)) if q < 0]
             out["shells"].append(dict(thickness=d, mu=mu, radii=np.exp(x).tolist(), falls=falls))
             print(f"solid shell of thickness {d:g}, shear modulus {mu:g}: R_l/R", np.round(np.exp(x[[0, 1, 2, 4, 6, 10]]), 6), " R_(l+1) < R_l first at l =", falls[0] if falls else None)
+    step = lambda l, d, mu: np.log(solid(l + 1, 1 - d, mu))/(2*l + 3) - np.log(solid(l, 1 - d, mu))/(2*l + 1)            # noqa: E731
+    thick, mus, out["least"] = np.linspace(.02, .98, 97), 10**np.linspace(-3, 1, 161), []
+    for l in (2, 3, 4, 5):
+        v = np.array([[step(l, d, mu) for mu in mus] for d in thick])
+        i, j = np.unravel_index(np.argmin(v), v.shape)
+        r = minimize(lambda q: step(l, q[0], np.exp(q[1])), [thick[i], np.log(mus[j])], method="Nelder-Mead", options=dict(xatol=1e-6, fatol=1e-13))                # noqa: B023
+        below = v < 0
+        out["least"].append(dict(l=l, ln_ratio=float(r.fun), thickness=float(r.x[0]), mu=float(np.exp(r.x[1])), negative_for_thickness=[float(thick[below.any(1)].min()), float(thick[below.any(1)].max())], negative_up_to_mu=float(mus[below.any(0)].max())))
+        q = out["least"][-1]
+        print(f"smallest ln(R_{l+1}/R_{l}) of all solid shells: {q['ln_ratio']:.5f} at thickness {q['thickness']:.3f} and shear modulus {q['mu']:.3f}; negative for thickness {q['negative_for_thickness'][0]:.2f} to {q['negative_for_thickness'][1]:.2f} and up to the modulus {q['negative_up_to_mu']:.2f}")
+    d, mu = out["least"][0]["thickness"], out["least"][0]["mu"]
+    out["shells"].append(dict(thickness=d, mu=mu, radii=np.exp(size(np.array([solid(l, 1 - d, mu) for l in ells]))).tolist(), falls=[2]))
     return out
 
 

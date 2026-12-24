@@ -7,6 +7,7 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
+import store                                                                 # noqa: F401  before numpy
 import numpy as np
 
 from fluid import MATTER, Fluid, find, moments, outside, poles, tail

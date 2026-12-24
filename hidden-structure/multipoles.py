@@ -1,6 +1,8 @@
 """Static responses of many multipoles of one star at once, from the string equation of interior-response/DERIVATION.md, section 11.  Mass 1.
 
     u' = L - u^2 - (ln W)' u,   L = (l - 1)(l + 2),   u = f'/f continuous everywhere;  B_l follows from u at the surface."""
+
+import store                                                                 # noqa: F401  before numpy
 import numpy as np
 from scipy.integrate import solve_ivp
 

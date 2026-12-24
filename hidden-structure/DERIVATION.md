@@ -1,0 +1,289 @@
+# Theory
+
+Units and conventions are those of `interior-response/DERIVATION.md`: G = c = M = 1, t = -ω² (or s = -iω, t = s²), static response B_l with B_2 = 12 k_2 R⁵ = 18 Λ_2, B_3 = 50 Λ_3, B_4 = 262.5 Λ_4, Λ_l = λ_l/M^(2l+1);
+R_l is the radius of the uniform star that has the same mass and the same B_l. T_l(ω) is the tail factor, for l = 2 T = (1 + 4ω²)(1 + ω²) 4πω/(1 - e^(-4πω)). Numbers in brackets such as (8a) and (20) with the addition IR refer
+to that file. Statements are marked **[proved]**, **[proved, Newtonian]**, **[first order]** (exact in a stated limit), **[numerical]** or **[conjecture]**.
+
+Two things are kept apart throughout:
+
+* the *equilibrium*: mass and density as functions of the radius, given by ρ(p) in equilibrium, with jumps where a phase changes;
+* the *reaction law*: how a displaced piece of matter answers. Its density changes by Δρ = Δp/c_f² with a frozen sound speed c_f² ≥ c_e² = dp/dρ if composition or phase cannot follow, and a density jump may stay with the matter
+  (slow conversion) or with the pressure of the transition (rapid conversion), or anything in between (conversion time τ).
+
+## 1. Static fields do not see the reaction law  [proved]
+
+**Statement.** Let a static perfect-fluid star have ν' > 0 (gravity) everywhere outside its centre. For every l its static response B_l is the same for all reaction laws, also with density jumps, and it is the limit t → 0+ of the
+response to slowly growing fields for each of them.
+
+*Proof.* In a static perturbed configuration the fluid is at rest and p varies with the potential: ∂_i p = -(ρ + p) ∂_i ln(-g_tt)^(1/2). With δg_tt = -e^ν H Y the angular and the radial part give
+
+    δp = -½(ρ + p) H,     δρ = (ρ'/p') δp,                                                                       (1)
+
+ρ' and p' being those of the equilibrium; a density jump contributes a surface layer in the same way, since (1) says that surfaces of equal pressure are moved by ξ_p = -H/ν' and carry their density with them. So the field
+equations for H close without any knowledge of c_f. It remains to see that every reaction law allows this state. With the displacement ξ of the matter, Δp = δp + ξp' and Δρ = δρ + ξρ'; (1) gives Δρ = Δp/c_e², the law says
+Δρ = Δp/c_f². Where c_f ≠ c_e, therefore Δp = Δρ = 0 and ξ = -H/ν': the matter follows its surface of equal pressure, no element is compressed, and nothing has to react. At a jump the conditions of slow conversion ([ξ] = 0,
+[Δp] = 0) and those of rapid conversion ([Δp] = 0, [ξ - Δp/p'] = 0) both hold for it, and a finite conversion time asks for a tangential slip proportional to Δp, which is zero. The tangential displacement follows from Δρ = 0.
+This displacement has a finite norm, so the static state is reached with a finite derivative as t → 0+. ∎
+
+*Remarks.* (a) "Static" means slower than every oscillation that the reaction law allows. Stratified matter has g modes with frequencies down to zero; for real ω → 0 one crosses infinitely many of them, with strengths that go to
+zero. (b) So a pair of stars with identical backgrounds, identical B_l for *all* l and different spectra exists: take one equilibrium with a density jump and let it react slowly or rapidly. The theorem of
+section 13 IR, by which the B_l of all l fix a fluid star, fixes the equilibrium and nothing else. (c) That stratification leaves the Love number unchanged is known for smooth stars (Penner et al. 2011, in full
+relativity); new here are the density jumps, all reaction laws at once and the use as exact pairs. (d) Matter that is not a perfect fluid at rest is different: elastic or anisotropic matter needs its law already for the static response.
+
+## 2. The first four moments do not see it either  [proved, Newtonian]
+
+The displacement obeys (C + t) ξ = P for a tidal field r^l Y of unit strength, P = ∇(r^l Y), with an operator C that is symmetric in <a, b> = ∫ρ a·b dV (Lynden-Bell and Ostriker 1967). Hence
+
+    B(t) = Σ_j β_j/(ω_j² + t),   β_j ≥ 0,     S_k = Σ_j β_j ω_j^(2k-2) = N <P, C^(k-1) P>,     N = 4π(l+1)(l+2)/[(l-1) l (2l+1)].                 (2)
+
+S_0 = B. The flow P has no divergence and is continuous. So Δp = Δρ = 0 for it, the conditions of slow and of rapid conversion hold, P lies in the domain of C for every reaction law, and CP is the same for all of them:
+
+    C P = ∇χ,     χ = g ξ_r + δΦ,     ξ_r = l r^(l-1),                                                            (3)
+
+δΦ being the potential of the density change -ξ_r ρ'. Therefore S_1 = N<P, P>, S_2 = N<P, CP> and S_3 = N<CP, CP> depend on the density profile alone:
+
+    S_1 = [(l+1)(l+2)/(l-1)] ∫ r^(2l-2) dm          (l = 2: 12 ∫ r² dm),
+    S_2 = N l² Σ_ij Δ_i Δ_j · 2π [ a_<³ a_>^(2l-2)/3 + a_<^(2l+1)/3 - 2 a_<^(2l+1)/(2l+1) ],                        (4)
+    S_3 = N ∫ ρ |∇χ|² dV,
+
+with density steps Δ_i at the radii a_i (a smooth profile is a sum of small steps), a_< and a_> the smaller and the larger of a_i, a_j. The first moment in which the law enters is S_4 = N<CP, C CP>: ∇χ has a divergence, and matter is
+compressed. In time: after a sudden pull the quadrupole moment follows S_1 u - S_2 u³/6 + S_3 u⁵/120 - ...; up to the fifth power of the time no property of the matter but its density shows.
+
+S_1 is known as the sum rule for damping rates of Reisenegger (1994, his equation 17). *Checks* (`newton.py moments`): the relativistic solver, extrapolated to M/R = 0, agrees with S_0 to S_3 within 5e-4 for polytropes without
+and with buoyancy and for a density jump with slow and with rapid conversion, l = 2 and 3. For incompressible layers S_0, S_1, S_2 agree in the same way and S_3 does not: there a part of it sits in sound waves of infinite frequency.
+
+*In full relativity* the four moments are not exactly equal **[numerical]**: for c_f² = 4 c_e² throughout a polytrope of M/R = 0.1 the relative differences are 3e-7 (S_0), 3e-5, 2e-3 and 0.14; slow against rapid conversion in the
+star of two phases -5e-7, -3e-5, -2e-3, -0.06 (`laws.py moments`). B itself is exact by section 1; the difference in S_0 is that of a sum over modes below a cut.
+
+## 3. A window for every resonance  [proved, Newtonian]
+
+Let φ_j = β_j/(ω_j² B) be the part of the static response that resonance j carries, Σφ_j = 1. With
+
+    Ē = S_1/S_0 (mean of ω²),     δ = S_0 S_2/S_1² - 1 (relative variance),                                        (5)
+
+both fixed by the equilibrium, every resonance of every reaction law obeys
+
+    (ω_j²/Ē - 1)² ≤ δ (1 - φ_j)/φ_j.                                                                             (6)
+
+*Proof.* Σφ_i(ω_i² - Ē) = 0 and Σφ_i(ω_i² - Ē)² = Ē²δ. By Cauchy and Schwarz the resonances other than j contribute at least φ_j²(ω_j² - Ē)²/(1 - φ_j) to the second sum. ∎ Equality holds if the others share one frequency.
+
+*Consequences.* (a) A resonance that carries more than half of B lies within √δ of the mean. (b) Two resonances that carry everything, with the parts φ and 1 - φ, are apart by
+
+    |ω_2² - ω_1²| = Ē √(δ/[φ(1-φ)]) ≥ 2 Ē √δ.                                                                    (7)
+
+If a parameter of the star moves the two through each other, they stay apart; the least distance occurs where both carry one half, and the equilibrium alone sets it. (c) For every t ≥ 0 the frozen star answers less than the one in
+equilibrium, B_frozen(t) ≤ B_equilibrium(t), because c_f ≥ c_e and a fixed phase both raise the energy of a displacement; the two agree at t = 0 and in the first four orders at t → ∞.
+
+`laws.py window` compares 24 reaction laws for each of three smooth stars and both conversion laws for the pairs in full relativity: 403 resonances of the smooth stars reach up to 0.976, 0.995 and 1.002 of the bound.
+
+## 4. Two resonances of a star with a density jump
+
+**What the two modes are.** A star with one strong jump has two surfaces, the outer one and the interface, each with a mode. If the core is small, the mode of the outer surface carries B and the interface is a weak line below or above;
+if it is large, the interface lies close below the surface. In between the two frequencies approach each other, and the modes exchange their character: neither continues "the" f mode. With (7) the point of closest approach is where both
+carry one half of B. For rapid conversion there is no restoring force at the interface; then one mode carries all of B but the small part of the sound waves, at the root of the same mean Ē.
+
+**When they can meet.** Take two incompressible layers in Newtonian gravity with the densities xρ (core) and ρ, without conversion. The interface of a small core oscillates in an envelope without end and in its own field, the surface like that of a uniform star:
+
+    ω_i² = 4πρ l(l+1)(x-1)/[(l+1)x + l] · [x/3 - (x-1)/(2l+1)],          ω_f² = (8π/3)ρ l(l-1)/(2l+1).
+
+When the core grows up to the surface, the envelope becomes a thin layer; the interface mode falls to zero and loses its part of B. If ω_i > ω_f for the small core, the lower mode therefore starts with all of B and ends with nothing, and in between there is a core with equal parts. The condition is
+
+    (l+1)(x-1)[(2l-2)x + 3] > 2(l-1)[(l+1)x + l]:       x > x_l,    x_2 = (3 + √321)/12 = 1.743,   x_3 = 2,   x_4 = 2.115,   x_∞ = 1 + √2      **[proved, Newtonian]**.
+
+Below x_l the second mode stays weak for every size of the core; for l = 2 it has at most 0.4 per cent of B at x = 1.5, 2.9 at 1.7, 8.5 at 1.74 **[numerical]** (`newton.py split`). On the other hand a small core makes a star unstable against rapid conversion if x > 3/2 (more exactly 3/2 + 3p/2ρ, Seidov 1971;
+Alford et al. 2013, equation 2), and the sequence of masses is interrupted. Since x_2 is larger, two modes of equal strength occur only in matter with an interrupted sequence, in stars of its second branch. For nuclear envelopes in general relativity the jump that is needed is 1.15 to 1.95 times the critical one (`crossing.py needed`).
+
+**A weak transition.** Take a small relative jump ε at the radius aR of a uniform star and expand the 2 × 2 problem for the displacements of the interface and of the surface (potential flow in both layers, `two_layers` in `newton.py`) in ε. With n = 2l+1
+
+    ω_i² = ε (GM/R³) l(l+1)(1 - aⁿ)/n,
+    part of the interface mode in B = ε³ · n/(2l-2) · aⁿ [1 - a³ - 3(1 - aⁿ)/n]²   ≤  0.0110 ε³ for l = 2      **[proved, Newtonian; numerically within 1.2e-4 at ε = 1e-4]**.
+
+The first line is the result of Counsell et al. (2025). To first order in ε the coupling to a tide vanishes: while the interface moves by 1 the surface moves by -ε a^(l+2), just so much that the field outside is cancelled. The second order decides, and there the answer of the gravitational field counts. If it is held fixed, as in that paper, the bracket is 1 - a³ alone and the coupling is
+larger by [1 - 3/n]/[1 - 3(1 - aⁿ)/(n(1 - a³))], that is 1.79 at a = 0.726 where it is largest in their approximation, and without limit when the interface comes close to the surface. For 37 relativistic hybrid stars of 1.4 solar masses the phase shift of section 7, which goes with the square of the coupling, comes out 1.06 to 26 times too large with the field held fixed (`inspiral.py`).
+
+**A jump as the limit of a thin layer** **[numerical]**. Spread the jump of the matched star over a layer with the small squared sound speed c_e². If the matter there has one equation of state, there is one line for every thickness, and it goes over into that of *rapid* conversion:
+c_e² = 0.01, 0.001, 0 give ω = 0.03932, 0.03939, 0.03941, always with more than 99.8 per cent of B. If the composition is frozen in the layer (c_f² = 1), there are two lines, and they go over into those of *slow* conversion: 0.0343 and 0.0407 (21 and 79 per cent), 0.0352 and
+0.0410 (28 and 72), 0.0353 and 0.0411 (28 and 72). B and Ē are the same for both, at every thickness (`laws.py layer`, without radiation). So neither conversion law is an artefact of a sharp surface, and a crossover can hide a second mode as well as a jump can.
+
+**The hidden line.** If one line is seen, with ω_1 and γ_1, it carries p = 90 γ_1/(ω_1⁶ T(ω_1) B s) of the static response (l = 2; s is close to 1 and is the sum of the same expression over all lines, section 5). If the
+rest sits in one other line,
+
+    ω_2² = (Ē - p ω_1²)/(1 - p),     γ_2 = (1 - p) s B ω_2⁶ T(ω_2)/90.                                            (8)
+
+An error dĒ of the mean moves ω_2² by dĒ/(1 - p): the weaker the hidden line, the less (8) says about its place. That there is one, p < 1, does not suffer from this.
+
+## 5. Damping of all resonances together
+
+**In full relativity.** Write the response at the surface as λ(t) = L(t) - S(t), S = Σ_k g_k/(w_k² + t) with the levels of the fluid (Ψ = 0 at the surface), L the rest: the same space-time with matter at rest. Let λ_out(ω) be Ψ'/Ψ of the
+outgoing solution, G = 1/(L - λ_out), Γ(ω) = Im G(ω) and F = 1/(1/S - G). The resonances are the poles of F.
+
+For Im ω² > 0 one has Im S > 0; Im λ_out > 0, from the equation of the outgoing solution; and Im L ≤ 0, because -λ = a + Σ g/(w² - ω²) with positive strengths (section 2 IR) and L only lacks some of the terms. So
+Im G > 0, then Im F > 0. F is analytic for Im ω > 0 if the star is stable and falls off as ω^-2. The dispersion relation at ω = 0 reads
+
+    (2/π) ∫_0^∞ Im F dω/ω = F(0) = S(0)/[1 - G(0) S(0)].                                                         (9)
+
+On the real axis Im F = Γ |F|² ≥ 0. A narrow resonance at ω_j - iγ_j contributes 2γ_j/(ω_j Γ(ω_j)), so
+
+    Σ_lines 2γ_j/(ω_j Γ(ω_j)) + (what is radiated outside the lines, ≥ 0) = F(0).                                 (10)
+
+The right side holds static numbers only, B and the axial response of the same geometry. Every term is positive **[proved for narrow lines]**: the damping of all lines together has an upper bound that a transfer of strength between modes cannot
+change. `damping.py` finds the sum satisfied within 2.4e-5, with 0.989 to 0.998 of it in the lines.
+
+**Slow resonances.** For ω → 0 at fixed M/R each term of (10) over F(0) tends to 90 γ_j/[ω_j⁶ T(ω_j) (B - B_still)], B_still being the static response with matter at rest as in (8b) IR. So (10) becomes
+
+    Σ_j 90 γ_j/(ω_j⁶ T(ω_j)) = B - B_still          (general l: 90 → 2 (2l-1)!! (2l+1)!!, ω⁶ → ω^(2l+2))  [first order],   (11)
+
+which for one mode is (8b) IR. In Newtonian gravity the other moments give two more sums, over γ/(ω⁴T) and γ/(ω²T), equal to S_1/90 (Reisenegger) and S_2/90. Of the three, (11) has an exact form in relativity, (10), because a static
+problem stands on its right.
+
+*Why the damping of a star with one strong mode is so tight:* the f mode uses up more than 98 per cent of a sum in which all terms are positive. *What happens when a second mode takes over a part:* its line brings the same amount to (10) that the first
+one loses, and the law for the single damping rate fails by the share that has moved. Internal friction adds to the widths but not to (10), which counts gravitational waves only.
+
+## 6. Which mode is the main one
+
+Three rules have been used, g/w⁴ and g/w² of the levels, and the part φ of the static response that an outgoing mode carries,
+
+    φ_j = 90 γ_j/(ω_j⁶ T(ω_j) B)     (l = 2).                                                                    (12)
+
+g/w⁴ is the slope dλ/dt that a level contributes, g/w² its static value. Both belong to a surface that is held fixed (Ψ = 0), and where two modes are close, holding the surface mixes them anew: in the matched star of two phases the two
+levels carry 1 and 99 per cent of Σg/w², the two modes 32 and 68 per cent of B. The physical question, which oscillation answers a slow tide, has the answer (12). For "which one has the pattern of the f mode" the right number is the squared
+overlap with the flow ∇(r^l Y), normalized: this is β_j/S_1 = φ_j ω_j²/Ē. The two differ by the factor ω_j²/Ē only. For "which one does this encounter excite" one needs the wave of the encounter as well, section 7.
+
+One outgoing mode lies below the first level and one between every two neighbouring levels, because λ rises from -∞ to ∞ between levels while Re λ_out varies slowly.
+
+## 7. Energy that an encounter leaves in the modes
+
+By (11) IR the energy in line j is 4πγ_j |a_in|² ω_j² Σ_m|Ψ_H,m(ω_j)|². With (12) this is φ_j 𝓔(ω_j²), 𝓔 being a smooth function of the frequency fixed by the orbit and by B. Then
+
+    Σ_j φ_j 𝓔(ω_j²) = 𝓔(Ē) + ½ 𝓔''(Ē) Ē² δ + ...                                                                  (13)
+
+and both terms are fixed by the equilibrium: up to the third power of the spread √δ the total energy that the star takes from the encounter does not tell how it is divided **[first order in δ]**. What tells is time: lines at ω_1 and ω_2 get out of step after π/|ω_2 - ω_1|.
+
+**In an inspiral** the frequency of the tide, twice that of the orbit, sweeps slowly through the lines. For a Newtonian orbit with quadrupole radiation, a companion of mass qM and a narrow line, the energy that mode j takes shifts the orbital phase by (Lai 1994)
+|ΔΦ_j| = (5π²/1024)(R/M)⁵ Q_j²/[ω̃_j² q(1+q)], with ω̃² = ω²R³/M and Q the overlap of the mode with r²Y, displacement normalised to MR². The static response is the sum over the same overlaps, k_2 φ_j = (2π/5) Q_j²/ω̃_j². Hence
+
+    |ΔΦ_j| = (75π/4096) Λ_2 φ_j/[q(1+q)],          Σ_j |ΔΦ_j| = (75π/4096) Λ_2/[q(1+q)]      **[first order]**.                 (25)
+
+The first formula is known (Gao and Steinhoff 2026, equation 134; relativistic corrections of the orbit raise it by 7 to 17 per cent). So the inspiral, like the slow tide, sees of each mode its part φ_j only, and static data fix the total for all resonances together. With (10), the damping of the main mode tells how much is left for all others. For two equal stars contact is at ω̃ = 1; a mode with ω̃_j > 1 is not reached.
+With (12) the static response drops out, and frequency and damping of the mode are all that is needed (M = 1):
+
+    |ΔΦ_j| = (375π/4096) γ_j/[ω_j⁶ T(ω_j) q(1+q)].                                                                (26)
+
+Zhong et al. (2026) get this from the scattering of waves by the star, their equations (33) and (43) with the residue 2γ_j, but without T: they relate the wave far away to the tide near the star as in flat space. T is needed. With it the parts of all modes add up to the static response, without it the f mode alone would
+carry 1.3 to 1.8 times as much in the pairs of this study.
+
+**Overlap integrals** **[proved]**. In a relativistic star φ_j belongs to the answer of the star together with its field. If the field is held fixed instead, a slowly changing tide h_tt = e^(2Φ) ψ does the work ½∫√-g ψ δρ d³x on a displacement ξ. With δρ = -ξ·∇ρ - (ρ+p) div ξ (matter keeps its composition and its phase; div in the metric γ of
+space, √-g = e^Φ √γ) and ∇p = -(ρ+p)∇Φ one integration by parts gives, for every ξ and ψ and with jumps of the density,
+
+    ½ ∫√-g ψ δρ d³x = ½ ∫√-g (ρ+p) ξ·∇ψ d³x.                                                                      (27)
+
+So the lapse e^Φ enters the coupling through √-g only, while the kinetic energy has √-g e^(-2Φ). In a slow oscillation of matter without stratification the density at a fixed place does not change, up to the order ω², except where a jump passes by. Hence the coupling to a weak transition is at most of the order of the jump. (The other
+components of the tide couple to δp, which is of the order ω², the same order.) With one more factor e^(-kΦ) under the right integral one gets instead (27) for the tide e^(-kΦ) ψ plus
+
+    (k/2) ∫√-g e^(-kΦ) (ρ+p) ψ ξ·∇Φ d³x,                                                                          (28)
+
+which does not become small with the jump. Then Q²/ω² grows like 1/jump when the transition gets weaker, whereas the true value falls like its third power (section 4). Miao et al. (2023) have k = 2: in their equation (24) the force of the tide is e^(-2Φ)∇U with U = -h_tt/2, where ∇(e^(-2Φ)U) is needed. Pereira et al. (2025),
+equation (2), have k = 1. Kuan et al. (2021), Counsell et al. (2025) and Zhong et al. (2026) have k = 0; Hegade K.R. et al. (2026) show that this form follows from the complete theory if the field of the disturbance is left out and the tide is taken as r²Y throughout the star. How far each estimate is off is calculated in `inspiral.py`.
+
+## 8. Mean frequency and static response  [proved, Newtonian]
+
+Let q be the mean of ω² over that of the uniform star with the same M and B_l, both for the part of the star inside r. With s = ln(r/R_l) and G_l of section 9
+
+    dq/d ln m = [(2l+1)/3] e^((2l-2)s) - q [1 + (2l-2) G_l(s)],     q = 1 at the centre,                          (14)
+
+because Ē = S_1/S_0 and S_1 ~ ∫r^(2l-2)dm, S_0 ~ R_l^(2l+1). q cannot pass the largest value of the ratio of the two terms: q ≤ 1.00056 for l = 2, q ≤ 1 for l ≥ 3, if s ≥ 0, that is if the density nowhere exceeds the mean density inside.
+The lowest mode lies below the mean, so ω_1² ≤ 1.00056 · (4/5) M/R_2³ for the lowest quadrupole mode of any such star. There is no lower bound from B_l alone. (14) also explains why the relation between frequency and deformability is
+tight: value and slope of its right side vanish together at the uniform star. (That the relation is stationary near incompressible matter is known: Chan et al. 2014.)
+
+With more static responses the range of the mean shrinks, but the spread δ is not bounded from above by any number of them that was tried (`newton.py centre`, results in RESULTS.md).
+
+## 9. Order of the effective radii: a short proof in Newtonian gravity  [proved, Newtonian]
+
+The string equation (18) IR becomes, for u = d ln f/d ln r and D = d ln m/d ln r = 3ρ/ρ̄ (ρ̄: mean density inside r),
+
+    u' = (l + 2 - u)(l - 1 + u) - 2Du.                                                                           (15)
+
+Let R_l(r) be the radius of the uniform ball that has the mass m(r) and the response of the part inside r. Matching u to the field outside gives (l+2-u)/(l-1+u) = [3/(2l-2)] (R_l/r)^(2l+1), and (15) turns into one closed equation per multipole:
+
+    d ln R_l/d ln m = G_l(s),     s = ln(r/R_l),     G_l(s) = e^((2l+1)s)/3 - 12 sinh²[(2l+1)s/2]/(2l+1)².         (16)
+
+(i) G_l(0) = 1/3, and ds/d ln m = 1/D - G_l(s) ≥ 0 at s = 0 if ρ ≤ ρ̄. So s ≥ 0: R_l ≤ r. (ii) For s > 0, G_l(s) rises with l: with y = (2l+1)s, ∂G/∂ ln y at fixed s is y e^y/3 - 6s²[y sinh y - 2(cosh y - 1)]/y², and
+6s² = 6y²/(2l+1)² ≤ 6y²/25, so the second term is at most (6/25) y sinh y < y e^y/3. (iii) All R_l start equal at the centre. Where R_l = R_l' with l' > l, R_l' grows at least as fast; so it never falls below. ∎
+
+Hence R_2 ≤ R_3 ≤ ... ≤ R. Only one thing about the matter is used: nowhere is the density larger than the mean density inside. Since G_l also rises with s, each R_l is a rising functional of r(m): move every shell of a body outwards, and all R_l grow.
+The proof of (20) IR for full relativity was read again step by step for this study; no gap was found beyond those closed in the commit d41bc94. A proof as short as this one was not found for relativity: with the variable
+N of section 12 IR one obtains R_l ≤ R in two lines, but not the order.
+
+**Near uniform density** (16) can be solved: with y = r/R
+
+    ln(R/R_l) = ∫_0^1 y^(2l) [1 - ρ(y)/ρ̄(y)] dy   [first order],                                                 (17)
+
+the moments of one positive function (Hausdorff). So the sequence ln(R/R_l) is not only falling but completely monotone in l, and for a density that falls once, at x, ln(R_4/R_3)/ln(R_3/R_2) = (1 + 2x²)/3.
+
+## 10. Three multipoles  [numerical, conjecture]
+
+Given R_2 and R_3, the smallest R_4 found belongs to a point mass μ in the centre of a uniform ball,
+
+    ln(R_l/R) = [ln(1 - μ) - ln(1 + 3μ/(2l-2))]/(2l+1).                                                          (18)
+
+It gives R_4/R_3 as a function of R_3/R_2, with ln(R_4/R_3)/ln(R_3/R_2) = 1/3 at uniform density, 0.340 at ln(R_3/R_2) = 0.01, 0.399 at 0.1 and 0.499 at 0.4. In favour: 54 951 random Newtonian bodies of two to six layers stay above
+(smallest ratio 1.000000000); a small additional step anywhere in the ball raises R_4 at fixed R_2, R_3 (first variation ≥ 0); 1266 random relativistic stars stay above by 0.1 per cent (M/R below 0.05) to 5.5 per cent (above 0.3).
+A proof is missing. The bound is stronger than R_4 ≥ R_3.
+
+## 11. High multipoles  [proved]
+
+**Statement.** Let a static perfect-fluid star with ρ, p ≥ 0 and bounded density reach up to R, that is, every shell R - ε < r < R contains matter. Then R_l → R for l → ∞. With z_s = (1 - 2M/R)^(1/2)
+
+    ρ(R) = ρ_s > 0:                         (2l+1) ln(R/R_l)/z_s → ln(ρ̄/ρ_s),                                     (19)
+    ρ = ρ̄ κ s̃ⁿ, s̃ = proper depth/R:         (2l+1) ln(R/R_l)/z_s = n ln(2l+1) - ln[κ Γ(n+1)] + o(1).               (20)
+
+*Proof.* Compare W, f, u of the star (section 11 IR) with W₀, h, v of the vacuum of the same mass, continued inwards with h ~ U, the field without a body. Then
+
+    [h W f' - f W₀ h']' = (W - W₀)(f'h' + Λ f h),     Λ = (l-1)(l+2).                                             (21)
+
+Near the surface W < W₀: from (19) IR (ln W₀/W)' = -8πr²ρ/X up to terms with the integral of ρ over the depth, which are smaller by a factor of the order of the depth. Within a fixed depth s₁ (ln W)' is bounded, so by (18) IR both u and v lie
+between √Λ - K and √Λ + K, and f, h (1 at the surface) behave like e^(-(√Λ ± K)|s|). Integrate (21) from the depth s₁ to the surface, where W = W₀. All contributions have one sign, those from depths between ε and 2ε < s₁ amount to at least
+c(ε) e^(-4ε(√Λ+K)) with c(ε) > 0, because there is matter above them, and the term at s₁ is at most C √Λ e^(-2s₁(√Λ-K)). For large l the first wins: v - u ≥ c' e^(-4ε√Λ(1+o(1))). For the uniform star with the radius R_l, whose surface lies at the
+depth s_l = ln(R/R_l)/z_s in the vacuum field, the same identity gives v - u ≤ C Λ e^(-2 s_l √Λ (1-o(1))). Hence s_l ≤ 2ε + o(1) for every ε. In the other direction (21) gives B_l ≤ C Λ R^(2l+1), so limsup R_l ≤ R. For the rates insert
+ln(W₀/W) = 6 z_s ∫(ρ/ρ̄) d|s| and f, h ~ e^(-√Λ|s|) into (21). ∎
+
+*Consequences.* (a) The static responses of high multipoles measure the radius of the star, and then the density at its surface or, if that vanishes, the exponent n of the envelope, without an equation of state. (b) A density jump at the depth s_i
+changes B_l by a relative amount of order e^(-(2l+1)s_i): high multipoles know nothing of the core. Two stars whose B_l agree for *all* large l to better than e^(-(2l+1)s) have the same envelope down to s. (c) So information about the
+interior sits in the low multipoles, and the pairs of this study are possible because there are few of them.
+
+## 12. Any static perfect fluid  [proved]
+
+For a sphere r outside the matter let u_l be the logarithmic derivative that belongs to B_l there. As a function of Λ, u is the Weyl function of a string with W > 0:
+
+    u(Λ) = ∫ Λ/(Λ + σ) dμ(σ) + bΛ,   dμ, b ≥ 0;     [u_i - u_j]/(Λ_i - Λ_j) = ∫W f_i f_j ds / [W₀ f_i(0) f_j(0)].     (22)
+
+(u(0) = 0, because Λ = 0 is solved by a constant.) So the matrix of divided differences of the u_l is positive semidefinite for every static perfect fluid, whatever its density does, and measured B_2 ... B_L are possible with a radius r only if a
+measure μ exists: a linear programme. Its result is twofold (`bounds.py radius`): a least radius, and, if the radius is known, a range for the next multipole. These bounds hold without any assumption on the density, and they are weak: at known radius B_2 allows
+a B_3 of 2 to 4 times the true value and in most cases does not fix its sign. The strong statement, the order of the radii, comes from ρ ≤ ρ̄.
+
+**As a test in measurable numbers.** The least Λ_3 for given Λ_2 is that of the uniform star. In Newtonian gravity
+
+    Λ_3 ≥ 0.05 · 2^(7/5) Λ_2^(7/5) = 0.1320 Λ_2^(7/5),
+
+and in relativity, within 1.2e-5 for M/R between 0.02 and 0.42,
+
+    ln Λ_3 ≥ F(ln Λ_2) = (7/5) ln Λ_2 + ln(0.05·2^(7/5)) + Σ_k q_k Λ_2^(-k/5),     q = 0.193051, 0.223860, -0.026420, 0.184023, -0.099614, 0.012613.      (23)
+
+D = ln Λ_3 - F(ln Λ_2) ≥ 0 is the null hypothesis "a fluid at rest". Its variance is σ_3² + F'²σ_2² - 2F'ϱσ_2σ_3 with the correlation ϱ; F' = 1.36 to 1.39 for nuclear stars, and since the bound is reached at the edge of the null hypothesis, the usual
+one-sided mixture ½δ_0 + ½χ²_1 applies to the likelihood ratio. With the measured λ_l = Λ_l M^(2l+1) the mass enters through dD/d ln M = -(7 - 5F') only, -0.05 to -0.2: the test hardly needs it. D < 0 excludes a static fluid; D ≥ 0 proves nothing.
+
+## 13. Rigidity  [proved, Newtonian, uniform density]
+
+An incompressible solid of uniform density and shear modulus μ: with s' = stress - (ρgU - ρφ) 1 the equation of equilibrium is div s' = 0, gravity enters at the surfaces only, and the displacement is a sum of four powers of r. For a sphere
+that is solid throughout (Kelvin)
+
+    k_l = k_l(fluid) / {1 + [(2l² + 4l + 3)/l] μ/(ρgR)}:                                                         (24)
+
+the low multipoles are suppressed most, all R_l fall and R_3/R_2 rises. For a fluid sphere with a solid shell the 5 × 5 system of `newton.py` gives both signs. Rigidity therefore can break the order of the radii, but only by little: the smallest values of ln(R_(l+1)/R_l) for
+all thicknesses and all μ are -0.0038, -0.0091, -0.0097, -0.0088 for l = 2, 3, 4, 5 **[numerical]**. A violation of more than one per cent needs something else than a solid shell of this kind. A solid core of the same density as the fluid around it changes nothing at all.
+
+## 14. A finite conversion time  [numerical]
+
+Between slow (τ = ∞) and rapid conversion (τ = 0) the interface obeys e^(-ν) t [V] = Δp [1/(ρ+p)] sτ/(1 + sτ), linear relaxation with s = -iω. Static fields do not depend on τ (section 1). At ωτ ~ 1 the resonances are damped by the conversion, with widths up to
+the order of the frequency for the mode of the interface. Two ways lead from the two modes at τ = ∞ to the two at τ = 0: for small cores the lower mode becomes the strong one, for large cores the upper one. The sequences are separated by a star and a time τ at which both modes
+coincide in one point of the complex plane; there the response has a double pole. For c_s = 1 in both phases, jump 2.6 and h_c = 0.1157: core radius 0.653 R, ωτ = 1.38.

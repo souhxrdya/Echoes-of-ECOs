@@ -11,15 +11,16 @@ import time
 import warnings
 from concurrent.futures import ProcessPoolExecutor
 
+import store                                                                 # noqa: F401  before numpy
 import numpy as np
 from scipy.optimize import brentq, linprog
 from scipy.special import gammaln
 
 from bodies import matched
-from fluid import MATTER, find
+from fluid import MATTER, Fluid, Star, find, modes
 from multipoles import responses
 from store import WORKERS, load, save
-from ladder import Body, first_level, rational                               # interior-response
+from ladder import first_level, rational                                     # interior-response
 from interior.waves import lowest
 from order import lowest_response, radius, response, slope_outside, uniform_response
 from radii import layered, static_response
@@ -189,7 +190,10 @@ def one_gravastar(args):
 
 
 def uniform_frequency(c):
-    return Body("uniform", float(c)).z.real
+    """Real part of the lowest quadrupole mode of the uniform star, built from its known enthalpy in the centre (up to c = 4/9)."""
+    q = np.sqrt(1 - 2*c)
+    z, part, _ = modes(Fluid(Star(MATTER["uniform"], float(np.log(1 + (1 - q)/(3*q - 1)))), 2, 20), .3)
+    return z[np.argmax(part)].real
 
 
 def gravastars():
@@ -201,22 +205,24 @@ def gravastars():
     order = r[:, 1] >= r[:, 0]
     left = order & (b >= np.array([curve(x) for x in a]))
     print(f"{len(grid)} gravastars; B_2 not below that of every star: {np.isfinite(r[:, 0]).sum()}; R_3 >= R_2: {order.sum()}; also R_4 >= R_3: {(order & (b >= 0)).sum()}; also above the bound from R_2 and R_3: {left.sum()}")
-    x = np.cos(np.pi*(np.arange(18) + .5)/18)
-    lo, hi = .045, .427
+    x = np.cos(np.pi*(np.arange(24) + .5)/24)
+    lo, hi = np.sqrt(4/9 - .4385), np.sqrt(4/9 - .045)                       # of (4/9 - M/R)^(1/2), in which the frequency of the uniform star is smooth up to the largest M/R
     with ProcessPoolExecutor(WORKERS) as pool:
-        w = np.array(list(pool.map(uniform_frequency, lo + (hi - lo)*(x + 1)/2)))
+        c = 4/9 - (lo + (hi - lo)*(x + 1)/2)**2
+        w = np.array(list(pool.map(uniform_frequency, c)))
         more = list(pool.map(one_gravastar, [(g["c"], g["body"][2]) for g, k in zip(grid, order) if k], chunksize=4))
-    fit = np.polynomial.chebyshev.chebfit(x, np.log(w**2/(lo + (hi - lo)*(x + 1)/2)**3), 15)
+    fit = np.polynomial.chebyshev.chebfit(x, np.log(w**2/c**3), 21)
+    uniform = lambda c: np.exp(np.polynomial.chebyshev.chebval(2*(np.sqrt(4/9 - c) - lo)/(hi - lo) - 1, fit))                               # w^2/(M/R)^3 # noqa: E731
     rows, ells = [], np.arange(2, 9)
     for i, (B, f) in zip(np.nonzero(order)[0], more):
         c, R = grid[i]["c"], [size(l, v) for l, v in zip(ells, B)]
-        y = 2*(1/R[0] - lo)/(hi - lo) - 1
-        rows.append(dict(c=c, v2=grid[i]["body"][2], left=bool(left[i]), R_over_R=[v*c for v in R], w=f, over_uniform=float(f**2*R[0]**3/np.exp(np.polynomial.chebyshev.chebval(y, fit))) if abs(y) <= 1 else None))
+        rows.append(dict(c=c, v2=grid[i]["body"][2], left=bool(left[i]), R_over_R=[v*c for v in R], w=f, over_uniform=float(f**2*R[0]**3/uniform(1/R[0]))))
         if left[i]:
             rows[-1]["misfit"] = misfit(ells, np.array([slope_outside(int(l), v, 1/c) for l, v in zip(ells, B)]))
-    q = [g["over_uniform"] for g in rows if g["over_uniform"]]
+    q = [g["over_uniform"] for g in rows]
+    test = max(abs(uniform(c)*c**3/uniform_frequency(c)**2 - 1) for c in (.047, .2, .41, .4382))
     stars = [g["over_uniform"]**2 for name in ("stars", "two_layers") for g in earlier("radii")[name] if g["over_uniform"]]
-    print(f"w^2 of the mode over that of the uniform star with the same M and B_2: {min(q):.3f} to {max(q):.3f} for {len(q)} of the {len(rows)} with R_3 >= R_2 (the others need a uniform star of M/R > {hi}); fluid stars of interior-response: {min(stars):.3f} to {max(stars):.3f}")
+    print(f"w^2 of the mode over that of the uniform star with the same M and B_2: {min(q):.3f} to {max(q):.3f} for the {len(rows)} with R_3 >= R_2 (interpolation of the uniform star good to {test:.1e}); fluid stars of interior-response: {min(stars):.3f} to {max(stars):.3f}")
     m = np.array([g["misfit"] for g in rows if g["left"]])
     print(f"of the {left.sum()} left, {(m < 1e-6).sum()} have B_2 ... B_8 of some static fluid of the same radius; largest misfit {m.max():.1e}")
     print("all seven radii rise:", sum(bool(np.all(np.diff(g["R_over_R"]) > 0)) for g in rows if g["left"]))

@@ -1,0 +1,99 @@
+"""The statements of DERIVATION.md.  python -m unittest tests.test_theory"""
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(HERE))
+
+import store                                                                 # noqa: E402, F401  before numpy
+import numpy as np                                                           # noqa: E402
+
+from bodies import matched                                                   # noqa: E402
+from bounds import curve                                                     # noqa: E402
+from fluid import MATTER, Fluid, find, moments, poles                        # noqa: E402
+from newton import fourth_moment, largest_mean, log_radii, rate, solid, three_moments, threshold, two_layers, weak      # noqa: E402
+
+
+class ReactionLaw(unittest.TestCase):
+    def test_static_response_of_any_multipole(self):
+        star = matched("polytrope")[1]
+        for l in (2, 3, 5):
+            a, b = (float(Fluid(star, l, 18, tau=tau)(0.).real) for tau in (np.inf, 0))
+            self.assertLess(abs(a/b - 1), 1e-10)
+        star = find(MATTER["n=1"], .1)
+        a, b = (Fluid(star, 2, 24, frozen=law).static() for law in (None, lambda c2, x: 3*c2))
+        self.assertLess(abs(a/b - 1), 1e-6)
+
+    def test_window(self):
+        star = matched("crust")[1]
+        for tau in (np.inf, 0):
+            w, b = poles(Fluid(star, 2, 14, tau=tau), 2.4*star.c, .02*star.c**1.5)
+            S, mean, spread = moments(w, b)
+            share = b/w**2/S[0]
+            self.assertLess(np.max((w**2/mean - 1)**2*share/(1 - share))/spread, 1 + 1e-9)
+
+
+class Newton(unittest.TestCase):
+    def test_moments_of_the_uniform_star(self):
+        a, step = np.array([1.]), np.array([1.])
+        for l in (2, 3, 4):
+            w2 = 2*l*(l - 1)/(2*l + 1)
+            S = np.append(three_moments(a, step, l), fourth_moment(a, step, l))
+            np.testing.assert_allclose(S/S[0], w2**np.arange(4), rtol=1e-12)
+        self.assertAlmostEqual(three_moments(a, step)[0], 9., places=12)
+
+    def test_equation_of_the_radii_and_their_order(self):
+        rng, k = np.random.default_rng(1), 2*np.arange(2, 7) + 1.
+        for _ in range(30):
+            x = np.append(np.sort(rng.random(4)), 1.)
+            step = 10**rng.uniform(-2, 1, 5)
+            y = log_radii(x, step, np.arange(2, 7))
+            self.assertGreater(np.diff(y).min(), -1e-13)
+            self.assertLessEqual(y[-1], 1e-13)
+            d = 1e-6                                                         # a thin shell of the density at the surface on top
+            more = log_radii(np.append(x[:-1], 1 + d), step, np.arange(2, 7)) + np.log(1 + d)
+            m = np.sum(step*x**3)
+            np.testing.assert_allclose((more - y)/np.log(1 + step[-1]*((1 + d)**3 - 1)/m), rate(-y, k), rtol=1e-4)
+        s = np.linspace(1e-3, 3, 200)
+        self.assertGreater(min(np.diff([rate(s, q) for q in k], axis=0).min(), np.diff(rate(s, 5.)).min()), 0)
+
+    def test_bound_of_the_mean_and_of_three_multipoles(self):
+        self.assertAlmostEqual(largest_mean(2), 1.00056, places=5)
+        self.assertAlmostEqual(largest_mean(3), 1., places=9)
+        rng = np.random.default_rng(3)
+        for _ in range(300):
+            v = log_radii(np.append(np.sort(rng.random(3)), 1.), 10**rng.uniform(-3, 3, 4))
+            if v[1] - v[0] > 1e-5:
+                self.assertGreater((v[2] - v[1])/curve(v[1] - v[0]), 1 - 1e-7)
+
+    def test_jump_that_an_avoided_crossing_needs(self):
+        self.assertAlmostEqual(threshold(2), (3 + 321**.5)/12, places=12)
+        self.assertAlmostEqual(threshold(3), 2., places=12)
+        for l in (2, 3):
+            for off, part in ((-.01, .12), (.01, .45)):                      # just below the threshold the second mode stays weak, just above it reaches one half
+                second = max(two_layers(a, threshold(l) - 1 + off, l)[1].min() for a in np.linspace(.01, .99, 3000))
+                self.assertTrue(second < part if off < 0 else second > part, (l, off, second))
+        w2, part = two_layers(.6, 2., 2)
+        S = three_moments(np.array([.6, 1.]), np.array([2., 1.]))            # closed forms of the moments
+        mean = np.dot(part, w2)
+        self.assertAlmostEqual(np.dot(part, w2**2)/mean**2, S[0]*S[2]/S[1]**2, places=12)
+        self.assertAlmostEqual(3*mean/(1 + 2*.6**3), S[1]/S[0], places=12)
+
+    def test_small_jump(self):
+        for l in (2, 3):
+            for field in (0, 1):
+                w2, part = two_layers(.6, 1e-4, l, field)
+                self.assertLess(abs(np.sqrt(part[0]*w2[0]/(1/3 - field/(2*l + 1)))/1e-8/weak(.6, l, field) - 1), 3e-4)
+        a = np.linspace(.6, .85, 2501)                                       # with the field held fixed: frequency and largest coupling as in Counsell et al. (2025)
+        self.assertLess(abs(a[np.argmax(weak(a, 2, 0))] - .726), 1e-3)
+        self.assertLess(abs(two_layers(.6, 1e-4, 2, 0)[0][0]/(1e-4/3*6/5*(1 - .6**5)) - 1), 3e-4)
+
+    def test_solid_sphere(self):
+        for l in (2, 3, 4):
+            for mu in (.01, 1.):
+                self.assertAlmostEqual(solid(l, 1e-4, mu)*(1 + (2*l*l + 4*l + 3)/l*mu), 1., places=9)
+
+
+if __name__ == "__main__":
+    unittest.main()

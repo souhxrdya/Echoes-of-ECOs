@@ -1,0 +1,17 @@
+{
+ "largest_mean": {"2": 1.0005600583257197, "3": 1.0000000000000002, "4": 1.0, "5": 1.0, "6": 1.0, "7": 1.0, "8": 1.0000000000000002},
+ "rows": [
+  {"up_to": 2, "what": "least mean", "value": 0.31047036522365734, "polytrope": 1.0, "unit": 1.264767081615503},
+  {"up_to": 2, "what": "largest mean", "value": 1.0021439778365315, "polytrope": 1.0, "unit": 1.264767081615503},
+  {"up_to": 2, "what": "largest spread", "value": null, "polytrope": 0.014489702355687362, "unit": 1.264767081615503},
+  {"up_to": 3, "what": "least mean", "value": 0.9888234495451916, "polytrope": 1.0, "unit": 1.264767081615503},
+  {"up_to": 3, "what": "largest mean", "value": 1.000907432880222, "polytrope": 1.0, "unit": 1.264767081615503},
+  {"up_to": 3, "what": "largest spread", "value": 0.3031977837627533, "polytrope": 0.014489702355687362, "unit": 1.264767081615503},
+  {"up_to": 4, "what": "least mean", "value": 0.9903041549814137, "polytrope": 1.0, "unit": 1.264767081615503},
+  {"up_to": 4, "what": "largest mean", "value": 1.000401587843976, "polytrope": 1.0, "unit": 1.264767081615503},
+  {"up_to": 4, "what": "largest spread", "value": 0.23074290177463985, "polytrope": 0.014489702355687362, "unit": 1.264767081615503},
+  {"up_to": 5, "what": "least mean", "value": 0.9997370382583177, "polytrope": 1.0, "unit": 1.264767081615503},
+  {"up_to": 5, "what": "largest mean", "value": 1.0000574185848474, "polytrope": 1.0, "unit": 1.264767081615503},
+  {"up_to": 5, "what": "largest spread", "value": 0.01568818361544766, "polytrope": 0.014489702355687362, "unit": 1.264767081615503}
+ ]
+}

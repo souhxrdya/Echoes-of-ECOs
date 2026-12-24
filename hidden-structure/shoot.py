@@ -3,6 +3,8 @@ Any sound speed at fixed composition; slow or rapid conversion at density jumps.
 
     python shoot.py    Psi_x/Psi at the surface against fluid.py
 """
+
+import store                                                                 # noqa: F401  before numpy
 import numpy as np
 from scipy.integrate import solve_ivp
 

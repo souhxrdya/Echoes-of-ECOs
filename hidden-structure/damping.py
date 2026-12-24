@@ -8,6 +8,7 @@ and every term is positive (DERIVATION.md, section 5).
 import time
 from concurrent.futures import ProcessPoolExecutor
 
+import store                                                                 # noqa: F401  before numpy
 import numpy as np
 
 from bodies import matched
@@ -15,28 +16,54 @@ from crossing import star_with
 from fluid import MATTER, Axial, Fluid, Response, carried, crossing, find, outside, static_response
 from store import WORKERS, save
 
-STARS = [("n=1", .1), ("n=1", .2), ("SLy", .1766), ("SLy", .25), ("MS1", .20), ("causal", .30), "polytrope", "crust"]
+STARS = [("n=1", .1), ("n=1", .2), ("SLy", .1766), ("SLy", .25), ("MS1", .20), ("causal", .30), "polytrope", "crust", "heavy"]
 CORES = (.50, .56, .60, .62, .64, .66, .70, .76)
 TOP = 1.3
+
+
+def beyond(R):
+    """The outgoing solution's Psi'/Psi at R for any array of frequencies up to TOP: Chebyshev interpolation on panels, the imaginary part divided by its power w^5."""
+    ends, k = np.geomspace(.004, TOP, 15), 14
+    x = np.cos(np.pi*(np.arange(k) + .5)/k)
+    inverse, c = np.linalg.inv(np.polynomial.chebyshev.chebvander(x, k - 1)), []
+    for lo, hi in zip(ends[:-1], ends[1:]):
+        w = (lo + hi)/2 + (hi - lo)/2*x
+        v = np.array([outside(2, q, R) for q in w])
+        c.append(np.column_stack([inverse @ v.real, inverse @ (v.imag/w**5)]))
+    c = np.array(c)
+
+    def f(w):
+        i = np.clip(np.searchsorted(ends, w) - 1, 0, len(ends) - 2)
+        y = (2*w - ends[i] - ends[i+1])/(ends[i+1] - ends[i])
+        p = np.einsum("qk,qkj->qj", np.polynomial.chebyshev.chebvander(y, k - 1), c[i])
+        return p[:, 0] + 1j*p[:, 1]*w**5
+    return f
 
 
 def sums(star, tau, n=18):
     p = Fluid(star, 2, n, tau=tau)
     q, still = Response(p, top=1.4), Response(Axial(p), top=1.4)
     levels = [j for j in range(len(q.w)) if not np.any(np.abs(q.w[j]/still.w - 1) < .05)]                               # the axial waves have the other ones too
+    out = beyond(q.R)
     S = lambda w: sum(q.g[j]/(q.w[j]**2 - w*w) for j in levels)              # noqa: E731
-    G = lambda w: 1/(q(-w*w, levels) - outside(2, w, q.R))                   # noqa: E731
-    z = np.array([crossing(q, q.w[j-1] if j else 0., q.w[j], q.g[j]) for j in levels if q.w[j] < min(6*star.c**1.5, .6)])
-    z = z[-z.imag < .02*z.real]
+    G = lambda w: 1/(q(-w*w, levels) - out(w))                               # noqa: E731
+    z = np.array([crossing(q, q.w[j-1] if j else 0., q.w[j], q.g[j]) for j in levels])
+    z = z[(-z.imag < .02*z.real) & (z.real < TOP)]
     B, s = static_response(float(q(0.)), 2, q.R), S(0.)
     F0 = s/(1 - s/(float(q(0., levels)) - outside(2, 1e-5, q.R).real))
-    lines = [float(2*-x.imag/x.real/G(x.real).imag/F0) for x in z]
+    near = z.real < 6*star.c**1.5
+    lines = 2*-z.imag/z.real/G(z.real).imag/F0
+    ends = [np.geomspace(.004, TOP, 40)]                                     # the whole integral, with panels that resolve every line
+    for x in z:
+        d = -x.imag*np.geomspace(.3, .3*x.real/-x.imag, 26)
+        ends.append(np.concatenate([x.real - d, [x.real], x.real + d]))
+    ends = np.unique(np.concatenate(ends))
+    ends = ends[(ends >= .004) & (ends <= TOP)]
     x, v = np.polynomial.legendre.leggauss(12)
-    ends, rest = np.geomspace(1.5*max(y.real for y, a in zip(z, lines) if a > .01), TOP, 13), 0.
-    for a, b in zip(ends[:-1], ends[1:]):
-        rest += (b - a)/2*sum(k*(1/(1/S(w) - G(w))).imag/w for k, w in zip(v, (a + b)/2 + (b - a)/2*x))
-    rest *= 2/np.pi/F0
-    return dict(c=star.c, conversion="slow" if tau else "rapid", B=B, lines=[[y.real, -y.imag] for y in z], parts=lines, outside_lines=float(rest), total=sum(lines) + float(rest), quadrupole=(carried(z)/B).tolist())
+    w, dw = ((ends[:-1] + ends[1:])/2)[:, None] + np.diff(ends)[:, None]/2*x, np.diff(ends)[:, None]/2*v
+    whole = float(2/np.pi/F0*np.sum(dw*(1/(1/S(w) - G(w.ravel()).reshape(w.shape))).imag/w))
+    return dict(c=star.c, conversion="slow" if tau else "rapid", B=B, lines=[[y.real, -y.imag] for y in z[near]], parts=lines[near].tolist(), higher_lines=float(lines[~near].sum()),
+                outside_lines=whole - float(lines.sum()), total=whole, quadrupole=(carried(z[near])/B).tolist())
 
 
 def one(args):
@@ -54,6 +81,6 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(WORKERS) as pool:
         rows = list(pool.map(one, jobs))
     for r in rows:
-        print(f"{str(r['star']):16s} {r['conversion']:5s} M/R {r['c']:.4f}: lines " + " + ".join(f"{v:.5f}" for v in r["parts"][:4]) + f", outside the lines {r['outside_lines']:.5f}, together {r['total']:.5f};  90 gamma/(w^6 T B) over the lines {sum(r['quadrupole']):.5f}")
+        print(f"{str(r['star']):16s} {r['conversion']:5s} M/R {r['c']:.4f}: lines " + " + ".join(f"{v:.5f}" for v in r["parts"][:4]) + f", outside the lines {r['outside_lines']:.5f}, together {r['total']:.6f};  90 gamma/(w^6 T B) over the lines {sum(r['quadrupole']):.5f}")
     save("damping", rows)
     print(f"{time.time() - t0:.0f} s")

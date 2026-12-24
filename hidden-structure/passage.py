@@ -8,6 +8,7 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
+import store                                                                 # noqa: F401  before numpy
 import numpy as np
 
 from fluid import Axial, Fluid, HERE, Response, modes, outside
@@ -17,8 +18,8 @@ from interior.waves import INV, P, Encounter, Exterior, Grid, base_panels, hole,
 from encounters import neighbours
 from ladder import in_lines
 
-ORBITS = {"polytrope": [(12., 0.), (16., 0.)], "crust": [(6.5, 0.), (7.5, 0.), (9., 0.), (12., 0.), (7.5, .3), (7.5, .6)]}
-FITTED = {"polytrope": (12., 0.), "crust": (7.5, 0.)}
+ORBITS = {"polytrope": [(12., 0.), (16., 0.)], "crust": [(6.5, 0.), (7.5, 0.), (9., 0.), (12., 0.), (7.5, .3), (7.5, .6)], "heavy": [(8., 0.), (10., 0.), (12., 0.)]}
+FITTED = {"polytrope": (12., 0.), "crust": (7.5, 0.), "heavy": (8., 0.)}
 TIMES = np.arange(-400., 3000.1, 4.)
 UNTIL = (0, 100, 300, 1000, 3000)
 RUNS = HERE/"runs"
@@ -86,6 +87,8 @@ def compare(name):
         if orbit == FITTED[name]:
             curves = {k: v[:, 4] for k, v in rate.items()}
     np.savez(RUNS/f"curves_{name}.npz", times=TIMES, **curves)
+    k = (TIMES >= -200) & (TIMES <= 1600)
+    save(f"passage_curves_{name}", dict(orbit=FITTED[name], times=TIMES[k].tolist(), **{q: [[float(f"{x:.5g}") for x in part] for part in (v[k].real, v[k].imag)] for q, v in curves.items()}))             # m = 2
     return dict(pair=name, stars={k: dict(R=q.R, B=q.B, lines=q.lines, shares=q.share.tolist()) for k, q in bodies.items()}, rows=rows)
 
 
@@ -141,6 +144,8 @@ def fit(name):
     def model(p):
         a, mu, t0, phi0, drp, dv, s, g, c = p*scale
         x, lam = line(w1*(1 + s), g1*(1 + g), c/q.R)
+        if not (-x.imag > 1e-6*x.real > 0 and mu > -.5):                     # no line, or one that grows: no grid can be made for it
+            return None
         others = [((w.real)/(1 + mu), -w.imag/(1 + mu)) for w in [x] + list(q.z[1:])]
         grid = Grid(others)
         w = grid.w*(1 + mu)
@@ -161,7 +166,8 @@ def fit(name):
         norm = np.linalg.norm(whole[use])
 
         def miss(p):
-            d = (model(p) - whole)[use]/norm
+            y = model(p)
+            d = (y - whole)[use]/norm if y is not None else np.full(whole[use].shape, 10/np.sqrt(whole[use].size) + 0j)                       # as bad as ten times the wave
             return np.concatenate([d.real.ravel(), d.imag.ravel()])
         before = float(np.linalg.norm(miss(np.zeros(9))))
         best = None
@@ -184,7 +190,7 @@ if __name__ == "__main__":
         with ProcessPoolExecutor(WORKERS) as pool:
             np.savez(RUNS/"waves.npz", z=hole(pool, orbits()), orbits=np.array(orbits()))
     elif what == "compare":
-        with ProcessPoolExecutor(2) as pool:
+        with ProcessPoolExecutor(WORKERS) as pool:
             rows = list(pool.map(compare, ORBITS))
         for r in rows:
             for k, s in r["stars"].items():
@@ -195,6 +201,6 @@ if __name__ == "__main__":
                     print(f"      {k:6s} energy of the change {q[k]['energy_of_change']:.4f}, in lines", np.round(q[k]["lines"], 4), {s: round(v, 4) for s, v in q[k].get("of_whole_until", {}).items()})
         save("passage", rows)
     elif what == "fit":
-        with ProcessPoolExecutor(2) as pool:
+        with ProcessPoolExecutor(WORKERS) as pool:
             save("passage_fit", list(pool.map(fit, ORBITS)))
     print(f"{time.time() - t0:.0f} s")

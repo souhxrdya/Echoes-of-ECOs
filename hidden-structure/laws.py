@@ -3,11 +3,13 @@
     python laws.py moments    moments of the distribution of strength for different frozen sound speeds and for slow and rapid conversion; higher multipoles
     python laws.py window     every resonance of every law against the window that the equilibrium alone fixes
     python laws.py rate       resonances of the two-phase stars against the conversion time
+    python laws.py layer      the density jump as the limit of a thin layer in which the density rises steeply: with one equation of state, and with frozen composition
 """
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
+import store                                                                 # noqa: F401  before numpy
 import numpy as np
 
 from bodies import matched
@@ -39,7 +41,7 @@ def one_law(args):
     s, frozen = body(name), LAWS.get(law)
     p = Fluid(s, l, n, frozen=frozen, tau=tau)
     unit = s.c**1.5
-    w, b = poles(p, min(40*unit, 2.6*s.c), .02*unit)                        # below the first poles that belong to waves, w R = 3
+    w, b = poles(p, min(40*unit, 2.6*s.c), .02*unit)
     S, mean, spread = moments(w, b)
     return dict(star=name, l=l, law=law, tau="slow" if tau == np.inf else "rapid", n=n, c=s.c, S=S, B=static_response(p.static(), l, p.R), mean=mean, spread=spread,
                 strength=S[1]/quadrupole_mass(s) if l == 2 else None)
@@ -106,6 +108,41 @@ def study_window(pool):
         print(name, f"spread {spread:.5f}: {len(mine)} laws, {len(points)} resonances, largest position in the window {worst:.4f}; mean w^2 moves by {off:.1e}; "
               f"smallest share of the strongest {out[-1]['strongest'][0]:.4f}, its w^2 at most {out[-1]['strongest'][1]:.4f} from the mean")
     return out
+
+
+def one_layer(args):
+    """The matched star of two phases with its jump spread over a layer of the squared sound speed soft (0: the jump itself), or the smooth star of a pair, whose layer is not thin.
+    frozen: matter in the layer keeps its composition (squared sound speed 1 for it), or at a jump its phase."""
+    from bodies import PAIRS
+    soft, frozen = args
+    if isinstance(soft, str):
+        star = matched(soft)[0]
+        a, b = (m/star.radius for m in star.marks[:2])
+        fluid = Fluid(star, 2, 20, frozen=(lambda c2, x: np.where((x >= a) & (x <= b) & (c2 < .2), 1., c2)) if frozen else None)
+    elif soft:
+        q = PAIRS["polytrope"]
+        h, ht = q["centre"], q["centre"]*q["share"]
+        p, rho, _ = (float(v) for v in MATTER["causal"](np.array(ht)))
+        thick = np.log((rho*(1 + q["jump"]) + p)/(rho + p))/(1 + 1/soft)     # enthalpy over which rho + p rises as it does at the jump
+        star = Star(Hybrid(Hybrid(MATTER["causal"], ht - thick/2, 0., soft), ht + thick/2, 0., 1.), h)
+        fluid = Fluid(star, 2, 20, frozen=(lambda c2, x: np.where(c2 < .99, 1., c2)) if frozen else None)
+    else:
+        star = matched("polytrope")[1]
+        fluid = Fluid(star, 2, 20, tau=np.inf if frozen else 0)
+    w, b = poles(fluid, 2.4*star.c, .3*star.c**1.5)                         # one eigenvalue problem; a frozen layer has many weak modes of low frequency
+    S, mean, _ = moments(w, b)
+    share = b/w**2/S[0]
+    k = share > 5e-3
+    return dict(soft=soft, frozen=frozen, c=star.c, thickness=abs(star.marks[1] - star.marks[0])/star.radius if soft else 0., B=S[0], centre=float(np.sqrt(mean)), w=w[k].tolist(), share=share[k].tolist())
+
+
+def study_layer(pool):
+    rows = list(pool.map(one_layer, [(soft, frozen) for frozen in (False, True) for soft in (.1, .03, .01, .003, .001, 0)] + [(pair, frozen) for pair in ("crust", "heavy") for frozen in (False, True)]))
+    for r in rows:
+        what = ("frozen composition" if r["frozen"] else "one equation of state") if r["soft"] else ("jump, slow conversion" if r["frozen"] else "jump, rapid conversion")
+        name = f"smooth star of the pair {r['soft']}" if isinstance(r["soft"], str) else f"c_e^2 in the layer {r['soft']:.3f}"
+        print(f"{name:32s} {what:22s} thickness {r['thickness']:.4f} R, B {r['B']:.2f}, centre {r['centre']:.6f}: ", "  ".join(f"{w:.6f} ({h:.4f})" for w, h in zip(r["w"], r["share"])))
+    return rows
 
 
 def newton(p, z):
@@ -203,5 +240,5 @@ if __name__ == "__main__":
     t0 = time.time()
     with ProcessPoolExecutor(WORKERS) as pool:
         for what in sys.argv[1:]:
-            save("laws_" + what, {"moments": study_moments, "window": study_window, "rate": study_rate}[what](pool))
+            save("laws_" + what, {"moments": study_moments, "window": study_window, "rate": study_rate, "layer": study_layer}[what](pool))
             print(f"{time.time() - t0:.0f} s", flush=True)

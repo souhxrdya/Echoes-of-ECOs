@@ -118,10 +118,17 @@ def odd(n):
     return float(np.prod(np.arange(1., n + 1, 2)))
 
 
+def light_time(p):
+    """Time light needs from the centre to the surface."""
+    f, n1 = np.sqrt(1/(1 - 2*np.divide(p.m, p.r, out=np.zeros_like(p.r), where=p.r > 0))/((1 - 2/p.R)*np.exp(-2*p.h))), p.n + 1
+    return float(sum(np.linalg.solve(D[1:, 1:], (dr*f[i*n1:(i + 1)*n1])[1:])[-1] for i, (D, dr) in enumerate(p.pieces)))
+
+
 def poles(p, top, low=0.):
     """The response to a slowly varying tide, B(t) = sum of b_j/(w_j^2 + t), from one eigenvalue problem: outside the body Psi = U + B D with the static fields U and D.
-    Returns w_j and b_j > 0 for low < w_j < top.  Against the outgoing waves this leaves out terms of the order (w R)^2 in the frequencies and the damping."""
-    n, (u, du, d, dd) = len(p.psi), static(p.l, p.R, "polar")
+    Returns w_j and b_j > 0 for low < w_j < top.  Against the outgoing waves this leaves out terms of the order (w R)^2 in the frequencies and the damping.
+    Static fields outside also give standing gravitational waves, which no star has: the lowest lies at 4.49/T in empty space (first zero of j_1; T: light_time) and at 4.54/T or above in stars.  Poles above 4.4/T are left out."""
+    n, (u, du, d, dd), top = len(p.psi), static(p.l, p.R, "polar"), min(top, 4.4/light_time(p))
     size = u*dd - du*d
     t0 = 2/p.R**3                                                            # expansion about a small positive t, where nothing is singular
     A, B = p.A + t0*p.B, p.B.copy()
