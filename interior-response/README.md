@@ -36,7 +36,7 @@ imports the solutions of the hole, the orbits and the evolutions of that folder 
 | `equal.json` | `ladder.py equal` | waves of different stars with the same static response |
 | `resolution.json` | `ladder.py resolution` | static response, f mode, first p mode and strengths of 21 stars with fewer and with more nodes |
 | `radii_newton.json`, `radii.json` | `radii.py newton`, `bodies` | effective radii of the multipoles l = 2, 3, 4: random layered Newtonian bodies; relativistic stars and gravastars |
-| `order.json` | `order.py` | one equation for the static fields of all multipoles: against the spectral code; closed form of the uniform star; every step of the proof of the order of the radii, on stars of many kinds. `order.py algebra` derives the equations (needs sympy) |
+| `order.json` | `order.py` | one equation for the static fields of all multipoles: against the spectral code; closed form of the uniform star; every step of the proof of the order of the radii, on stars of many kinds, some with a density that rises outwards somewhere. `order.py algebra` derives the equations (needs sympy) |
 | `two_layers.json`, `transition.json` | `transition.py benchmark`, `stars` | density jump against Newtonian theory; stars with a phase transition |
 | `forecast.json`, `hidden_level.json`, `stable_wall.json`, `absorption.json` | `limits.py forecast`, `hidden`, `wall`, `absorption` | error of a one-level model foreseen; a further level that the static response and the f mode do not show; stable replacement of the loaded wall; absorption factor |
 | `whirl_speeds.json`, `whirl_approach.json` | `whirl.py speeds`, `approach` | encounters close to capture |
@@ -48,8 +48,8 @@ imports the solutions of the hole, the orbits and the evolutions of that folder 
 
 ## Running it
 
-Used here: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, mpmath 1.3.0, matplotlib 3.10.3 (figures only), sympy 1.13.3 (`order.py algebra` only), Windows 11 with four cores. Run everything from this folder. The two test modules take about half a minute each, `reproduce.sh` about
-50 minutes with three processes.
+Used here: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, mpmath 1.3.0, matplotlib 3.10.3 (figures only), sympy 1.13.3 (`order.py algebra` only), Windows 11 with four cores. Run everything from this folder. The two test modules take less than a minute each, `reproduce.sh` a little
+less than an hour with three processes. It writes over `results/` and `figures/`, also over the two files of predictions, which are records of the commits `763eacd` and `f756a9a`: run it in a copy of the repository.
 
 ```
 python -m unittest tests.test_response

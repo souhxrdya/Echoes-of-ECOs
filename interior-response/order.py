@@ -1,7 +1,7 @@
 """One string for the static fields of all multipoles of a fluid star, and the order R_2 <= R_3 <= ... <= R of its effective radii (derivation, sections 11 and 12).
 
-    python order.py            stars of radii.json: static responses from the string equation against the spectral code; every step of the proof of the order; after radii.py bodies
-    python order.py algebra    the equations (18) and (19) from the field equations by computer algebra (needs sympy)
+    python order.py            stars of radii.json, and stars whose density also rises outwards: static responses from the string equation against the spectral code; every step of the proof of the order; after radii.py bodies
+    python order.py algebra    the equations (18) and (19) from the static field equation for H by computer algebra (needs sympy)
 
 H = f (X/r) exp(-Phi) turns the static field equation into (W f')' = (l-1)(l+2) W f with W = X^2 exp(-Phi)/r.  Here z = sqrt(1 - 2m/r), X = (m/r + 4 pi r^2 p)/z, and a dash is d/ds with ds = dr/(r z).
 u = f'/f is continuous everywhere, also where the density jumps."""
@@ -16,7 +16,7 @@ from scipy.special import hyp2f1
 
 from stars import WORKERS, load, save
 from interior.matter import MATTER, find
-from radii import layered
+from radii import layered, still
 
 ELL = np.arange(2, 11)
 
@@ -129,6 +129,22 @@ def check(body):
     return dict(body=body, c=star.c, B=B, radii=sizes, steps=np.max(steps, 0) if steps else None)
 
 
+def dips(count=60, seed=3):
+    """Random stars of three to five incompressible layers whose density rises outwards somewhere, but is nowhere above the mean density inside: the proof covers them."""
+    rng, out = np.random.default_rng(seed), []
+    while len(out) < count:
+        n = rng.integers(2, 5)
+        jumps = np.where(rng.random(n) < .5, -rng.uniform(.05, .9, n), 10**rng.uniform(-1, 1, n))
+        body = ("layers", float(rng.uniform(.05, 1.2)), tuple((float(h), float(j), np.inf) for h, j in zip(np.sort(rng.uniform(.02, .95, n)), jumps)))
+        star = layered(*body[1:])
+        h, m = star.profile(np.append(star.marks, star.radius))
+        mean = 3*m[:-1]/(4*np.pi*np.array(star.marks)**3)
+        around = np.array([float(law(np.array(x))[1]) for law, x in zip(star.laws[1:], h)])                             # density just outside each layer
+        if jumps.min() < 0 and np.all(around <= mean):
+            out.append(body)
+    return out
+
+
 def algebra():
     import sympy as sp
     r, l = sp.symbols("r l", positive=True)
@@ -162,18 +178,20 @@ if __name__ == "__main__":
         sys.exit(algebra())
     t0, d = time.time(), load("radii")
     known = d["stars"] + d["two_layers"] + d["random"][:100]
+    more = dips()
     with ProcessPoolExecutor(WORKERS) as pool:
-        rows = list(pool.map(check, [r["body"] for r in known], chunksize=8))
-    off = np.abs([np.array(a["B"][:3])/b["B"] - 1 for a, b in zip(rows, known)]).max(0)
+        rows = list(pool.map(check, [r["body"] for r in known] + more, chunksize=8))
+        spectral = [r["B"] for r in known] + [B for _, B in pool.map(still, more, chunksize=4)]
+    off = np.abs([np.array(a["B"][:3])/b - 1 for a, b in zip(rows, spectral)]).max(0)
     steps = np.max([a["steps"] for a in rows if a["steps"] is not None], 0)
     tested = [np.array(a["radii"])*a["c"] for a in rows if a["steps"] is not None]
     rise = min(np.diff(np.append(x, 1)).min() for x in tested)
     form = {c: [float(uniform_response(l, 1/c)/b - 1) for l, b in zip(ELL, next(r["B"] for r in known if r["body"] == ["uniform", c]))] for c in sorted(r["body"][1] for r in known if r["body"][0] == "uniform")}
     lowest = [float(lowest_response(l)) for l in ELL]
-    print(f"{len(rows)} stars, B_2, B_3, B_4 from the string equation against the spectral code within", off)
+    print(f"{len(rows)} stars, {len(more)} of them with density rising outwards somewhere, B_2, B_3, B_4 from the string equation against the spectral code within", off)
     print(f"{len(tested)} stars that are not uniform, l = 2 to {ELL[-1]}: smallest R_(l+1) - R_l and R - R_{ELL[-1]}, over R: {rise:.2e}")
     print("steps of the proof, largest violation: ln(W/W0) outside s_X {:.1e}, Y - Y0 there {:.1e}, N - N0 inside {:.1e}, v - u everywhere {:.1e}".format(*steps))
     print("closed form of the uniform star against the spectral code:", form)
     print("lower limits of B_l:", dict(zip(ELL.tolist(), lowest)), "; l = 2 exactly", 1296/(5*(308 - 81*np.log(3))))
-    save("order", dict(stars=len(rows), not_uniform=len(tested), l=ELL, against_spectral=off, smallest_rise=rise, steps=dict(zip(("W", "Y", "N", "u"), steps)), uniform=form, lowest=lowest))
+    save("order", dict(stars=len(rows), rising=len(more), not_uniform=len(tested), l=ELL, against_spectral=off, smallest_rise=rise, steps=dict(zip(("W", "Y", "N", "u"), steps)), uniform=form, lowest=lowest))
     print(f"{time.time() - t0:.0f} s")

@@ -253,13 +253,13 @@ For l = 1 the static field equation of a fluid star has an exact solution, H_1 =
 This is the equation of a string with the tension W and the mass W per unit of s. All multipoles have the same string; l only sets the negative square of the frequency. f is the displacement of the surfaces of constant pressure, in units of that of H_1. In weak gravity W = m²/r³,
 and (18) is Clairaut's equation for the flattening f/r of these surfaces.
 
-The density gradient has dropped out. So u_l = f'/f is continuous even where the density jumps; it starts with l-1 in the centre, stays positive and fixes B_l: outside, in units of the mass, r H_r/H = u/z - 2(r-1)/(r-2). The larger B_l, the smaller u_l.
+The density gradient has dropped out. So u_l = f'/f is continuous even where the density jumps; it starts with l-1 in the centre, stays positive and fixes B_l: outside, in units of the mass, r H_r/H = u/z - 2(r-1)/(r-2). The decaying field alone has u < 0, so for u_l > 0 the relation is monotonic: the larger B_l, the smaller u_l.
 
 With δ = 4πr²(ρ̄-ρ), where ρ̄ = 3m/(4πr³) is the mean density inside r, the equations of the star are
 
     z' = -(1-z²) + δ,   X' = 2zX - X² - δ,   (ln r)' = z,   Φ' = X,   (ln W)' = 3(z-X) - 2δ/X,                  (19)
 
-and N = z-X, Y = z+X obey N' = N² - 1 + 2δ, Y' = Y² - 1 - 2X². At the centre z = N = Y = 1.
+and N = z-X, Y = z+X obey N' = N² - 1 + 2δ, Y' = Y² - 1 - 2X². The density at the centre is finite; there z = N = Y = 1.
 
 *The uniform star.* δ = 0 gives N = -tanh(s-s_1), W = cosh(s-s_1)^(-3), and u depends on N alone:
 
@@ -269,7 +269,7 @@ with the hypergeometric function F, which is elementary here. At the surface N =
 
 N = -1 solves N' = N² - 1. So N > -1 in every star with δ ≥ 0, and at the surface this says c < 4/9: Buchdahl's theorem.
 
-(18), (19) and H_1 follow from the field equations by computer algebra (`order.py algebra`).
+(18), (19) and H_1 follow by computer algebra from the static field equation for H (Hinderer 2008, for any l) and the equations of the star (`order.py algebra`).
 
 ## 12. The order of the effective radii  [proved]
 
@@ -295,27 +295,30 @@ of the weights. The first identity for k gives at s = 0
 
     -(u_k - v_k) f_k h_k W₀ = ∫ q dJ = -∫ q' J ds ≥ 0.
 
-So u_k ≤ v_k: B_k of the star is at least that of the uniform star with the radius R_l, and R_k ≥ R_l.
+So u_k ≤ v_k: B_k of the star is at least that of the uniform star with the radius R_l, and R_k ≥ R_l. As q' > 0, equality needs J = 0 at every s, hence σ = 0 and W = W₀: the star is the uniform one.
 
 *The two ends.* For R₀ = R, N = N₀ at the surface, so N ≤ N₀ and σ ≤ 0 everywhere inside; hence u_l ≥ v_l and R_l ≤ R. Against a smaller uniform star a larger one has σ ≥ 0 everywhere: outside R₀ because (ln W)' = -3Y + 8πr²(3p+ρ)/X, inside because N - N₀ keeps its sign there. So B_l of uniform stars rises with the radius. For R₀ → 9M/4,
-N₀ → -1 and v_l → l+2 inside; N > -1 excludes a point s_X, so W < W₀ everywhere and B_l of the star is the larger one. So R_l exists, is unique and exceeds 9M/4. ∎
+s_1 → -∞ in N₀ = -tanh(s-s_1). Near the centre 1-N₀ = 2e^(2(s-s_1)) then exceeds 1-N of the star, so N > N₀ there and by (b) everywhere inside R₀. So there is no point s_X, and Y ≤ Y₀ gives X < X₀ and W < W₀ inside R₀. By the second identity B_l of the star is the larger one.
+So R_l exists, is unique and exceeds 9M/4. ∎
 
 *A lower limit.* u = l+2 at r = 9M/4 gives, in units of the mass, B_2 > 1296/(5(308 - 81 ln 3)) = 1.183, B_3 > 0.537, B_4 > 0.325 for every such star. (The limiting uniform star was solved by Damour and Nagar.) For a black hole B_l = 0. So the static response of fluid stars keeps a distance from that of black holes, before any condition on the speed of sound.
 
 *What breaks the order.* Somewhere the density has to exceed the mean density inside. With a uniform inside of 0.001 of the density of the layer around it, R_3/R_2 = 0.985, 0.976 and 0.976 for a layer that begins at 0.5, 0.9 and 0.99 R (weak gravity, `radii.py newton`). Such a fluid would overturn. A shell that keeps its
 shape by its own stiffness need not, and can go much further: for the gravastars that share B_2 and the mode frequency with a star R_3/R_2 lies between 0.898 and 0.911.
 
-*Checks* (`order.py`). For 289 stars of `radii.json` B_2, B_3 and B_4 from (18) agree with the spectral code within 5.5e-8; the closed form of the uniform star does so within 6e-13. For the 282 stars that are not uniform, (a) to (c) and u_l ≥ v_l were followed through the star for l = 2 to 10: nothing is violated by more
+*Checks* (`order.py`). For 289 stars of `radii.json` and 60 stars of layers whose density rises outwards somewhere, but nowhere above the mean density inside, B_2, B_3 and B_4 from (18) agree with the spectral code within 5.5e-8; the closed form of the uniform star does so within 6e-13.
+For the 342 of them that are not uniform, (a) to (c) and u_l ≥ v_l were followed through the star for l = 2 to 10: nothing is violated by more
 than 5e-9, which is the tolerance in the search for s_X. `radii.json` tests (20) without the proof: stars of many kinds, stars of layers, and, next to the uniform star, where equality is reached, weak density steps at seven depths from 0.18 to 0.999 R for M/R from 0.147 to 0.423. All differences are positive.
 
 ## 13. The static responses of all multipoles determine the star  [proved, with a theorem of Krein]
 
-*Statement.* Two stars of perfect fluid with p ≥ 0 that have the same mass and the same B_l for all l ≥ 2, or for any set of l with divergent Σ 1/l such as the even ones, have the same density and pressure at every radius. The density may have jumps, and it need not fall outwards.
+*Statement.* Two stars of perfect fluid with p ≥ 0 and ρ ≥ 0 that have the same mass and the same B_l for all l ≥ 2, or for any set of l with divergent Σ 1/l such as the even ones, have the same density and pressure at every radius. The density may have jumps, and it need not fall outwards.
 
 *Proof.* (i) Put any complex Λ off the negative axis in place of (l-1)(l+2) in (18). Multiplied by the conjugate of f and integrated, (18) gives W u |f|² = ∫ W (|f'|² + Λ|f|²) ds at s = 0. So the phase of u(Λ) lies between 0 and that of Λ.
 (ii) Let Λ = ζ² - 9/4; the multipoles are ζ = l + ½. For Re ζ > 3/2 the root of u is analytic and has a positive real part. So u is a quotient of bounded analytic functions, and so is the difference of two such u. Unless it vanishes identically, its zeros ζ_n satisfy Blaschke's condition, which for ζ = l + ½ means
 convergent Σ 1/l. So the two stars have the same u(Λ) for all Λ.
-(iii) In the length τ measured inwards from the sphere, dτ = -ds/W, (18) is a string of constant tension with the mass W ds, and 1/(W(0) u(Λ)) is its characteristic function. This function belongs to one string only (Krein; Kac and Krein 1974; Dym and McKean 1976). So W(s) is the same.
+(iii) In the length τ measured inwards from the sphere, dτ = -ds/W, (18) is a string of constant tension with the mass W ds. Near the centre W ~ r³, so its length is infinite and its mass finite, and for Λ > 0 the solution regular in the centre is the only one that stays bounded.
+So 1/(W(0) u(Λ)) is the characteristic function of the string, and this function belongs to one string only (Krein; Kac and Krein 1974; Dym and McKean 1976). So W(s) is the same.
 (iv) The last equation of (19) gives δ = X [3(z-X) - (ln W)']/2. With it the others are a system of first order for z, X and r, known at the sphere outside, and have one solution going inwards. ∎
 
 *Consequences.* (a) Cold matter with one equation of state: the profile gives p(ρ) up to the central pressure, hence the speed of sound, all modes and every wave. The statics of all multipoles contain the dynamics of such a star. This is why a few static numbers come so close: over 69 stars of 23 kinds of matter
