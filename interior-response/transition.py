@@ -11,8 +11,8 @@ import numpy as np
 from scipy.linalg import eig
 from scipy.optimize import brentq
 
-from stars import WORKERS, nodes_for, save, static_response
-from interior.matter import KM, MATTER, Hybrid, Star, find                   # noqa: F401
+from stars import WORKERS, save, static_response
+from interior.matter import MATTER, Hybrid, Star, find
 from interior.star import Polar
 from interior.waves import Encounter, Exterior, Grid, OneLevel, mode, outside, through, window
 from ladder import ORBITS, Body, drive, in_lines, standin

@@ -103,7 +103,10 @@ increase outwards the star is a mixture of uniform balls of radius aR, s = 3<a²
 The upper end is a maximum, reached for <a²> = 3/5 without spread. Δ_2 = -9/14 for uniform density, -0.32 and -0.19 for polytropes n = 1/2 and 1: the correction is small, and insensitive to the profile near the maximum.
 At the compactness of neutron stars the terms of second order have the other sign and reduce it further [numerical].
 
-## 4. The mode follows from two numbers
+In compact stars a level of matter can fall next to one of space-time and take over part of its strength (H4 0.25: levels at 0.6786 and 0.6787 next to the axial level 0.6739; SLy 0.30: 0.6306 and 0.6324 next to 0.6265). Such a
+pair stays in λ_rest as a whole (`space` in `stars.py`).
+
+## 4. The mode follows from M/R, B and the frequency
 
 Keep one matter level, λ = ρ(t) - g/(w₁² + t), ρ being the rest. A mode z = w - iγ obeys λ(-z²) = L(z), L = out'/out at R. With d₀ = ρ(0) - λ(0) and d = ρ(-z²) - L(z)
 
@@ -122,7 +125,7 @@ B w₁²/(w₁² + t). Together, with C_l² = 4^l e^(2πw) |Γ(l+1-2iw)|²/(2l+1
     γ = B w^(2l+2)/[2 (2l-1)!! (2l+1)!!] · e^(2πw) |Γ(l+1-2iw)|²/l!²,                                            (8a)
 
 for l = 2: γ = (B w⁶/90) (1 + 4w²)(1 + w²) 4πw/(1 - e^(-4πw)), with w = M Re ω. The last factor is the power that the field of the mass adds to a wave on its way out, the tail factor known from waveforms of
-binaries (Damour, Iyer and Nagar, arXiv 0811.2069). (8a) has no free number. It leaves out terms of relative order M/R and w²; (8) contains both.
+binaries (Damour, Iyer and Nagar, arXiv 0811.2069). (8a) has no free number. It leaves out terms of relative order M/R and w² ln w; (8) contains both.
 
 *What radiates.* The terms of order M/R can be kept. For w → 0 the outgoing wave at the surface is D + iεU with ε = (2l+1) C_l² w^(2l+1) and the exact static solutions. Let B_still be the static response that belongs to
 ρ(0), that is of a star whose matter does not move: ρ(0) = (U' + B_still D')/(U + B_still D). Then Im L = (2l+1) ε/D², d₀/d = (B - B_still) D/(U + BD), d - d₀ = (2l+1)/(D (U + BD)), and (8) becomes
@@ -131,7 +134,7 @@ binaries (Damour, Iyer and Nagar, arXiv 0811.2069). (8a) has no free number. It 
 
 in (8a) B is replaced by B - B_still. B_still is negative, for realistic matter -0.03 B at M/R = 0.12 and -0.2 B at 0.30. So the f mode carries a little more than the whole static response and radiates in proportion to the part that is
 due to moving matter. (8b) removes most of the dependence on the matter: the ratio to the true rate varies among seven models of nuclear matter by 1.3 instead of 3.6 per cent at M/R = 0.25. Its mean (1.02 at 0.15, 0.99 at 0.20, 0.92 at
-0.25) still falls with compactness because of the terms of order w².
+0.25) still falls with compactness because of the terms of order w² ln w and w².
 
 (8b) is exact for w → 0 at fixed M/R. The first correction is a logarithm, γ/(8b) - 1 → 2β_l w² ln(1/w) + O(w²) with
 
@@ -169,8 +172,8 @@ response decides how much energy the mode takes up. Two narrow lines of one freq
 
     error² ≈ (δγ/γ)²/2 + Σ_(lines left out) E_k/E.                                                               (12)
 
-In a star the lines left out are those of the p modes. In a fluid that is hardly compressed in the mode the f mode takes up nearly the whole static response; the first p mode carries a share of 1e-3 for soft and 2e-5 for
-very compact stars **[numerical]**, its line is as many times weaker and narrower, and it lies at two to three times the frequency. Slow encounters do not reach it, since |Psi_H|² falls exponentially with w; fast ones do. On a
+In a star the lines left out are those of the p modes. In a fluid that is hardly compressed in the mode the f mode takes up nearly the whole static response; the first p mode carries a share between 1e-3 for soft matter
+and 1e-6 for very compact stars and lies at 2.5 to 3.6 times the frequency **[numerical]**. Its line is only 6 to 710 times narrower than that of the f mode, since a coupling of given size radiates in proportion to the sixth power of the frequency. Slow encounters do not reach it, since |Psi_H|² falls exponentially with w; fast ones do. On a
 frequency grid the line has to be looked for: if no node hits it, its energy is missing without any sign of an error (`Body.lines` in `ladder.py`).
 
 ## 6. How many numbers
@@ -227,7 +230,7 @@ T = E/P the effective duration. For a long time the ratio of the norms tends to 
 (The spectrum of a wave train of length T is the transform of the triangle T - |u|, that of the resonance the transform of exp(-γ|u| - i w_r u)/2γ.) Two consequences. Off resonance the ratio oscillates with the period
 2π/|2Ω_c - w_r| in T: the forced wave beats with the free ringing that the start of the circling left behind. It falls to the small value ratio_c in the end, because the wave of the hole keeps growing and the object does not
 answer. On resonance the ratio grows as √(γT/2) at first and saturates for γT ≫ 1; the number of turns needed is Ω_c/(2πγ), so the distance from capture has to be exponentially small. This is possible only for objects inside
-r_c, 3 < r_c ≤ 4; neutron stars are larger.
+r_c, 3 < r_c ≤ 4. Fluid stars up to M/R = 0.25 are larger, and the f mode of more compact ones (w ≤ 0.172 up to M/R = 0.35 **[numerical]**) lies below the lowest driving frequency 0.25.
 
 ## 10. Absorption of a partly reflecting surface
 

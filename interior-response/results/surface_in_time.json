@@ -1,0 +1,41 @@
+{
+ "object": [
+  "GS",
+  0.3,
+  1.5
+ ],
+ "orbit": [
+  5.0,
+  0.0
+ ],
+ "surface": {
+  "r": 2.6513615811520332,
+  "part": 0.0948652783984836,
+  "stiffness": 5.07812171781114,
+  "inertia": 4.511583269408352,
+  "stable": true
+ },
+ "end": 1304.5772657612445,
+ "change over the wave of the hole": 0.028195885739840887,
+ "difference over the change": 0.005430242898767091,
+ "difference over the change, u > 0": 0.0011155301738203847,
+ "largest difference over largest wave": 4.2823061505833494e-05,
+ "largest difference over largest change": 0.0018149224832677473,
+ "difference over the change, |w| < 0.6, u > -60": 8.203940990588395e-06,
+ "difference rings with": [
+  0.8706751306135416,
+  0.01557421038567948
+ ],
+ "mode of the gravastar next to its first level": [
+  0.8706413017527811,
+  0.015574501786873841
+ ],
+ "largest value in the last 200 M over the largest": [
+  1.2268410189789294e-10,
+  8.90141322618835e-12
+ ],
+ "frequency domain, all m": {
+  "change over the wave of the hole": 0.03004513117610181,
+  "difference over the change": 8.129332493538552e-06
+ }
+}

@@ -1,9 +1,9 @@
 """Cold matter as functions of the enthalpy h = int dp/(rho + p), zero at the surface, and the static stars built from it."""
+from functools import partial
+
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
-
-KM = 1.476625                                                               # one solar mass
 
 
 class Polytrope:
@@ -54,10 +54,10 @@ class Pieces:
         k2 = 10**logp1/c**2/10**(14.7*g2)
         k3 = k2*1e15**(g2 - g3)
         crust_k, crust_g = [6.80110e-9, 1.06186e-6, 5.32697e1, 3.99874e-8], [1.58425, 1.28733, .62223, 1.35692]
-        rho = np.array([2.44034e7, 3.78358e11, 2.62780e12, (crust_k[3]/k1)**(1/(g1 - crust_g[3])), 10**14.7, 1e15])
-        g = np.array(crust_g + [g1, g2, g3])
+        g, k = np.array(crust_g + [g1, g2, g3]), np.array(crust_k + [k1, k2, k3])
+        rho = (k[:-1]/k[1:])**(1/(g[1:] - g[:-1]))                          # where neighbouring layers meet; the densities printed for the crust are rounded and leave jumps of up to 2e-4
         unit = sun/(G*sun/c**2)**3                                          # density of one solar mass per solar-mass length cubed
-        self.g, self.k = g, np.array(crust_k + [k1, k2, k3])*unit**(g - 1)
+        self.g, self.k = g, k*unit**(g - 1)
         rho /= unit
         a = [0.]
         for i, r in enumerate(rho):                                         # energy density (1 + a) rho0 + p/(g - 1), continuous
@@ -67,14 +67,21 @@ class Pieces:
         self.h = np.array([np.log(1 + a[i] + g[i]/(g[i] - 1)*self.k[i]*r**(g[i] - 1)) for i, r in enumerate(rho)])
         self.breaks = tuple(self.h)
 
-    def __call__(self, h):
+    def layer(self, i, h):
+        """The law of layer i, counted from the surface."""
         h = np.asarray(h, float)
-        i = np.searchsorted(self.h, h)
         g, k, a = self.g[i], self.k[i], self.a[i]
         rho0 = np.where(h > 0, np.maximum((np.expm1(np.maximum(h, 1e-300)) - a)*(g - 1)/(g*k), 1e-300)**(1/(g - 1)), 0.)
         p = k*rho0**g
         rho = (1 + a)*rho0 + p/(g - 1)
         return p, rho, g*p/np.where(rho0 > 0, rho + p, 1.)
+
+    def __call__(self, h):
+        return self.layer(np.searchsorted(self.h, h), h)
+
+    def near(self, h):
+        """The law of the layer where h lies, for use up to both of its ends: the sound speed jumps there, and rounding must not decide which value a node gets."""
+        return partial(self.layer, int(np.searchsorted(self.h, h)))
 
 
 class Hybrid:
@@ -101,7 +108,7 @@ class Hybrid:
 
     def near(self, h):
         """The law on the side of the transition where h lies."""
-        return self.core if h > self.ht else self.low
+        return self.core if h > self.ht else self.low.near(h) if hasattr(self.low, "near") else self.low
 
     def __call__(self, h):
         h = np.asarray(h, float)

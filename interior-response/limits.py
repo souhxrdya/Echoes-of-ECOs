@@ -13,9 +13,9 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq, fsolve
 
-from stars import HERE, WORKERS, load, save, static_response
+from stars import WORKERS, save, static_response
 from interior.waves import Encounter, Exterior, Grid, Level, OneLevel, lowest, mode, outside, through, window
-from ladder import Body, RUNS, first_level, rational
+from ladder import Body, RUNS, first_level, narrow, rational
 from encounter.radial import Waves, potential, shift, superpotential, tortoise
 from whirl import SPEEDS, STEPS
 from encounters import critical
@@ -77,8 +77,8 @@ def hidden(args):
     g, w = lam.g[k], lam.w[k]
     g_a = share*w_a**2/R
 
-    def new(p):
-        return lambda t: lam(t, skip=(k,)) + p[0] - p[2]/(p[1] + t) - g_a/(w_a**2 + t)
+    def new(p, skip=()):
+        return lambda t: lam(t, skip=(k,) + skip) + p[0] - p[2]/(p[1] + t) - g_a/(w_a**2 + t)
     target = outside(2, q.z, R)
     start = np.array([0., w*w, g])
 
@@ -94,7 +94,8 @@ def hidden(args):
     steep = g_a/abs(complex(lam(-w_a**2)) - outside(2, w_a, R))              # the mode lies this far below w_a^2 in w^2
     guess = np.sqrt(w_a**2 - steep) - 1j*steep*outside(2, w_a, R).imag/abs(complex(lam(-w_a**2)) - outside(2, w_a, R))/(2*w_a)
     m = mode(lambda t: complex(f(t)), 2, R, guess)
-    grid = Grid(q.lines() + [(m.real, -m.imag)])
+    others = [narrow(new(p, (j,)), lam.w[j], lam.g[j], 2, R) for j in lam.weak if lam.w[j] < .78 and lam.g[j] > 0]                 # the p modes move a little
+    grid = Grid(q.lines() + [(m.real, -m.imag)] + others)
     e, t = table(Exterior(R).f["polar"], grid), -grid.w**2
     z = np.load(RUNS/"hole.npz")["z"][1]                                    # parabolic, 6.5 M
     wave = Encounter(z, grid)

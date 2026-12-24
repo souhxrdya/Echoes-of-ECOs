@@ -14,13 +14,13 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from stars import HERE, WORKERS, load, save
+from stars import WORKERS, load, save
 from interior.waves import Encounter, Exterior, Grid, mode, through, transform
 from ladder import ORBITS, Body, RUNS, drive, rational
 from encounter.evolve import Body as Mover, Evolution
 from encounter.orbit import Orbit
 from encounter.radial import Waves, tortoise
-from encounters import INV, P, base_panels, nodes
+from encounters import base_panels, nodes
 
 ORBIT, TOP, STEP, AFTER = (7.5, 0.), 3.3, .25, [(1600, .25), (800, .5), (400, 1.), (300, 2.), (300, 4.)]
 CASE = ("SLy", .1766)

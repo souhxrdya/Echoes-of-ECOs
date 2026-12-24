@@ -6,6 +6,7 @@
     python ladder.py equal        different stars with one static response
     python ladder.py octupole     one star and its gravastar for l = 3 as well
     python ladder.py curves       lambda of a star, of its gravastar (at the same radius) and without the f mode, against frequency
+    python ladder.py resolution   static response, f mode, first p mode and weakest strength of 21 stars with fewer and more nodes
 """
 import sys
 import time
@@ -17,7 +18,7 @@ from scipy.optimize import brentq
 from stars import HERE, WORKERS, load, nodes_for, reference, save, static_response
 from interior.matter import MATTER, find
 from interior.star import Axial, Polar, Response
-from interior.waves import Encounter, Exterior, Grid, Level, OneLevel, hole, lowest, mode, outside, rate_in_time, through, window
+from interior.waves import Encounter, Exterior, Grid, Level, OneLevel, hole, lowest, mode, outside, through, window
 from encounter.objects import inner, stable, static
 from encounter.orbit import flux
 from encounter.radial import Waves
@@ -34,11 +35,11 @@ def drive(l=2):
 class Body:
     """A star with everything the models need."""
 
-    def __init__(self, name, c, l=2, star=None):
+    def __init__(self, name, c, l=2, star=None, nodes=None):
         """A star of the table, or the given one (name and c are labels then)."""
         self.name, self.c = name, c
         star = star or find(MATTER[name], c)
-        p = Polar(star, l, nodes_for(star.matter))
+        p = Polar(star, l, nodes or nodes_for(star.matter))
         self.R, self.polar, self.axial = p.R, Response(p), Response(Axial(p))
         self.lam0 = float(self.polar(0.))
         self.B = static_response(self.lam0, l, self.R)
@@ -51,17 +52,27 @@ class Body:
         self.slope = float((self.polar(d) - self.polar(-d))/(2*d))
 
     def lines(self, top=.78):
-        """(frequency, width) of all modes in the band.  Every grid has to know them: the line of a p mode is far narrower than the panels, and its energy is lost without a trace if no node hits it.
-        The mode of a weak level lies at z^2 = w^2 - g/(rest(z) - outside(z)), next to the level; a search that starts at the level may end at a different mode."""
+        """(frequency, width) of all modes in the band.  Every grid has to know them: the line of a p mode is far narrower than the panels, and its energy is lost without a trace if no node hits it."""
         p, out = self.polar, [(self.z.real, -self.z.imag)]
         for j in p.weak:
             w, g = p.w[j], p.g[j]
             if w < top and g/w**2 > 1e-8*p.g[p.fluid]/p.w[p.fluid]**2:
-                z = complex(w)
-                for _ in range(6):
-                    z = np.sqrt(w*w - g/(p(-z*z, [j]) - outside(p.l, z, self.R)))
-                out.append((z.real, -z.imag))
+                out.append(narrow(lambda t: p(t, [j]), w, g, p.l, self.R))
         return out
+
+    def shares(self, top=.78):
+        """(frequency, share of the static response over that of the f level) of the weak levels in the band."""
+        p = self.polar
+        return [(p.w[j], p.g[j]/p.w[j]**2/(p.g[p.fluid]/p.w[p.fluid]**2)) for j in p.weak if p.w[j] < top]
+
+
+def narrow(rest, w, g, l, r):
+    """(frequency, width) of the mode that a weak level -g/(w^2 + t) adds to the response rest.  It lies next to the level, at z^2 = w^2 - g/(rest(z) - outside(z)); a search that starts at the
+    level may end at a different mode."""
+    z = complex(w)
+    for _ in range(6):
+        z = np.sqrt(w*w - g/(rest(-z*z) - outside(l, z, r)))
+    return z.real, -z.imag
 
 
 def uniform(c):
@@ -79,8 +90,8 @@ def static_edge(B, r):
     return (du + B*dd)/(u + B*d)
 
 
-def errors(grid, waves, exact, model, u=None):
-    """Energy-norm error of a model over the exact change, for the whole wave and up to 300 M after periastron."""
+def errors(grid, waves, exact, model):
+    """Energy-norm error of a model over the exact change, for each orbit."""
     return [grid.energy(e.change(model) - e.change(exact))/grid.energy(e.change(exact)) for e in waves]
 
 
@@ -117,6 +128,7 @@ def star(args):
                axial_share=[(grid.energy(x.change({"axial": exact["axial"]}))/grid.energy(x.change(exact)))**2 for x in waves],
                gamma=dict(two=two.gamma/-q.z.imag, uniform_star=crude.gamma/-q.z.imag, wrong_radius=three.gamma/-q.z.imag),
                error={k: errors(grid, waves, exact, v) for k, v in models.items()})
+    row["p_modes"], row["p_levels"] = q.lines()[1:], q.shares()
     total = [grid.energy(x.change({"polar": exact["polar"]})) for x in waves]
     row["line_formula"] = [in_lines(x, grid, q.lines()[:1])/n**2 for x, n in zip(waves, total)]
     row["p_lines"] = [in_lines(x, grid, q.lines()[1:])**.5/n for x, n in zip(waves, total)]            # what the model leaves out, for the star itself
@@ -190,7 +202,7 @@ def compare(q, others):
     allowed = [k for k, (rp, _) in enumerate(ORBITS) if rp > 1.05*far]
     waves, t = [Encounter(z[k], grid) for k in allowed], -grid.w**2
     out = []
-    for polar, axial, r, _ in [(q.polar, q.axial, q.R, q.z)] + others:
+    for polar, axial, r, _ in [(q.polar, q.axial, q.R, None)] + others:
         e = Exterior(r)
         e = {p: np.column_stack([grid.finer(e.f[p][:, k]) for k in range(4)]) for p in e.f}
         out.append({"polar": through(polar(t), e["polar"]), "axial": through(axial(t), e["axial"])})
@@ -280,6 +292,17 @@ def curves(name, c, obj):
     return out
 
 
+def resolution(args):
+    """The same star with fewer and with more nodes per domain than all studies use (the row in the middle)."""
+    name, c = args
+    rows, usual = [], nodes_for(MATTER[name])
+    for n in (usual - 4, usual, usual + 6):
+        q = Body(name, c, nodes=n)
+        p, low = q.polar, q.polar.weak
+        rows.append(dict(nodes=n, B=q.B, mode=[q.z.real, -q.z.imag], p_mode=q.lines()[1] if len(q.lines()) > 1 else None, weakest=min([p.g[j]/p.g[p.fluid] for j in low], default=0.)))
+    return dict(matter=name, c=c, rows=rows)
+
+
 def tell(rows):
     for r in rows:
         print({k: v for k, v in r.items() if k not in ("orbits", "size", "error", "of_whole", "window")})
@@ -322,6 +345,13 @@ if __name__ == "__main__":
             both = [np.sqrt(sum(r["rows"][k]["difference"] for r in rows)/sum(r["rows"][k]["star"] for r in rows)) for k in range(len(rows[0]["rows"]))]
             print("difference of the two over the change, l = 2 and 3 together", np.round(both, 4))
             save("octupole", dict(multipoles=rows, together=both))
+        elif what == "resolution":
+            rows = list(pool.map(resolution, CASES[1:] + [("GNH3", .145), ("BGN1H1", .16), ("WFF1", .19), ("FPS", .21), ("ALF4", .27), ("PS", .13), ("BPAL12", .17), ("H7", .18), ("BBB2", .235), ("AP1", .28)]))
+            for r in rows:
+                fine = r["rows"][-1]
+                print(f"{r['matter']:7s} {r['c']:.4f}", *[f"n {x['nodes']}: B {x['B']/fine['B'] - 1:+.1e} w {x['mode'][0]/fine['mode'][0] - 1:+.1e} g {x['mode'][1]/fine['mode'][1] - 1:+.1e}"
+                      + (f" p {x['p_mode'][0]/fine['p_mode'][0] - 1:+.1e} {x['p_mode'][1]/fine['p_mode'][1] - 1:+.1e}" if x["p_mode"] else "") + f" weakest {x['weakest']:+.1e};" for x in r["rows"]])
+            save("resolution", rows)
         elif what == "curves":
             t = next(r for r in load("twins") if (r["matter"], r["c"]) == ("SLy", .1766))
             row = curves("SLy", .1766, tuple(t["twin"]))

@@ -149,15 +149,14 @@ class Polar(Interior):
         # Psi = r^2/(n r + 3) (r^l K - f r^l H1) and Psi_x from the equations outside
         a, f = self.R, 1 - 2/self.R
         g0 = np.array([-l*(l + 1)/a/2, nn - (3/a - 1)/a/f, 0., 0.])/(3/a + nn)
-        g1 = np.array([-a*a*f, a*a/f, 0., 0.])/(3/a + nn)
-        dh, dk = g0/f, g0.copy()                                            # r H1' and r K' at t = 0
+        dh, dk = g0/f, g0.copy()                                            # f r H1' and r K' contain the same term with t, which cancels in Psi_x
         dh[H] -= l + 1 + 2/(a*f)
         dh[K] += 1/f
         dk[H] += l*(l + 1)/2
         dk[K] -= l + 1 - 1/(a*f)
         size, grow = a**(l + 2)/(nn*a + 3), a**(l + 1)/(nn*a + 3)*(l + 2 - nn*a/(nn*a + 3))
         self.psi = size*np.array([-f, 1., 0., 0.])
-        self.dpsi = f*(grow*np.array([-f, 1., 0., 0.]) - size*np.array([2/a**2, 0., 0., 0.]) + size*(dk - f*dh)/a), f*size*(g1 - g1)/a
+        self.dpsi = f*(grow*np.array([-f, 1., 0., 0.]) - size*np.array([2/a**2, 0., 0., 0.]) + size*(dk - f*dh)/a), np.zeros(4)
         rows = np.max(np.abs(A), 1) + np.max(np.abs(B), 1)
         rows[V] = 1.
         self.A, self.B, self.free = A/rows[:, None], B/rows[:, None], V

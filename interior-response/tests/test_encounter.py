@@ -45,7 +45,6 @@ class Waves_(unittest.TestCase):
         found = np.sum((grid.weight*grid.w**2*np.abs(b)**2)[near])
         self.assertAlmostEqual(found/(4*np.pi*-z.imag*abs(Waves(2, z.real).a_in)**2*z.real**2), 1, delta=.01)
 
-
     def test_modes_of_a_star(self):
         """The grid of a star resolves its narrow p modes: each adds the energy (11), and finer panels change nothing."""
         q = Body("n=1", .15)

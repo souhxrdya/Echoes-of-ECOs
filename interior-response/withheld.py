@@ -68,7 +68,7 @@ def check(p):
     waves = [Encounter(z[k], grid) for k in orbits(q.R)]
     exact = [x.change({"polar": through(q.polar(t), e)}) for x in waves]
     out = dict(matter=p["matter"], c=p["c"], damping=-q.z.imag, ratio=[g/-q.z.imag for g in p["damping"]], ratio3=[g/-three.z.imag for g in p["damping3"]],
-               closed=[p["closed"][0]/-q.z.imag, p["closed"][1]/-three.z.imag], orbits=p["orbits"])
+               closed=[p["closed"][0]/-q.z.imag, p["closed"][1]/-three.z.imag], orbits=p["orbits"], p_modes=q.lines()[1:], p_levels=q.shares())
     out["size"] = [grid.energy(v)/grid.energy(x.psi) for v, x in zip(exact, waves)]
     out["error"] = [[grid.energy(x.change({"polar": b}) - v)/grid.energy(v) for x, v in zip(waves, exact)]
                     for b in (through(OneLevel(q.lam0, p["frequency"], q.R, f)(t), e) for f in rests(p["c"]))]
@@ -108,15 +108,17 @@ def why(p):
     q, z, k = Body(p["matter"], p["c"]), np.load(RUNS/"withheld.npz")["z"], orbits(1/p["c"])
     rest, foreseen = standin(p["c"], p["B"])
     lines, weak = q.lines(), [j for j in q.polar.weak if q.polar.w[j] < .8]
+    first = [j for j in weak if q.polar.w[j] > q.polar.w[q.polar.fluid]][:1]
     grid = Grid(lines + foreseen)
     e, t = exterior(q.R, grid), -grid.w**2
-    models = [OneLevel(q.lam0, p["frequency"], q.R, f) for f in (rest, lambda s: rest(s) - sum(q.polar.g[j]/(q.polar.w[j]**2 + s) for j in weak))]
-    out = dict(matter=p["matter"], c=p["c"], index=p["index"], p_modes=lines[1:], p_modes_of_reference=foreseen, orbits=[ORBITS[i] for i in k], error=[], with_p_levels=[], p_lines=[], p_lines_of_reference=[])
+    also = lambda levels: lambda s: rest(s) - sum(q.polar.g[j]/(q.polar.w[j]**2 + s) for j in levels)                # noqa: E731
+    models = [OneLevel(q.lam0, p["frequency"], q.R, f) for f in (rest, also(first), also(weak))]
+    out = dict(matter=p["matter"], c=p["c"], index=p["index"], p_modes=lines[1:], p_levels=q.shares(), p_modes_of_reference=foreseen, orbits=[ORBITS[i] for i in k], error=[], with_first_p_level=[], with_p_levels=[], p_lines=[], p_lines_of_reference=[])
     for i in k:
         x = Encounter(z[i], grid)
         exact = x.change({"polar": through(q.polar(t), e)})
         n = grid.energy(exact)
-        for name, m in zip(("error", "with_p_levels"), models):
+        for name, m in zip(("error", "with_first_p_level", "with_p_levels"), models):
             out[name].append(grid.energy(x.change({"polar": through(m(t), e)}) - exact)/n)
         for name, m in (("p_lines", lines[1:]), ("p_lines_of_reference", foreseen)):
             out[name].append(in_lines(x, grid, m)**.5/n)
@@ -156,7 +158,7 @@ if __name__ == "__main__":
             rows = list(pool.map(why, load("withheld_prediction_2")))
             for r in rows:
                 print(r["matter"], r["c"], "p modes", np.round(r["p_modes"], 7).tolist(), "of the reference", np.round(r["p_modes_of_reference"], 7).tolist())
-                print("    orbits", r["orbits"], *[f"{n} {np.round(r[n], 5)}" for n in ("error", "p_lines", "p_lines_of_reference", "with_p_levels")])
+                print("    orbits", r["orbits"], *[f"{n} {np.round(r[n], 5)}" for n in ("error", "p_lines", "p_lines_of_reference", "with_first_p_level", "with_p_levels")])
             save("withheld_why", rows)
         else:
             rows = list(pool.map(check, load("withheld_prediction")))

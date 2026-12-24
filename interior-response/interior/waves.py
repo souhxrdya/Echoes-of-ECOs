@@ -9,7 +9,7 @@ from scipy.special import spherical_jn
 from . import HERE                                                          # puts close-encounter on the path
 from study import load as _                                                 # noqa: F401  (first: other stages have a study.py too)
 from encounters import INV, P, X, G, _shape, base_panels, nodes, radiation
-from encounter.radial import Waves
+from encounter.radial import Waves, potential, superpotential
 from checks import _outside
 
 PARITIES = ("axial", "polar")
@@ -73,11 +73,8 @@ def outside(l, w, r, parity="polar"):
     v, dv = _outside(l, -1j*w, np.array([float(r)]))
     if parity == "polar":
         return dv[0]/v[0]
-    from encounter.radial import potential, superpotential
     g, dg = superpotential(l, r)                                            # polar = (d + g) axial/c, inverse: axial ~ (-d + g) polar
-    u, du = g*v[0] - dv[0], None
-    du = dg*v[0] + g*dv[0] - (potential(l, r, "polar") - w*w)*v[0]
-    return du/u
+    return (dg*v[0] + g*dv[0] - (potential(l, r, "polar") - w*w)*v[0])/(g*v[0] - dv[0])
 
 
 def mode(lam, l, r, guess, parity="polar", tol=1e-13):

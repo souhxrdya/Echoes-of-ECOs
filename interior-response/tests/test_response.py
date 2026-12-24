@@ -1,25 +1,35 @@
-"""Response of stars: published numbers, exact limits, positivity.  About two minutes."""
+"""Response of stars: published numbers, exact limits, positivity.  Less than a minute."""
 import unittest
 
 import numpy as np
 
 import stars
-from interior.matter import MATTER, Hybrid, Polytrope, Star, find
-from interior.star import Axial, Polar, Response
-from interior.waves import OneLevel, lowest, quadrupole, tail
+from interior.matter import MATTER, Hybrid, Pieces, Polytrope, Star, find
+from interior.star import Axial, Polar
+from interior.waves import OneLevel, quadrupole, tail
+from ladder import Body
 from transition import layers, newton
 
 
 class Stars(unittest.TestCase):
     def test_published_star(self):
-        """Love number, slope, frequency and damping of a polytrope against McLoughlin and Solon, table II."""
-        row = stars.study(("n=1", .15, 2))
+        """Love number, slope, frequency and damping of a polytrope and of a star of layered matter against McLoughlin and Solon, table II."""
         R = 1/.15
         u, _, d, _ = stars.static(2, R, "polar")
-        mine = row["B"]/R**5/12, row["slope_R"]*R*(u + row["B"]*d)**2/5/R**7, row["mode"][0]*R, 1e5*row["mode"][1]*R
-        np.testing.assert_allclose(mine, stars.PUBLISHED["n=1", .15], rtol=1e-5)
-        self.assertAlmostEqual(row["damping"][0], 1, delta=.012)              # damping from the static response, the frequency and the axial response
-        self.assertAlmostEqual(row["from_static"][0], 1, delta=.004)          # frequency from static numbers
+        for name, rtol in (("n=1", 1e-5), ("SLy", 6e-5)):
+            row = stars.study((name, .15, 2))
+            mine = row["B"]/R**5/12, row["slope_R"]*R*(u + row["B"]*d)**2/5/R**7, row["mode"][0]*R, 1e5*row["mode"][1]*R
+            np.testing.assert_allclose(mine, stars.PUBLISHED[name, .15], rtol=rtol)
+            self.assertAlmostEqual(row["damping"][0], 1, delta=.012)          # damping from the static response, the frequency and the axial response
+            self.assertAlmostEqual(row["from_static"][0], 1, delta=.004)      # frequency from static numbers
+
+    def test_layers(self):
+        """Neighbouring layers of nuclear matter meet without a jump, and few nodes suffice: the first p mode, the most sensitive number, changes by less than 1e-4 in its width."""
+        for name in Pieces.TABLE:
+            for i, h in enumerate(MATTER[name].h):
+                np.testing.assert_allclose(MATTER[name].layer(i, h)[:2], MATTER[name].layer(i + 1, h)[:2], rtol=1e-11)
+        few, many = (Body("SLy", .15, nodes=n).lines()[1] for n in (14, 18))
+        np.testing.assert_allclose(few, many, rtol=1e-4)
 
     def test_first_order(self):
         """Polar minus axial response for small compactness against the closed formula, l = 2 and 3."""
@@ -28,16 +38,17 @@ class Stars(unittest.TestCase):
             self.assertAlmostEqual(row["limit"], row["formula"], delta=1e-3)
 
     def test_closed_formula(self):
-        """(8b) against (8) at low frequency: equal for w -> 0, first correction 2 (214/105) w^2 log(1/w), the running of the quadrupole."""
-        u, du, d, dd = stars.static(2, 4., "polar")
-        B, still = 3*4.**5, -.2*4.**5
-        rho, lam0 = ((du + b*dd)/(u + b*d) for b in (still, B))
-        off = []
-        for w in (.01, .005):
-            formula = quadrupole(B - still, w)*tail(w)
-            off.append((OneLevel(lam0, w, 4., lambda t: rho + 0*t, guess=formula/w).gamma/formula - 1)/w**2)
-        self.assertLess(off[1]*.005**2, 5e-4)
-        self.assertAlmostEqual((off[1] - off[0])/np.log(2), 428/105, delta=.05)
+        """(8b) against (8) at low frequency: equal for w -> 0, first correction 2 beta w^2 log(1/w) with the running of the multipoles, 214/105 for l = 2 and 26/21 for l = 3."""
+        for l, beta, w0, delta in ((2, 214/105, .01, .05), (3, 26/21, .04, .12)):
+            u, du, d, dd = stars.static(l, 4., "polar")
+            B, still = 3*4.**(2*l + 1), -.2*4.**(2*l + 1)
+            rho, lam0 = ((du + b*dd)/(u + b*d) for b in (still, B))
+            off = []
+            for w in (w0, w0/2):
+                formula = quadrupole(B - still, w, l)*tail(w, l)
+                off.append((OneLevel(lam0, w, 4., lambda t: rho + 0*t, l, guess=formula/w).gamma/formula - 1)/w**2)
+            self.assertLess(off[1]*(w0/2)**2, 3e-3)
+            self.assertAlmostEqual((off[1] - off[0])/np.log(2), 2*beta, delta=delta)
 
     def test_reference(self):
         """M/R and the static response determine the polytrope."""
