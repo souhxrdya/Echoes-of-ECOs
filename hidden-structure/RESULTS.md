@@ -257,7 +257,7 @@ knows, the errors would have been 1 to 5 per cent (after the fact): further weak
 shows that nothing but "density ≤ mean density inside" is used. *Proved.*
 
 In general relativity the same idea works for radii that need no reference star. Let A_l be the radius at which the outer field of l, followed inwards as if there were no matter, has the slope d ln f_l/ds = l - 1, which every static field has in the centre of a star. In weak gravity A_l = R_l. Each layer of matter moves A_l by an amount that depends on A_l alone and rises with l;
-so A_2 ≤ A_3 ≤ ... ≤ R (18i). *Proved* for density ≤ mean density inside and a pressure that is not extreme (p ≤ ρ and m/r ≤ 0.32 are enough). For fifteen kinds of nuclear matter at 1.4 solar masses A_2 is 0.797 to 0.840 of the radius and A_3 0.822 to 0.857. All 582 random stars of the next paragraphs obey (18i), and so do 60 stars whose density rises outwards somewhere (`bounds.py rising`).
+so A_2 ≤ A_3 ≤ ... ≤ R (18i). *Proved* for density ≤ mean density inside. For fifteen kinds of nuclear matter at 1.4 solar masses A_2 is 0.797 to 0.840 of the radius and A_3 0.822 to 0.857. All 582 random stars of the next paragraphs obey (18i), and so do 60 stars whose density rises outwards somewhere (`bounds.py rising`).
 
 **Near uniform density** ln(R/R_l) are the moments of one positive function (17), so all their differences alternate in sign. *First order.*
 
@@ -293,8 +293,8 @@ The reason is one property of the equations: a layer of matter changes the outer
 
 ![Outer fields followed inwards](figures/inwards.png)
 
-Two conditions belong to the proof. In the most dilute layers the relativistic excess mass can fall, and there the lower multipole must not have caught up with it, μ_l1 ≤ (1+z)/2, which is about 0.9 in a neutron star. All fifteen kinds of nuclear matter meet this for l_1 up to 5, the crust and heavy pairs up to 4. And the pressure must not be extreme; p ≤ ρ and m/r ≤ 0.32 at every radius are enough. The first condition is needed: of 582 random stars, 19 that break it are smaller than r* for some pair of
-multipoles up to 12 (three for l_1 = 2), and one has a response of 0.84 of the least value. Where the conditions hold (3903 combinations of a star and l_1) there is no exception.
+One condition belongs to the proof. In the most dilute layers the relativistic excess mass can fall, and there the lower multipole must not have caught up with it: μ_l1 ≤ (1+z)/2 + X/(4+6p/ρ), which is 0.93 to 0.98 in neutron stars (X is r times the acceleration of gravity). Fifteen kinds of nuclear matter meet it at all masses from 1.0 to 2.0 solar masses for l_1 up to 7, and so do the pairs; for larger l_1 they meet a second form of it that uses the outer field alone *(numerical check of the condition, `bounds.py masses`)*. The least radius from Λ_2 and Λ_3 is 0.818 to 0.849 R at 1.0 and 0.884 to 0.907 R at 2.0 solar masses.
+The condition is needed: 19 of 582 random stars, all of which break it, are smaller than some r*. Causality does not help: for a dense core in a very dilute envelope of causal matter (M/R = 0.098) r*(Λ_2, Λ_3) is 1.10 R.
 Under the same condition there is a greatest radius from one multipole, which weak gravity does not know. It is far out, 1.3 (M/R = 0.4) to 6.7 R (0.05) for l = 2 and 1.05 to 1.29 R for l = 12 (`bounds.py slopes`).
 
 *With the radii R_l* in place of the fields the bounds (18b), (18c) are numerical in general relativity: 1266 random stars stay above the least R_4, by 0.1 per cent (weak gravity) to 5.5 per cent (M/R above 0.3), and fifteen other stars above all bounds from l = 2 to 12. For the fifteen kinds of nuclear matter and 1.4 solar masses
@@ -315,7 +315,7 @@ B_2 and the frequency of a star 60 to 67 per cent below. The mass hardly enters,
 
 ![What a static fluid can have](figures/region.png)
 
-*Gravastars.* Of 403 on the grid of `interior-response`, 297 have a B_2 that a fluid can have, 201 also R_3 ≥ R_2, and all of these also R_4 ≥ R_3 (found, not explained). The inequality (18h) between Λ_2, Λ_3 and Λ_4, proved for fluids under the conditions of section 9, removes 151 more (for 65 of them the slopes of l = 2 and l = 3 meet at no radius, so no such fluid exists whatever Λ_4 is): 50 remain, and
+*Gravastars.* Of 403 on the grid of `interior-response`, 297 have a B_2 that a fluid can have, 201 also R_3 ≥ R_2, and all of these also R_4 ≥ R_3 (found, not explained). The inequality (18h) between Λ_2, Λ_3 and Λ_4, proved for fluids under the condition of section 9, removes 151 more (for 65 of them the slopes of l = 2 and l = 3 meet at no radius, so no such fluid exists whatever Λ_4 is): 50 remain, and
 the multipoles up to l = 8 remove no further one. (The numerical bound on R_4 from R_2 and R_3 leaves 95, among them these 50. The order of the A_l, (18i), is a weaker test than that of the R_l: 268 of the 403 pass it.) For 43 of the 50 there is a static fluid of the same radius with the same B_2 ... B_8, if its density may also rise outwards. So static data alone cannot exclude them. **One frequency does:** ω² of all 201 lies between 1.76 and 5.62 times that of the uniform star with the same M and B_2, fluid stars lie between 0.68 and 1.10.
 
 A body that passes the test is not thereby a fluid star, and nothing here says that Λ_3 can be measured well enough.
@@ -347,9 +347,9 @@ Two weak modes in the table of Gao and Steinhoff (2611.14243) next to the f mode
 | three pairs with equal B_2, B_3, B_4 and one or two strong resonances; stable; two of them with nuclear envelopes, one with matter that carries two solar masses | numerical, two independent methods |
 | two strong modes need a density jump larger than the one that interrupts the sequence of masses | proved for two uniform layers in Newtonian gravity (small core); numerical for nuclear envelopes and random hybrid stars |
 | order of the radii; R_l → R with its rates | proved in general relativity |
-| short proof of the order | for the R_l in Newtonian gravity; in general relativity for the radii A_l that the outer field defines (18i), if μ ≤ μ_v |
+| short proof of the order | for the R_l in Newtonian gravity; in general relativity for the radii A_l that the outer field defines (18i) |
 | what a multipole sees (18a); least radius and least further R_l from any two R_l (18b), (18c) | proved in Newtonian gravity for a density that does not rise outwards; for the R_l numerical in general relativity |
-| least radius (18g) and least further response (18h) from two outer fields | proved in general relativity for a density that does not rise outwards, if μ_l1 ≤ (1+z)/2 where the relativistic excess mass falls, (18h) also if μ ≤ μ_v; that the stars of nuclear matter examined meet this is a numerical check |
+| least radius (18g) and least further response (18h) from two outer fields | proved in general relativity for a density that does not rise outwards, if μ_l1 ≤ (1+z)/2 + X/(4+6p/ρ) where the relativistic excess mass falls; that the stars of nuclear matter examined meet this is a numerical check |
 | what a rearrangement inside a radius can change (21a), (21b); depth at which two stars begin to differ (21c) | proved in general relativity for a density that does not exceed the mean density inside; the table is a calculation with the two extreme cores |
 | moment of inertia and mean frequency agree with B_l in first order (18d), limits of the mean (18e) | proved in Newtonian gravity; in relativity seen in the three pairs |
 | ranges in the tables of sections 3 and 4 | numerical optimization and random samples: at least this wide |

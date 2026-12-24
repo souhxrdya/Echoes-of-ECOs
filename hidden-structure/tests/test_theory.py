@@ -62,14 +62,14 @@ class Radius(unittest.TestCase):
         self.assertLess(np.abs(through(star, 12., ells)[1] - want).max(), 1e-8)
 
     def test_condition_in_a_star_with_a_crust(self):
-        """The excess mass falls in the crust only, where (18f) says; there mu > (1 + z)/2, mu_2 and mu_3 are smaller, no multipole overtakes the excess, and the slopes are in order."""
+        """The excess mass falls in the crust only, where (18f) says; there the least mu that (18f) allows lies between mu and mu_l up to l = 9, no multipole overtakes the excess, and the slopes are in order."""
         star = find(MATTER["SLy"], .1766)
         v, curves = overtaking(star, np.arange(2, 13)), through(star, 0.)[0]
         self.assertLess(abs(curves["r"][int(np.argmax(curves["excess"]))]*star.c - v["from"]), .004)
-        self.assertTrue(v["excess"] > .1 and v["room"][0] > .3 and v["room"][1] > .2 and min(v["below"]) > -1e-9 and np.all(np.diff(v["mu"]) > 0))
+        self.assertTrue(v["excess"] > .05 and v["room"][0] > .4 and v["room"][1] > .25 and v["room"][7] > 0 and min(v["below"]) > -1e-9 and np.all(np.diff(v["mu"]) > 0))
         ells = np.array([2, 3, 4])
         low, far, common = thirds(ells, responses(star, ells, 1e-11)[0], 1/star.c)                                                                                      # (18h), (18g)
-        self.assertTrue(v["pressure"] > -1e-12 and .05 < low[0] < .12 and .85 < far[0]*star.c < .88 and .14 < common < .15)
+        self.assertTrue(v["vacuum"] > -1e-12 and .05 < low[0] < .12 and .85 < far[0]*star.c < .88 and .14 < common < .15)
 
     def test_order_of_the_radii_that_the_outer_field_defines(self):
         """(18i): in a star of nuclear matter, and in stars whose density rises outwards somewhere but stays below the mean density inside; the first of them also in weak gravity, where A_l = R_l."""
@@ -81,32 +81,36 @@ class Radius(unittest.TestCase):
         B, R = responses(s, ells)
         self.assertLess(np.abs([outer_radius(l, b)/r - 1 for l, b, r in zip(ells, B, R)]).max(), .003)
 
+    def test_vacuum_with_the_same_acceleration(self):
+        """The vacuum that the proof of (18h) puts around the inner part of a star, sinh(sigma) = 1/X: against it mu is smaller in matter and sigma grows more slowly.  Random z, X, density with p >= 0 and rho <= mean density inside."""
+        rng = np.random.default_rng(1)
+        X = 10**rng.uniform(-3, 1, 4000)
+        root = np.sqrt(1 + X**2)
+        zv = root - X                                                        # tanh(sigma/2)
+        z = zv + (1 - zv)*rng.uniform(0, 1, 4000)                            # p >= 0
+        y, yv = (1 - z**2)/2, (1 - zv**2)/2
+        a, b = 3*y*rng.uniform(0, 1, 4000), z*X - y                          # 4 pi r^2 rho and 4 pi r^2 p
+        excess, slow = (1 + z + X)/2 - (b + a/3)/X, (a + 2*b + yv - y)/(X*root)
+        self.assertLess(np.abs((1 + root)/2 - excess - (z - zv)*((1 + z*zv)/(1 - zv**2) - .5) - a/(3*X)).max(), 1e-10)
+        self.assertLess(np.abs(1 - slow + (2*z*X - X**2 - 3*y + a)/(X*root)).max(), 1e-10)                                                                      # X' of (19) IR
+        self.assertTrue(min(b.min(), slow.min(), ((1 + root)/2 - excess).min()) > -1e-12)
+
     def test_a_layer_of_matter_changes_the_multipoles_by_convex_amounts(self):
-        """Step (a) of the proof of (18h): the change of mu_l where all of them were equal, from the formula and from two vacua; it is concave in l, and mu_l3 falls below mu_l1 = mu_l2 at their new meeting place."""
-        l, m, meet, end, step = np.arange(2., 9.), .2, .4, .3, 2e-6
-        lam, excess = (l - 1)*(l + 2), lambda y: vacuum(1/y)
+        """Step (a) of the proof of (18h): the change of mu_l where all of them were equal, from the formula and from two vacua; it is concave in l."""
+        l, meet, low, high, step = np.arange(2., 9.), .4, .7, 1.1, 3e-7      # sigma from low, where the slopes meet, to high, where the layer is added
+        lam = (l - 1)*(l + 2)
 
-        def along(s, v, mass):                                               # r, u_l, ln f_l, ln W, integral of W d(mu_v) f f' for q = 1 at the end
-            y = mass/v[0]
-            w = 3 - 6*excess(y)
-            return np.concatenate([[v[0]*np.sqrt(1 - 2*y)], lam - v[1:8]**2 - w*v[1:8], v[1:8], [w]])
-        go = lambda span, start, mass: solve_ivp(along, span, start, args=(mass,), rtol=1e-13, atol=1e-15, method="DOP853", dense_output=True)                   # noqa: E731
-        out = go((0, end), np.concatenate([[1.], l - 1 + 3*meet, np.zeros(8)]), m)
-        (r, u), (a, b) = (out.y[0, -1], out.y[1:8, -1]), (.3, .1)            # the layer: a = 4 pi r^2 rho, b = 4 pi r^2 p
-        y = m/r
-        z = np.sqrt(1 - 2*y)
-        X = (y + b)/z
-        lag = excess(y) - ((1 + z + X)/2 - (b + a/3)/X)
-        new = [go((end, 0), np.concatenate([[r], u*(1 - 6*lag*h), np.zeros(8)]), m + a*r*z*h).y[1:8, -1] for h in (step, -step)]
-        change = (new[0] - new[1])/(6*step)
-
-        def weight(s, v):                                                    # q = d ln m - d ln r at equal s, and the integral
-            o = out.sol(s)
-            y = m/o[0]
-            z = np.sqrt(1 - 2*y)
-            return np.concatenate([[y/z*v[0]], np.exp(o[15] + 2*o[8:15])*o[1:8]*y**2*v[0]/(2*z**3)])
-        part = -solve_ivp(weight, (end, 0), np.concatenate([[a*r*z/m], np.zeros(7)]), rtol=1e-11, atol=1e-14, method="DOP853").y[1:, -1]
-        want = -2*(lag*np.exp(out.y[15, -1] + 2*out.y[8:15, -1])*u + part)
+        def along(x, v):                                                     # u_l, ln f_l, and the integral of W f f'/(2 sinh^2) with W = 1/sinh^3
+            return np.concatenate([lam - v[:7]**2 + 3/np.tanh(x)*v[:7], v[:7], np.exp(2*v[7:14])*v[:7]/(2*np.sinh(x)**5)])
+        go = lambda span, u: solve_ivp(along, span, np.concatenate([u, np.zeros(14)]), rtol=1e-13, atol=1e-15, method="DOP853").y[:, -1]                          # noqa: E731
+        u, f, part = np.split(go((low, high), l - 1 + 3*meet), 3)
+        X, z = 1/np.sinh(high), .8                                           # the layer: z larger than in a vacuum, density half the mean density inside
+        zv, y = np.tanh(high/2), (1 - z*z)/2
+        a, b = 1.5*y, z*X - y
+        lag, slow = (1 + 1/np.tanh(high))/2 - (1 + z + X)/2 + (b + a/3)/X, (a + 2*b + (1 - zv**2)/2 - y)/(X*np.sqrt(1 + X**2))
+        self.assertTrue(b > 0 and lag > 0 and slow > 0)
+        new = [go((high - slow*h, low - slow*h), u*(1 - 6*lag*h))[:7] for h in (step, -step)]
+        change, want = (new[0] - new[1])/(6*step), -2*np.sinh(low)**3*(lag*np.exp(2*f)*u/np.sinh(high)**3 + slow*part)
         self.assertLess(np.abs(change/want - 1).max(), 1e-6)
         self.assertTrue(np.all(np.diff(want) < 0) and np.all(np.diff(want, 2) < 0))
 

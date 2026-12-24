@@ -223,7 +223,7 @@ field alone, the proof above goes through in general relativity as well: (18i) i
 
 the moments of one positive function (Hausdorff). So the sequence ln(R/R_l) is not only falling but completely monotone in l, and for a density that falls once, at x, ln(R_4/R_3)/ln(R_3/R_2) = (1 + 2x²)/3.
 
-## 10. The excess mass that a multipole sees, and bounds from two multipoles  [proved, Newtonian; general relativity: (18f) to (18i)]
+## 10. The excess mass that a multipole sees, and bounds from two multipoles  [proved, Newtonian; general relativity: (18f) to (18j)]
 
 **The equation.** Let e(r) = m - (4π/3)ρr³ be the *excess mass*: a uniform ball with the density ρ(r) and the point mass e in its centre has the mass m(r) of the part inside r. μ = e/m = 1 - ρ/ρ̄. Since de = -(4π/3) r³ dρ, e grows outwards if and only if the density does
 not rise outwards. For a uniform ball with a point mass, a fraction μ of the total, in its centre
@@ -307,12 +307,12 @@ polytropes μ exceeds 1 by less than 0.02 in the last per cent of the radius. In
 (`bounds.py slopes`, 16 stars; there (18a) with (18f), integrated through the six stars of the pairs, gives the μ_l that follow from B_2, B_3, B_4 within 1e-9). For the *radii* R_l, which compare with a relativistic uniform star, no violation was found: 1266 random stars lie above (18c) for l = 2, 3, 4 by 0.1 per cent (M/R below 0.05) to 5.5 per cent (above 0.3), and (18b) holds too; in fifteen of the 16 stars above (not the uniform one, where both are equalities) all pairs and triples of l = 2 to 12
 keep (18b) and (18c), also in those with a crust **[numerical]**. A proof for the R_l has to use the relativistic map from u_l to R_l; it is missing. But the outer fields can be compared without them, and then both bounds can be proved.
 
-**A least radius in general relativity.** Let the density be finite at the centre and not rise outwards, l_1 < l_2, and *let μ_l1 ≤ (1+z)/2 wherever mμ falls outwards*. (In weak gravity mμ = e never falls.)
+**A least radius in general relativity.** Let p ≥ 0, let the density be finite at the centre and not rise outwards, l_1 < l_2, and *let μ_l1 ≤ (1+z)/2 + X/(4+6p/ρ) wherever mμ falls outwards*. (In weak gravity mμ = e never falls. The proof uses no more than ρ ≤ ρ̄ and μ_l1 ≤ μ at all places where mμ falls; for a density that does not rise (i) turns this into the condition above.)
 
-(i) *Where mμ falls, μ > (1+z)/2.* With a = 4πr²ρ and b = 4πr²p the excess is μ = (1+z+X)/2 - (b + a/3)/X. If (18f) is negative, a + 3b/2 < (3/4)X², since the matter term with c_e² is not negative. So b + a/3 ≤ (2/3)(a + 3b/2) < X²/2.
+(i) *Where mμ falls, μ > (1+z)/2 + X/(4+6p/ρ).* With a = 4πr²ρ and b = 4πr²p the excess is μ = (1+z+X)/2 - (b + a/3)/X. If (18f) is negative, a + 3b/2 < (3/4)X², since the matter term with c_e² is not negative. So b + a/3 < (X²/2)[1 - 1/(2+3p/ρ)].
 
-(ii) *The lower multipole never overtakes the excess, μ_l1 ≤ μ in the whole star.* By (18a) [m(μ-μ_l1)]' = (mμ)' - m(l_1-1+u_l1)(μ-μ_l1), and u_l > 0. Near the centre mμ grows, so there μ_l1 ≤ μ (as in weak gravity, the solutions without a source are excluded). For μ - μ_l1 to become negative further out, mμ would have to fall at some place where μ_l1 > μ; by (i) there μ_l1 > (1+z)/2,
-against the assumption. A drop of the density raises μ and does no harm.
+(ii) *The lower multipole never overtakes the excess, μ_l1 ≤ μ in the whole star.* By (18a) [m(μ-μ_l1)]' = (mμ)' - m(l_1-1+u_l1)(μ-μ_l1), and u_l > 0. Near the centre mμ grows, so there μ_l1 ≤ μ (as in weak gravity, the solutions without a source are excluded). For μ - μ_l1 to become negative further out, mμ would have to fall at some place where μ_l1 > μ; by (i) this is against
+the assumption. A drop of the density raises μ and does no harm.
 
 (iii) *So the order holds, μ_l1 ≤ μ_l2.* For w = μ_l2 - μ_l1
 
@@ -322,73 +322,80 @@ a linear equation with a source that is not negative by (ii), and w vanishes at 
 
 (iv) *Outside.* (18a) goes on with
 
-    μ_v = (1+z+X)/2 > 1,     (mμ_v)'/m = -(5/4)X²,
+    μ_v = (1+z+X)/2 = [1 + (1+X²)^(1/2)]/2 > 1,     (mμ_v)'/m = -(5/4)X²,
 
 and the outer fields, hence μ_l1(r) and μ_l2(r), are known functions of r > 2M and of B_l1, B_l2 (which are positive, so that the fields have no zero there). Follow them from the surface inwards, as if there were no matter. D = μ_v - μ_l1 falls with r wherever it is zero, because there (mD)' = (mμ_v)'. So it changes its sign once at most, from plus to minus; D(R) ≥ 0 by (ii), a last drop of the density at the surface only adding to it, and D > 0 for all r < R.
 w rises with r wherever it is zero and D > 0, because there w' = 2(l_2-l_1)D. So for r < R it changes its sign once at most, from minus to plus. It is negative at r = 2M, where all u_l vanish, and w(R) ≥ 0 by (iii). Therefore
 
     R ≥ r*(B_l1, B_l2),     r*: the least radius at which the slopes u_l = d ln f_l/ds of the two outer fields differ by l_2 - l_1  **[proved]**.   (18g)
 
-In weak gravity this is (18b); the difference is of the order M/R. In the same way D(R) ≥ 0 gives a *greatest* radius from the single multipole l_1: the place where μ_l1 reaches μ_v. In weak gravity it is at infinity, and also in relativity it is far out: for l = 2 at 1.3 R (uniform star with M/R = 0.4) to 6.7 R (polytrope with 0.05).
+In weak gravity this is (18b); the difference is of the order M/R. In the same way D(R) ≥ 0 gives a *greatest* radius from the single multipole l_1: the place where μ_l1 reaches μ_v. In weak gravity it is at infinity, and also in relativity it is far out: for l = 2 at 1.3 R (uniform star with M/R = 0.4) to 6.7 R (polytrope n = 1.5 with 0.05).
 
-*The same condition from outside.* Let mμ have a single maximum and the density vanish at the surface. Then the condition on μ_l1 can be replaced by one on B_l1 and B_l2 alone: r* must be smaller than the greatest radius of l_1. For beyond the maximum μ - μ_l1 can change its sign only from plus to minus. Either it does not, and (iii) and (iv) hold; or
-D(R) < 0, and R lies beyond that greatest radius. In both cases R ≥ r* **[proved]**.
+*When does the condition hold?* Always if mμ grows up to the surface, so in quark matter, in the polytropes n = 1 and in the second star of the first pair. In a crust of nuclear matter mμ falls. For fifteen kinds with 1.0 to 2.0 solar masses, as far as they carry them (78 stars, `bounds.py masses`), it does so from 0.954 to 0.986 R on and does not turn again. There μ exceeds the limit by at least 0.027,
+and the limit exceeds μ_l by at least 0.265, 0.146 and 0.089 for l = 2, 3 and 4. So (18g) covers all of them with l_1 ≤ 7 and any l_2, and the crust and heavy pairs as well. For larger l_1 there is a second form of the condition (*from outside*, below): the least radii from two multipoles up to 12 are at most 0.961 R, the greatest ones at least 1.061 R **[numerical check of the conditions]**.
 
-*When does the condition hold?* Always if mμ grows up to the surface, so in quark matter, in the polytropes n = 1 and in the second star of the first pair. In a crust of nuclear matter mμ falls, for fifteen kinds with 1.4 solar masses from 0.963 to 0.976 R on, and it does not turn again. There μ exceeds (1+z)/2 by at least 0.081, and (1+z)/2 exceeds μ_l
-by at least 0.322, 0.159, 0.074 and 0.021 for l = 2, 3, 4 and 5. So (18g) covers all of them with l_1 ≤ 5 and any l_2, and the crust and heavy pairs with l_1 ≤ 4. For larger l_1 the second form applies: the least radii from l, l + 1 up to 12 are at most 0.941 R, the greatest ones at least 1.086 R **[numerical check of the conditions]**.
+*It is needed.* In 277 of 582 random stars of layers (M/R from 0.01 to 0.41) mμ falls somewhere. The condition holds in 4106 of the 5238 combinations of a star and l_1 = 2 ... 10, and in all of these R ≥ r* and the order hold for every l_2 up to 12. Where it fails, 19 stars are smaller than some r*, three of them for l_1 = 2; in these stars mμ falls over a wide range, not only in a crust.
+Causality does not replace the condition. Two stars with p = ρ - const in the core and a dilute envelope (`bounds.py slopes`; densities in any unit): with ρ = 0.5 + p inside, ρ = 0.0001 + 15p outside and M/R = 0.0983 the star is smaller than r*(B_2,B_3) = 1.1008 R; with ρ = 0.1 + p, ρ = 0.0003 + p and M/R = 0.1015 the fields of l = 2 and 3 meet at 0.9997 R with μ̂ = 0.92479, but there μ_4 = 0.92506, against (18h).
 
-*It is needed.* In 277 of 582 random stars of layers (M/R from 0.01 to 0.41) mμ falls somewhere. The condition holds in 3903 of the 5238 combinations of a star and l_1 = 2 ... 10, and in all of these R ≥ r* and the order hold for every l_2 up to 12. Where it fails, 19 stars are smaller than some r*, three of them for l_1 = 2; in these stars mμ falls
-over a wide range, not only in a crust.
+**One more layer of matter.** The next two proofs build the star up from the inside. For every r in the star the part inside r is given an outer field of its own, *that of the vacuum with the same X at r* (X/r is the acceleration of gravity). (At the surface, where p = 0, this is the outer field of the star. Inside, the mass of this vacuum is somewhat larger than m(r), because the pressure attracts as well.) With sinh σ = 1/X all these vacua are pieces of one and the same,
 
-**A least third multipole in general relativity.** Let l_1 < l_2 < l_3, let the conditions of (18g) hold for l_1, and let inside the star μ ≤ μ_v(m(r)/r), the excess of a vacuum with the same mass inside, that is X ≤ 2z(1 + ρ/3p). Then
+    σ' = 1,     W ~ 1/sinh³σ,     μ_v = (1 + coth σ)/2,     f'' - 3 coth σ f' = (l-1)(l+2) f,     horizon at σ = 0.
+
+In the star, with z_v = tanh(σ/2), y = m/r and y_v = (1-z_v²)/2, b = (z-z_v)(1+z z_v)/(2z_v), so p ≥ 0 means z ≥ z_v, and
+
+    μ_v - μ = (z-z_v) [(1+z z_v)/(1-z_v²) - 1/2] + a/(3X) ≥ 0,     σ' = 1 - κ,     κ = (a + 2b + y_v - y)/[X(1+X²)^(1/2)] ≥ 0.
+
+The layer from r to r + dr therefore changes the outer fields in two ways. The slopes u_l at r fall behind by 6(μ_v-μ)u_l ds. And at equal s the new vacuum has a σ that is smaller by κ ds, so an excess that is larger by κ ds/(2 sinh²σ). From u_l' = (l-1)(l+2) - u_l² + 3 coth σ u_l, with the integrating factor W f_l², μ_l changes at a given place ŝ further in by ε_l,
+
+    -ε_l = [2ds/W(ŝ)] {(μ_v-μ)(W f_l f_l')(r) + κ ∫ W f_l f_l'/(2 sinh²σ) dσ},     from ŝ to r,   f_l(ŝ) = 1,   ds: the layer.
+
+*If the slopes at ŝ are u_l = l - 1 + 3μ̂ with one and the same μ̂ ≥ 0, then -ε_l rises with l and is convex in l.* For f_l = 1 + u_l(ŝ) W(ŝ) ∫ds/W + (l-1)(l+2) ∫(1/W) ∫W f_l; solved by iteration, f_l and f_l' are sums of products of l - 1 + 3μ̂ and (l-1)(l+2) with positive coefficients. For l ≥ 1 both factors are not negative, rise with l and are convex; so are their products, hence f_l f_l' and -ε_l.
+
+The outer fields of all parts have no zero outside the horizon: the field that is regular at σ = 0 has a slope that falls with σ, to l + 2 for large σ. At the centre u_l = l - 1 lies below it, and stays below because of the two signs.
+
+**A least third multipole in general relativity.** Let l_1 < l_2 < l_3 and let the conditions of (18g) hold for l_1. Then
 
     at the radius r*(B_l1, B_l2), where μ_l1 = μ_l2 = μ̂, the outer field of l_3 has μ_l3 ≤ μ̂  **[proved]**.          (18h)
 
-So M, B_l1 and B_l2 set a least value of B_l3, that of the field with the slope u_l3 = l_3 - 1 + 3μ̂ at r*. (It is one inequality between three responses. Read in another way it sets a greatest B_l2 for given B_l1 and B_l3, and a least B_l1 for given B_l2 and B_l3.) The least radii of neighbouring pairs rise, r*(B_2,B_3) ≤ r*(B_3,B_4) ≤ ..., as far as the condition holds for the lower multipole of each pair. The condition on the pressure is no restriction for p ≤ ρ and m/r ≤ 0.32: Buchdahl's argument for the part inside r gives X < 1 + z,
-and (1+z)/(2z) ≤ 4/3 for z ≥ 3/5.
+So M, B_l1 and B_l2 set a least value of B_l3, that of the field with the slope u_l3 = l_3 - 1 + 3μ̂ at r*. (It is one inequality between three responses. Read in another way it sets a greatest B_l2 for given B_l1 and B_l3, and a least B_l1 for given B_l2 and B_l3.)
 
-*Proof.* For every r in the star take the vacuum fields with the mass m(r) that have the slopes u_l(r) at r, and follow them inwards. They have no zero outside r = 2m: at the centre u_l = l - 1 lies below the slope l + 2 of the field that is regular at 2m, matter lowers u_l against the vacuum (μ ≤ μ_v), and more mass raises the slope of the regular field.
-At r, μ_l1 ≤ μ ≤ μ_v and μ_l1 ≤ μ_l2 by (ii) and (iii). So by (iv) μ_l1 and μ_l2 meet once, at a radius r̂(r) ≤ r, with a value μ̂(r). Let Ψ(r) = μ̂ - μ_l3(r̂). At the surface r̂ = r*, and Ψ ≥ 0 is (18h).
+*Proof.* At every r in the star μ_l1 ≤ μ ≤ μ_v and μ_l1 ≤ μ_l2 by (ii) and (iii). So by (iv) the outer fields of l_1 and l_2 that belong to the part inside r meet once, at a place r̂(r) ≤ r with a value μ̂(r); by (18i) below, for the same part, μ̂ ≥ 0. Let Ψ(r) = μ̂ - μ_l3(r̂). At the surface r̂ = r*, and Ψ ≥ 0 is (18h).
 
-(a) *What one more layer does.* From r to r + dr the mass grows by dm, and the slopes fall behind those in the vacuum by 6(μ_v-μ)u_l ds. Compare the two vacua at equal s, counted from r: the one with more mass has the larger y = m/r, δy = yq with q = dm/m at r and dq/ds = (y/z)q, and therefore the larger excess, δμ_v = y δy/(2z³) ≥ 0.
-From u_l' = (l-1)(l+2) - u_l² - (3-6μ_v)u_l, with the integrating factor W f_l², μ_l changes at the old place r̂ by ε_l,
-
-    -ε_l = (2/W(r̂)) [(μ_v-μ) ds (W f_l f_l')(r) + ∫ W δμ_v f_l f_l' ds],     from r̂ to r,   f_l(r̂) = 1.
-
-(b) *-ε_l is convex in l.* f_l = 1 + u_l(r̂) W(r̂) ∫ds/W + (l-1)(l+2) ∫(1/W) ∫W f_l. Solved by iteration, f_l and f_l' are sums of products of u_l(r̂) = l - 1 + 3μ̂ and (l-1)(l+2) with positive coefficients. As μ̂ ≥ 0, which follows from (18i) below, both are positive, rise with l and are convex; so are their products, hence f_l f_l' and -ε_l.
-
-(c) *The new meeting place.* Where all μ_l are equal, (18a) gives dμ_l/ds = 2(l-1)(μ_v-μ̂) + a term without l. So l_1 and l_2 now meet further out by dŝ = (ε_l1-ε_l2)/[2(l_2-l_1)(μ_v-μ̂)] ≥ 0, and there
+One more layer changes the μ_l at r̂ by ε_l. Where all μ_l are equal, (18a) gives dμ_l/ds = 2(l-1)(μ_v-μ̂) + a term without l. So l_1 and l_2 now meet further out by dŝ = (ε_l1-ε_l2)/[2(l_2-l_1)(μ_v-μ̂)] ≥ 0, and there
 
     μ_l3 - μ̂ = ε_l3 - ε_l1 - (ε_l2-ε_l1)(l_3-l_1)/(l_2-l_1) ≤ 0,
 
-because ε_l is concave. This was for Ψ = 0. If Ψ < 0, the field of l_3 is steeper at r̂, which makes -ε_l3 still larger, and the move by dŝ adds KΨ dŝ with K = 6μ_v - 2l_3 - 1 - 3(μ_l3+μ̂). So dΨ ≥ KΨ dŝ wherever Ψ < 0. Near the centre K → 5 - 2l_3 < 0 and Ψ → 0; further out K and dŝ/dr are bounded. So Ψ never becomes negative. ∎
+because ε_l is concave. This was for Ψ = 0. If Ψ < 0, the field of l_3 is steeper at r̂, which makes -ε_l3 still larger, and the move by dŝ adds KΨ dŝ with K = 6μ_v - 2l_3 - 1 - 3(μ_l3+μ̂). So dΨ ≥ KΨ dŝ wherever Ψ < 0. Near the centre K → 5 - 2l_3 < 0 and Ψ → 0; further out K and dŝ/dr are bounded, because μ_v > μ̂. So Ψ never becomes negative. ∎
 
-In weak gravity μ_v = 1, δμ_v = 0 and r̂ = R̂. This is then a second and shorter proof of (18c): *a layer of matter changes the multipoles by amounts that are convex in l.*
+In weak gravity coth σ = 1, the second term of ε_l vanishes and r̂ = R̂. This is then a second and shorter proof of (18c).
 
 **Radii that the outer field defines, and a short proof of their order in general relativity.** Let A_l be the radius at which the outer field of l has the slope u_l = l - 1, that is μ_l = 0. This is the slope at the centre of every star. In weak gravity it is also the slope at the surface of a uniform ball, so there A_l = R_l; in relativity the uniform
-star has μ_l > 0 at its surface, and A_l < R_l. Let p ≥ 0, 0 ≤ ρ ≤ ρ̄ (the density may rise outwards) and μ ≤ μ_v as in (18h). Then
+star has μ_l > 0 at its surface, and A_l < R_l. If p ≥ 0, 0 ≤ ρ ≤ ρ̄ (the density may rise outwards) and the density at the centre is finite,
 
     A_2 ≤ A_3 ≤ ... ≤ R  **[proved]**.                                                                             (18i)
 
-*Proof.* N = z - X ≤ 1 and δ ≥ 0 give μ ≥ 0 in (18f), so by (18a) no μ_l becomes negative inside the star. Take the vacuum fields of the part inside r, as above, without a zero outside r = 2m. There μ_l = -(l-1)/3, and wherever μ_l = 0 it rises, μ_l' = 2(l-1)μ_v. So μ_l = 0 at exactly one place, A_l(r) ≤ r. A further layer changes μ_l at this place by ε_l,
-formula (a) with r̂ = A_l and u_l(r̂) = l - 1, and moves it in s by
+*Proof.* N = z - X ≤ 1 and δ ≥ 0 give μ ≥ 0 in (18f), so by (18a) no μ_l becomes negative inside the star. In the outer field of the part inside r μ_l = -(l-1)/3 at the horizon, and wherever μ_l = 0 it rises, μ_l' = 2(l-1)μ_v. So μ_l = 0 at exactly one place, A_l(r) ≤ r. A further layer moves this place, in s, by
 
-    dŝ_l = -ε_l/[2(l-1)μ_v(A_l)].
+    dŝ_l = -ε_l/[2(l-1)μ_v(A_l)],     with u_l(ŝ) = l - 1 in ε_l.
 
 This depends on l and A_l alone, one closed equation for each multipole as in (16). For given A_l it rises with l, because f_l and f_l'/(l-1) are sums of products of l - 1 and l + 2 with positive coefficients. At the centre all A_l/r tend to 1, and differences die out there, d(dŝ_l/ds)/dŝ_l → -(2l+1): so two solutions cannot start in the wrong order.
 Nor can they cross into it, because where two of them are equal the higher multipole has the larger rate. ∎
 
-*Checks.* The A_l rise with l in all 582 random stars of `bounds.py slopes`, also in those that break the condition of (18g) (least step of ln A_l 3.7e-5), and in the 60 stars of `interior-response` whose density rises outwards somewhere (4.7e-4, M/R up to 0.40, `bounds.py rising`). A separate program with an integration of its own found the same for 365 inner parts of stars of incompressible layers,
-a third of them with a density that rises somewhere, up to m/r = 0.444. The limit on the pressure held in all of these.
+(For l = 1 a constant solves (18) IR, so u_1 = 0 and μ_1 = 0 everywhere. A_l is the place where the fields of l = 1 and l meet, and (18i) is (18h) with l_1 = 1. The order of the A_l also follows from (20) IR and from their order in the uniform star.)
 
-The A_l also order what was proved before. Where μ_l2 = 0, at A_l2, μ_l1 ≥ 0 by (18i). So under the conditions of (18g) the fields of l_1 and l_2 meet further out than A_l2, with μ̂ ≥ 0, and
+**The chain.** Where μ_l2 = 0, at A_l2, μ_l1 ≥ 0 by (18i). So the outer fields of l_1 and l_2 meet further out than A_l2, with μ̂ ≥ 0. Where they meet the next multipole has μ_l3 ≤ μ̂, so l_2 and l_3 meet still further out. Hence
 
     A_2 ≤ A_3 ≤ r*(B_2, B_3) ≤ r*(B_3, B_4) ≤ ... ≤ R,                                                             (18j)
 
 the r* as far as the condition holds for the lower multipole of the pair. The outer field of l is known from M and A_l. So with the A_l in place of the R_l all three statements of weak gravity hold in general relativity: the order, the least radius from two of them, and the least value of a third.
 
-*Checks* (`bounds.py slopes`). In the 3903 combinations B_l3 is at least 1.00003 times its least value, for all l_2 < l_3 up to 12. Wherever two fields meet, also in stars that break the condition, μ̂ is at least 0.0018. A separate program followed the fields inwards from several depths of 557 random stars with ordered slopes and found μ_l3 < μ̂ everywhere. Formula (a) agrees with the direct difference of two vacua within 1e-6 (tests).
-Without the condition on l_1 (18h) is not true: in one random star a B_l3 is only 0.84 of the least value. For the nuclear stars of 1.4 solar masses B_4 is 1.063 to 1.099 times the least value from B_2 and B_3, for the pairs 1.087 to 1.127. For them (18c) with the relativistic R_l, which is only numerical, is sharper (1.043 to 1.083); for gravastars (18h) is (RESULTS, section 10).
+*The same condition from outside.* Let mμ have a single maximum and the density vanish at the surface. Then the condition on μ_l1 can be replaced by one on B_l1 and B_l2 alone: r* must be smaller than the greatest radius of l_1. For beyond the maximum μ - μ_l1 can change its sign only from plus to minus. Either it does not, and (18g) and (18h) hold; or it does, at r_c, D(R) < 0, and R lies beyond that greatest radius,
+so R ≥ r* too. (18h) holds also then: for r > r_c w can only change from plus to minus in the star. Add the layers one by one. A place r̂(r) < r with μ_v > μ̂ cannot appear on the way: inside, a pair of such places would begin as a double zero of w, which is a maximum of w, and a further layer lowers w; and at r̂ = r it cannot enter, because w falls there. So if r* exists with μ_v > μ̂,
+r̂(r) exists for every smaller r, and the proof of (18h) applies **[proved]**.
+
+*Checks* (`bounds.py slopes`, `masses`, `rising`). In the 4106 combinations B_l3 is at least 1.00003 times its least value, for all l_2 < l_3 up to 12; where the condition fails, 0.84 of it occurs. The A_l rise with l in all 582 random stars, also where the condition fails (least step of ln A_l 3.7e-5), and in the 60 stars of `interior-response` whose density rises outwards somewhere (4.7e-4, M/R up to 0.40).
+Wherever two fields meet, μ̂ is at least 0.0018. The formula for ε_l agrees with the direct difference of two vacua within 1e-6, the identities of the vacuum with the same X hold within 1e-10 (tests). Programs written separately, with integrations of their own and not stored here, found no violation of (18g), (18h) or (18i) in several hundred thousand random stars and in their inner parts either.
+For the nuclear stars of 1.4 solar masses B_4 is 1.063 to 1.099 times the least value from B_2 and B_3 (1.054 to 1.132 for 1.0 to 2.0 solar masses), for the pairs 1.087 to 1.127. For them (18c) with the relativistic R_l, which is only numerical, is sharper (1.043 to 1.083); for gravastars (18h) is (RESULTS, section 10).
 
 ## 11. High multipoles  [proved]
 
