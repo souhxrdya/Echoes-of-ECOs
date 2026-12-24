@@ -214,8 +214,8 @@ So s ≥ 0: R_l ≤ r. (ii) For s > 0, G_l(s) rises with l: with y = (2l+1)s, �
 6s² = 6y²/(2l+1)² ≤ 6y²/25, so the second term is at most (6/25) y sinh y < y e^y/3. (iii) All R_l start equal at the centre. Were R_l' < R_l for some l' > l at some place, then ln(r/R_l') > ln(r/R_l) ≥ 0, and by (i) and (ii) R_l' grows there at least as fast as R_l; so ln(R_l'/R_l) would be at least as negative all the way in, and could not start from 0. ∎
 
 Hence R_2 ≤ R_3 ≤ ... ≤ R. Only one thing about the matter is used: nowhere is the density larger than the mean density inside. Since G_l rises with s, each R_l is a rising functional of r(m): move every shell of a body outwards, and all R_l grow.
-The proof of (20) IR for full relativity was read again step by step for this study; no gap was found beyond those closed in the commit d41bc94. A proof as short as this one was not found for relativity: with the variable
-N of section 12 IR one obtains R_l ≤ R in two lines, but not the order.
+The proof of (20) IR for full relativity was read again step by step for this study; no gap was found beyond those closed in the commit d41bc94. For the R_l of general relativity, which compare with a relativistic uniform star, no shorter one was found. But if the radii are read off from the outer
+field alone, the proof above goes through in general relativity as well: (18i) in section 10.
 
 **Near uniform density** (16) can be solved: with y = r/R
 
@@ -223,7 +223,7 @@ N of section 12 IR one obtains R_l ≤ R in two lines, but not the order.
 
 the moments of one positive function (Hausdorff). So the sequence ln(R/R_l) is not only falling but completely monotone in l, and for a density that falls once, at x, ln(R_4/R_3)/ln(R_3/R_2) = (1 + 2x²)/3.
 
-## 10. The excess mass that a multipole sees, and bounds from two multipoles  [proved, Newtonian; general relativity: (18f) to (18h)]
+## 10. The excess mass that a multipole sees, and bounds from two multipoles  [proved, Newtonian; general relativity: (18f) to (18i)]
 
 **The equation.** Let e(r) = m - (4π/3)ρr³ be the *excess mass*: a uniform ball with the density ρ(r) and the point mass e in its centre has the mass m(r) of the part inside r. μ = e/m = 1 - ρ/ρ̄. Since de = -(4π/3) r³ dρ, e grows outwards if and only if the density does
 not rise outwards. For a uniform ball with a point mass, a fraction μ of the total, in its centre
@@ -355,7 +355,7 @@ From u_l' = (l-1)(l+2) - u_l² - (3-6μ_v)u_l, with the integrating factor W f_l
 
     -ε_l = (2/W(r̂)) [(μ_v-μ) ds (W f_l f_l')(r) + ∫ W δμ_v f_l f_l' ds],     from r̂ to r,   f_l(r̂) = 1.
 
-(b) *-ε_l is convex in l.* f_l = 1 + u_l(r̂) W(r̂) ∫ds/W + (l-1)(l+2) ∫(1/W) ∫W f_l. Solved by iteration, f_l and f_l' are sums of products of u_l(r̂) = l - 1 + 3μ̂ and (l-1)(l+2) with positive coefficients. Both are positive, rise with l and are convex; so are their products, hence f_l f_l' and -ε_l.
+(b) *-ε_l is convex in l.* f_l = 1 + u_l(r̂) W(r̂) ∫ds/W + (l-1)(l+2) ∫(1/W) ∫W f_l. Solved by iteration, f_l and f_l' are sums of products of u_l(r̂) = l - 1 + 3μ̂ and (l-1)(l+2) with positive coefficients. As μ̂ ≥ 0, which follows from (18i) below, both are positive, rise with l and are convex; so are their products, hence f_l f_l' and -ε_l.
 
 (c) *The new meeting place.* Where all μ_l are equal, (18a) gives dμ_l/ds = 2(l-1)(μ_v-μ̂) + a term without l. So l_1 and l_2 now meet further out by dŝ = (ε_l1-ε_l2)/[2(l_2-l_1)(μ_v-μ̂)] ≥ 0, and there
 
@@ -365,7 +365,29 @@ because ε_l is concave. This was for Ψ = 0. If Ψ < 0, the field of l_3 is ste
 
 In weak gravity μ_v = 1, δμ_v = 0 and r̂ = R̂. This is then a second and shorter proof of (18c): *a layer of matter changes the multipoles by amounts that are convex in l.*
 
-*Checks* (`bounds.py slopes`). In the 3903 combinations B_l3 is at least 1.00003 times its least value, for all l_2 < l_3 up to 12. A separate program followed the fields inwards from several depths of 557 random stars with ordered slopes and found μ_l3 < μ̂ everywhere. Formula (a) agrees with the direct difference of two vacua within 1e-6 (tests).
+**Radii that the outer field defines, and a short proof of their order in general relativity.** Let A_l be the radius at which the outer field of l has the slope u_l = l - 1, that is μ_l = 0. This is the slope at the centre of every star. In weak gravity it is also the slope at the surface of a uniform ball, so there A_l = R_l; in relativity the uniform
+star has μ_l > 0 at its surface, and A_l < R_l. Let p ≥ 0, 0 ≤ ρ ≤ ρ̄ (the density may rise outwards) and μ ≤ μ_v as in (18h). Then
+
+    A_2 ≤ A_3 ≤ ... ≤ R  **[proved]**.                                                                             (18i)
+
+*Proof.* N = z - X ≤ 1 and δ ≥ 0 give μ ≥ 0 in (18f), so by (18a) no μ_l becomes negative inside the star. Take the vacuum fields of the part inside r, as above, without a zero outside r = 2m. There μ_l = -(l-1)/3, and wherever μ_l = 0 it rises, μ_l' = 2(l-1)μ_v. So μ_l = 0 at exactly one place, A_l(r) ≤ r. A further layer changes μ_l at this place by ε_l,
+formula (a) with r̂ = A_l and u_l(r̂) = l - 1, and moves it in s by
+
+    dŝ_l = -ε_l/[2(l-1)μ_v(A_l)].
+
+This depends on l and A_l alone, one closed equation for each multipole as in (16). For given A_l it rises with l, because f_l and f_l'/(l-1) are sums of products of l - 1 and l + 2 with positive coefficients. At the centre all A_l/r tend to 1, and differences die out there, d(dŝ_l/ds)/dŝ_l → -(2l+1): so two solutions cannot start in the wrong order.
+Nor can they cross into it, because where two of them are equal the higher multipole has the larger rate. ∎
+
+*Checks.* The A_l rise with l in all 582 random stars of `bounds.py slopes`, also in those that break the condition of (18g) (least step of ln A_l 3.7e-5), and in the 60 stars of `interior-response` whose density rises outwards somewhere (4.7e-4, M/R up to 0.40, `bounds.py rising`). A separate program with an integration of its own found the same for 365 inner parts of stars of incompressible layers,
+a third of them with a density that rises somewhere, up to m/r = 0.444. The limit on the pressure held in all of these.
+
+The A_l also order what was proved before. Where μ_l2 = 0, at A_l2, μ_l1 ≥ 0 by (18i). So under the conditions of (18g) the fields of l_1 and l_2 meet further out than A_l2, with μ̂ ≥ 0, and
+
+    A_2 ≤ A_3 ≤ r*(B_2, B_3) ≤ r*(B_3, B_4) ≤ ... ≤ R,                                                             (18j)
+
+the r* as far as the condition holds for the lower multipole of the pair. The outer field of l is known from M and A_l. So with the A_l in place of the R_l all three statements of weak gravity hold in general relativity: the order, the least radius from two of them, and the least value of a third.
+
+*Checks* (`bounds.py slopes`). In the 3903 combinations B_l3 is at least 1.00003 times its least value, for all l_2 < l_3 up to 12. Wherever two fields meet, also in stars that break the condition, μ̂ is at least 0.0018. A separate program followed the fields inwards from several depths of 557 random stars with ordered slopes and found μ_l3 < μ̂ everywhere. Formula (a) agrees with the direct difference of two vacua within 1e-6 (tests).
 Without the condition on l_1 (18h) is not true: in one random star a B_l3 is only 0.84 of the least value. For the nuclear stars of 1.4 solar masses B_4 is 1.063 to 1.099 times the least value from B_2 and B_3, for the pairs 1.087 to 1.127. For them (18c) with the relativistic R_l, which is only numerical, is sharper (1.043 to 1.083); for gravastars (18h) is (RESULTS, section 10).
 
 ## 11. High multipoles  [proved]
@@ -385,7 +407,7 @@ c(ε) e^(-4ε(√Λ+K)) with c(ε) > 0, because there is matter above them, and 
 depth s_l = ln(R/R_l)/z_s in the vacuum field, the same identity gives v - u ≤ C Λ e^(-2 s_l √Λ (1-o(1))). Hence s_l ≤ 2ε + o(1) for every ε. In the other direction (21) gives B_l ≤ C Λ R^(2l+1), so limsup R_l ≤ R. For the rates insert
 ln(W₀/W) = 6 z_s ∫(ρ/ρ̄) d|s| and f, h ~ e^(-√Λ|s|) into (21). ∎
 
-*Consequences.* (a) The static responses of high multipoles measure the radius of the star, and then the density at its surface or, if that vanishes, the exponent n of the envelope, without an equation of state. (b) High multipoles know nothing of the core, see (21c). (c) So information about the
+*Consequences.* (a) The static responses of high multipoles measure the radius of the star (the A_l of (18i) tend to R too: between A_l and R_l μ_l rises from 0 to less than μ_v at a rate of at least (2l-2)z(R_l) per unit of s), and then the density at its surface or, if that vanishes, the exponent n of the envelope, without an equation of state. (b) High multipoles know nothing of the core, see (21c). (c) So information about the
 interior sits in the low multipoles, and the pairs of this study are possible because there are few of them.
 
 **How deep a multipole reaches.** Let two stars of the same mass be equal outside r_c, that is down to the depth s_c = ∫dr/(rz) from r_c to R. There W is the same, so W (f_1' f_2 - f_1 f_2') does not change from r_c to R, and

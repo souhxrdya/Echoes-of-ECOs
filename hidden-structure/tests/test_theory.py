@@ -11,10 +11,11 @@ import numpy as np                                                           # n
 from scipy.integrate import solve_ivp                                        # noqa: E402
 
 from bodies import matched                                                   # noqa: E402
-from bounds import cores, curve, farthest, innermost, least_size, local, meeting, outwards, overtaking, slope_outside, thirds, through, vacuum      # noqa: E402
+from bounds import cores, curve, farthest, innermost, layered, least_size, local, meeting, outer_radius, outwards, overtaking, slope_outside, thirds, through, vacuum      # noqa: E402
 from fluid import MATTER, Fluid, find, moments, poles, static_response       # noqa: E402
 from inspiral import advance                                                 # noqa: E402
 from multipoles import responses                                             # noqa: E402
+from order import dips                                                       # noqa: E402  interior-response
 from newton import excess, fourth_moment, largest_mean, log_radii, rate, solid, three_moments, threshold, two_layers, weak      # noqa: E402
 
 
@@ -67,8 +68,18 @@ class Radius(unittest.TestCase):
         self.assertLess(abs(curves["r"][int(np.argmax(curves["excess"]))]*star.c - v["from"]), .004)
         self.assertTrue(v["excess"] > .1 and v["room"][0] > .3 and v["room"][1] > .2 and min(v["below"]) > -1e-9 and np.all(np.diff(v["mu"]) > 0))
         ells = np.array([2, 3, 4])
-        low, far = thirds(ells, responses(star, ells, 1e-11)[0], 1/star.c)                                                                                      # (18h), (18g)
-        self.assertTrue(v["pressure"] > -1e-12 and .05 < low[0] < .12 and .85 < far[0]*star.c < .88)
+        low, far, common = thirds(ells, responses(star, ells, 1e-11)[0], 1/star.c)                                                                                      # (18h), (18g)
+        self.assertTrue(v["pressure"] > -1e-12 and .05 < low[0] < .12 and .85 < far[0]*star.c < .88 and .14 < common < .15)
+
+    def test_order_of_the_radii_that_the_outer_field_defines(self):
+        """(18i): in a star of nuclear matter, and in stars whose density rises outwards somewhere but stays below the mean density inside; the first of them also in weak gravity, where A_l = R_l."""
+        ells = np.arange(2, 8)
+        for s in [find(MATTER["SLy"], .1766)] + [layered(*body[1:]) for body in dips(6)]:
+            A = np.array([outer_radius(l, b) for l, b in zip(ells, responses(s, ells, 1e-11)[0])])*s.c
+            self.assertTrue(np.all(np.diff(A) > 0) and A[-1] < 1)
+        s = find(MATTER["n=1"], .002, low=1e-4)
+        B, R = responses(s, ells)
+        self.assertLess(np.abs([outer_radius(l, b)/r - 1 for l, b, r in zip(ells, B, R)]).max(), .003)
 
     def test_a_layer_of_matter_changes_the_multipoles_by_convex_amounts(self):
         """Step (a) of the proof of (18h): the change of mu_l where all of them were equal, from the formula and from two vacua; it is concave in l, and mu_l3 falls below mu_l1 = mu_l2 at their new meeting place."""

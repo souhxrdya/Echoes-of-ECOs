@@ -3,7 +3,7 @@
 Can two compact stars have the same mass and the same static tidal responses and still behave differently, and which measurement tells them apart? Fluid stars with and without a density jump, without rotation, in linear order. Main result: static tides of all
 multipoles depend on the equilibrium of a star only, not on how its matter reacts when it is displaced. The reaction decides whether one strong resonance or two carry the static response. Pairs of stars with equal mass and equal responses for l = 2, 3 and 4, one with a single
 resonance and one with two, exist also with nuclear crust and envelope and with matter that carries two solar masses. The equilibrium still fixes the centre and the spread of the resonances and the sum of their damping rates, so that a resonance that is damped too slowly
-reveals a hidden partner. Encounter waves of such a pair agree until the two resonances get out of step. From the mass and two static responses follow, for any matter whose density does not rise outwards, a least radius and a least value of every higher response.
+reveals a hidden partner. Encounter waves of such a pair agree until the two resonances get out of step. From the mass and two static responses follow a least radius and a least value of every higher response, for any matter whose density does not rise outwards and, in general relativity, whose most dilute layers meet a mild condition.
 
 Start with [RESULTS.md](RESULTS.md). [DERIVATION.md](DERIVATION.md) has the theory, [LITERATURE.md](LITERATURE.md) the comparison with published work.
 
@@ -35,7 +35,7 @@ which changes none of its stored frequencies.
 | `laws_rate.json`, `laws_layer.json` | `laws.py rate`, `layer` | resonances against the conversion time; a density jump as the limit of a thin layer |
 | `damping.json` | `damping.py` | the sum over the damping of all resonances |
 | `newton_*.json` | `newton.py moments`, `radii`, `centre`, `split`, `elastic` | Newtonian bodies: closed forms, one equation per effective radius, the excess mass that a multipole sees and the bounds from two multipoles, range of the mean frequency at given static responses, the two modes of two uniform layers, solid spheres and shells |
-| `bounds_*.json` | `bounds.py surface`, `radius`, `third`, `fourth`, `slopes`, `inwards`, `reach`, `gravastars` | large multipoles, bounds on radius and further multipoles, the test for a fluid at rest, how deep a static tide can see, conditions of the bounds from two multipoles in general relativity and how close stars come to them, gravastars |
+| `bounds_*.json` | `bounds.py surface`, `radius`, `third`, `fourth`, `slopes`, `rising`, `inwards`, `reach`, `gravastars` | large multipoles, bounds on radius and further multipoles, the test for a fluid at rest, how deep a static tide can see, conditions of the bounds from two multipoles in general relativity and how close stars come to them, gravastars |
 | `audit_stars.json`, `audit_relation.json` | `audit.py stars`, `relation` | the 189 stars of `interior-response/` again: strongest resonance, and what B_2 and B_3 predict |
 | `neighbours.json` | `neighbours.py` | weak modes next to a strong one in published data |
 | `foresee_prediction.json` | `foresee.py predict` | predictions for ten new stars, committed before the check |

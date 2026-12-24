@@ -124,6 +124,10 @@ def inwards():
     note(ax, f"least radius: {d['meet'][0]:.3f} R from Λ$_2$ and Λ$_3$,\n{d['meet'][1]:.3f} R from Λ$_3$ and Λ$_4$", (d["meet"][1] + .005, -.27), color=INK)
     note(ax, "where ℓ = 2 and ℓ = 3 meet, ℓ = 4 lies\nbelow them: this sets a least Λ$_4$", (.908, .02), color=INK)
     ax.plot([d["meet"][0] + .002, .905], [d["at"][0][2], .06], color=SOFT, linewidth=.9)
+    ax.axhline(0, color=SOFT, linewidth=1, zorder=1.4)
+    for A, color in zip(d["outer"], (BLUE, ORANGE, AQUA)):
+        ax.plot(A, 0, "o", ms=7, color=color, **RING, zorder=5)
+    note(ax, "radii A$_2$ < A$_3$ < A$_4$ from one\nmultipole each: μ$_ℓ$ = 0", (.753, .02), color=INK)
     note(ax, "dashed: true fields in the star", (.79, .68), color=INK)
     note(ax, "solid: outer fields, followed inwards\nas if there were no matter", (1.006, -.1), color=INK)
     note(ax, "outside", (1.006, 1.0))

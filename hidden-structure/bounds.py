@@ -5,6 +5,7 @@
     python bounds.py third       least Lambda_3 of a fluid with given Lambda_2: table, fit, and distance of nuclear stars from it; least radius from Lambda_2 and Lambda_3
     python bounds.py fourth      the bounds on R_4 and on the radius from R_2 and R_3 in random relativistic stars with small dense cores (about six minutes)
     python bounds.py slopes      the least radius and the least third multipole that are proved in general relativity: do stars meet the conditions, and how close do they come (about ten minutes)
+    python bounds.py rising      the order of the radii that the outer field defines, in stars whose density rises outwards somewhere
     python bounds.py inwards     the outer fields of one star followed inwards, for the figure
     python bounds.py reach       how much a static response can change if the matter inside a given radius is arranged in another way
     python bounds.py gravastars  the grid of gravastars of interior-response against all tests, then against the frequency of fluid stars
@@ -27,7 +28,7 @@ from multipoles import responses
 from store import WORKERS, load, save
 from ladder import first_level, rational                                     # interior-response
 from interior.waves import lowest
-from order import lowest_response, radius, response, slope_outside, uniform_response
+from order import dips, lowest_response, radius, response, slope_outside, uniform_response
 from radii import layered, static_response
 from stars import load as earlier
 
@@ -232,10 +233,18 @@ def farthest(l, B, start):
     return brentq(f, r/1.05, r, xtol=1e-11)
 
 
+def outer_radius(l, B):
+    """A_l of (18i) in units of the mass, for B > 0: the radius where the outer field has the slope u_l = l - 1, that is mu_l = 0.  There is one only, because mu_l rises with r wherever it is zero."""
+    f, r = lambda r: slope_outside(int(l), B, r) - l + 1, 4.                                                                                              # noqa: E731
+    while f(r) < 0:
+        r *= 1.5
+    return brentq(f, 2 + 1e-9, r, xtol=1e-12)
+
+
 def thirds(ells, B, top, unknown=False):
     """(18h) for all l_1 < l_2 < l_3 in ells.  Where the slopes of the outer fields of l_1 and l_2 meet, u_l - l is the same for both; the least B_l3 has the same value there.  First list, per l_1: the least B_l3 over this least
-    value, less 1.  Second list: the largest r* of l_1 with any l_2, None if the fields do not meet."""
-    low, far = [None]*(len(ells) - 2), [2.]*(len(ells) - 2)
+    value, less 1.  Second list: the largest r* of l_1 with any l_2, None if the fields do not meet.  Last: the least mu_l1 = mu_l2 at such a place."""
+    low, far, common = [None]*(len(ells) - 2), [2.]*(len(ells) - 2), []
     for i, j in combinations(range(len(ells) - 1), 2):
         r = meeting(ells[[i, j]], [B[i], B[j]], top, unknown)
         far[i] = None if r is None or far[i] is None else max(far[i], r)
@@ -243,7 +252,8 @@ def thirds(ells, B, top, unknown=False):
             u = slope_outside(int(ells[i]), B[i], r) - ells[i]
             v = min(B[k]/response(int(ells[k]), ells[k] + u, r) for k in range(j + 1, len(ells))) - 1
             low[i] = float(v) if low[i] is None else min(low[i], float(v))
-    return low, far
+            common.append(float(u + 1)/3)
+    return low, far, min(common, default=None)
 
 
 def overtaking(s, ells):
@@ -271,7 +281,7 @@ def overtaking(s, ells):
 
 
 def one_layers(seed):
-    """M/R, the conditions of (18g) and (18h) and the distance from (18h) for a random star of layers (as in fourth)."""
+    """M/R, the conditions of (18g) and (18h), the distance from (18h) and the radii (18i) over R for a random star of layers (as in fourth)."""
     try:
         s = random_layers(seed)
     except (RuntimeError, ValueError):
@@ -280,7 +290,8 @@ def one_layers(seed):
         return None
     ells = np.arange(2, 13)
     v = overtaking(s, ells)
-    return s.c, v, thirds(ells, [response(int(l), l - 1 + 3*q, 1/s.c) for l, q in zip(ells, v["mu"])], 1e3, True)
+    B = [response(int(l), l - 1 + 3*q, 1/s.c) for l, q in zip(ells, v["mu"])]
+    return s.c, v, thirds(ells, B, 1e3, True), [outer_radius(l, b)*s.c for l, b in zip(ells, B)]
 
 
 def one_slopes(name):
@@ -363,7 +374,7 @@ def one_least(star):
     ells = np.arange(2, 13)
     B = responses(s, ells, 1e-11)[0]
     return dict(least=[meeting(ells[i:i+2], B[i:i+2], 1/s.c)*s.c for i in range(len(ells) - 1)], largest=[farthest(int(l), b, 1/s.c)*s.c for l, b in zip(ells[:-1], B)],
-                fourth=thirds(ells[:3], B[:3], 1/s.c)[0][0], third=thirds(ells, B, 1/s.c)[0], **overtaking(s, ells))
+                fourth=thirds(ells[:3], B[:3], 1/s.c)[0][0], third=thirds(ells, B, 1/s.c)[0], outer=[outer_radius(l, b)*s.c for l, b in zip(ells, B)], **overtaking(s, ells))
 
 
 def slopes(count=600):
@@ -386,6 +397,8 @@ def slopes(count=600):
               np.round(room.min(0)[:3], 4), "; positive in all of them for l up to", int(np.max(np.arange(2, 13)[(room.min(0) > 0)])), "; mu - mu_l at least", f"{min(min(v['below']) for v in q):.1e}",
               f"; least radius from l, l + 1 at most {max(max(v['least']) for v in q):.4f} R, largest radius from l at least {min(min(v['largest']) for v in q):.4f} R; B_4 is {1 + min(v['fourth'] for v in q):.4f} to {1 + max(v['fourth'] for v in q):.4f} times",
               f"the least value from B_2 and B_3 (18h), any third multipole at least {1 + min(min(v['third']) for v in q):.5f} times; excess of the vacuum - mu at least {min(v['pressure'] for v in q):.1e}")
+        A = np.array([v["outer"] for v in q])
+        print("    A_l/R of (18i) for l = 2, 3, 4, 12:", ", ".join(f"{a:.4f} to {b:.4f}" for a, b in zip(A.min(0)[[0, 1, 2, -1]], A.max(0)[[0, 1, 2, -1]])), "; least ln(A_(l+1)/A_l)", f"{np.diff(np.log(A), axis=1).min():.1e}")
     c, mu, below = np.array([r[0] for r in some]), np.array([r[1]["mu"] for r in some]), np.array([r[1]["below"] for r in some])
     falls = np.array([r[1]["from"] is not None for r in some])
     room = np.array([r[1]["room"] if q else [np.inf]*11 for r, q in zip(some, falls)])
@@ -398,6 +411,8 @@ def slopes(count=600):
     both, small = met & (np.array([r[1]["pressure"] for r in some]) > -1e-9)[:, None], ~(far*c[:, None] <= 1 + 1e-9)                                        # small: the star is smaller than some r*
     layers.update(least_pressure=min(r[1]["pressure"] for r in some), checked=int(both.sum()), smaller_than_r_star=int(small.any(1).sum()), smaller_than_r_star_l_2=int(small[:, 0].sum()), smaller_against_the_theorem=int((small & met).sum()),
                   third_least=float(third[both].min()), third_least_without_condition=float(np.nanmin(third)))
+    A = np.array([r[3] for r in some])                                       # (18i): for every star, with the condition of (18g) or without
+    layers.update(outer_least_step=float(np.diff(np.log(A), axis=1).min()), outer_largest=float(A.max()), outer_out_of_order=int((np.diff(A, axis=1) < 0).any(1).sum()), least_common=min(r[2][2] for r in some if r[2][2] is not None))
     print("random stars of layers, l = 2 ... 12:", layers)
     curves = {}
     for name in ("polytrope", "crust", "heavy"):
@@ -411,6 +426,21 @@ def slopes(count=600):
     return dict(stars=rows, nuclear=dict(zip(NUCLEAR, nuclear)), pairs=pairs, layers=layers, inside=[dict(pair="polytrope", star=n, r=short(c["r"]), excess=short(c["excess"]), seen=[short(q) for q in c["seen"]]) for n, c in zip(("smooth", "two phases"), curves["polytrope"])])
 
 
+def one_rising(body):
+    s, ells = layered(*body[1:]), np.arange(2, 13)
+    B = responses(s, ells, 1e-11)[0]
+    return dict(c=s.c, outer=[outer_radius(l, b)*s.c for l, b in zip(ells, B)], pressure=overtaking(s, ells)["pressure"])
+
+
+def rising():
+    """(18i) in the stars of order.py (interior-response) whose density rises outwards somewhere, but is nowhere above the mean density inside."""
+    with ProcessPoolExecutor(WORKERS) as pool:
+        rows = list(pool.map(one_rising, dips()))
+    A = np.array([r["outer"] for r in rows])
+    print(f"{len(rows)} stars, M/R {min(r['c'] for r in rows):.3f} to {max(r['c'] for r in rows):.3f}: least ln(A_(l+1)/A_l) for l = 2 ... 11 {np.diff(np.log(A), axis=1).min():.1e}, largest A_12/R {A.max():.5f}; excess of the vacuum - mu at least {min(r['pressure'] for r in rows):.1e}")
+    return rows
+
+
 def inwards():
     """The outer fields of a star of nuclear matter followed inwards as if there were no matter, against the true ones: the picture behind (18g) and (18h)."""
     s, ells = find(MATTER["SLy"], 1.4, of="mass"), np.array([2, 3, 4])
@@ -422,7 +452,7 @@ def inwards():
     at = [[(float(slope_outside(int(l), b, r)) - l + 1)/3 for l, b in zip(ells, B)] for r in meet]
     print("slopes at the surface", np.round(mu, 4), "; the fields of l = 2, 3 and of 3, 4 meet at", np.round(np.array(meet)*s.c, 4), "R, mu_2, mu_3, mu_4 there", np.round(at, 4).tolist())
     return dict(matter="SLy", c=s.c, x=x.tolist(), vacuum=vacuum(x/s.c).tolist(), fields=[((slope_outside(int(l), b, x/s.c) - l + 1)/3).tolist() for l, b in zip(ells, B)],
-                true_x=(r[keep]*s.c).tolist(), true=(seen/mass)[:, keep].tolist(), meet=[q*s.c for q in meet], at=at)
+                true_x=(r[keep]*s.c).tolist(), true=(seen/mass)[:, keep].tolist(), meet=[q*s.c for q in meet], at=at, outer=[outer_radius(l, b)*s.c for l, b in zip(ells, B)])
 
 
 # ---------------------------------------------------------------- what lies too deep
@@ -508,7 +538,8 @@ def gravastars():
     keep = lambda q: q is not None and q >= 0                                # noqa: E731
     four, seven = [np.array([test(g) for g in rows]) for test in (lambda g: keep(g["fourth"]), lambda g: all(keep(q) for q in g["further"]))]
     fluid = np.array([g.get("misfit", 1.) < 1e-6 for g in rows])
-    proved = dict(meet=sum(g["fourth"] is not None for g in rows), fourth=int(four.sum()), also_numerical=int((four & [g["left"] for g in rows]).sum()), all_seven=int(seven.sum()), fluid_and_fourth=int((four & fluid).sum()), fluid_and_all_seven=int((seven & fluid).sum()))
+    outer = np.array([[outer_radius(l, b) for l, b in zip((2, 3, 4), g["B"])] for g in grid])                                                              # (18i), for all of the grid
+    proved = dict(outer_order=int((np.diff(outer, axis=1) >= 0).all(1).sum()), outer_order_2_3=int((outer[:, 1] >= outer[:, 0]).sum()), meet=sum(g["fourth"] is not None for g in rows), fourth=int(four.sum()), also_numerical=int((four & [g["left"] for g in rows]).sum()), all_seven=int(seven.sum()), fluid_and_fourth=int((four & fluid).sum()), fluid_and_all_seven=int((seven & fluid).sum()))
     print("with the inequality proved in general relativity, (18h):", proved)
     return dict(counts=[len(grid), int(np.isfinite(r[:, 0]).sum()), int(order.sum()), int((order & (b >= 0)).sum()), int(left.sum())], proved=proved, rows=rows, fluids=[min(stars), max(stars)])
 
@@ -516,5 +547,5 @@ def gravastars():
 if __name__ == "__main__":
     for what in sys.argv[1:]:
         t0 = time.time()
-        save("bounds_" + what, dict(surface=surface, radius=radius_and_next, third=third, fourth=fourth, slopes=slopes, inwards=inwards, reach=reach, gravastars=gravastars)[what]())
+        save("bounds_" + what, dict(surface=surface, radius=radius_and_next, third=third, fourth=fourth, slopes=slopes, rising=rising, inwards=inwards, reach=reach, gravastars=gravastars)[what]())
         print(f"{what}: {time.time() - t0:.0f} s", flush=True)
