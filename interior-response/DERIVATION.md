@@ -242,93 +242,87 @@ Three limits are in use. For w|x_s| → 0 the barrier reflects with -1 and the f
 is 1 (Poisson kernel) as long as little leaves through the barrier in one round trip: a weakly absorbing surface then takes up as much as a horizon, in narrow lines. Which of the three applies depends on the order in which low frequency, long
 time and large depth are taken.
 
-## 11. Static responses of one fluid body  [proved in Newtonian gravity]
+## 11. One string for the static fields of all multipoles  [proved]
 
-*Statement.* Let R_l be the radius of the uniform star that has the mass of the body and its static response B_l; in Newtonian gravity k_l R^(2l+1) = 3 R_l^(2l+1)/(4(l-1)). If the density does not rise outwards,
+Let -g_tt = e^(2Φ), z = (1-2m/r)^(1/2) and X = (m/r + 4πr²p)/z, which is r times the gravitational acceleration that a body at rest feels. The variable is s with ds = dr/(rz), proper length over r; in sections 11 to 13 a dash means d/ds.
 
-    R_2 ≤ R_3 ≤ R_4 ≤ ... ≤ R,                                                                                  (18)
+For l = 1 the static field equation of a fluid star has an exact solution, H_1 = (X/r) e^(-Φ): the star displaced as a whole, by ξ^r = z e^(-Φ). With H = f H_1 the equation for every l becomes
 
-with equality only for the uniform star. A fluid in stable equilibrium meets the condition: heavier fluid above lighter fluid overturns.
+    (W f')' = (l-1)(l+2) W f,     W = X² e^(-Φ)/r.                                                              (18)
 
-*Proof.* Let R_l(r) belong to the matter inside r. Radau's equation r η' = l(l+1) - η(η-1) - 6D(η+1) with D = density/mean density inside r and k_l = (l+1-η)/(2(l+η)) becomes, with x = R_l(r)/r and t = 2l+1,
+This is the equation of a string with the tension W and the mass W per unit of s. All multipoles have the same string; l only sets the negative square of the frequency. f is the displacement of the surfaces of constant pressure, in units of that of H_1. In weak gravity W = m²/r³,
+and (18) is Clairaut's equation for the flattening f/r of these surfaces.
 
-    d ln R_l/d ln r = D G_t(x),     G_t(x) = x^(-t) - (9/t²)(x^(-t/2) - x^(t/2))².                                (19)
+The density gradient has dropped out. So u_l = f'/f is continuous even where the density jumps; it starts with l-1 in the centre, stays positive and fixes B_l: outside, in units of the mass, r H_r/H = u/z - 2(r-1)/(r-2). The larger B_l, the smaller u_l.
 
-η is continuous where the density jumps, so (19) holds for layered bodies too.
-(a) G_t(1) = 1 and D ≤ 1. Hence d ln x/d ln r = D - 1 ≤ 0 at x = 1, and x, which starts at 1 in the centre, never exceeds 1: R_l ≤ R.
-(b) At equal x < 1, G_t grows with t: put x^(-t) = e^(2u) and a = -ln x; then G = e^(2u) - 9a² sinh²u/u² and, at fixed a, dG/du = 2e^(2u) - (72/t²) sinh u (cosh u - sinh u/u) > (2 - 18/t²) e^(2u) > 0 for t > 3.
-(c) So R_(l+1)(r) grows at least as fast as the equation for R_l demands at its place. Both start as r in the centre (replace the density inside a small radius by its mean, which keeps it from rising outwards, and let the radius go
-to zero). By the comparison theorem for first-order equations R_(l+1)(r) ≥ R_l(r) for all r. ∎
+With δ = 4πr²(ρ̄-ρ), where ρ̄ = 3m/(4πr³) is the mean density inside r, the equations of the star are
 
-The bound (a) for each l alone is classical (l-2 ≤ η ≤ l+1). Near the uniform star (19) gives R_l/R = 1 - ∫(1-D)(r/R)^(2l+1) dr/r: every multipole sees the lack of matter with a weight that lies closer to the surface the larger l is.
-For a light envelope of mass μ ≪ M around a small core R_l^t = (t² - 9)/(3t) (μ/M) <r^t>, the mean taken over the mass of the envelope; there (18) is Lyapunov's inequality between moments, helped by the small factor μ/M.
+    z' = -(1-z²) + δ,   X' = 2zX - X² - δ,   (ln r)' = z,   Φ' = X,   (ln W)' = 3(z-X) - 2δ/X,                  (19)
 
-If the density rises outwards somewhere, (18) can fail: with a uniform inside of 0.001 of the density of the layer around it, R_3/R_2 = 0.985, 0.976 and 0.976 for a layer that begins at 0.5, 0.9 and 0.99 R (`radii.py newton`). Such a fluid would overturn. A shell
-that keeps its shape by its own stiffness need not, and can go much further: for the gravastars that share B_2 and the mode frequency with a star R_3/R_2 lies between 0.90 and 0.91.
+and N = z-X, Y = z+X obey N' = N² - 1 + 2δ, Y' = Y² - 1 - 2X². At the centre z = N = Y = 1.
 
-In general relativity the quantities inside r do not define a body in vacuum, since the pressure at r is not zero, and the proof needs another comparison body.
+*The uniform star.* δ = 0 gives N = -tanh(s-s_1), W = cosh(s-s_1)^(-3), and u depends on N alone:
 
-## 12. The same order in general relativity  [reduced to an inequality between functions of three variables, which is checked numerically on its whole domain]
+    u_l = l + ½ - (3/2) N - [15(1-N²)/(8l+12)] F(-½, 7/2; l+5/2; (1-N)/2) / F(-3/2, 5/2; l+3/2; (1-N)/2)
 
-*Statement.* For every static star of perfect fluid with p ≥ 0 whose density does not rise outwards
+with the hypergeometric function F, which is elementary here. At the surface N = (1-3c)/(1-2c)^(1/2), c = M/R. So the static responses of uniform stars are known in closed form at every compactness.
 
-    9M/4 < R_2 ≤ R_3 ≤ R_4 ≤ ... ≤ R.                                                                           (20)
+N = -1 solves N' = N² - 1. So N > -1 in every star with δ ≥ 0, and at the surface this says c < 4/9: Buchdahl's theorem.
 
-*Field.* Let y = r H'/H for the static field H of the multipole l, μ = m/r, P = 4πr²p, d = 4πr²ρ, z = (1-2μ)^(1/2), g = 1/z². The density gradient enters the field equation only through 4πr³ρ'/(μ+P): it is ρ' and not the sound speed that counts at frequency zero,
-whether the matter has one equation of state or is stratified. So y jumps by Δd/(μ+P) where the density jumps, and ŷ = y - d/(μ+P), the value on the side of zero density, obeys an equation without ρ'. In it the squares of the density cancel:
+(18), (19) and H_1 follow from the field equations by computer algebra (`order.py algebra`).
 
-    r ŷ' = F + d S,     F = -ŷ² - ŷ [1 + g(2μ+P)] + l(l+1)g - 9gP + 4g²(μ+P)²,
-                        S = -[2ŷ + 4 + g(2μ+P)]/(μ+P) + g(ŷ-5) + P [3 - g(μ+P)]/(μ+P)².                         (21)
+## 12. The order of the effective radii  [proved]
 
-*Comparison body.* For every radius r of the star take a uniform core of radius a with the mass m(r), and around it gas that has pressure but no density, with the pressure p(r) at r. Let a = R_l(r) be such that ŷ_l at r is that of the star. At the
-surface the pressure is zero, the gas is vacuum, and a is the radius R_l defined in section 11. If the star has no density between r and r + dr, its comparison body stays the same. Since m', p' and ŷ' are linear in the density,
+*Statement.* Let R_l be the radius of the uniform star that has the mass of the body and its static response B_l; in weak gravity k_l R^(2l+1) = 3 R_l^(2l+1)/(4(l-1)). For every star of perfect fluid with p ≥ 0 whose density is nowhere negative and nowhere above the mean density inside
 
-    d ln R_l/d ln r = D G_l(x, μ, P),     D = density/mean density inside r,     x = R_l(r)/r,                  (22)
-    G_l = 3μ [S - ∂ŷ/∂m + g(μ+P) ∂ŷ/∂w]/(∂ŷ/∂ln x),
+    9M/4 < R_2 ≤ R_3 ≤ R_4 ≤ ... ≤ R,                                                                           (20)
 
-where ŷ(x, m, w) belongs to the comparison body at r = 1 and w = 4πp. In weak gravity, for any ratio b of the pressure to the mean density,
+with equality only for the uniform star. The condition holds if the density does not rise outwards, and a fluid in which it rises overturns.
 
-    G_l = { Z T² [1 - q² + Z(1+q)²/t]/(3t x^t) - 9b x³ } / {(t-3)(1 + 3b x³)},   Z = 3/(1+3b),  T = t - 3 + 3tb x³,  q = 3x^t/T,
+*Two identities.* Let W, f, u belong to the star and W₀, h, v to a uniform star of the same mass. s = 0 is a sphere outside both, and W = W₀ there. With σ = (ln W/W₀)' (18) gives, for the same l,
 
-which for b = 0 is (19).
+    [(u-v) f h W₀]' = -σ f' h W₀,     [(Wu - W₀v) f h]' = (W-W₀) [f'h' + (l-1)(l+2) f h].                       (21)
 
-*Consequences.*
-(a) A uniform star stays uniform, so G_l = 1 at x = 1. With D ≤ 1 this gives x ≤ 1 and R_l ≤ R, without numerical input.
-(b) The domain of (22) is bounded. Buchdahl's argument, stopped at r instead of the surface, gives P < (3z-1)(z+1)/2: at that pressure even a uniform inside would have infinite pressure in the centre. For given μ and P the core has a
-smallest size, at which its own central pressure diverges.
-(c) If G_(l+1) ≥ G_l in this domain for x < 1, then R_(l+1)(r) ≥ R_l(r) for all r by the comparison theorem, as in section 11.
-(d) If the flow (22) leads away from the smallest core, the comparison body exists at every radius, up to the surface. There it is a uniform star, and those have R > 9M/4.
+*The weights.* At every s both u_l and t_l = (l-1)(l+2)/u_l rise with l, because u' = (l-1)(l+2) - u² - (ln W)'u, t' = (l-1)(l+2) - t² + (ln W)'t, and they start with l-1 and l+2. So for k > l the weight f'hW₀ of k divided by that of l rises outwards.
 
-*Numerical part* (`order.py`). ln(G_(l+1)/G_l) ≥ 1.66 ln(1/x) at every point of a grid of 5760 points, for each l from 2 to 10; zero would be enough. The smallest values are those of weak gravity with b → ∞, where the closed form gives 1.665, 1.758, 1.810, ... 1.917 for
-l = 2, 3, 4, ... 10. For large l the logarithm tends to 2∫dr/(rz) over the gas, at least 2 ln(1/x). At the smallest core 2ρ/(p+ρ) in the centre, which is zero for infinite pressure, grows by at least 0.011 D ln(1/x) per ln r.
-Checks of (22): inside five stars (SLy, BPAL12, the polytrope n = 1, two stars with density jumps) the growth of R_l(r) between neighbouring radii agrees with D G_l within 3e-7, the error of the difference quotient; at the surface R_l agrees with the
-separate calculation of `radii.py` within 3e-9. This is a numerical check with a wide margin, not a proof with controlled rounding.
+*The star next to a uniform star of radius R₀ ≤ R,* both at the same s.
+(a) Outside R₀ the uniform star is vacuum. There (19) with p, ρ ≥ 0 gives, going inwards, z ≥ z₀ and X ≤ X₀, hence N ≥ N₀, and Y ≤ Y₀ from the equation of Y.
+(b) Inside R₀, (N-N₀)' ≥ (N+N₀)(N-N₀). So N - N₀ changes its sign at most once, from minus to plus outwards.
+(c) Going inwards, let s_X be the point where X first exceeds X₀. Outside it X ≤ X₀, so Y ≤ Y₀ and ln(W/W₀) = 2 ln(X/X₀) + ∫(Y-Y₀)ds, taken from s to 0, is not positive. At s_X itself N - N₀ = Y - Y₀ ≤ 0. By (b) N ≤ N₀ everywhere further in, and there σ = 3(N-N₀) - 2δ/X ≤ 0.
 
-*A lower limit.* By (20) the static response of such a star is larger than that of the uniform star with M/R = 4/9: in units of the mass B_2 > 1.183, B_3 > 0.537, B_4 > 0.325. (k_2 = 0.0017103 at this compactness is known.) For a black hole B_l = 0. So the
-tidal response of fluid stars has a gap above that of black holes, before any condition on the sound speed.
+*Proof of the order.* Take R₀ = R_l, that is u_l = v_l at s = 0. Then u_l ≥ v_l everywhere: inside s_X by the first identity, outside it because the second gives Wu ≥ W₀v and W ≤ W₀. So J(s), the integral of σ f_l' h_l W₀ from the centre to s, is never positive, and J(0) = 0. For k > l let q be the ratio
+of the weights. The first identity for k gives at s = 0
 
-`radii.json` tests (20) without the flow: stars of many kinds, stars of layers, and, next to the uniform star, where equality is reached, weak density steps at seven depths from 0.18 to 0.999 R for M/R from 0.147 to 0.423. All differences are positive.
+    -(u_k - v_k) f_k h_k W₀ = ∫ q dJ = -∫ q' J ds ≥ 0.
 
-## 13. One function for all multipoles  [proved; uniqueness with a theorem of Ramm]
+So u_k ≤ v_k: B_k of the star is at least that of the uniform star with the radius R_l, and R_k ≥ R_l.
 
-Take s with ds = dr/(rz), proper length over r, and ψ = H exp(½∫φ ds) with φ = (1 - μ + P)/z. The static equation becomes
+*The two ends.* For R₀ = R, N = N₀ at the surface, so N ≤ N₀ and σ ≤ 0 everywhere inside; hence u_l ≥ v_l and R_l ≤ R. Against a smaller uniform star a larger one has σ ≥ 0 everywhere: outside R₀ because (ln W)' = -3Y + 8πr²(3p+ρ)/X, inside because N - N₀ keeps its sign there. So B_l of uniform stars rises with the radius. For R₀ → 9M/4,
+N₀ → -1 and v_l → l+2 inside; N > -1 excludes a point s_X, so W < W₀ everywhere and B_l of the star is the larger one. So R_l exists, is unique and exceeds 9M/4. ∎
 
-    ψ'' = [(l + ½)² + q(s)] ψ,     q = 4πr² z (dρ/ds)/(μ+P) - 5d - 9P + 4g(μ+P)² + φ²/4 + φ'/2 - ¼,     (23)
+*A lower limit.* u = l+2 at r = 9M/4 gives, in units of the mass, B_2 > 1296/(5(308 - 81 ln 3)) = 1.183, B_3 > 0.537, B_4 > 0.325 for every such star. (The limiting uniform star was solved by Damour and Nagar.) For a black hole B_l = 0. So the static response of fluid stars keeps a distance from that of black holes, before any condition on the speed of sound.
 
-*with the same q for all multipoles*; l enters like an energy. In the centre q falls like e^(2s). (`order.py`: for l = 2, 3, 4 and three stars ψ'/ψ at the surface from (23) and from (21) agree within 3e-12.)
+*What breaks the order.* Somewhere the density has to exceed the mean density inside. With a uniform inside of 0.001 of the density of the layer around it, R_3/R_2 = 0.985, 0.976 and 0.976 for a layer that begins at 0.5, 0.9 and 0.99 R (weak gravity, `radii.py newton`). Such a fluid would overturn. A shell that keeps its
+shape by its own stiffness need not, and can go much further: for the gravastars that share B_2 and the mode frequency with a star R_3/R_2 lies between 0.898 and 0.911.
 
-(a) With s counted from a fixed sphere outside, a change of the star changes ψ'/ψ there by ∫ δq (ψ/ψ_0)² ds. Every static response is thus a weighted mean of one function, and the weight lies closer to the surface the larger l, because ψ_(l+1)/ψ_l rises outwards. This is the
-reason behind (20).
+*Checks* (`order.py`). For 289 stars of `radii.json` B_2, B_3 and B_4 from (18) agree with the spectral code within 5.5e-8; the closed form of the uniform star does so within 6e-13. For the 282 stars that are not uniform, (a) to (c) and u_l ≥ v_l were followed through the star for l = 2 to 10: nothing is violated by more
+than 5e-9, which is the tolerance in the search for s_X. `radii.json` tests (20) without the proof: stars of many kinds, stars of layers, and, next to the uniform star, where equality is reached, weak density steps at seven depths from 0.18 to 0.999 R for M/R from 0.147 to 0.423. All differences are positive.
 
-(b) In the variable e^s (23) is the radial Schrödinger equation at one fixed energy with all angular momenta, and B_l, which gives ψ'/ψ at the sphere outside, stands for the phase shift. Ramm (1999): a real, square-integrable potential of finite range is determined by the phase shifts of any set of l
-for which Σ 1/l diverges. So the static responses of all multipoles, or of the even ones alone, determine q. Going inwards from the sphere, where r, m and p are known, (23) is an equation of first order for ρ and has one solution.
-**Two fluid stars with the same mass and the same B_l for all l ≥ 2 are the same star.** (Assumed: ρ is continuous and ρ' square-integrable, so no density jumps.)
+## 13. The static responses of all multipoles determine the star  [proved, with a theorem of Krein]
 
-(c) Cold matter with one equation of state: the profile gives p(ρ) from zero to the central pressure, hence the sound speed, all modes and every wave. The statics of all multipoles contain the dynamics of such a star. This is why a few static numbers
-come so close: over 69 stars of 23 kinds of matter B_2 alone gives the frequency of the f mode within 2.8 per cent, B_2 and B_3 within 0.27 per cent (`radii.json`; a fit with four coefficients, taken each time from the other 22 kinds).
+*Statement.* Two stars of perfect fluid with p ≥ 0 that have the same mass and the same B_l for all l ≥ 2, or for any set of l with divergent Σ 1/l such as the even ones, have the same density and pressure at every radius. The density may have jumps, and it need not fall outwards.
 
-(d) Finitely many numbers never suffice, also if mode frequencies are among them. Each is a smooth functional of the profile, and finitely many linear conditions on δρ(r) leave infinitely many directions.
+*Proof.* (i) Put any complex Λ off the negative axis in place of (l-1)(l+2) in (18). Multiplied by the conjugate of f and integrated, (18) gives W u |f|² = ∫ W (|f'|² + Λ|f|²) ds at s = 0. So the phase of u(Λ) lies between 0 and that of Λ.
+(ii) Let Λ = ζ² - 9/4; the multipoles are ζ = l + ½. For Re ζ > 3/2 the root of u is analytic and has a positive real part. So u is a quotient of bounded analytic functions, and so is the difference of two such u. Unless it vanishes identically, its zeros ζ_n satisfy Blaschke's condition, which for ζ = l + ½ means
+convergent Σ 1/l. So the two stars have the same u(Λ) for all Λ.
+(iii) In the length τ measured inwards from the sphere, dτ = -ds/W, (18) is a string of constant tension with the mass W ds, and 1/(W(0) u(Λ)) is its characteristic function. This function belongs to one string only (Krein; Kac and Krein 1974; Dym and McKean 1976). So W(s) is the same.
+(iv) The last equation of (19) gives δ = X [3(z-X) - (ln W)']/2. With it the others are a system of first order for z, X and r, known at the sphere outside, and have one solution going inwards. ∎
 
-(e) The axial response has the same property in the frequency: for one multipole and all frequencies it determines the potential inside (Borg and Marchenko), and with it, inwards from the surface, the star. An encounter shows only a band of frequencies.
+*Consequences.* (a) Cold matter with one equation of state: the profile gives p(ρ) up to the central pressure, hence the speed of sound, all modes and every wave. The statics of all multipoles contain the dynamics of such a star. This is why a few static numbers come so close: over 69 stars of 23 kinds of matter
+B_2 alone gives the frequency of the f mode within 2.8 per cent, B_2 and B_3 within 0.27 per cent (`radii.json`; a fit with four coefficients, taken each time from the other 22 kinds).
+
+(b) No finite number of data suffices, also if mode frequencies are among them: they are continuous functions of the profile, and a continuous map from more than n parameters to n numbers is never one-to-one.
+
+(c) The axial response has the same property in the frequency: for one multipole and all frequencies it determines the potential inside (Borg and Marchenko), and with it, inwards from the surface, the star. An encounter shows only a band of frequencies.
 
 All this holds within the class of fluid stars. An object of another kind can share any finite number of these data (section 6).

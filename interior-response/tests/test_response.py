@@ -104,31 +104,18 @@ class Stars(unittest.TestCase):
         self.assertGreater(B3[0], 1.2*B3[1])
         self.assertLess(shell[1], .5*B3[1])
 
-    def test_order_in_general_relativity(self):
-        """The growth G_l of the effective radii (22): closed form for weak gravity, 1 for a uniform star, larger for larger l.  The static fields of all multipoles from one function (23)."""
-        x = np.array([.3, .6, .9])
-        for l in (2, 5):
-            t = 2*l + 1
-            np.testing.assert_allclose(order.weak(l, x, 0.), x**-t - 9/t**2*(x**(-t/2) - x**(t/2))**2, rtol=1e-12)
-            for ratio in (0., 1., 30.):
-                np.testing.assert_allclose(np.exp(order.growth(l, 1e-7 + 0*x, 3e-7*ratio + 0*x, x)), order.weak(l, x, ratio), rtol=2e-5)
-        rng = np.random.default_rng(1)
-        mu, share = rng.uniform(.01, .43, 30), rng.uniform(0, .98, 30)
-        q = 1 + share*(3*np.sqrt(1 - 2*mu) - 1)
-        w = 3*mu*(q - 1)/(3 - q)
-        x = order.smallest(mu, w)**rng.uniform(.05, .95, 30)
-        g = [order.growth(l, mu, w, x) for l in (2, 3, 4)]
-        self.assertGreater(((g[1] - g[0])/-np.log(x)).min(), 1.6)
-        self.assertGreater(((g[2] - g[1])/-np.log(x)).min(), 1.7)
-        np.testing.assert_allclose(order.growth(2, mu, w, 1 + 0*mu), 0, atol=1e-6)
-        self.assertAlmostEqual(order.least_response(2)/12/(9/4)**5, .0017103, delta=1e-7)     # Love number at M/R = 4/9, known from uniform stars
-        star = find(MATTER["n=1"], .2)
-        z = np.sqrt(1 - 2*star.c)
-        for l, B in zip((2, 3), radii.static_responses(star)):
-            y, m, _, k = order.along(star, l, np.array([star.radius]))
-            self.assertAlmostEqual(k[0]/(z*y[0] + (1 - star.c)/z/2), 1, delta=1e-10)
-            size = order.sizes(l, y, m/star.radius, 0*m)[0]*star.radius/star.mass
-            self.assertAlmostEqual(radii.static_responses(find(MATTER["uniform"], 1/size))[l - 2]/B, 1, delta=1e-7)
+    def test_string(self):
+        """One equation for the static fields of all multipoles (18): closed form of the uniform star; a polytrope and a star with density jumps against the spectral code; every step of the proof of the order (20)."""
+        for c in (.05, .3):
+            for l, B in zip(radii.L, radii.static_responses(find(MATTER["uniform"], c))):
+                self.assertAlmostEqual(order.uniform_response(l, 1/c)/B, 1, delta=1e-11)
+        self.assertAlmostEqual(order.lowest_response(2), 1296/5/(308 - 81*np.log(3)), delta=1e-13)      # Damour and Nagar (2009), equation (114)
+        for body in (("n=1", .2), ("layers", .6, ((.02, 100., np.inf), (.3, 5., np.inf), (.6, 10., 1.)))):
+            row = order.check(body)
+            star = radii.layered(*body[1:]) if body[0] == "layers" else find(MATTER[body[0]], body[1])
+            np.testing.assert_allclose(row["B"][:3], radii.static_responses(star), rtol=1e-8)
+            self.assertLess(row["steps"].max(), 1e-10)
+            self.assertGreater(np.diff(np.append(row["radii"], 1/row["c"])).min(), 0)
 
     def test_axial_frequency(self):
         """Axial levels do not involve the matter: a uniform star at small compactness has those of flat space, zeros of j_2."""

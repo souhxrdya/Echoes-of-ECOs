@@ -278,14 +278,6 @@ def octupole(args):
     return dict(l=l, star=dict(B=q.B, mode=[q.z.real, -q.z.imag]), gravastar=dict(B=static_response(lam(0.).real, l, r), mode=[m.real, -m.imag]), rows=rows)
 
 
-def multipoles(args):
-    """Static responses B_l, l = 2, 3, 4, of a star or gravastar."""
-    if args[0] == "GS":
-        return [static_response(rational(args, "polar", l)(0.).real, l, 1/args[1]) for l in (2, 3, 4)]
-    star = find(MATTER[args[0]], args[1])
-    return [static_response(float(Polar(star, l, nodes_for(star.matter))(0.).real), l, 1/args[1]) for l in (2, 3, 4)]
-
-
 def curves(name, c, obj):
     """R lambda at the surface of the star for its polar and axial response, without the term of the f mode, and for the gravastar, carried outwards from its own surface."""
     q, w = Body(name, c), np.linspace(.004, .5, 249)
