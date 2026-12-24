@@ -16,7 +16,7 @@ from scipy.integrate import solve_ivp
 from scipy.linalg import eigh
 from scipy.optimize import brentq, minimize
 
-from bounds import L3, curve, same_pair
+from bounds import L3, curve, least_size, same_pair
 from store import WORKERS, save
 
 
@@ -239,8 +239,8 @@ def excess(rng, count=20000, shells=300):
         shell = lambda b: log_radii(np.array([1e-3, b, 1.]), np.array([1e9, -1/b**3, 1/b**3]))                                                         # noqa: E731
         b = brentq(lambda b: np.diff(shell(b))[0] - x, .1, .9999)            # noqa: B023
         v = shell(b)
-        out["rising"].append(dict(step32=x, empty_up_to=float(b), over_bound=float((v[2] - v[1])/curve(x))))
-        print(f"    density that rises outwards but stays at the mean density inside: ln(R_3/R_2) = {x}, empty up to {b:.3f} R: ln(R_4/R_3) is {out['rising'][-1]['over_bound']:.3f} of the least value for falling densities")
+        out["rising"].append(dict(step32=x, empty_up_to=float(b), over_bound=float((v[2] - v[1])/curve(x)), radius_over_bound=float(-v[0]/least_size(x))))
+        print(f"    density that rises outwards but stays at the mean density inside: ln(R_3/R_2) = {x}, empty up to {b:.3f} R: ln(R_4/R_3) is {out['rising'][-1]['over_bound']:.3f}, ln(R/R_2) {out['rising'][-1]['radius_over_bound']:.3f} of the least value for falling densities")
     return out
 
 

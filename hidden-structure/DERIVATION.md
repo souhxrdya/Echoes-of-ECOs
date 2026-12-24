@@ -233,12 +233,14 @@ Now assign to the part of any body inside r, for each l, the point mass e_l = μ
 
     r de_l/dr = (2l - 2 + 3e_l/m) (e - e_l).                                                                     (18a)
 
+(Mathematically this is Radau's classical equation: his variable is η_l = u - 1 = l - 2 + 3μ_l. New is the choice of the unknown, which turns the density into a source.)
+
 Each multipole follows the excess mass with a delay, in ln r, of about 1/(2l-2), and B_l is the value it has reached at the surface. The excess mass counts by how much, and over which volume, the density rises towards the centre. For small μ (18a) gives
 
     e(R) - e_l(R) = ∫ (r/R)^(2l-2) de(r)   [first order].
 
 So every multipole sees the *whole* rise of the density, however deep it lies. At which *depth* it takes place enters only through these moments, and hardly at all if it lies deep: a rise at r = R/2 changes e - e_l by 1/4, 1/16 and 1/64 of its size for l = 2, 3, 4. This is why a density jump can be exchanged for a
-smooth rise further out without a trace in the static responses.
+smooth rise further out without a trace in the first few static responses.
 
 **Order.** Let the density not rise outwards, and be bounded at the centre. Then e - e_l and, for k > l, w = e_k - e_l obey
 
@@ -277,7 +279,7 @@ So Δ(δ) ≥ 0 for δ ≥ 0. Φ tends to 0 at the centre and does not fall whil
 *Consequences.* (a) (18c) is stronger than R_l3 ≥ R_l2: ln(R_4/R_3)/ln(R_3/R_2) is at least 1/3, 0.340 at ln(R_3/R_2) = 0.01, 0.399 at 0.1 and 0.499 at 0.4. (b) (18c) says that the μ̂ of the pair (l_2, l_3) is at least that of (l_1, l_2). So the radii R̂ of neighbouring pairs rise, R̂(R_2,R_3) ≤ R̂(R_3,R_4) ≤ ... ≤ R.
 They approach R faster than R_l does, for a finite density at the surface like 1/l² or better instead of 1/l. (c) The bounds are sharp: a small dense core in a uniform ball comes as close as one likes.
 
-*The condition is needed.* ρ ≤ ρ̄ is enough for the order of the radii (section 9), but not for (18b) and (18c): a dense core, empty space up to 0.518 R and above it a shell with the mean density inside gives ln(R_3/R_2) = 0.01 and only 0.418 of the least ln(R_4/R_3); for ln(R_3/R_2) = 0.03 and 0.1 it is 0.619 and 0.858 **[numerical]**.
+*The condition is needed.* ρ ≤ ρ̄ is enough for the order of the radii (section 9), but not for (18b) and (18c): a dense core, empty space up to 0.518 R and above it a shell with the mean density inside gives ln(R_3/R_2) = 0.01 and only 0.418 of the least ln(R_4/R_3) and 0.579 of the least ln(R/R_2); for ln(R_3/R_2) = 0.1 it is 0.858 and 0.722 **[numerical]**.
 *There is no simple bound from above:* a dense core in a very dilute envelope makes R_4/R_3 much larger than R_3/R_2 (ratio of the logarithms up to 13.9 in the same random bodies).
 
 **Moment of inertia and mean frequency.** The moments of mass ∫r^(2l-2)dm fit into the same picture. A uniform ball with a point mass has 3(1-μ) m r^(2l-2)/(2l+1); the point mass ē_l that gives the moment of any body obeys
@@ -299,7 +301,7 @@ if besides M and B_l also R is known, the mean of ω² is at least that of a poi
 
     μ = (1 - N)/2 + δ/(3X),     (mμ)'/m = (20π/3) r²(ρ + 3p/2) + (4π/3) r²(ρ+p)/c_e² - (5/4) X²                  (18f)
 
-(δ, N, X of (19) IR). So wherever mμ grows the slopes keep the order μ_2 ≤ μ_3 ≤ ..., and as long as also μ ≤ 1, which is needed for m to grow, they obey (18c) with -S_l(μ_l) in place of ln(R_l/r) **[proved]**. Both hold throughout stars of quark matter, the uniform star and the second star of the first pair. In
+(δ, N, X of (19) IR). So as far as mμ grows from the centre on, the slopes keep the order μ_2 ≤ μ_3 ≤ ..., and as long as also μ ≤ 1, which is needed for m to grow, they obey (18c) with -S_l(μ_l) in place of ln(R_l/r) **[proved]**. Both hold throughout stars of quark matter, the uniform star and the second star of the first pair. In
 polytropes μ exceeds 1 by less than 0.02 in the last per cent of the radius. In the crust of a star of nuclear matter, where the density is small and the matter too stiff for it, the last term of (18f) wins: mμ falls from 0.96 or 0.97 R on, and there the slopes break (18c), down to 0.37 of the bound for l up to 12
 (`bounds.py slopes`, 16 stars; there (18a) with (18f), integrated through the six stars of the pairs, gives the μ_l that follow from B_2, B_3, B_4 within 1.1e-6). For the *radii* R_l, which compare with a relativistic uniform star, no violation was found: 1266 random stars lie above (18c) for l = 2, 3, 4 by 0.1 per cent (M/R below 0.05) to 5.5 per cent (above 0.3), and (18b) holds too **[numerical]**. A proof has to use the relativistic map from u_l
 to R_l; it is missing.
