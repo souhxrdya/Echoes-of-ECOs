@@ -19,11 +19,11 @@ which changes none of its stored frequencies.
 | `bodies.py`, `multipoles.py` | the three matched pairs and the search for them; static responses of many multipoles from one equation |
 | `scale.py`, `radial.py`, `second.py`, `crossing.py`, `families.py`, `laws.py`, `damping.py`, `newton.py`, `bounds.py`, `audit.py`, `neighbours.py`, `foresee.py`, `passage.py`, `inspiral.py` | the studies, see the table |
 | `plots.py` | the figures, from stored results only |
-| `results/`, `figures/`, `tests/` | all numbers as JSON; ten figures; tests |
+| `results/`, `figures/`, `tests/` | all numbers as JSON; eleven figures; tests |
 
 | Result | Command | Content |
 |---|---|---|
-| `scale.json` | `scale.py` | the pairs at 1.4 solar masses in physical units, static responses from a second equation, density profiles, heaviest stars |
+| `scale.json` | `scale.py` | the pairs at 1.4 solar masses in physical units, static responses from a second equation, moments of inertia, density profiles, heaviest stars |
 | `shoot.json` | `shoot.py` | response of eight stars against the second method, l = 2 and 3 |
 | `radial.json` | `radial.py` | radial stability of the pairs and of a sequence with a phase transition, slow and rapid conversion; extrema of the mass; search for growing modes with l = 2 and 3 |
 | `second.json` | `second.py` | the second resonance of the pairs from the first one |
@@ -45,8 +45,8 @@ which changes none of its stored frequencies.
 
 ## Running it
 
-Used here: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, matplotlib 3.10.3 (figures only), Windows 11 with four cores. Run everything from this folder; the folders `boundary-tests/`, `radiative-response/`, `close-encounter/` and `interior-response/` have to be next to it. The two test modules take 40 and 20
-seconds, `reproduce.sh` about two hours with three processes. It writes over `results/` and `figures/`, so run it in a copy of the repository. `foresee_prediction.json` is a record of the commit `8ac93ff`; no script writes over it.
+Used here: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, matplotlib 3.10.3 (figures only), Windows 11 with four cores. Run everything from this folder; the folders `boundary-tests/`, `radiative-response/`, `close-encounter/` and `interior-response/` have to be next to it. The two test modules take 10 and 20
+seconds, `reproduce.sh` about two hours with three processes (the variable WORKERS sets another number). It writes over `results/` and `figures/`, so run it in a copy of the repository. `foresee_prediction.json` is a record of the commit `8ac93ff`; no script writes over it.
 
 ```
 python -m unittest tests.test_pairs

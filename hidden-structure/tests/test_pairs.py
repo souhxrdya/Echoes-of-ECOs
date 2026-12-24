@@ -13,9 +13,9 @@ import numpy as np                                                           # n
 
 from bodies import PAIRS, matched, statics                                   # noqa: E402
 from damping import sums                                                     # noqa: E402
-from fluid import Fluid, poles                                               # noqa: E402
+from fluid import MATTER, Fluid, find, poles                                 # noqa: E402
 from multipoles import responses                                             # noqa: E402
-from scale import direct                                                     # noqa: E402
+from scale import direct, inertia                                            # noqa: E402
 from shoot import lam                                                        # noqa: E402
 from store import load                                                       # noqa: E402
 
@@ -37,6 +37,12 @@ class Pairs(unittest.TestCase):
         M, _, B = direct(star, 1.)
         own = responses(star, (2, 3, 4))[0]*M**np.array([5, 7, 9])
         self.assertLess(np.abs(B/own - 1).max(), 1e-7)
+
+    def test_moment_of_inertia(self):
+        star = find(MATTER["uniform"], .001, low=5e-4)
+        self.assertLess(abs(inertia(star)*star.c**2/.4 - 1 - 6*star.c/7), 2e-6)                                            # uniform density, first correction in M/R
+        a, b = (inertia(s) for s in matched("heavy"))
+        self.assertLess(abs(b/a - 1), 5e-5)
 
     def test_second_method_for_the_dynamical_response(self):
         star = matched("polytrope")[1]

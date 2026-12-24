@@ -64,6 +64,27 @@ def pairs():
     finish(fig, "pairs")
 
 
+def sees():
+    """Excess mass inside both stars of the first pair, and what three multipoles see of it."""
+    two = [r for r in load("bounds_slopes")["inside"] if r["pair"] == "polytrope"]
+    fig, axes = plt.subplots(1, 3, figsize=(11, 4.3), layout="constrained", sharey=True)
+    for i, ax in enumerate(axes):
+        for r, color in zip(two, (BLUE, ORANGE)):
+            ax.plot(r["r"], r["excess"], color=color, linewidth=1.1, dashes=(2.2, 1.8))
+            ax.plot(r["r"], r["seen"][i], color=color, linewidth=2.4)
+        ax.plot(two[0]["r"][-1], two[0]["seen"][i][-1], "o", ms=8, color=INK, **RING, zorder=5, clip_on=False)
+        ax.set(xlim=(2, 10), ylim=(0, 1.02), xlabel="radius r/M", title=f"ℓ = {i + 2}")
+    axes[0].set_ylabel("mass over the total mass")
+    note(axes[0], "dashed: excess mass, by how much the\ndensity inside r exceeds that at r", (2.15, .93), color=INK, va="top")
+    note(axes[0], "solid: what the multipole\nsees of it", (2.15, .76), color=INK, va="top")
+    note(axes[0], "star with a jump", (5.35, .49), color=INK, ha="right")
+    note(axes[0], "polytrope", (8.45, .745), color=INK, ha="right")
+    note(axes[1], "both curves meet outside the stars:\nthe static response is the same", (2.15, .93), color=INK, va="top")
+    note(axes[2], "the higher the multipole, the closer\nit follows", (2.15, .93), color=INK, va="top")
+    fig.suptitle("Two different interiors that three multipoles cannot tell apart", x=.008, ha="left", fontsize=11.5)
+    finish(fig, "sees")
+
+
 def crossing():
     """The two resonances while the core grows, and what they share."""
     rows = [r for r in load("crossing_core") if r["jump"] == 2.6]
@@ -104,8 +125,8 @@ def needed():
     a.axvline(1, **DASH)
     a.set(xscale="log", yscale="log", xlim=(.25, 7), ylim=(1e-6, 1.2), xlabel="density jump over the critical one (1/2 + 3p/2ρ)", ylabel="part of the static response in the second mode",
           title="Two strong modes need a jump that also interrupts the sequence of masses", xticks=[.3, .5, 1, 2, 5], xticklabels=["0.3", "0.5", "1", "2", "5"])
-    note(a, "stars with small cores\nstable", (.93, 2e-6), ha="right")
-    note(a, "unstable if matter\nconverts at once", (1.07, 2e-6))
+    note(a, "stars with small cores: stable", (.96, .68), ha="right")
+    note(a, "unstable if matter converts at once", (1.05, .68))
     note(a, "dots: 751 random hybrid stars of 1.4 solar masses", (.27, .03), color=INK)
     note(a, "largest value for any size of the core:\ntwo uniform layers, Newtonian gravity", (.27, .1), color=INK)
     finish(fig, "needed")
@@ -301,5 +322,5 @@ def foresee():
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ("pairs", "crossing", "needed", "inspiral", "response", "waves", "region", "surface", "window", "foresee"):
+    for name in sys.argv[1:] or ("pairs", "sees", "crossing", "needed", "inspiral", "response", "waves", "region", "surface", "window", "foresee"):
         globals()[name]()

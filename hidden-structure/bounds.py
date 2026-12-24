@@ -14,6 +14,8 @@ from concurrent.futures import ProcessPoolExecutor
 
 import store                                                                 # noqa: F401  before numpy
 import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq, linprog
 from scipy.special import gammaln
 
@@ -221,13 +223,49 @@ def one_slopes(name):
     return dict(star=list(name), c=s.c, seen=mu.tolist(), least_over_bound=min(over), falls_from=first(grows < 0), above_one_from=first(excess > 1), largest=float(excess.max()))
 
 
+def through(s, out, ells=(2, 3, 4)):
+    """Excess mass m mu and what the multipoles see of it, m mu_l, from the centre to the radius out >= R outside the star; the unit is m(out).  Second value: mu_l(out)."""
+    l, edges, grid, mass, seen, start = np.array(ells), [2e-3*s.radius] + list(s.marks) + [s.radius] + ([out*s.mass] if out > 1.0001/s.c else []), [], [], [], np.zeros(len(ells))
+    for i, (a, b) in enumerate(zip(edges[:-1], edges[1:])):
+        x = np.log(np.unique(np.concatenate([np.geomspace(a, b, 60), np.linspace(a, b, 100)[1:-1]])))
+        r = np.exp(x + 1e-9*(b/a - 1)*np.cos(np.linspace(0, np.pi, len(x))))                                                                         # not on the edges themselves
+        if i < len(s.laws):
+            h, m = s.profile(r)
+            p, rho, _ = np.array([[float(v) for v in s.laws[i](np.array(max(g, 1e-14)))] for g in h]).T
+            phi = np.log(1 - 2*s.c)/2 - h
+        else:
+            p, rho, m = 0., 0., np.full(len(r), s.mass)
+            phi = np.log(1 - 2*m/r)/2
+        z = np.sqrt(1 - 2*m/r)
+        X = (m/r + 4*np.pi*r**2*p)/z
+        excess, proper = CubicSpline(x, (1 - z + X)/2 + (m/r - 4*np.pi/3*r**2*rho)/X), CubicSpline(x, 1/z)                                            # ds/d ln r = 1/z
+        rate = lambda t, y: ((2*l - 2)*(excess(t) - y) - 3*y*(1 + y - 2*excess(t)))*proper(t)                                                        # noqa: B023, E731
+        y = solve_ivp(rate, (x[0], x[-1]), start, t_eval=x, rtol=1e-10, atol=1e-13, method="LSODA").y
+        length = proper.antiderivative()(x) + (grid[-1][1] if grid else 0.)
+        weight = X*np.exp(-phi/2)*r**-.5*np.exp(1.5*length)
+        grid.append((r/s.mass, length[-1]))
+        mass.append(np.vstack([weight*excess(x), weight*y]))
+        seen.append(weight[-1])
+        start = y[:, -1]
+    return dict(r=np.concatenate([g for g, _ in grid]).tolist(), excess=(np.concatenate([m[0] for m in mass])/seen[-1]).tolist(), seen=(np.concatenate([m[1:] for m in mass], axis=1)/seen[-1]).tolist()), start
+
+
 def slopes():
     with ProcessPoolExecutor(WORKERS) as pool:
         rows = list(pool.map(one_slopes, SOME))
     for r in rows:
         print(f"{r['star'][0]:9s} {r['star'][1] if r['star'][1] is not None else '':4}  M/R {r['c']:.4f}: mu_l at the surface rises with l: {bool(np.all(np.diff(r['seen']) > 0))}; three slopes, least value over the bound {r['least_over_bound']:.4f}; excess mass",
               "rises everywhere" if r["falls_from"] is None else f"falls from {r['falls_from']:.4f} R on", "" if r["above_one_from"] is None else f"; mu > 1 from {r['above_one_from']:.4f} R on, up to {r['largest']:.4f}")
-    return rows
+    curves = {}
+    for name in ("polytrope", "crust", "heavy"):
+        two, ells = matched(name), np.array([2, 3, 4])
+        out = max(1/s.c for s in two)
+        curves[name], ends = zip(*(through(s, out) for s in two))
+        want = [(np.array([slope_outside(int(l), v, out) for l, v in zip(ells, responses(s, ells)[0])]) - ells + 1)/3 for s in two]
+        print(f"{name}: mu_2 ... mu_4 at r = {out:.4f} M, outside both stars:", *(np.round(e, 6) for e in ends), f"; from B_l they differ by at most {np.abs(np.array(ends) - np.array(want)).max():.1e}; excess at half that radius",
+              [round(float(np.interp(out/2, c["r"], c["excess"])), 4) for c in curves[name]])
+    short = lambda q: [float(f"{v:.5g}") for v in q]                         # noqa: E731
+    return dict(stars=rows, inside=[dict(pair="polytrope", star=n, r=short(c["r"]), excess=short(c["excess"]), seen=[short(q) for q in c["seen"]]) for n, c in zip(("smooth", "two phases"), curves["polytrope"])])
 
 
 # ---------------------------------------------------------------- gravastars

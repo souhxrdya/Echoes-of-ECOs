@@ -7,7 +7,7 @@ for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(name, "1")
 
 HERE = Path(__file__).resolve().parent
-WORKERS = 3
+WORKERS = int(os.environ.get("WORKERS", 3))
 
 
 def plain(x):
