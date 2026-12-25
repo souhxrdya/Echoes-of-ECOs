@@ -48,7 +48,7 @@ The work starts from commit `b57759b` (`conversion-rate/`). It uses the wave sol
 ## Running it
 
 Used here: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, numba 0.62.1, matplotlib 3.10.3 (figures only), Windows 11 with four cores. Run everything from this folder; `close-encounter/` and the folders it uses have to be next to it.
-The two test modules take less than a minute each. `reproduce.sh` took 7 minutes in a fresh clone; it runs two independent halves at the same time with two processes each (the variable WORKERS sets another number). It writes over `results/` and `figures/`, so run it in a copy of the repository. `foresee_prediction.json` and `foresee_outcome_first.json` are records of the commit `e0a358f`; no script writes over them.
+The two test modules take less than a minute each. `reproduce.sh` took 7 to 9 minutes in a fresh clone and gave every stored number and figure again; it runs two independent halves at the same time with two processes each (the variable WORKERS sets another number). It writes over `results/` and `figures/`, so run it in a copy of the repository. `foresee_prediction.json` and `foresee_outcome_first.json` are records of the commit `e0a358f`; no script writes over them.
 
 ```
 python -m unittest tests.test_surface

@@ -157,7 +157,7 @@ The published constant for the wormhole is 31 instead of 25 (l = 3: 209 instead 
     r [ψ] = H C/(1 - iωC/16πη) ,          C = 3/2f for the shell of a gravastar,  (3 - r)/f for a throat          (l = 2) .                       (22)
 
 For ω ≪ 16πηf the shell is at rest, (21). But this takes a time that grows like 1/ε. At all higher frequencies (22) is [ψ] = 16πη (i/ω) ψ_x, a resistance R = 16πη in the line. A shell with η = 1/16π and nothing behind it swallows every wave: this is the viscosity of the membrane that stands for a horizon (Damour; Thorne, Price and Macdonald),
-and |K| = (1 - 16πη)/(1 + 16πη) is the reflection of the membrane of Maggio et al. (2020). *(Proved for axial waves. For polar waves R = 16πη is expected from the same membrane but not derived here; a strictly static polar tide, in which nothing moves, does not know friction.)*
+and |K| = (1 - 16πη)/(1 + 16πη) is the reflection of the viscous membrane of Abedi et al. (2020) and Maggio et al. (2020). *(Proved for axial waves. For polar waves R = 16πη is expected from the same membrane but not derived here; a strictly static polar tide, in which nothing moves, does not know friction.)*
 
 ## 8. What a static tide says about echoes
 
