@@ -10,13 +10,13 @@ sys.path.insert(0, str(HERE))
 import store                                                                 # noqa: E402  before numpy
 import numpy as np                                                           # noqa: E402
 
-from circular import Harmonic                                                # noqa: E402
+from circular import Harmonic, Pair                                          # noqa: E402
 from field import sweep                                                      # noqa: E402
 from heating import passage_run, threshold                                   # noqa: E402
-from inspiral import isco, loudest                                           # noqa: E402
+from inspiral import LAST, _loop, entrance, gravastar_lines, isco, loudest   # noqa: E402
 from kerr import Mode                                                        # noqa: E402
 from lines import Lines, Orbits, follow                                      # noqa: E402
-from surfaces import mirror                                                  # noqa: E402
+from surfaces import gravastar, mirror, wormhole                              # noqa: E402
 
 
 class Lines_(unittest.TestCase):
@@ -48,6 +48,29 @@ class Lines_(unittest.TestCase):
         self.assertLess(abs(passage_run(1e-3, 0., 100., .004, 1e9)[0]/1e-3 - 1), 2e-3)
         self.assertLess(abs(threshold(0.)/(2*np.pi) - .1686), 1e-4)
         self.assertLess(abs(threshold(2.)/(2*np.pi) - 1), 1e-3)
+
+
+class Library(unittest.TestCase):
+    def test_exact_surfaces(self):
+        """The formulas for surfaces near the horizon against the exact matching at finite distance, and which objects of response-library have a line in the band of a circular inspiral."""
+        for obj, k, bound in ((("WH", 2.0005), wormhole(2.5e-4), .02), (("WH", 2.005), wormhole(2.5e-3), .12), (("GS", .49), gravastar(1/.98 - 1), .13)):
+            for w in (.05, .1, LAST):
+                ratio = _loop(obj, Pair(2, w, 12., 2.009), "axial")/(Pair(2, w).barrier()[0]*k(w))
+                self.assertLess(abs(np.angle(ratio)), bound)
+                self.assertLess(abs(abs(ratio) - 1), 1e-5)
+        for r0, inside in ((2.0005, True), (2.005, False)):
+            w = np.linspace(.01, LAST, 26)
+            turns = np.unwrap([np.angle(_loop(("WH", r0), Pair(2, v, 12., 2.009), "axial")) for v in w])
+            self.assertEqual(bool(turns[-1] > 2*np.pi), inside)
+        self.assertTrue(2.5e-4 < entrance()["wormhole"] < 2.5e-3)
+
+    def test_published_modes(self):
+        """Polar modes of gravastars next to the horizon: Pani et al., arXiv:1001.3031, table I, four decimals."""
+        rows, far = gravastar_lines()
+        self.assertEqual(len(rows), 8)
+        self.assertLess(max(abs(r["here"] - r["published"]) for r in rows), 6e-5)
+        self.assertLess(abs(2*rows[2]["here"] - .235932), 4e-6)
+        self.assertLess(abs(far[-1]["line"]*(-3*np.log(2e-48) - .614 - 3 - 8/3)/np.pi - 1), 1e-3)             # w L = pi
 
 
 class Rotating(unittest.TestCase):

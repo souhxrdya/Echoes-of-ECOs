@@ -1,4 +1,4 @@
-"""Long inspirals into objects with a surface near the horizon, and what a fit that knows only black-hole templates makes of them.  Usage: python inspiral.py depth | reflectivity | limit | rotating | caught
+"""Long inspirals into objects with a surface near the horizon, and what a fit that knows only black-hole templates makes of them.  Usage: python inspiral.py depth | reflectivity | limit | rotating | caught | library
 
 The body has mass q (object: 1).  Phases are those of the l = m = 2 wave, twice the orbital phase, against the same inspiral into a hole.  A fit is allowed to absorb what other unknown numbers of the
 binary can imitate: a start time, a start phase, a shift of the frequency and one of its rate, i.e. {1, Om, t Om, phase}.  All statements are about the model: test body, linear waves, equatorial
@@ -8,13 +8,15 @@ import sys
 from multiprocessing import Pool
 
 import numpy as np
-from circular import place
+from circular import Pair, place
+from encounter.objects import response, stable, transfer
+from encounter.radial import shift
 from kerr import Mode
 from lines import Lines, Orbits, energy_slope, follow
 from scipy.integrate import cumulative_simpson, cumulative_trapezoid
 from scipy.interpolate import CubicSpline
-from scipy.optimize import minimize_scalar
-from surfaces import gravastar, mirror, partial
+from scipy.optimize import brentq, minimize_scalar
+from surfaces import centre, gravastar, mirror, partial, thermal
 
 HARMONICS = [(l, m) for l in range(2, 7) for m in range(1, l + 1)]
 RINGING = [(2, 2), (2, 1), (3, 3), (3, 2)]                                  # more than 0.2 % of the heating somewhere
@@ -256,6 +258,116 @@ def caught():
     for r in rows:
         print({k: v for k, v in r.items() if not k.startswith("path")})
     store.save("inspiral_caught", rows)
+
+
+# ------------------------------------------------------------------------------------------------------------------- the objects of response-library
+OWN = [("GS", .40), ("GS", .44), ("GS", .47), ("GS", .49), ("WH", 2.0005), ("WH", 2.005), ("WH", 2.02), ("WH", 2.05)]
+HORIZONS = (1e6, 1e8, 1e10, 1e12, 1e44)                                     # E_Planck M: the four entries of the library, and the natural size for a million suns
+LAST = 2*6**-1.5                                                            # frequency of l = m = 2 at the last stable orbit
+
+
+def _loop(obj, p, parity):
+    """g = rho K, exact at any compactness: K belongs to the field outside, continued to the horizon as if the hole were there."""
+    x = p.barrier(parity)[0]*p.a_in*transfer(obj, p, parity)
+    return x/(1 + x)
+
+
+def _own(w):
+    p = Pair(2, float(w), 12., 2.009)
+    return [_loop(o, p, "axial") for o in OWN]
+
+
+def _soft_shell(c):
+    """A gravastar whose shell has the sound speed v (v^2 = dp/dsigma): v^2 at the edge of stability, and v^2 for which the first polar line lies at the last stable orbit."""
+    a, b = 1e-3, 1/(2*(1/c - 2))                                            # unstable, stable
+    while b - a > 1e-12*b:
+        m = (a + b)/2
+        a, b = (a, m) if stable(("GS", c, m)) else (m, b)
+    p = Pair(2, LAST, 12., 2.009)
+    f = lambda y: float(np.angle(_loop(("GS", c, b*(1 + y)), p, "polar")))   # noqa: E731
+    y = np.geomspace(1e-3, 1., 60)
+    z = [f(v) for v in y]
+    i = next(i for i in range(len(y) - 1) if z[i]*z[i+1] < 0 and abs(z[i] - z[i+1]) < 1)
+    return b, b*(1 + brentq(f, y[i], y[i+1]))
+
+
+PANI = {2: ((.49997, .1339), (.49998, .1276), (.49999, .1180), (.499995, .1096), (.499999, .0941)), 3: ((.49997, .1508), (.49998, .1429), (.49999, .1310))}      # arXiv:1001.3031, table I
+
+
+def gravastar_lines():
+    """First polar line of a gravastar near the horizon in closed form up to the phase of the barrier: against the published modes, and for much smaller distances, where a power law fitted to them had been used."""
+    w = {l: np.geomspace(.006 if l == 2 else .12, .17, 24 if l == 2 else 8) for l in PANI}
+    rows = []
+    for l in PANI:
+        f = CubicSpline(np.log(w[l]), [np.angle(-Pair(l, float(v)).barrier("polar")[0])/v for v in w[l]])      # arg(-rho)/w is flat
+
+        def line(e):
+            size = np.sqrt(4*(1 + e)**3)
+            return brentq(lambda v: v*f(np.log(v)) - 2*v*centre(e) - 2*sum(np.arctan(v*size/j) for j in range(1, l + 1)) - 2*np.pi, w[l][0], w[l][-1], xtol=1e-14)
+        rows += [{"l": l, "M/R": mu, "published": known, "here": line(1/(2*mu) - 1)} for mu, known in PANI[l]]
+        if l == 2:
+            far = [{"1/2 - M/R": d, "line": line(2*d/(1 - 2*d)), "power law fitted at 1e-5": rows[2]["here"]*(d/1e-5)**.1073} for d in (1e-5, 1e-10, 1e-20, 1e-30, 1e-40, 1e-48)]
+    return rows, far
+
+
+def entrance():
+    """Largest eps at which the first line of l = m = 2 lies below the last stable orbit, for surfaces that return polar waves like axial ones."""
+    late = np.angle(-Pair(2, LAST).barrier("polar")[0])
+    de_sitter = lambda e: -2*LAST*centre(e) - 2*sum(np.arctan(LAST*np.sqrt(4*(1 + e)**3)/j) for j in (1, 2))      # noqa: E731
+    turn = {"wall": lambda e: late - 2*LAST*place(e), "gravastar": lambda e: late + de_sitter(e), "wormhole": lambda e: 2*late - 4*LAST*place(e)}
+    return {name: float(np.exp(brentq(lambda v: f(np.exp(v)) - 2*np.pi, -30., -3.))) for name, f in turn.items()}
+
+
+def steady(o, q, k):
+    """Time and orbital phase against frequency with the exact loss of a steady state, for lines much broader than the root of the rate."""
+    loss = o.far.sum(0) + o.hole.sum(0)
+    for h in RINGING:
+        i = HARMONICS.index(h)
+        g = np.exp(o.size[i] + 1j*o.phase[i])*k(h[1]*o.om)
+        loss = loss + 2*o.hole[i]*np.real(np.exp(1j*o.turn[i])*g/(1 - g))
+    s = energy_slope(o.om)/loss/q
+    return cumulative_simpson(s, x=o.om, initial=0), cumulative_simpson(s*o.om, x=o.om, initial=0)
+
+
+def library():
+    """Gravastars and wormholes: where their lines lie, and the jump at the one line in reach of a circular orbit.  Quantum horizons: inspirals of LENGTH, against the hole."""
+    w, qs, two = np.arange(.01, .601, .005), (3e-5, 1e-5, 3e-6), HARMONICS.index((2, 2))
+    with Pool(store.WORKERS) as pool:
+        g = np.array(pool.map(_own, w, chunksize=8)).T
+        shells = pool.map(_soft_shell, [c for name, c in OWN if name == "GS"], chunksize=1)
+        tables = dict(pool.map(_table, qs, chunksize=1))
+    surfaces, horizons = [], []
+    for n, (obj, y) in enumerate(zip(OWN, g)):
+        name, x = obj
+        row = {"object": f"gravastar, M/R = {x}" if name == "GS" else f"wormhole, r0 = {x}", "static k": response(obj)[0]/12}
+        late = -2*np.arctan(w/shift(2))*(1 if name == "GS" else 2)          # rho of polar waves over rho of axial ones; a wormhole has two barriers
+        for parity, turn in (("axial", 0.), ("polar waves returned like axial ones", late)):
+            th = np.unwrap(np.angle(y)) + turn
+            th = CubicSpline(w, th - 2*np.pi*np.round((th[0] - (th[1] - th[0])/(w[1] - w[0])*w[0])/(2*np.pi)))       # arg g = 0 at zero frequency
+            up = [i for i in range(len(w) - 1) if np.floor(th(w[i+1])/2/np.pi) > np.floor(th(w[i])/2/np.pi)]
+            lines = [brentq(lambda v: th(v) - 2*np.pi*np.floor(th(w[i+1])/2/np.pi), w[i], w[i+1]) for i in up]
+            row[f"lines below 0.6, {parity}"] = lines
+            if lines and lines[0] < LAST:
+                o = tables[1e-5]
+                far, hole, slope = (float(np.interp(lines[0]/2, o.om, v)) for v in (o.far.sum(0), o.hole[two], o.slope))
+                step, rate = hole/far*2*np.pi/float(th(lines[0], 1)), 2e-5*far/slope
+                row[f"l = m = 2, {parity}"] = {"r": (2/lines[0])**(2/3), "step over frequency": step/lines[0], "time gained, q 1e-5": step/rate, "duration, q 1e-5": rate**-.5, "mu, q 1e-5": step/np.sqrt(rate)}
+        if name == "GS":
+            row["v^2 of the shell: edge of stability, first polar line at the last stable orbit"] = shells[n]
+        surfaces.append(row)
+        print(row)
+    for size in HORIZONS:
+        for q in qs:
+            o, k = tables[q], thermal(size)
+            g = np.exp(o.size[two] + 1j*o.phase[two])*k(2*o.om)
+            turns, width = np.unwrap(np.angle(g)), -np.log(abs(g))/np.gradient(np.unwrap(np.angle(g)), 2*o.om)
+            horizons.append({"E M": size, "q": q, "lines of l = m = 2 in the band": (turns[-1] - turns[0])/(2*np.pi), "returned amplitude": [abs(g).max(), abs(g).min()],
+                             "least half-width over the root of the rate": float((width/np.sqrt(2*q*(o.far.sum(0) + o.hole.sum(0))/o.slope)).min())} | against(o, q, steady(o, q, k)))
+            print(horizons[-1])
+    known, far = gravastar_lines()
+    print(known, far, entrance())
+    store.save("inspiral_library", {"surfaces": surfaces, "eps below which a line of l = m = 2 is in the band": entrance(), "gravastars, published modes": known,
+                                    "gravastars, far beyond": far, "quantum horizons": horizons})
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ Near the horizon the potential vanishes and a wave is
 
     ψ = e^{-iωx} + K(ω) e^{iωx} .                                                                                                                      (1)
 
-K is all that the outside can learn about an object whose surface lies in this region. K = 0 is the hole, |K| = 1 a surface that keeps nothing. Causality makes K analytic in the upper half plane, with a delay in front: K = e^{2iωd} K₀, |K₀| ≤ 1, if the surface is d in x inside the point x = 0 where phases are counted.
+K is all that the outside can learn about an object whose surface lies in this region. K = 0 is the hole, |K| = 1 a surface that keeps nothing. For a surface farther out K is defined by continuing the field outside it to the horizon as if the hole were there; then (2) to (5) stay exact, and only the statements about the delay in front become approximate. Causality makes K analytic in the upper half plane, with a delay in front: K = e^{2iωd} K₀, |K₀| ≤ 1, if the surface is d in x inside the point x = 0 where phases are counted.
 
 Let out → e^{iωx} at infinity and inn → e^{-iωx} at the horizon, inn = a_in out* + a_out out. Near the horizon out = a_in e^{iωx} - a_out* e^{-iωx}. Then ρ = -a_out*/a_in is what the potential barrier returns of a wave that comes from the object, and T² = 1/|a_in|² = 1 - |ρ|² is the share of its energy that gets through.
 A source S makes a wave C e^{-iωx} that falls into the hole, C = z/(2iω a_in), z = ∫ S out dx. With an object an outgoing wave b·out is added. The wave that falls on the surface is C + ρ a_in b, and K times it is a_in b:
@@ -138,7 +138,7 @@ A surface with K = -e^{2iωℓ} for slow waves therefore has L = ℓ + x*, and t
 | gravastar (de Sitter inside) | -x_c - 2(1 + 1/2 + … + 1/l), x_c the centre | k₀ = 32/(5(43 - 12 ln 2 + 18 ln ε)) |
 | wormhole | -2x(ε) + x*_l | k₀ = 16/(5(25 + 12 ln ε)) |
 
-The phase of a gravastar is -2 Σ_{j≤l} arctan(ωa/j), a the radius of de Sitter space; its slope at ω = 0 is the harmonic number. A wormhole is seen by the outside as the average of a wall and a soft surface at its throat, and only the wall answers a static field.
+The phase of a gravastar is -2 Σ_{j≤l} arctan(ωa/j), a the radius of de Sitter space; its slope at ω = 0 is the harmonic number. Polar waves come back in the same way: with this K and the polar ρ the lines agree with the published modes (RESULTS.md, section 7). A wormhole is seen by the outside as the average of a wall and a soft surface at its throat, and only the wall answers a static field.
 The first two agree with the published values (Cardoso et al. 2017).
 
 *Polar tides.* The same ℓ with the polar x* gives k₀ = 8/(5(7 + 3 ln ε)) for the wall and 16/(5(23 - 6 ln 2 + 9 ln ε)) for the gravastar. For l = 3, where the factor in (18) is 16/105 instead of 16/15, it gives 8/(35(10 + 3 ln ε)) and 16/(35(31 - 6 ln 2 + 9 ln ε)). These are the published polar values, constant by constant: one depth stands behind both kinds of tide.
@@ -196,4 +196,4 @@ the frequency with a delay of 2 × 20 M, or the power is averaged over 2 × 5 M.
 
 ## 11. What is left out
 
-The size of the body, eccentric and inclined orbits, terms of higher order in the mass ratio, the spin-down of an object that supplies energy, and the reaction of the surface to the energy it holds. The last one matters: section 5 of RESULTS.md.
+The size of the body, eccentric and inclined orbits, terms of higher order in the mass ratio, the spin-down of an object that supplies energy, and the reaction of the surface to the energy it holds. The last one matters: section 2 of RESULTS.md.

@@ -11,7 +11,7 @@ run() {
 }
 (
     for part in balance average sweeps stairs passage; do run heating.py $part; done
-    for part in depth reflectivity limit rotating caught; do run inspiral.py $part; done
+    for part in depth reflectivity limit rotating caught library; do run inspiral.py $part; done
 ) &
 one=$!
 (

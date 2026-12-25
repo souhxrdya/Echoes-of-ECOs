@@ -18,6 +18,7 @@ Every statement carries its kind of evidence: *proved*, *numerical*, *estimate*,
    And it needs a surface without friction: slow tides follow k = (16/15) iω/(R - iωL), L half the delay of an echo, R = 16πη with the viscosity η of the surface, R = 1 and L = 0 for a hole (19). Below ω = R/L there is no static tide but *more* heat than in a hole, 1/R times *(proved to leading order, checked against exact solutions)*.
 6. **A static tide sets a smallest echo** (24), and an upper limit for the delay of the first one (23) *(proved, for surfaces that reject static fields, that is without friction)*.
 7. **The delay of a "quantum horizon" is not a free assumption.** Thermal reflection up to a high energy forces it by causality, and the published law is within 11 M of the smallest possible delay (25) *(proved; compared numerically)*.
+8. **Among the objects of this repository** seven of eight gravastars and wormholes show an inspiral the usual picture, no heating and a static tide; the wormhole with r₀ = 2.0005 M gives one jump. A quantum horizon of natural size is the best disguise: many broad lines, whose average is the heat of the hole *(numerical; section 7)*.
 
 A prediction for three new objects, made from nothing but their static tide and committed before the check, came out right in what mattered, but not in every number; section 4.
 
@@ -182,12 +183,38 @@ So "a hole has no static tide, everything else has one" is not a safe test: it s
 | many lines passed | that the average is the hole's | nearly everything: heat and tide agree with a hole | a measurement within one spacing D |
 | a short passage (scattering, plunge) | the outside | the surface, before the time of the first echo (7) | waiting for the echo |
 
-*For the objects of this repository.* Gravastar, wormhole and quantum horizon with a surface near the horizon are covered; they differ from one another only through K. The boson stars of the repository are not: they have no region near the horizon in which waves are trapped, and their tides behave like those of the stars in `interior-response/`.
+## 7. The objects of this repository
 
-## 7. Limits
+The entries of `response-library/` are less extreme than most surfaces above. K can be defined for them exactly, by continuing the field outside them to the horizon as if the hole were there *(numerical, `results/inspiral_library.json`)*.
+
+| object | static tide k₀, axial, l = 2 | first line, ωM | what a circular inspiral (l = m = 2: ωM < 0.136) shows |
+|---|---|---|---|
+| gravastar, M/R = 0.40 | -0.96 | none below 0.6 | no heating, a static tide |
+| 0.44 | -0.51 | 0.52 | the same |
+| 0.47 | -0.29 | 0.42 | the same |
+| 0.49 | -0.16 | 0.34 | the same |
+| wormhole, r₀ = 2.0005 M | -0.043 | 0.122 | one jump, δω/ω = 0.2 per cent, when the orbit is at r = 6.3 to 6.5 M |
+| 2.005 M | -0.065 | 0.18 | no heating, a static tide |
+| 2.02 M | -0.091 | 0.23 | the same |
+| 2.05 M | -0.118 | 0.28 | the same |
+| quantum horizon, E M = 1e6 to 1e12 (E its energy scale) | 0 | 1 to 3 broad lines in the band | fitted heating between -2.9 and 4.5; 0.4 to 5.1 rad left |
+| the same, E M = 1e44 | 0 | 6 to 10 broad lines in the band | fitted heating 1.01 to 1.08; 0.07 to 0.35 rad left |
+
+*Gravastars and wormholes.* For seven of eight the usual picture is right, because no trapped wave fits into the band. The first line of l = m = 2 enters it when ε falls below 1.2e-6 for a wall, 6.8e-5 for a gravastar and 4.0e-4 for a wormhole, if the surface returns polar waves like axial ones. At the one line of the wormhole with r₀ = 2.0005 M a body with q = 1e-5 gets 1800 to 2600 M ahead, 2.5 to 3.6 hours for 1e6 suns.
+One exception: the shell of a gravastar can vibrate by itself (polar waves; Pani et al. 2010). This line lies in the band only if v² = dp/dσ of the shell exceeds the edge of stability by less than 12 to 19 per cent.
+
+*A check against published modes.* Pani et al. (2010) computed the polar modes of gravastars next to the horizon, M/R = 0.49997 to 0.499999, and the orbits that excite them. All eight frequencies of their table follow here from the depth alone to within 6e-5; they are printed to 1e-4. So a gravastar close to the horizon returns polar waves like axial ones, and the sound speed of its shell does not matter, as they found. Their table begins at the compactness at which the line enters the band here.
+They extrapolate to smaller distances with a power law, and estimate that the resonances leave the band of a detector in space when 1/2 - M/R is between 2e-38 and 1e-47. The law is logarithmic, ω₁ ≈ π/(3 |ln ε|): at 1e-48 the first line is still at 0.31 mHz for 1e6 suns, thousands of times above the power law, and further lines move into the band from above. The resonances do not leave the band; they become more *(proved to leading order; numbers in `results/inspiral_library.json`)*.
+
+*Quantum horizons.* They return 19 to 51 per cent of the amplitude in the band and still look like a hole, by (6): many broad lines are passed, and their average is the heat of the hole. The natural energy scale for 1e6 suns is E M = 1e44, and there 0.07 to 0.35 rad are left after the fit, where missing heat would leave 2.4 to 3.1 rad. The much smaller scales of the library pass one to three lines and are easy to tell from a hole; they are no guide to the natural case.
+What remains visible are the echoes after a short signal, as in the library's own runs: they come apart from the signal in time, and nothing averages them away.
+
+*Boson stars* are not covered: they have no region near the horizon in which waves are trapped, and their tides behave like those of the stars in `interior-response/`.
+
+## 8. Limits
 
 * Linear waves, a body without size, circular equatorial orbits, leading order in q. With rotation, the coupling follows from the energy balance (leading order in the transmission T²); without rotation it is exact.
-* The inside of a gravastar and the far side of a wormhole are calculated for axial waves. For the polar waves with l = m = 2, which carry most of the heat, the surfaces are walls, soft and partly absorbing ones. The statements (3) to (15) need nothing but K, and the numbers of lines of gravastars and wormholes in section 2 only the depth.
+* The inside of a gravastar and the far side of a wormhole are calculated for axial waves, except for the vibration of the shell in section 7. Close to the horizon a gravastar returns polar waves in the same way (section 7); for the wormhole this is an assumption. For the polar waves with l = m = 2, which carry most of the heat, the surfaces are walls, soft and partly absorbing ones. The statements (3) to (15) need nothing but K, and the numbers of lines of gravastars and wormholes in section 2 only the depth.
 * The surface keeps its place and its K whatever energy it holds. For ε far below the trapped energy this contradicts published arguments; all statements about many lines are then statements about the model.
 * The fits of section 2 have five parameters and no noise. They show what a parameter means, not what a detector can measure.
 * Not calculated: eccentric orbits, the spin-down that ends a capture, several lines of different harmonics at the same time beyond the four harmonics included.
