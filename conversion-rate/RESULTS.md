@@ -57,7 +57,7 @@ For 75 given viscosities in five stars the same flows give the complex loss itse
 Relativistic stars: 385 of 405 random laws are resolved by the grid, and all of these obey (7) to 0.0023; the friction of 45 laws up to 0.3, 0.5 and 0.7 w₀ is at most 0.79 of the limit. The buoyancy modes of a star with weak stratification supply N κ to 0.3 to 0.7 per cent.
 
 *A sharp statement is possible for the jump alone:* its loss has one pole, z = 1/[1 + s/(τω_g²)] (8), with ω_g between 1.4 and 1.7 w₀ in the three pairs. Accuracy 0.003 at 0.03 w₀ and 0.04 at 0.1 w₀; what is missing grows as ω².
-If the two limits, slow and rapid, are taken at the same frequency instead of ω → 0, (7) is exact for boundaries at every frequency below the lowest line *(proved in Newtonian gravity, for a single jump also in general relativity)*: in the stored numbers z lies on its circle to 7e-8 up to 0.3 w₀.
+If the two limits, slow and rapid, are taken at the same frequency instead of ω → 0, (7) is exact for boundaries at every frequency below the lowest line *(proved in Newtonian gravity, for a single jump also in general relativity)*: in the stored numbers for one jump z lies on its circle to 7e-8 up to 0.3 w₀, and 7200 cases with two boundaries of different resistance obey the exact form up to the lowest line.
 
 ## 2. How fast can a boundary convert?
 

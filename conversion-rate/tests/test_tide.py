@@ -15,6 +15,8 @@ import ritz                                                                  # n
 from bodies import matched                                                   # noqa: E402
 from flows import Flows, Layers, change_of_time, one_loss                    # noqa: E402
 from fluid import MATTER, Fluid, Star                                        # noqa: E402
+from layers import Several, two_boundaries                                   # noqa: E402
+from layers import Layers as Two                                             # noqa: E402
 from reacting import Reacting, answer, diffusing, relaxing                   # noqa: E402
 from tide import PHASE, at_rest, kappa, random_law, verdict                  # noqa: E402
 
@@ -71,6 +73,19 @@ class Newtonian(unittest.TestCase):
         q, s = self.q, 1e-5
         y = q.solve(s, s*q.ce2)
         self.assertAlmostEqual(q.N*(y @ q.M @ y + y @ q.form(q.ce2*q.rho, q.div) @ y/s)/self.f["Ks"], 1, 4)
+
+
+class TwoBoundaries(unittest.TestCase):
+    def test_limit_at_any_frequency(self):
+        """The exact form of (7) for bodies with two boundaries of different resistance; the code for many layers against the one for two."""
+        a, ratio = .6, 2.5
+        one = Two(a, ratio)
+        many = Several([a, 1.], [one.r2, one.r1])
+        factor = [many.B(-1j*z, R)[0]/one.B(z, c) for z in (.3, 2 + .1j) for R, c in ((None, 0.), ((0.,), 1.))]
+        self.assertLess(np.ptp(np.real(factor))/abs(factor[0]), 1e-12)
+        r = two_boundaries(5, seed=9)
+        self.assertLess(max(r["largest_ratio"].values()), 1 + 1e-7)
+        self.assertGreater(r["largest_imaginary_part"], .45)
 
 
 class Relativistic(unittest.TestCase):

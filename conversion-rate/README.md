@@ -37,7 +37,7 @@ The work starts from commit `952004f` (`hidden-structure/`) and uses its stars a
 | `kinetics_boundaries.json`, `kinetics_rates.json`, `kinetics_strong.json` | `kinetics.py boundaries`, `rates`, `strong` | boundaries of eight stars in physical units; conversion times against temperature; strong oscillations of a blocked boundary |
 | `front_budget.json`, `front_swing.json` | `front.py budget`, `swing` | heat and free energy of steady fronts; oscillating fronts, solved in time |
 | `front_weak.json`, `front_rmode.json` | `front.py weak`, `rmode` | the front in a star against amplitude and temperature; damping of r modes with the published and with the correct condition |
-| `layers.json` | `layers.py` | two homogeneous layers in closed form; the relativistic solver in the limit of weak gravity |
+| `layers.json` | `layers.py` | two homogeneous layers in closed form; the relativistic solver in the limit of weak gravity; bodies with two boundaries against the exact form of the limit |
 | `ringing_weights.json`, `ringing_paths.json`, `ringing_fates.json` | `ringing.py weights`, `paths`, `fates` | sensitivity of the lines; lines from slow to rapid conversion and their radiated part; eleven stars and two kinds of kinetics: which line survives and how broad it gets |
 | `ringing_real.json`, `ringing_sweep.json` | `ringing.py real`, `sweep` | lines at the rates of `kinetics.py`; phase of an inspiral |
 | `foresee_prediction.json` | `foresee.py predict` | prediction for six new stars, committed before the check |
