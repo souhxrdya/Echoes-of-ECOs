@@ -4,6 +4,7 @@ The condition at the jump is linear in c(s), the part of the ideal conversion th
 
     python ringing.py weights    F(z) against direct searches; shift dz = c W of every line for slow conversion, and how much conversion doubles its damping
     python ringing.py paths      both resonances from slow to rapid conversion, and the part of their energy that is radiated
+    python ringing.py fates      eleven stars, conversion limited by an interface and by diffusion: which line becomes the rapid one, how broad it gets, and where the other one goes
     python ringing.py real       the lines for the rates of kinetics.py
     python ringing.py sweep      what an inspiral loses to the line of the boundary while its frequency rises through it
 """
@@ -53,16 +54,17 @@ def newton(p, z):
     return secant(lambda y: p.at(y) - outside(2, y, p.R), z)
 
 
-def silent(p, z):
-    """The resonance next to z if nothing is radiated: static fields outside."""
-    u, du, d, dd = static(p.l, p.R, "polar")
-    return secant(lambda y: dd - p.at(y)*d, z)
-
-
 def radiated(p, z):
-    """Part of the energy of the resonance z that leaves as gravitational waves.  If waves come in instead of going out, the damping by waves changes its sign and the one by friction does not: half the distance of the two resonances is the first."""
-    back = secant(lambda y: p.at(y) - np.conj(outside(2, np.conj(y), p.R)), 2*silent(p, z) - z)
-    return float((back - z).imag/-2/z.imag)
+    """Part of the energy of the resonance z that leaves as gravitational waves; the rest is lost at the boundary.  Waves: (3/8 pi) of the mean of |dPsi/dt|^2, Psi the function of Zerilli and Moncrief far away.
+    Boundary: free energy per baryon times baryons that cross it, both as counted from far away (lapse^2).  The matter follows the pressure push; of it, the part c is relieved by conversion."""
+    p.at(z)
+    s, y, ((_, j),) = -1j*z, p.fields, p.jumps
+    X0, X1, el, _, nu1 = p._change()
+    w, r, c = p.rho + p.p, p.r[j], p.law(s)
+    push = r**2*w[j]*abs((X0 + s*s*X1)[:, j] @ y[4*j:4*j+4])
+    lost = r**2*push**2*(1/w[j] - 1/w[j-1])/(r*nu1[j]/2/np.sqrt(el[j]))*p.lapse[j]*(s*c*np.conj(1 - c)).real
+    waves = 3/8/np.pi*z.real*outside(2, z.real, p.R).imag*abs(p.psi @ y[-len(p.psi):])**2
+    return float(waves/(waves + lost))
 
 
 def strongest(star, tau, n=14):
@@ -237,9 +239,9 @@ def one_path(name):
             dx = max(1.3*dx, -.3)
         z, xs = np.array(z), np.array(xs)
         kept, marks, direct = np.unique(np.linspace(0, len(z) - 1, 90).astype(int)), [], 0.
-        for wt in (1000, 100, 30, 10, 3, 1, .3, .1, .03, .01):                # here also by the direct calculation
+        for wt in (1000, 300, 100, 30, 10, 6, 4, 3, 2, 1.5, 1, .7, .4, .2, .1, .03, .01):                             # here also by the direct calculation
             k = int(np.argmin(np.abs(np.exp(xs)*z.real - wt)))
-            if abs(np.exp(xs[k])*z[k].real/wt - 1) > .3:
+            if abs(np.exp(xs[k])*z[k].real/wt - 1) > .15:
                 continue
             p.law = relaxing(np.exp(xs[k]))
             y = newton(p, z[k])
@@ -260,6 +262,58 @@ def paths(pool):
     return out
 
 
+# which line survives
+
+def track(F, start, W, law, low, high):
+    """A slow line while conversion gets faster, 1/F = law(s) e^x, until x has fallen by 17 or the line leaves the region where F is known; and |s tau(s)| along the path."""
+    find = lambda x, z: secant(lambda y: law(-1j*y)*np.exp(x)*F(y) - 1, z)   # noqa: E731
+    first = np.log(3000/abs(law(-1j*start)))
+    z, x, dx = [find(first, start + W/law(-1j*start)*np.exp(-first))], [first], -.2
+    while len(z) < 6000 and x[-1] > first - 17 and low < z[-1].real < high and -z[-1].imag < .55*high:
+        guess = z[-1] if len(z) < 2 else z[-1] + (z[-1] - z[-2])/(x[-1] - x[-2])*dx
+        y = find(x[-1] + dx, guess)
+        if (abs(y - guess) > .1*abs(y - z[-1]) + 1e-5*abs(y) or abs(y - z[-1]) > .04*abs(y)) and abs(dx) > 1e-6:      # too far: halve the step
+            dx /= 2
+            continue
+        x.append(x[-1] + dx)
+        z.append(y)
+        dx = max(1.3*dx, -.2)
+    z = np.array(z)
+    return z, np.abs(law(-1j*z)*np.exp(np.array(x)))
+
+
+def one_fate(name):
+    import foresee                                                           # which imports this module
+    star = foresee.STARS[name]() if name in foresee.STARS else case(name)[0]
+    z, share, W, _ = numbers(star)
+    fast, part = strongest(star, 0)
+    W, between = W.real, fast[np.argmax(part)]
+    F, rows = chart(star, .15*z[0].real, 1.6*z[1].real, .9*z[1].real), []
+    ratio = float(W[0]/z[0].real/(W[1]/z[1].real))
+    for kind, law, phase, up, down in (("interface", lambda s: s, 90., .5, .5), ("diffusion", np.sqrt, 45., (1 + 2**.5)/2, (2**.5 - 1)/2)):
+        first = 0 if ratio < np.tan(np.radians(phase/2))**2 else 1           # (22): the line that should become the rapid one
+        for k in (0, 1):
+            path, x = track(F, z[k], W[k], law, .16*z[0].real, 1.55*z[1].real)
+            most, where = widest(path, x)
+            way = float(between.real/z[k].real - 1)                          # (23): the largest damping is a fixed part of this distance
+            rows.append(dict(kinetics=kind, line=k, survives=bool(abs(path[-1]/between - 1) < .01), foretold=k == first, end=path[-1], largest=most, at=where,
+                             law=abs(way)*(up if way > 0 else down) - (z[k].imag/z[k].real + between.imag/between.real)/2, place=float(abs(W[k]/z[k].real/way))))
+    return dict(name=name, lines=z, shares=share, W=W, ratio=ratio, rapid=between, fit=F.error, rows=rows)
+
+
+def fates(pool):
+    import foresee
+    out = list(pool.map(one_fate, NAMES + tuple(foresee.STARS)))
+    for r in out:
+        print(f"{r['name']:30s} shares {r['shares'][0]:.4f}, {r['shares'][1]:.4f}; (|W1|/w1)/(|W2|/w2) = {r['ratio']:.4g}")
+        for q in r["rows"]:
+            print(f"      {q['kinetics']:9s} line {q['line'] + 1} {'becomes the rapid line' if q['survives'] else 'ends at %.2f, %.2f times it' % ((q['end']/r['rapid'].real).real, (q['end']/r['rapid'].real).imag)}{'' if q['survives'] == q['foretold'] else ': NOT AS FORETOLD'};"
+                  f" largest damping/frequency {q['largest']:.4g} at |s tau| = {q['at']:.3g}" + (f"; half the way and the waves {q['law']:.4g}, ratio {q['largest']/q['law']:.2f}, at {q['place']:.3g}" if q["survives"] else ""))
+    good = [q for r in out for q in r["rows"] if q["survives"]]
+    print(f"as foretold: {sum(q['survives'] == q['foretold'] for r in out for q in r['rows'])} of {sum(len(r['rows']) for r in out)}; damping over the simple law {min(q['largest']/q['law'] for q in good):.3f} to {max(q['largest']/q['law'] for q in good):.3f}")
+    return out
+
+
 # the rates of kinetics.py
 
 def one_real(name):
@@ -274,7 +328,8 @@ def one_real(name):
     for T in (1e6, 1e7, 1e8, 1e9, 1e10):
         t = T*kinetics.KELVIN
         for label, R in (("strangeness", lambda s: kinetics.strangeness(s, t, b)), ("one neutron to three quarks", lambda s: kinetics.interface(b, kinetics.blocked(t))),                     # noqa: B023
-                         ("one to one", lambda s: kinetics.interface(b) + kinetics.heat(s, t, b))):                                                                                          # noqa: B023
+                         ("one to one", lambda s: kinetics.interface(b) + kinetics.heat(s, t, b)),                                                                                           # noqa: B023
+                         ("one to one, least resistance", lambda s: kinetics.interface(b, 2/(1 - b["ratio"]**(2/3))) + kinetics.heat(s, t, b))):                                             # noqa: B023
             p.law = lambda s: 1/(1 + s*rate*kinetics.time_of(R(s*rate), b))                         # noqa: B023
             for x, a, W in zip(slow, share, step):
                 c = p.law(-1j*x)
@@ -288,7 +343,7 @@ def real(pool):
     out = list(pool.map(one_real, NAMES))
     for r in out:
         print(r["name"], " rapid:", [f"{r['hertz']*z.real:.0f} Hz ({a:.3f})" for z, a in zip(r["rapid"], r["rapid_shares"])])
-        for law in ("strangeness", "one neutron to three quarks", "one to one"):
+        for law in ("strangeness", "one neutron to three quarks", "one to one", "one to one, least resistance"):
             for k in range(2):
                 rows = [x for x in r["rows"] if x["law"] == law][k::2]
                 print(f"   {law:28s} {r['hertz']*rows[0]['start'].real:.0f} Hz ({rows[0]['share']:.3f}), waves alone {-rows[0]['start'].imag/rows[0]['start'].real:.3g}:",
@@ -341,5 +396,5 @@ if __name__ == "__main__":
     t0 = time.time()
     with ProcessPoolExecutor(WORKERS) as pool:
         for what in sys.argv[1:]:
-            save("ringing_" + what, {"weights": weights, "paths": paths, "real": real, "sweep": sweep}[what](pool))
+            save("ringing_" + what, {"weights": weights, "paths": paths, "fates": fates, "real": real, "sweep": sweep}[what](pool))
             print(f"{time.time() - t0:.0f} s", flush=True)

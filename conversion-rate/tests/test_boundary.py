@@ -25,6 +25,8 @@ class Front(unittest.TestCase):
         for gamma, a0 in ((1e-6, .01), (1e-3, .3), (.1, .1)):
             v, heat = steady(a0, gamma)
             self.assertLess(abs(heat/(a0 - a0*a0/2) - 1), 1e-7)              # (16)
+        v, heat = steady(.1, 1e-3, .75)                                      # the way back: a converted baryon lacks .75 units
+        self.assertLess(abs(heat/(.075 - .005) - 1), 1e-7)
 
     def test_oscillating_front(self):
         """Solved in time: the correct condition conserves energy and agrees with (12) and (14); the published one makes more heat than it is given."""
@@ -92,6 +94,26 @@ class Lines(unittest.TestCase):
         self.assertLess(abs(y.imag/y.real + .0289), 1e-4)
         self.assertLess(np.max(np.abs(DIFFUSION(2., 3.) - 6**.5)), 1e-12)
 
+    def test_which_line_survives(self):
+        """(22) and (23) for two poles, 1/F = W1/(z - w1) + W2/(z - w2), and the record of eleven stars."""
+        rng = np.random.default_rng(5)
+        for _ in range(20):
+            (a, b), theta = -rng.uniform(.02, 1, 2), rng.choice([90., 45.])*np.pi/180
+            z = np.array([0j, 1 + 0j])
+            for x in np.exp(-1j*theta)*np.geomspace(1e6, 1e-6, 2000):        # x (z - w1)(z - w2) = W1 (z - w2) + W2 (z - w1), w1 = 0, w2 = 1
+                r = np.roots([x, -x - a - b, a])
+                z = r if abs(r[0] - z[0]) + abs(r[1] - z[1]) < abs(r[1] - z[0]) + abs(r[0] - z[1]) else r[::-1]
+            if abs(a/b/np.tan(theta/2)**2 - 1) > .05:
+                self.assertEqual(abs(z[0] - a/(a + b)) < 1e-3, a/b < np.tan(theta/2)**2)
+            q = np.geomspace(1e-3, 1e3, 4001)                                # a line alone, from its slow place 0 to its rapid place 1 or -1
+            for way in (1, -1):
+                path = way/(1 - way*q*np.exp(-1j*theta))
+                self.assertAlmostEqual(-path.imag.min(), np.tan(theta/2)**-way/2, 5)
+        cases = [q for r in store.load("ringing_fates") for q in r["rows"]]
+        self.assertEqual(len(cases), 44)
+        self.assertTrue(all(q["survives"] == q["foretold"] for q in cases))
+        self.assertTrue(all(.99 < q["largest"]/q["law"] < 1.62 for q in cases if q["survives"]))
+
     def test_radiated_part(self):
         star = matched("crust")[1]
         z, _ = strongest(star, np.inf)
@@ -99,7 +121,6 @@ class Lines(unittest.TestCase):
         p = Reacting(star, 2, N, law=relaxing(1e3/z[0].real))
         y = newton(p, z[0])
         self.assertLess(abs(radiated(p, y)*y.imag/z[0].imag - 1), 1e-3)
-
 
     def test_what_a_slow_tide_loses(self):
         """Slow, rapid and one more law give the response for all of them, and a line that is passed takes what its strength says, however fast the boundary converts, as long as the line is narrow."""

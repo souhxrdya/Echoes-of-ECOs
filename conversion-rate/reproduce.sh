@@ -8,7 +8,7 @@ run() {
     python -B "$@"
     echo "$(( $(date +%s) - start )) s: $*"
 }
-for part in newton modes disc whole jump stars viscosity; do
+for part in newton modes disc whole jump stars viscosity finite; do
     run tide.py $part
 done
 run flows.py
@@ -19,7 +19,7 @@ for part in budget swing weak rmode; do
     run front.py $part
 done
 run layers.py
-for part in weights paths real sweep; do
+for part in weights paths fates real sweep; do
     run ringing.py $part
 done
 run foresee.py verify

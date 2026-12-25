@@ -13,9 +13,9 @@ from scipy.linalg import eigh                                                # n
 
 import ritz                                                                  # noqa: E402
 from bodies import matched                                                   # noqa: E402
-from flows import Flows, Layers, change_of_time                              # noqa: E402
+from flows import Flows, Layers, change_of_time, one_loss                    # noqa: E402
 from fluid import MATTER, Fluid, Star                                        # noqa: E402
-from reacting import Reacting, answer, diffusing                            # noqa: E402
+from reacting import Reacting, answer, diffusing, relaxing                   # noqa: E402
 from tide import PHASE, at_rest, kappa, random_law, verdict                  # noqa: E402
 
 
@@ -120,6 +120,25 @@ class Relativistic(unittest.TestCase):
         stored = {r["star"]: r for r in store.load("tide_jump")}["polytrope"]
         self.assertLess(abs(k/stored["kappa_jump"]/stored["B"] - 1), 1e-4)
         self.assertLess(abs(w/stored["wg"] - 1), 1e-3)
+
+    def test_loss_from_the_flows(self):
+        """Equation (6) in general relativity: the whole complex z of a slow tide with bulk viscosity, without the solver."""
+        r = one_loss(("n=1", .2, .01))
+        self.assertGreater(max(v["full"].imag for v in r["rows"]), .4)
+        self.assertLess(max(abs(v["full"] - v["flows"]) for v in r["rows"]), 3e-4)
+
+    def test_boundary_at_any_frequency(self):
+        """With both limits taken at the same frequency (7) is exact for a boundary; a constant resistance puts z on the circle."""
+        star = matched("polytrope")[1]
+        fast, slow = Reacting(star, law=lambda s: 1.), Reacting(star)
+        for x in (.2, .7):
+            w = x*star.c**1.5
+            a, b = answer(fast, w), answer(slow, w)
+            for T in (.1, 1., 10.):
+                z = (answer(Reacting(star, law=relaxing(T/w)), w) - a)/(b - a)
+                self.assertLess(abs(abs(2*z - 1) - 1), 1e-6)
+                z = (answer(Reacting(star, law=diffusing(T/w)), w) - a)/(b - a)
+                self.assertLess(abs(abs(z)**2/(z.real + z.imag) - 1), 1e-6)
 
     def test_change_of_time(self):
         """Another time coordinate moves the shift, but has no kinetic energy: the step on which the positivity of (9a) rests."""

@@ -65,7 +65,7 @@ class Reacting(Fluid):
         return M
 
     def at(self, z):
-        """lambda = R Psi'/Psi at the surface for the complex frequency z."""
+        """lambda = d ln Psi/dx at the surface for the complex frequency z; x: tortoise coordinate."""
         s = -1j*z
         M, k, dpsi = self.matrix(s), len(self.psi), self.dpsi[0] + s*s*self.dpsi[1]
         M[self.free] = 0.

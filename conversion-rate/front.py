@@ -3,7 +3,7 @@
 Behind the boundary the fraction a = (n_d - n_s)/(2 n_Q) obeys   a_t + v a_y = D a_yy - (a^3 + gamma a)/tau,   -D a_y(0) = v (1 - a(0)):  every converted neutron brings one unit of (d - s)/2.
 Units here: D = tau = 1; free energies in n_Q^2/chi (chi = dn_K/dmu_K), so mu_K = a, and epsilon = chi (mu_neutron matter - mu_quark matter)/n_Q is what one baryon gains at the boundary.
 
-    correct     a* - a*^2/2 = epsilon     a neutron becomes u d d in the matter at the boundary
+    correct     a* - a*^2/2 = epsilon     a neutron becomes u d d in the matter at the boundary; k a* - a*^2/2 if a converted baryon brings k units
     published   a*^2/2      = epsilon     Alford, Han and Schwenzer (2015), equations (35) to (39): the matter at the boundary is favourable as it is; what diffusion carries away is not counted
 
     python front.py budget     steady fronts: heat they produce against the free energy they are given
@@ -34,8 +34,8 @@ def start(eps, law):
     return np.sign(eps)*np.sqrt(2*np.abs(eps))
 
 
-def steady(a0, gamma):
-    """Speed v of the steady front with a(0) = a0 and the heat it produces per converted baryon, by friction of diffusion and of the reaction.
+def steady(a0, gamma, k=1.):
+    """Speed v of the steady front with a(0) = a0 and the heat it produces per converted baryon, by friction of diffusion and of the reaction; k: K charge that a converted baryon brings.
     Unknown: q = -a'/a as a function of x = ln a; coming from the quiet matter far behind the front every solution runs into the right one."""
     low = np.log(1e-9*a0)
 
@@ -44,20 +44,20 @@ def steady(a0, gamma):
         rest = lambda x: (np.sqrt(v*v + 4*g(x)) - v)/2                       # noqa: E731
         f = lambda x, y: [-v + g(x)/y[0] - y[0], y[0]*np.exp(2*x), np.exp(2*x)*g(x)/y[0]]                             # noqa: E731
         s = solve_ivp(f, (low, np.log(a0)), [rest(low), 0., 0.], method="LSODA", rtol=1e-11, atol=1e-30)
-        return s.y[1:, -1] if full else s.y[0, -1]*a0 - v*(1 - a0)
-    guess = np.sqrt(a0**4/2 + gamma*a0**2)
-    v = brentq(run, .3*guess, 5*guess/(1 - a0), rtol=1e-13)
+        return s.y[1:, -1] if full else s.y[0, -1]*a0 - v*(k - a0)
+    guess = np.sqrt(a0**4/2 + gamma*a0**2)/k
+    v = brentq(run, .3*guess, 5*guess/(1 - a0/k), rtol=1e-13)
     return v, float(np.sum(run(v, True))/v)
 
 
 def budget(_):
     rows = []
-    for gamma in (1e-6, 1e-3, 1e-1):
-        for a0 in (1e-4, 1e-3, 1e-2, .1, .3, .6):
-            v, heat = steady(a0, gamma)
-            rows.append(dict(gamma=gamma, a0=a0, v=v, small=float(np.sqrt(a0**4/2 + gamma*a0**2)), heat=heat, correct=a0 - a0*a0/2, published=a0*a0/2, heat_over_published=heat/(a0*a0/2)))
+    for k in (1., .75):                                                      # a neutron in quark matter; quark matter turning into nuclear matter with half of its baryons neutrons
+        for gamma, a0 in ((g, a) for g in (1e-6, 1e-3, 1e-1) for a in (1e-4, 1e-3, 1e-2, .1, .3, .6)):
+            v, heat = steady(a0, gamma, k)
+            rows.append(dict(k=k, gamma=gamma, a0=a0, v=v, small=float(np.sqrt(a0**4/2 + gamma*a0**2)/k), heat=heat, correct=k*a0 - a0*a0/2, published=a0*a0/2, heat_over_published=heat/(a0*a0/2)))
             r = rows[-1]
-            print(f"gamma {gamma:g} a* {a0:g}: v {v:.6g} (small a*: {r['small']:.6g}); heat per baryon {heat:.10g}, free energy given by the correct condition {r['correct']:.10g}, by the published one {r['published']:.3g}: heat/given = {r['heat_over_published']:.4g}")
+            print(f"k {k:g} gamma {gamma:g} a* {a0:g}: v {v:.6g} (small a*: {r['small']:.6g}); heat per baryon {heat:.10g}, free energy given by the correct condition {r['correct']:.10g}, by the published one {r['published']:.3g}: heat/given = {r['heat_over_published']:.4g}")
     return rows
 
 
@@ -195,16 +195,18 @@ def rmode(_):
             o = solve_ivp(f, (0, 6*np.pi), [0., 0.], method="LSODA", rtol=1e-7, atol=1e-9, t_eval=[4*np.pi, 6*np.pi])                                    # noqa: B023
             return o.y[1, 1] - o.y[1, 0]
         s = -1j*w
-        true = np.pi*(1/(1 + s*kinetics.time_of(kinetics.strangeness(s, T*kinetics.KELVIN, b), b))).imag
+        delay = s*kinetics.time_of(kinetics.strangeness(s, T*kinetics.KELVIN, b), b)
+        true = np.pi*(1/(1 + delay)).imag
+        both = np.pi*(1/(1 + delay/(1 + np.sqrt(1e-2*(s + 1e-2*rate)/(s + rate))))).imag                              # hyperons on the other side take part: their ratios, equal susceptibilities
         X = C*shape/g
         table = np.geomspace(1e-15*X.max(), X.max(), 61)
         V = np.array([lost(v) for v in table])
         for alpha in np.geomspace(1e-14, 1, 29):
             work = lambda V: w/2/np.pi*4*np.pi*Rb**2*(gain - 1)*e/c**2*g*float(np.sum(du*X*X*V))                      # noqa: E731
-            out["rows"].append(dict(T=T, alpha=alpha, published=work(np.interp(np.log(alpha*X), np.log(table), V)), correct=work(true)))
+            out["rows"].append(dict(T=T, alpha=alpha, published=work(np.interp(np.log(alpha*X), np.log(table), V)), correct=work(true), both_sides=work(both)))
         rows = [r for r in out["rows"] if r["T"] == T]
         k = next((i for i, r in enumerate(rows) if r["published"] > radiated), None)
-        print(f"T {T:.0e} K: gravitational waves {radiated:.3g} erg/s; published law: largest loss {max(r['published'] for r in rows):.3g}, exceeds the waves from alpha ~ {rows[k]['alpha'] if k is not None else None}; correct law {rows[0]['correct']:.3g} at every alpha up to 1, or {rows[0]['correct']/radiated:.2g} of the waves")
+        print(f"T {T:.0e} K: gravitational waves {radiated:.3g} erg/s; published law: largest loss {max(r['published'] for r in rows):.3g}, exceeds the waves from alpha ~ {rows[k]['alpha'] if k is not None else None}; correct law {rows[0]['correct']:.3g} at every alpha up to 1, or {rows[0]['correct']/radiated:.2g} of the waves; {rows[0]['both_sides']/rows[0]['correct']:.3f} times as much if strangeness diffuses on both sides")
     print({k: v for k, v in out.items() if k != "rows"})
     return out
 

@@ -1,0 +1,16 @@
+[
+ {"star": "polytrope", "w": 0.03, "largest": {"best at rest": 0.5012971856368533, "zeta ~ rho": 0.4868037665020338, "zeta ~ rho^2": 0.4665371783382304, "zeta ~ rho c^2": 0.46653717834944497, "constant zeta": 0.38126209508256376}},
+ {"star": "polytrope", "w": 0.1, "largest": {"best at rest": 0.514680571528856, "zeta ~ rho": 0.5007043796877562, "zeta ~ rho^2": 0.47778441960954254, "zeta ~ rho c^2": 0.4777844196094156, "constant zeta": 0.39166033178746246}},
+ {"star": "polytrope", "w": 0.15, "largest": {"best at rest": 0.5338910081465866, "zeta ~ rho": 0.5211986065696176, "zeta ~ rho^2": 0.4938389893635472, "zeta ~ rho c^2": 0.493838989363428, "constant zeta": 0.40739810497820433}},
+ {"star": "polytrope", "w": 0.2, "largest": {"best at rest": 0.5625097723906123, "zeta ~ rho": 0.5529411200256404, "zeta ~ rho^2": 0.5175644644674323, "zeta ~ rho c^2": 0.5175644644676657, "constant zeta": 0.4270928780058891}},
+ {"star": "polytrope", "w": 0.3, "largest": {"best at rest": 0.6571455849670111, "zeta ~ rho": 0.663614645828317, "zeta ~ rho^2": 0.5944684772730776, "zeta ~ rho c^2": 0.5944684772730962, "constant zeta": 0.5455678818475586}},
+ {"star": "polytrope", "w": 0.4, "largest": {"best at rest": 0.831554752457342, "zeta ~ rho": 0.8746132049632038, "zeta ~ rho^2": 0.7306836079474394, "zeta ~ rho c^2": 0.7306836079475916, "constant zeta": 0.929807235204447}},
+ {"star": "polytrope", "w": 0.5, "largest": {"best at rest": 1.1659226829739906, "zeta ~ rho": 1.2742308999389969, "zeta ~ rho^2": 0.9771292134749778, "zeta ~ rho c^2": 0.9771292134747701, "constant zeta": 1.5935191718400112}},
+ {"star": "parabola", "w": 0.03, "largest": {"best at rest": 0.5015353109235919, "zeta ~ rho": 0.4693241279828231, "zeta ~ rho^2": 0.4945779886994894, "zeta ~ rho c^2": 0.47814127938889756, "constant zeta": 0.37212336630073767}},
+ {"star": "parabola", "w": 0.1, "largest": {"best at rest": 0.5174380140824227, "zeta ~ rho": 0.4853361732728266, "zeta ~ rho^2": 0.5095463488434601, "zeta ~ rho c^2": 0.4921766230893902, "constant zeta": 0.38387911780830497}},
+ {"star": "parabola", "w": 0.15, "largest": {"best at rest": 0.5404635972280234, "zeta ~ rho": 0.5092603598179449, "zeta ~ rho^2": 0.531145814189544, "zeta ~ rho c^2": 0.5123903418115282, "constant zeta": 0.40371914413016863}},
+ {"star": "parabola", "w": 0.2, "largest": {"best at rest": 0.5751997007407418, "zeta ~ rho": 0.5482430967162866, "zeta ~ rho^2": 0.5635686647197677, "zeta ~ rho c^2": 0.5426468745917616, "constant zeta": 0.4208989169366521}},
+ {"star": "parabola", "w": 0.3, "largest": {"best at rest": 0.6937399830436823, "zeta ~ rho": 0.6973230375785121, "zeta ~ rho^2": 0.6728076672715677, "zeta ~ rho c^2": 0.6438509624184776, "constant zeta": 0.613263067186272}},
+ {"star": "parabola", "w": 0.4, "largest": {"best at rest": 0.9267648793696482, "zeta ~ rho": 1.0106730374684847, "zeta ~ rho^2": 0.8819699505701836, "zeta ~ rho c^2": 0.8347089945736046, "constant zeta": 1.129509332699639}},
+ {"star": "parabola", "w": 0.5, "largest": {"best at rest": 1.422214205269381, "zeta ~ rho": 1.663488680245422, "zeta ~ rho^2": 1.311114913314732, "zeta ~ rho c^2": 1.2167660744671709, "constant zeta": 2.0779642945736105}}
+]

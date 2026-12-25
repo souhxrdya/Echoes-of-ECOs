@@ -7,6 +7,7 @@
     python tide.py jump        general relativity: a density jump with a finite conversion time against the formula with one pole
     python tide.py stars       neutron stars of 1 to 2 solar masses: largest dissipative tidal deformability and largest phase shift
     python tide.py viscosity   one star, bulk viscosity from small to large: the published linear law and what happens beyond it
+    python tide.py finite      Newtonian stars: the largest loss by bulk viscosity where the tide is no longer slow
 """
 import sys
 import time
@@ -15,7 +16,7 @@ from concurrent.futures import ProcessPoolExecutor
 import store                                                                 # noqa: F401  before numpy
 import numpy as np
 from scipy.linalg import eigh
-from scipy.optimize import brentq
+from scipy.optimize import brentq, minimize_scalar
 
 import ritz
 from bodies import KM, SATURATION, SECOND, matched, of_mass
@@ -330,9 +331,34 @@ def viscosity(pool):
     return out
 
 
+def one_finite(args):
+    """Largest Im z at the frequency w over the strength of the viscosity, for five profiles.  To leading order it is at most 1/2."""
+    profile, w = args
+    q = ritz.Ritz(profile)
+    f = q.flows()
+    x = q.solve(1e-4, np.ones(len(q.r))) - q.solve(1e-4)                     # flow without compression minus flow without rotation
+    U, V, (rho, drho, _, _) = q.U @ x, q.V @ x, profile(q.r)
+    slope = np.polynomial.legendre.Legendre.fit(q.r, q.r*V, 45, domain=[0, 1]).deriv()(q.r)
+    shapes = {"best at rest": rho**2/drho**2*np.maximum((U - slope)/U, 0), "zeta ~ rho": np.ones(len(q.r)), "zeta ~ rho^2": rho/rho.max(), "zeta ~ rho c^2": q.ce2/q.ce2.max(), "constant zeta": rho.max()/np.maximum(rho, 1e-9)}
+    Be, out = q.B(-1j*w), {}
+    for name, shape in shapes.items():                                       # shape: zeta/rho
+        g = lambda t: -((q.B(-1j*w, -1j*w*np.exp(t)*shape) - Be)/w**2/(f["Ks"] - f["Kb"])).imag                       # noqa: B023, E731
+        t = np.linspace(np.log(1e-3*w), np.log(1e4*w), 60)
+        i = int(np.clip(np.argmin([g(a) for a in t]), 1, 58))
+        out[name] = float(-minimize_scalar(g, bounds=(t[i-1], t[i+1]), method="bounded", options=dict(xatol=1e-6)).fun)
+    return dict(star=profile.__name__, w=w, largest=out)
+
+
+def finite(pool):
+    out = list(pool.map(one_finite, [(profile, w) for profile in (ritz.polytrope, ritz.parabola) for w in (.03, .1, .15, .2, .3, .4, .5)]))
+    for r in out:
+        print(f"{r['star']:10s} w = {r['w']:.2f} w0: largest Im z", "  ".join(f"{k}: {v:.4f}" for k, v in r["largest"].items()))
+    return out
+
+
 if __name__ == "__main__":
     t0 = time.time()
     with ProcessPoolExecutor(WORKERS) as pool:
         for what in sys.argv[1:]:
-            save("tide_" + what, {"newton": newton, "modes": modes, "disc": disc, "whole": whole, "jump": jump, "stars": stars, "viscosity": viscosity}[what](pool))
+            save("tide_" + what, {"newton": newton, "modes": modes, "disc": disc, "whole": whole, "jump": jump, "stars": stars, "viscosity": viscosity, "finite": finite}[what](pool))
             print(f"{time.time() - t0:.0f} s", flush=True)
