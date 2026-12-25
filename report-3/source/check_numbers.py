@@ -174,14 +174,15 @@ share = [r["share below omega"]["0.05"] for r in load(B, "budget").values()]
 says("hold between 1.3·10^-14 and 1.2·10^-6 of the power", 1.3e-14 <= min(share) < 1.4e-14 and 1.1e-6 < max(share) <= 1.2e-6)
 
 # ---- 4 close encounters
-scan, held, same = load(C, "sphere_scan"), load(C, "sphere_withheld"), load(C, "sphere_same")["B=-60"]
+scan, held, both = load(C, "sphere_scan"), load(C, "sphere_withheld"), load(C, "sphere_same")
+same = both["B=-60"]
 law, two = {"GS": [o["difference"] for o in same["objects"]], "STAR": []}, [o["difference with two numbers"] for o in same["objects"]]
 for k, r in {**scan, **{f"{k} new": r for k, r in held["cases"].items()}}.items():
     slow = [c for o, c in r["orbits"].items() if o.endswith("|0")]
     if r["delta"] is not None and r["B"] < 0 and r["r_B"] >= 2.05 and max(c["estimated difference"] for c in slow) <= .05:
         law[k.split()[2]] += [c["difference"] for c in slow]
         two += [c["difference with two numbers"] for c in slow]
-says(f"The largest difference is {100*max(law['GS']):.1f} % for the gravastars and {100*max(law['STAR']):.1f} % for the uniform stars")
+says(f"The largest difference is {100*max(law['GS']):.1f} % for the gravastars to which the law applies and {100*max(law['STAR']):.1f} % for uniform stars, in axial waves only", {k.split()[1] for k in (*scan, *held["cases"]) if "STAR" in k} == {"axial"})
 says("brings the difference down to at most 0.8 %", bound(.008, max(two)))
 says("differ by about 1 % of the change", .004 < np.median(law["GS"]) < .015)
 told = [(c["periastron"], c["verdict"]) for r in held["cases"].values() for c in r["orbits"].values()]
@@ -193,8 +194,9 @@ says(f"Another {len(told) - len(close + far)} cases had been declared outside")
 says(f"Close encounters {close.count('within')} of {len(close)}, distant ones {far.count('within')} of {len(far)}")
 polar = [(float(k.split()[4]), r, [c for c in r["orbits"].values() if c["periastron"] < 10]) for src in (scan, held["cases"]) for k, r in src.items() if "polar GS" in k]
 soft = [(v, r, c) for v, r, c in polar if v < 1]
-says("none of the eight gravastars with slower sound follows the law in a close encounter", len(soft) == 8 and all((r["B"] > 0 or x["estimated difference"] > .05) and x["difference"] > .12 for v, r, c in soft for x in c))
-says("None of the eight with v^2<1 follows the law", all(v >= 1 for v, r, c in polar if r["B"] < 0 and r["r_B"] >= 2.05 and max(x["estimated difference"] for x in c) <= .05))
+soft += [(o["v^2"], {"B": -30}, [o]) for o in both["B=-30"]["objects"] if o["v^2"] < 1]
+says("none of the nine gravastars tested with slower sound followed the law in a close encounter", len(soft) == 9 and all((r["B"] > 0 or x["estimated difference"] > .05) and x["difference"] > .12 for v, r, c in soft for x in c))
+says("None of the nine tested with v^2<1 follows the law", all(v >= 1 for v, r, c in polar if r["B"] < 0 and r["r_B"] >= 2.05 and max(x["estimated difference"] for x in c) <= .05))
 says("have v^2=" + ", ".join(f"{o['v^2']:.2f}" for o in same["objects"][:2]) + f" and {same['objects'][2]['v^2']:.2f}", len(same["objects"]) == 3)
 fast = [v for v, r, c in polar if any("verdict" in x and x["verdict"] != "no prediction" for x in c)]
 says(f"those of the predictions for close encounters {min(fast):g} to {max(fast):g}")
@@ -307,8 +309,24 @@ down = lambda x, n: math.floor(x*10**n)/10**n                                   
 at = [min(r, key=lambda y: abs(y["r"] - x)) for x in (3.4, 5.6, 10)]
 loss = [100*x["largest 1 - |K| that can hold the orbit"] for x in at]
 says(f"at most {down(loss[0], 1):.1f} % if the line lies at r=3.4M, {down(loss[1], 2):.2f} % at 5.6M and {down(loss[2], 2):.2f} % at 10M", [round(x["r"], 1) for x in at] == [3.4, 5.6, 10])
-q = [x["largest q that is held, eps 1e-10"] for x in at]
-says(f"below {ten(down(q[0], 8))}, {ten(down(q[1], 6))} and {ten(down(q[2], 6))} at these places")
+crossed = load(G, "heating_passage")
+threshold = lambda w: np.interp(w, crossed["half-width"], crossed["|mu| above which the orbit is caught"])                       # noqa: E731
+
+
+def held_below(x, lost):
+    """Largest mass ratio that a line holds if the surface loses this share of the amplitude, eps = 1e-10: the threshold grows with the width of the line."""
+    h, m, total = abs(x["F_H/F_inf, l = m = 2 over all"]), threshold(0), -math.log(1 - lost) - math.log(1 - x["T^2"])/2
+    for _ in range(300):
+        m = threshold(total*m/(2*math.pi*h))
+    return x["largest q that is held, eps 1e-10"]*(threshold(0)/m)**2
+
+
+q, more = ([held_below(x, lost) for x in at] for lost in (at[0]["returned amplitude: least 1 - |K| that is stable"], .0024))
+says("the smallest stable loss the mass ratio has to be below about 3·10^-7, 1.5·10^-5 and 2.4·10^-5 at these places, and lower if more is lost",
+     3e-7 < q[0] < 3.2e-7 and f"{q[1]:.1e} {q[2]:.1e}" == "1.5e-05 2.4e-05" and all(y < x for x, y in zip(q, more)))
+trapped = {r["q"]: r["energy in the trapped waves over M"] for r in load(G, "inspiral_caught") if r["a"] == .7 and r["eps"] == 1e-10 and r["|K|"] == .997 and r["caught"]}
+says("At r=6M and 0.3 % loss they hold more energy than such a surface can bear (@sec-heat) if the mass ratio exceeds about 3·10^-6",
+     abs(trapped[1e-5]/trapped[1e-6]/100 - 1) < .1 and 2.7e-6 < 1e-6*math.sqrt(1e-10/trapped[1e-6]) < 3.1e-6)
 says(f"This loss of {100*(1 - math.sqrt(.9)):.1f} %", all((x["largest 1 - |K| that can hold the orbit"] or 0) < .051 for x in load(G, "inspiral_rotating") if x["a"] < .9 or x["r"] > 2.4))
 lib = load(G, "inspiral_library")
 s = {r["object"]: r for r in lib["surfaces"]}
@@ -322,7 +340,7 @@ jump = [v for k, v in s["wormhole, r0 = 2.0005"].items() if k.startswith("l = m 
 passed = load(G, "heating_passage")
 part = [float(np.interp(math.log(x["mu, q 1e-5"]), np.log(passed["mu"]), passed["share"]["0.0"])) for x in jump]                   # what the orbit's reaction leaves of the step
 says("which leaves 0.8 of the step", len(part) == 2 and all(abs(x - .8) < .01 for x in part))
-says("one jump of about 0.15 % in frequency, at r=6.3 to 6.5M", all(.00135 < s*x["step over frequency"] < .0016 for s, x in zip(part, jump)) and [round(x["r"], 1) for x in jump] == [6.5, 6.3])
+says("one jump of about 0.15 % in frequency, at r=6.3 to 6.5M, if polar waves return like axial ones", all(.00135 < s*x["step over frequency"] < .0016 for s, x in zip(part, jump)) and [round(x["r"], 1) for x in jump] == [6.5, 6.3])
 ahead = sorted(s*x["time gained, q 1e-5"] for s, x in zip(part, jump))
 says("gets about 1500 to 2000M ahead of its schedule; for a million suns this is 2.0 to 2.8 hours", [round(x, -2) for x in ahead] == [1500, 2000] and [f"{x*4.9255/3600:.1f}" for x in ahead] == ["2.0", "2.8"])
 stable = [r[k][0] for r in lib["surfaces"] for k in r if k.startswith("v^2 of the shell") and r["object"] in ("gravastar, M/R = 0.47", "gravastar, M/R = 0.49")]
