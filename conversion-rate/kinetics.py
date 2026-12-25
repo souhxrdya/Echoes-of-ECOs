@@ -10,6 +10,7 @@ One baryon that crosses the boundary gains the free energy A = dp [1/n]; the bou
 
     python kinetics.py boundaries      the density jumps of the stars studied here in physical units
     python kinetics.py rates           times and converted parts against temperature, with the range of the uncertain inputs
+    python kinetics.py strong          the boundary where one neutron becomes three quarks, cold, under oscillations of any strength
 """
 import sys
 
@@ -133,6 +134,38 @@ def rates():
     return out
 
 
+def blocked_swing(A, E0, wt, T=0.):
+    """First harmonic c of the converted part if the affinity without conversion is A sin(wt) (MeV): the boundary opens as the square of the affinity.  wt: w times the shortest time."""
+    f = lambda phi, y: (np.sin(phi) - y)*blocked(T, A*(np.sin(phi) - y), E0)/wt                                       # noqa: E731
+    cycles = 2 if A < E0 else 12
+    n = 2000                                                                 # steps per cycle, classical Runge-Kutta
+    h, y, late = 2*np.pi/n, 0., []
+    y = -min(1., A**2/(4*E0**2*wt))                                          # its mean is zero from the start if conversion is weak
+    for i in range(cycles*n):
+        phi = i*h
+        if i >= (cycles - 1)*n:
+            late.append(y)
+        a = f(phi, y)
+        b = f(phi + h/2, y + h/2*a)
+        c = f(phi + h/2, y + h/2*b)
+        y += h/6*(a + 2*b + 2*c + f(phi + h, y + h*c))
+    phi, late = np.arange(n)*h, np.array(late)
+    return complex(2*np.mean(late*np.sin(phi)), -2*np.mean(late*np.cos(phi)))                                         # for exp(-iwt)
+
+
+def strong():
+    b = {r["name"]: r for r in load("kinetics_boundaries")}
+    out = []
+    for name in ("crust", "2 n0, 0.8, SLy, 1.4", "2 n0, 0.8, H4, 1.4"):
+        wt = 1e4/b[name]["lapse"]*b[name]["natural"]
+        for E0 in (30., 100., 300.):
+            for A in (1., 3., 10., 30., 100.):
+                c = blocked_swing(A, E0, wt)
+                out.append(dict(name=name, E0=E0, A=A, wt=wt, c=c, weak=A**2/(4*E0**2*wt)))
+            print(f"{name:20s} E0 {E0:.0f} MeV, shortest w tau {wt:.2f}: |c| at 1, 3, 10, 30, 100 MeV per baryon:", " ".join(f"{abs(r['c']):.2g}" for r in out[-5:]), "  A^2/(4 E0^2 w tau):", " ".join(f"{r['weak']:.2g}" for r in out[-5:]))
+    return out
+
+
 if __name__ == "__main__":
     for what in sys.argv[1:]:
-        save("kinetics_" + what, {"boundaries": boundaries, "rates": rates}[what]())
+        save("kinetics_" + what, {"boundaries": boundaries, "rates": rates, "strong": strong}[what]())
