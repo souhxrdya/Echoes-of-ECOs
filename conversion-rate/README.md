@@ -1,13 +1,11 @@
 # How fast does matter convert, and what does gravity know about it?
 
 Where one phase of dense matter meets another, a disturbance pushes matter across the boundary, and it takes time to convert. Whether a star with such a density jump rings with two strong resonances or with one depends on this time, and no static measurement contains it.
-This folder follows the conversion time from the physics of the boundary to the response of the star:
-slow tides, inspiral, ringing. Stars without rotation and without shear stress, linear tides, normal (not paired) matter.
+This folder follows the conversion time from the physics of the boundary to the response of the star: slow tides, inspiral, ringing. Stars without rotation and without shear stress, linear tides, normal (not paired) matter.
 
 Main results. A slow tide is nearly blind to the speed of every reaction: the density profile alone limits what friction by reactions can take, so tightly that the published limit from GW170817 excludes no bulk viscosity.
-Boundaries at which flavour, lepton number or the number of quasi-particles changes convert slowly at every temperature up to 1e10 K; such stars ring with two lines.
-A published law for the speed of the boundary between nuclear and strange matter produces more heat than it has free energy; with the correct condition weak vibrations see slow conversion, and the damping of r modes derived from it disappears.
-All lines at all speeds follow from one function of the star, which three numbers of the slowly converting star fix well; a prediction for six new stars, committed beforehand, came out right.
+Boundaries at which flavour, lepton number or the number of quasi-particles changes convert slowly at every temperature up to 1e10 K; such stars ring with two lines. A published law for the speed of the boundary between nuclear and strange matter produces more heat than it has free energy;
+with the correct condition weak vibrations see slow conversion, and the damping of r modes derived from it becomes too weak to matter. All lines at all speeds follow from one function of the star, which three numbers of the slowly converting star fix well; a prediction for six new stars, committed beforehand, came out right.
 What gravity can tell about the speed is the damping of the boundary's own resonance beyond what it radiates.
 
 Start with [RESULTS.md](RESULTS.md). [DERIVATION.md](DERIVATION.md) has the theory, [LITERATURE.md](LITERATURE.md) the comparison with published work.
@@ -48,8 +46,7 @@ The work starts from commit `952004f` (`hidden-structure/`) and uses its stars a
 ## Running it
 
 Used here: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, matplotlib 3.10.3 (figures only), Windows 11 with four cores. Run everything from this folder; `boundary-tests/`, `radiative-response/`, `close-encounter/`, `interior-response/` and `hidden-structure/` have to be next to it.
-The two test modules take about 20 seconds each, `reproduce.sh` about a quarter of an hour with three processes
-(the variable WORKERS sets another number). It writes over `results/` and `figures/`, so run it in a copy of the repository. `foresee_prediction.json` is a record of the commit `9087b72`; no script writes over it.
+The two test modules take about 20 seconds each, `reproduce.sh` about a quarter of an hour with three processes (the variable WORKERS sets another number). It writes over `results/` and `figures/`, so run it in a copy of the repository. `foresee_prediction.json` is a record of the commit `9087b72`; no script writes over it.
 
 ```
 python -m unittest tests.test_tide

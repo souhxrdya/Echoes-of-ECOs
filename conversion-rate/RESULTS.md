@@ -14,13 +14,11 @@ Every statement carries its kind of evidence: *proved*, *proved in Newtonian gra
 2. **How fast a boundary converts depends on what has to cross it** *(estimates)*. Where strangeness or lepton number has to move, or where one neutron has to become three quarks, ωτ lies between 70 and 2e12 at every temperature from 1e6 to 1e10 K: slow. Only a transition that changes neither flavour nor the
    number of quasi-particles keeps pace with an oscillation, with ωτ of about 0.3 to 2.4, and only below some 2e8 to 7e8 K; in hotter matter the latent heat holds it back.
 3. **A published law for the moving boundary produces more heat than there is free energy** *(proved)*. The heat per converted baryon is exactly a* - a*²/2 (16). Near equilibrium a front that moves as fast as the published condition allows makes more heat than it has free energy, by any factor.
-   With the correct condition weak vibrations see slow, not rapid conversion,
-   and the friction that was predicted to stop the growth of r modes at tiny amplitudes is at most 3e-4 of what gravitational waves supply in the example star, at every amplitude up to 1.
+   With the correct condition weak vibrations see slow, not rapid conversion, and the friction that was predicted to stop the growth of r modes at tiny amplitudes is at most 3e-4 of what gravitational waves supply in the example star, at every amplitude up to 1.
 4. **One function F of the star contains its lines for every kinetics** (17) *(proved)*. Slow and rapid lines alternate; the phase of the shift of a line is the phase of c, so it shows what limits the conversion; and of two lines each tells how sensitive the other one is (20) *(proved in Newtonian gravity)*.
    Three numbers of the slowly converting star suffice for all rates (21) *(proposed)*. A prediction for six new stars, committed before their finite or rapid conversion was calculated, came out right in all six: rapid line to 0.005 per cent, largest damping to 0.6 per cent.
-5. **One line or two?** With the boundaries of point 2: two, as for slow conversion, whenever flavour, lepton number or the number of quasi-particles changes. In the remaining case a cold star of the three matched pairs has one *broad* line, 7 to 114 times broader than gravitational waves alone would make it, which gives 0.8 to
-   15 per cent of its energy to waves.
-   The single *narrow* line of ideal rapid conversion would need a conversion at least 5 times faster than a boundary without any obstacle allows *(numerical, with estimated rates)*.
+5. **One line or two?** With the boundaries of point 2: two, as for slow conversion, whenever flavour, lepton number or the number of quasi-particles changes. In the remaining case a cold star of the three matched pairs has one *broad* line, 7 to 114 times broader than gravitational waves alone would make it, which gives 0.8 to 15
+   per cent of its energy to waves. The single *narrow* line of ideal rapid conversion would need a conversion at least 5 times faster than a boundary without any obstacle allows *(numerical, with estimated rates)*.
 6. **What gravity can tell about the speed** is the friction of the line that belongs to the boundary: by how much it is damped faster than its own radiation explains. The phase of an inspiral only tells slow from rapid.
 
 ## 1. Slow tides
@@ -45,14 +43,15 @@ flow without rotation, with less kinetic energy N K_b. All that reactions can do
 
 47 stars of 1 to 2 solar masses are in `results/tide_stars.json`; the largest Ξ at 100 Hz is 40 (MS1, 1 solar mass). The limits on Ξ are leading order in ω: 100 Hz is 0.04 to 0.1 w₀ in these stars, and there Newtonian polytropes exceed (7) by up to 4 per cent.
 At 0.5 w₀ they can exceed it four times, so the phases up to 500 Hz are taken from (5), which holds at finite frequencies. *What this means for GW170817.* From Ξ ≲ 1200 an upper limit of 4.57e31 g/(cm s) for the mean bulk viscosity has been derived with a law linear in ζ.
-This law ends between about 1e29 and 1e31 g/(cm s), depending on the frequency
-and on where in the star the viscosity sits. At the quoted limit it gives Ξ = 130 to 570 for a polytrope; the true value is 0.1 to 1.8. So the measured Ξ carries no information on bulk viscosity. *The limit on shear viscosity is not touched:* shear stress does not vanish for the flow without compression.
+This law ends between about 1e29 and 1e31 g/(cm s), depending on the frequency and on where in the star the viscosity sits. At the quoted limit it gives Ξ = 130 to 570 for a polytrope; the true value is 0.1 to 1.8. So the measured Ξ carries no information on bulk viscosity.
+The same follows without the expansion in ω: up to 500 Hz a constant Ξ = 1200 would shift the phase of two stars of 1.4 solar masses by 1.9 rad (10), while any reactions shift it by at most 0.13 rad in the eight kinds of matter.
+*The limit on shear viscosity is not touched:* shear stress does not vanish for the flow without compression.
 
 ![Largest friction of neutron stars](figures/reach.png)
 
-*In general relativity* the argument stands or falls with one sign: circulating matter drags the frames along, and the gravitational part of its kinetic energy has no definite sign. The total is positive in every star; this is a known theorem (Prabhu, Schiffrin and Wald 2016), and for the flows that count here it takes the
-explicit form (9a) *(proved)*. The dragging takes away up to half of the radial inertia; without it κ would be wrong by -31 to +173 per cent.
-With it, κ calculated from the flows alone agrees with the solver of `hidden-structure/` in 55 stars to 0.2 per cent or better, and the rate ω_g of three density jumps to 5e-4. For 75 given viscosities in five stars the same flows give the complex loss itself, with a difference from the full equations that falls as ω² (7e-5 at 0.005 w₀).
+*In general relativity* the argument stands or falls with one sign: circulating matter drags the frames along, and the gravitational part of its kinetic energy has no definite sign. The total is positive in every star; this is a known theorem (Prabhu, Schiffrin and Wald 2016), and for the flows that count here it takes the explicit
+form (9a) *(proved)*. The dragging takes away up to half of the radial inertia; without it κ would be wrong by -31 to +173 per cent. With it, κ calculated from the flows alone agrees with the solver of `hidden-structure/` in 55 stars to 0.2 per cent or better, and the rate ω_g of three density jumps to 5e-4.
+For 75 given viscosities in five stars the same flows give the complex loss itself, with a difference from the full equations that falls as ω² (7e-5 at 0.005 w₀).
 
 *Tests.* Newtonian stars, by an independent variational method: K_s in two ways to 2e-8, the moment S₋₁ against N K_s to 2e-8, 1200 random laws in the half disc or its extension with an excess of at most 0.0014 that falls as ω², all friction and all buoyancy modes below 0.2 to 0.7 w₀ at most 0.94 of the limit (5).
 Relativistic stars: 385 of 405 random laws are resolved by the grid, and all of these obey (7) to 0.0023; the friction of 45 laws up to 0.3, 0.5 and 0.7 w₀ is at most 0.79 of the limit. The buoyancy modes of a star with weak stratification supply N κ to 0.3 to 0.7 per cent.
@@ -110,14 +109,14 @@ The equations of the star contain the kinetics in one row and linearly. Hence c/
 | largest damping/ω of the surviving line, at ωτ | .029 at 1.6 | .059 at 1.7 | .026 at 3.7 | .0007 at 1.1 | .0031 at 1.5 |
 | by waves alone, slow and rapid | 1.5e-4, 1.8e-4 | 1.5e-4, 4.4e-4 | 2.7e-4, 3.8e-4 | 4.9e-4, 4.9e-4 | 4.3e-4, 4.3e-4 |
 
-*Rules.* (a) Between two neighbouring slow lines lies exactly one rapid line. (b) A line moves by δz = cW with a real W < 0. A boundary limited by its interface only damps it; one limited by diffusion lowers the frequency by as much as it damps. (c) (W₁/ω₁) : (W₂/ω₂) = σ₂ : σ₁, so the weak line is the sensitive one. This is exact for two homogeneous layers;
-in the six new compressible stars the ratio is 0.63 to 0.89 of that, because p modes take part. (d) The lower line survives if its |W|/ω is less than that of the upper one, or less than 0.17 times that if diffusion limits the conversion; otherwise the upper one does (22).
-(e) The survivor runs on an arc from its slow to its rapid place, so its largest damping is a fixed part of this distance (23): half of it for a constant τ;
-1.2 times it for diffusion if the line rises and 0.2 times if it sinks. The survivor was right in 22 of 22 cases (`ringing.py fates`, eleven stars; a check after the fact, not a prediction), the damping 1.0 to 1.6 times this value, and within 2 per cent of it if one line carries more than 97 per cent of the static response.
+*Rules.* (a) Between two neighbouring slow lines lies exactly one rapid line. (b) A line moves by δz = cW with a real W < 0. A boundary limited by its interface only damps it; one limited by diffusion lowers the frequency by as much as it damps. (c) (W₁/ω₁) : (W₂/ω₂) = σ₂ : σ₁, so the weak line is the sensitive one.
+This is exact for two homogeneous layers; in the six new compressible stars the ratio is 0.63 to 0.89 of that, because p modes take part. (d) The lower line survives if its |W|/ω is less than that of the upper one, or less than 0.17 times that if diffusion limits the conversion; otherwise the upper one does (22).
+(e) The survivor runs on an arc from its slow to its rapid place, so its largest damping is a fixed part of this distance (23): half of it for a constant τ; 1.2 times it for diffusion if the line rises and 0.2 times if it sinks. The survivor was right in 22 of 22 cases (`ringing.py fates`, eleven stars;
+a check after the fact, not a prediction), the damping 1.0 to 1.6 times this value, and within 2 per cent of it if one line carries more than 97 per cent of the static response.
 
 *The prediction.* `foresee.py predict` took from six new stars three numbers of the slowly converting star each (two W, and ω_g from a slow tide) and wrote down the rapid line, which line survives, how broad it gets and at which conversion time, for a constant conversion time and for diffusion.
-This was committed (`9087b72`) with the allowed errors of 1, 10 and 15 per cent before any of the six was calculated with finite or rapid conversion.
-Outcome: 6 of 6. Rapid line to 0.005 per cent, largest damping to 0.51 per cent, its place to 0.54 per cent (the step of the table), and the right survivor in every star. An earlier, uncommitted run had failed to give numbers for two stars because of a division by zero; it was repeated before any comparison.
+This was committed (`9087b72`) with the allowed errors of 1, 10 and 15 per cent before any of the six was calculated with finite or rapid conversion. Outcome: 6 of 6. Rapid line to 0.005 per cent, largest damping to 0.51 per cent, its place to 0.54 per cent (the step of the table), and the right survivor in every star.
+An earlier, uncommitted run had failed to give numbers for two stars because of a division by zero; it was repeated before any comparison.
 
 ![Predicted and calculated damping](figures/foresee.png)
 
@@ -168,10 +167,9 @@ A detection at the frequencies and strengths concerned is another question that 
 * *Corrected on the way:* the two-line rule without the slow-tide number put the vanishing line in the wrong place, hence three numbers. A guess for W in terms of the shares alone was wrong by a factor of 2 to 4; only the ratio (20) holds. A second-order term in (8) had no basis and was dropped.
   The conversion time below which one narrow line appears was first estimated too low by about a factor of ten and is now calculated.
 * *Corrected after an independent check of the derivations:* (i) |W|/ω alone was said to decide which line survives. With diffusion this is wrong; (22) replaces it. The committed prediction had compared the two W for both kinetics; in its six stars the two rules agree.
-  (ii) A slow tide loses most if the *flow* relaxes in about one period, not the reactions, which are then much faster.
-  (iii) (7) and (11) are leading order in ω; their range is now stated and calculated. (iv) The largest damping of the survivor was tied to the share of the other line; what counts is the distance between its slow and its rapid place.
-  (v) The radiated part came from a formula that is right for narrow lines only and even gave negative values for broad ones; it is now a balance of energies (24).
-  (vi) The arrival time τ_S was called a lower bound; it is a scale. (vii) Section 3 had left out the way back from quark to nuclear matter.
+  (ii) A slow tide loses most if the *flow* relaxes in about one period, not the reactions, which are then much faster. (iii) (7) and (11) are leading order in ω; their range is now stated and calculated. (iv) The largest damping of the survivor was tied to the share of the other line;
+  what counts is the distance between its slow and its rapid place. (v) The radiated part came from a formula that is right for narrow lines only and even gave negative values for broad ones; it is now a balance of energies (24). (vi) The arrival time τ_S was called a lower bound; it is a scale.
+  (vii) Section 3 had left out the way back from quark to nuclear matter.
 * *Limits of the calculation:* no rotation, no shear stress, no superfluid, linear tides except in section 3 and in (15), l = 2; sections 4 and 5 for one sharp density jump with matter in equilibrium on both sides.
   In general relativity (7) is proved to leading order in ω, but the limit (9) for all friction below a finite frequency is only proposed. The p modes that enter (9) are those below the first standing gravitational wave of the exterior; in the heaviest stars none is left, which makes the limit for *any* reactions too small by
   an estimated few per cent there.

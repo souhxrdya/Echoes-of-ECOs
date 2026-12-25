@@ -126,9 +126,8 @@ T = ∫√γ (w/𝒩)|τ + β|² + (1/8π)∫√γ 𝒩 K_ij K^ij per s². If it
 So a slow tide does not know in general relativity either how fast reactions are, and what they can take is limited by κ = T(τ_s, τ_s), a number that follows from the density profile.
 
 *In numbers.* A trivial flow is given by a function ψ(r) that vanishes at the centre and the surface, e^(λ/2) r² w𝒩 τ^r = ψY. Then T is one integral over ψ² and ψ'², and friction by a(s) is A_s(ψ, ψ) = ∫ a ρ'² ψ²/(r² e^(λ/2) w³ 𝒩) dr. `flows.py` solves this by finite elements, without the solver that is used elsewhere.
-κ agrees with that solver in 55 stars to 0.2 per cent or better,
-in the smooth ones to 2e-5. For 75 given bulk viscosities the complex z of (6) agrees with the full equations to 0.0011 at 0.02 w₀ and to 7e-5 at 0.005 w₀: the difference falls as ω², as it should. The dragging takes away up to about half of the radial inertia; without it κ would be wrong by -31 to +173 per cent.
-The two integrations by parts are tested there as well.
+κ agrees with that solver in 55 stars to 0.2 per cent or better, in the smooth ones to 2e-5. For 75 given bulk viscosities the complex z of (6) agrees with the full equations to 0.0011 at 0.02 w₀ and to 7e-5 at 0.005 w₀: the difference falls as ω², as it should. The dragging takes away up to about half of the radial inertia;
+without it κ would be wrong by -31 to +173 per cent. The two integrations by parts are tested there as well.
 
 *What is not proved* is a limit at finite ω₁ like Theorem 1. The gravitational field outside contributes real terms of relative order (ωR)² to B, so B₀²/S₁ has to be taken from the
 f and p modes of the star, S₀ = Σb/ω², S₁ = Σb instead of B₀ and N⟨p, p⟩:
@@ -201,19 +200,16 @@ They ask that quark matter as it is at the boundary, with a = a*, be favoured ov
 
     k a* - a*²/2        in units of n_Q/χ.                                                                                                                 (16)
 
-*Proof.* Behind a front of speed v, D a'' - v a' - r(a) = 0 with a(∞) = 0 and -D a'(0) = v(k - a*): of the k units, a* stay with the baryon and the rest diffuses away. Per volume, diffusion produces the heat D a'² and the reactions
-a r(a), both ≥ 0, in units of n_Q²/χ. Multiply by a and integrate over the matter behind the front: ∫[D a'² + a r(a)] = -D a*a'(0) + v a*²/2 = v[a*(k - a*) + a*²/2]. ∎
-(χ and n_Q are taken as constant. Without this the heat is μ_B* + kμ_K* - μ_Q, by the balance of free energy between the boundary and the matter far behind it.)
+*Proof.* Behind a front of speed v, D a'' - v a' - r(a) = 0 with a(∞) = 0 and -D a'(0) = v(k - a*): of the k units, a* stay with the baryon and the rest diffuses away. Per volume, diffusion produces the heat D a'² and the reactions a r(a), both ≥ 0, in units of n_Q²/χ. Multiply by a and integrate over the matter behind the front:
+∫[D a'² + a r(a)] = -D a*a'(0) + v a*²/2 = v[a*(k - a*) + a*²/2]. ∎ (χ and n_Q are taken as constant. Without this the heat is μ_B* + kμ_K* - μ_Q, by the balance of free energy between the boundary and the matter far behind it.)
 
 So the second law asks for **k a* - a*²/2 ≤ ε**, the condition that a neutron as such, with its K charge, can enter the matter at the boundary: μ_n ≥ μ_B* + μ_K*. With a*²/2 = ε the front produces (2 - a*)/a* times as much heat as the free energy that drives it; near coexistence, where a* → 0, this has no limit.
 The true boundary value is a* ≈ ε, not (2ε)^(1/2), and less if the interface itself resists.
 
 *The way back.* When the pressure falls, quark matter turns into nuclear matter, which holds hyperons and lacks K at the boundary. In the published calculation this half of the cycle supplies most of the friction (their (A15)), from the same kind of condition, a*²/2 ≤ ε (their (55), (56)).
-Statement and proof hold as they stand, with D, r, χ of nuclear matter and k for the missing charge:
-a* ≈ ε/k instead of (2ε)^(1/2). (They use k = 1/3. That mixes two ways of counting: their K of nuclear matter (45) differs from that of quark matter (25) by ⅔ of the baryon number. Counted alike, matter with the part x of neutrons, the rest protons and Σ⁻, has k = (1 + x)/2, close to 1 if hyperons are few.
-Their flux condition (28) has n_N/n_Q in the place of k;
-for small a* this is the same statement for the speed relative to the neutron matter.) In weak oscillations K diffuses on both sides at once, and (14a) covers both halves;
-with the published ratios of D and Γ the nuclear side adds 1 to 10 per cent to the friction.
+Statement and proof hold as they stand, with D, r, χ of nuclear matter and k for the missing charge: a* ≈ ε/k instead of (2ε)^(1/2). (They use k = 1/3. That mixes two ways of counting: their K of nuclear matter (45) differs from that of quark matter (25) by ⅔ of the baryon number.
+Counted alike, matter with the part x of neutrons, the rest protons and Σ⁻, has k = (1 + x)/2, close to 1 if hyperons are few. Their flux condition (28) has n_N/n_Q in the place of k; for small a* this is the same statement for the speed relative to the neutron matter.) In weak oscillations K diffuses on both sides at once, and
+(14a) covers both halves; with the published ratios of D and Γ the nuclear side adds 1 to 10 per cent to the friction.
 
 *Consequences.* (a) The speed of the boundary is analytic at ε = 0. For slow changes, ω ≪ Γ, and without resistance of the interface it is v = ε(DΓ)^(1/2); this is (14). The published law, v ∝ ε^(1/2) at small ε, makes the boundary infinitely responsive to infinitesimal oscillations: *rapid* conversion for weak vibrations. With the correct one conversion is
 *slow*, not because the law is analytic but because its coefficient is small (section 2). (b) The friction by which r modes were predicted to stop growing at amplitudes of the order of 1e-10 comes from that square root.
@@ -265,8 +261,7 @@ So the slowly converting star tells what it would do at every other rate and for
 As conversion gets faster, one of the two lines ends in the rapid line between them.
 
 *Which one.* Two lines meet where F' = 0. If (21) is reduced to its two poles, 1/F = W₁/(z - ω₁) + W₂/(z - ω₂), this happens at (z - ω₁)/(z - ω₂) = ±i(W₁/W₂)^(1/2), where the phase of F is ±2 arctan (W₁/W₂)^(1/2). Now let θ be the phase of c for slow conversion: 90° for a constant τ, 45° for diffusion.
-On the way from slow to rapid conversion 1/(sτ) keeps this phase as long as the lines are narrow.
-So the survivor changes where θ equals that angle, and
+On the way from slow to rapid conversion 1/(sτ) keeps this phase as long as the lines are narrow. So the survivor changes where θ equals that angle, and
 
     the lower line becomes the rapid line if   (|W₁|/ω₁)/(|W₂|/ω₂) < tan²(θ/2),   otherwise the upper one;     tan²(θ/2) = 1 for a constant τ, 0.172 for diffusion.              (22)
 
