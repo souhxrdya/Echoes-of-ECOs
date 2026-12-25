@@ -20,7 +20,7 @@ On a circular orbit the source of one harmonic is real up to a constant phase, a
 
     P_object - P_hole = 2 F_H Re[ ζK/(1 - ρK) ] ,      ζ = (z/|z|)² (|a_in|/a_in)² ,                                                                    (3)
 
-with F_H the energy that the hole swallows per unit of time. *(Proved. The energy that arrives at infinity and in the object, computed from the field, agrees in 480 random cases to 1.3e-8 of the change.)*
+with F_H the energy that the hole swallows per unit of time. *(Proved. The energy that arrives at infinity and in the object, computed from the field, agrees in 480 random cases to 7e-9 of the change.)*
 
 The two phases ζ and ρ are tied to one another. From y = ∫ S inn dx = a_in z* + a_out z for the wave at infinity follows
 
@@ -128,6 +128,8 @@ The static solution that is irregular at the horizon is D ∝ x*_l - x there, wi
 
     x* = -13/6 (l = 2) ,   -137/30 (l = 3) ,   -59/10 (l = 4)          axial .                                                                        (20)
 
+Near the horizon the static polar solution is (1 + c d/dx) times the axial one, c = 12/((l - 1)l(l + 1)(l + 2)) (transformation of Chandrasekhar at ω = 0). So x*_l of polar waves is smaller by c, 1/2, 1/10 and 1/30 for l = 2, 3, 4; integrating the static Zerilli equation gives the same to 1e-10.
+
 A surface with K = -e^{2iωℓ} for slow waves therefore has L = ℓ + x*, and the static response B (U + BD) is B = -U_h²/((2l + 1)(ℓ + x*)), U_h the regular solution at the horizon. The three families, with x(ε) = 2 + 2 ln ε for the surface at 2(1 + ε):
 
 | object | ℓ_l | l = 2 |
@@ -138,6 +140,9 @@ A surface with K = -e^{2iωℓ} for slow waves therefore has L = ℓ + x*, and t
 
 The phase of a gravastar is -2 Σ_{j≤l} arctan(ωa/j), a the radius of de Sitter space; its slope at ω = 0 is the harmonic number. A wormhole is seen by the outside as the average of a wall and a soft surface at its throat, and only the wall answers a static field.
 The first two agree with the published values (Cardoso et al. 2017).
+
+*Polar tides.* The same ℓ with the polar x* gives k₀ = 8/(5(7 + 3 ln ε)) for the wall and 16/(5(23 - 6 ln 2 + 9 ln ε)) for the gravastar. For l = 3, where the factor in (18) is 16/105 instead of 16/15, it gives 8/(35(10 + 3 ln ε)) and 16/(35(31 - 6 ln 2 + 9 ln ε)). These are the published polar values, constant by constant: one depth stands behind both kinds of tide.
+For the wormhole the published polar constant is 8 (l = 2); half the tide of a wall would have 7. This is again a matter of the assumption about the shell, which was not examined here for polar tides.
 
 *For the wormhole the shell decides.* Its throat r needs a shell of matter with surface density σ = -√f/2πr and pressure p = (1 - 1/r)/(4πr√f). With h₀ = f d(rψ)/dr, the metric function h_tφ, opposite tides on the two sides have h₀ = 0 at the throat, which is a soft surface. For equal tides the junction conditions of a perfect fluid give
 

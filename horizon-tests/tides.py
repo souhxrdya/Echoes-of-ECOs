@@ -13,11 +13,11 @@ from surfaces import centre, gravastar, mirror, static_response, thermal, tide, 
 HEAT = 16/15                                                                # k(w) = HEAT i w for the hole, l = 2:  dE/dt = (16/45) (dE_ij/dt)^2
 
 
-def turning(l):
-    """x* of the static field:  D -> (2 l + 1) (x* - x)/U(2)  at the horizon."""
+def turning(l, polar=False):
+    """x* of the static field:  D -> (2 l + 1) (x* - x)/U(2)  at the horizon.  The polar solution is (1 + c d/dx) times the axial one there, c = 12/((l - 1) l (l + 1) (l + 2))."""
     eps = 1e-13
     u, _, d, _ = tide(l, eps)
-    return d*u/(2*l + 1) + place(eps)
+    return d*u/(2*l + 1) + place(eps) - (12/((l - 1)*l*(l + 1)*(l + 2)) if polar else 0)
 
 
 def shelled(name, l, eps, rest, ignored=False):
@@ -59,7 +59,16 @@ def depth():
             shells.append({"l": l, "eps": eps, "wormhole over wall": w/b, "shell keeps its angular momentum": shelled("WH", l, eps, 0)/b, "shell at rest": shelled("WH", l, eps, 1)/b,
                            "shell ignored": shelled("WH", l, eps, 0, True)/b, "published": (wall + np.log(eps))/(hole + np.log(eps))/2,
                            "gravastar over its usual value: shell keeps its angular momentum": shelled("GS", l, eps, 0)/g, "gravastar, shell at rest": shelled("GS", l, eps, 1)/g})
+    out["polar"] = polar = []                                               # the same depth with x* of the polar field against the published values, for the factor of k_l that the axial tide has
+    for l, factor, wall, star in ((2, 16/15, (8/5, 7, 3), (16/5, 23 - 6*np.log(2), 9)), (3, 16/105, (8/35, 10, 3), (16/35, 31 - 6*np.log(2), 9))):
+        for eps in (1e-10, 1e-20):
+            h = sum(1/j for j in range(1, l + 1))
+            for name, delay, (a, b, c) in (("mirror", -place(eps), wall), ("gravastar", -centre(eps) - np.sqrt(4*(1 + eps)**3)*h, star)):
+                k = -factor/(delay + turning(l, True))
+                polar.append({"object": name, "l": l, "eps": eps, "k": k, "published over k - 1": a/(b + c*np.log(eps))/k - 1})
     store.save("tides_depth", out)
+    for r in polar:
+        print(r)
     for r in shells:
         print(r)
     print(out["x*"], [-13/6])

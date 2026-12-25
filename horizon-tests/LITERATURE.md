@@ -28,7 +28,8 @@ Mathematical tools with known names: positive-real functions, minimum phase, the
 | Absorption that keeps a rotating reflecting object stable | Maggio, Cardoso, Dolan and Pani, arXiv:1807.08840: 0.3 per cent of the energy up to spin 0.7, 6 per cent up to 0.9 | 0.27 and 6.4 per cent |
 | Threshold for capture without loss | arXiv:2403.03147: ZB = 0.1686 | \|μ\|/2π = 0.1686 |
 | Axial Love numbers of a wall and a gravastar | arXiv:1701.01116, table I | the same up to order ε, for l = 2 and 3 |
-| The same for a wormhole | constants 31 (l = 2) and 209 (l = 3) | 25 and 197 with the fluid shell of this repository; 31 and 209 with continuous dh₀/dr |
+| Polar Love numbers of a wall and a gravastar | the same table, l = 2 and 3 | the same constants 7, 10 and 23 - 6 ln 2, 31 - 6 ln 2, from the axial depth and a shift of x* |
+| Axial Love numbers of a wormhole | constants 31 (l = 2) and 209 (l = 3) | 25 and 197 with the fluid shell of this repository; 31 and 209 with continuous dh₀/dr |
 | Axial Love numbers with a shell at rest | arXiv:2611.07341: (16/15) ε, (8/21) ε for the wormhole, (64/45) ε, (32/63) ε for the gravastar, with the next order | the same including the next order: 1e-6 at ε = 1e-5 |
 | Viscosity of the hole's membrane | 1/16π | a shell with 16πη = 1 in front of a wall swallows everything |
 | Echo delay of a thermal surface | arXiv:1905.00464 | taken over; 696 M at ω = 0.37 for an energy scale of 1e38/M |

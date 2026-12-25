@@ -8,6 +8,7 @@ sys.path.insert(0, str(HERE))
 
 import store                                                                 # noqa: E402,F401  before numpy
 import numpy as np                                                           # noqa: E402
+from scipy.integrate import solve_ivp                                        # noqa: E402
 
 from circular import Harmonic, place                                         # noqa: E402
 from heating import mean                                                     # noqa: E402
@@ -43,9 +44,17 @@ class Loss(unittest.TestCase):
 
 class Tide(unittest.TestCase):
     def test_depth(self):
-        """(18) and (20); published values of the wall and the gravastar."""
+        """(18) and (20), axial and polar; published values of the wall and the gravastar."""
         for l, x in ((2, -13/6), (3, -137/30), (4, -5.9)):
             self.assertLess(abs(turning(l) - x), 1e-9)
+        for l in (2, 3):                                                    # polar: static Zerilli equation, from far away to the horizon in y = ln(r/2 - 1)
+            n = (l - 1)*(l + 2)/2
+
+            def rhs(y, s):
+                r = 2 + 2*np.exp(y)
+                return [r*s[1], (2 - 4/r)*(n*n*(n + 1)*r**3 + 3*n*n*r*r + 9*n*r + 9)/(r*(n*r + 3))**2*s[0]]
+            end = solve_ivp(rhs, (np.log(5e4), -28.), [1., -l/1e5], method="DOP853", rtol=1e-11, atol=1e-300).y[:, -1]
+            self.assertLess(abs(-54 - end[0]/end[1] - turning(l, True)), 1e-7)
         eps, log = 1e-9, np.log(1e-9)
         self.assertLess(abs(static_response(("hard", eps))/12/(32/(5*(25 + 12*log))) - 1), 1e-7)
         self.assertLess(abs(static_response(("GS", eps))/12/(32/(5*(43 - 12*np.log(2) + 18*log))) - 1), 1e-7)

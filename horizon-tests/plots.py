@@ -39,7 +39,7 @@ def heat():
         a.plot(w, y, color=color, linewidth=1.6 if y is hole else 2, label=name)
     a.plot(w, lines, color=INK, linewidth=1, dashes=(1, 2.4))
     a.legend(loc="upper left")
-    a.set(xlabel="frequency of the wave, 2Ω M", ylabel="energy taken so far, in units of M (μ/M)²", xlim=(w[0], w[-1]), ylim=(0, None), title="solved in time, surfaces 300 M deep; dots: sum over lines")
+    a.set(xlabel="frequency of the wave, 2Ω M", ylabel="energy taken so far, in units of M q²", xlim=(w[0], w[-1]), ylim=(0, None), title="solved in time, surfaces 300 M deep; dots: sum over lines")
     x = np.linspace(.35, 17, 300)
     b.semilogy(x, 2*np.exp(-x)/(1 - np.exp(-x)), **DASH)
     note(b, "limit", (5.6, 2*np.exp(-5.6)), xytext=(6, 4), textcoords="offset points")

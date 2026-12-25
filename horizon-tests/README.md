@@ -5,7 +5,7 @@ This folder applies the tools of the star studies (`close-encounter/` to `conver
 
 Main results. An object of this kind is a hole that replays, after a fixed delay, what it has swallowed. On average over frequency it takes as much energy from the orbit as a hole, even if it reflects perfectly, but in packets: the orbit jumps ahead at each resonance and loses nothing extra in between. An inspiral passes only a few resonances, so that a fitted strength of the heating can come out anywhere between -22 and +17 times that of a hole.
 A rotating object can stop the orbit at a resonance for good. The static tide is the sum of the replayed heating, k = -(32/15) M/(delay of the echo); it needs a surface without friction and turns into extra heat at low frequency otherwise, k = (16/15) iω/(16πη - iωL). A static tide sets a smallest echo.
-A prediction for three new objects from their static tide alone, committed beforehand, was right in every run on whether the orbit passes or is caught; the first check of it broke down for numerical reasons and is documented.
+A prediction for three new objects from their static tide alone (one wave, axial with l = 2, m = 1), committed beforehand, was right in every run on whether the orbit passes or is caught; the first check of it broke down for numerical reasons and is documented.
 
 Start with [RESULTS.md](RESULTS.md). [DERIVATION.md](DERIVATION.md) has the theory, [LITERATURE.md](LITERATURE.md) the comparison with published work.
 
@@ -46,7 +46,7 @@ The work starts from commit `b57759b` (`conversion-rate/`). It uses the wave sol
 ## Running it
 
 Used here: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, numba 0.62.1, matplotlib 3.10.3 (figures only), Windows 11 with four cores. Run everything from this folder; `close-encounter/` and the folders it uses have to be next to it.
-The two test modules take less than a minute each, `reproduce.sh` uses three processes (the variable WORKERS sets another number). It writes over `results/` and `figures/`, so run it in a copy of the repository. `foresee_prediction.json` and `foresee_outcome_first.json` are records of the commit `e0a358f`; no script writes over them.
+The two test modules take less than a minute each. `reproduce.sh` took 7 minutes in a fresh clone; it runs two independent halves at the same time with two processes each (the variable WORKERS sets another number). It writes over `results/` and `figures/`, so run it in a copy of the repository. `foresee_prediction.json` and `foresee_outcome_first.json` are records of the commit `e0a358f`; no script writes over them.
 
 ```
 python -m unittest tests.test_surface

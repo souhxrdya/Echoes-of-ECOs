@@ -66,5 +66,15 @@
   {"l": 3, "eps": 1e-06, "wormhole over wall": 0.49994733279719744, "shell keeps its angular momentum": 0.4999473327971973, "shell at rest": -5.266688683243473e-05, "shell ignored": 0.5096256316244017, "published": 0.5096785022000601, "gravastar over its usual value: shell keeps its angular momentum": 1.0, "gravastar, shell at rest": -0.00010867790460436314},
   {"l": 3, "eps": 1e-10, "wormhole over wall": 0.49999999012874097, "shell keeps its angular momentum": 0.499999990128741, "shell at rest": -9.871259000946962e-09, "shell ignored": 0.5051170380886578, "published": 0.5051170479701838, "gravastar over its usual value: shell keeps its angular momentum": 1.0000000000000002, "gravastar, shell at rest": -2.007683836192352e-08},
   {"l": 3, "eps": 1e-20, "wormhole over wall": 0.5, "shell keeps its angular momentum": 0.5, "shell at rest": -2.1384184263273806e-18, "shell ignored": 0.5023491621469504, "published": 0.5023491621469505, "gravastar over its usual value: shell keeps its angular momentum": 1.0, "gravastar, shell at rest": -4.310268886914313e-18}
+ ],
+ "polar": [
+  {"object": "mirror", "l": 2, "eps": 1e-10, "k": -0.025774211902583503, "published over k - 1": 8.315570454442422e-13},
+  {"object": "gravastar", "l": 2, "eps": 1e-10, "k": -0.016985900615040947, "published over k - 1": 5.2490234381252776e-11},
+  {"object": "mirror", "l": 2, "eps": 1e-20, "k": -0.01219929634403584, "published over k - 1": 3.936850845320805e-13},
+  {"object": "gravastar", "l": 2, "eps": 1e-20, "k": -0.008088483974025317, "published over k - 1": 2.609024107869118e-13},
+  {"object": "mirror", "l": 3, "eps": 1e-10, "k": -0.0038690063785146085, "published over k - 1": 2.5208723997138804e-12},
+  {"object": "gravastar", "l": 3, "eps": 1e-10, "k": -0.0025341701358964058, "published over k - 1": 5.423372861912412e-11},
+  {"object": "mirror", "l": 3, "eps": 1e-20, "k": -0.0017835530433012356, "published over k - 1": 1.1619594175726888e-12},
+  {"object": "gravastar", "l": 3, "eps": 1e-20, "k": -0.001179345503588501, "published over k - 1": 7.682743330406083e-13}
  ]
 }

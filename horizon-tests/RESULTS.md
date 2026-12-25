@@ -108,7 +108,7 @@ A caught body keeps radiating at one frequency, paid for by the rotation of the 
 
 ## 4. A prediction, and a check that first went wrong
 
-*The task.* Three objects that had not been used: a gravastar (ε = 1.3e-27), a wormhole (1.0e-26) and a wall (5.0e-42), drawn at random. The prediction was given one number of each, its static tide, and not its kind. From it follow the depth, the lines, the energy, and what happens to an orbit that reacts: μ = 2.5 (at rest), -0.85 and -1.6 (as if rotating).
+*The task.* Three objects that had not been used: a gravastar (ε = 1.3e-27), a wormhole (1.0e-26) and a wall (5.0e-42), drawn at random. Everything concerns one wave, the axial one with l = 2, m = 1. The prediction was given one number of each object, its static tide, and not its kind. From it follow the depth, the lines, the energy, and what happens to an orbit that reacts: μ = 2.5 (at rest), -0.85 and -1.6 (as if rotating).
 Predicted: it passes in the first two cases and is caught in the third. Committed as `e0a358f` before any of these objects, and any orbit with reaction, had been solved in time.
 
 *The first check failed.* The three runs without reaction and all four of the wormhole agreed. The other six broke down within 3500 M, long before the first line (`results/foresee_outcome_first.json`). The reason lies in the check: jitter of the orbit makes short waves, a perfect reflector returns them, and an instantaneous reaction amplifies them (26). The strength of this loop
@@ -125,7 +125,7 @@ depends on the width of the numerical source, so it is no property of the object
 
 The two misses are runs with the second remedy, whose short delay makes the caught orbit swing; averaged over the time in which it is held, the frequency agrees with the other remedy to 6e-6. The criterion had asked for the last value, so they count as misses. In all, 19 of 21 runs are inside every tolerance.
 
-One static number was enough to foresee the inspiral past three different objects. That works because near the horizon the static tide knows the depth, and the hole itself supplies the rest.
+One static number was enough to foresee, for this wave, how an orbit passes three different objects. That works because near the horizon the static tide knows the depth, and the hole itself supplies the rest.
 
 ## 5. The static tide is a train of echoes
 
@@ -140,6 +140,8 @@ below or inside the band where it is supposed to act. For ε = 1e-10 the first z
 
 *Which family?* Near the horizon the static tide of l = 2 knows only the depth, so a wall, a gravastar and a wormhole can have the same one, with different ε. The depth that other multipoles find differs by small constants: nothing for the wall, 2/l for the gravastar from l - 1 to l, 2.4 M from l = 2 to 3 for the wormhole (20). At ε = 1e-10 this is 1.0 and 2.8 per cent.
 Two static tides with better accuracy would tell the family; one tide, or the inspiral, would not.
+
+*Polar tides*, the larger ones in a real inspiral, come from the same depth. Only the point from which it is counted shifts, by M/2 for l = 2 and M/10 for l = 3. With this shift the published polar values of the wall and the gravastar follow constant by constant from the axial calculation *(proved for the outside; the comparison is in `results/tides_depth.json`)*.
 
 | published formula against the exact static tide, l = 2 | ε = 1e-3 | 1e-6 | 1e-20 |
 |---|---|---|---|
@@ -185,6 +187,7 @@ So "a hole has no static tide, everything else has one" is not a safe test: it s
 ## 7. Limits
 
 * Linear waves, a body without size, circular equatorial orbits, leading order in q. With rotation, the coupling follows from the energy balance (leading order in the transmission T²); without rotation it is exact.
+* The inside of a gravastar and the far side of a wormhole are calculated for axial waves. For the polar waves with l = m = 2, which carry most of the heat, the surfaces are walls, soft and partly absorbing ones. The statements (3) to (15) need nothing but K, and the numbers of lines of gravastars and wormholes in section 2 only the depth.
 * The surface keeps its place and its K whatever energy it holds. For ε far below the trapped energy this contradicts published arguments; all statements about many lines are then statements about the model.
 * The fits of section 2 have five parameters and no noise. They show what a parameter means, not what a detector can measure.
 * Not calculated: eccentric orbits, the spin-down that ends a capture, several lines of different harmonics at the same time beyond the four harmonics included.
