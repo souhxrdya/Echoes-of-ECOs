@@ -1,0 +1,519 @@
+<header>
+<p class="kicker">Report 3 &nbsp;·&nbsp; Work since the comments on Report 2</p>
+<h1>What gravitational waves can and cannot tell about a compact object without a horizon</h1>
+<p class="by">Souhardya Talukdar &nbsp;·&nbsp; 25 December 2026</p>
+</header>
+
+<h2 class="plain" id="sec-summary">Summary</h2>
+
+<p><b>The question.</b> Whatever falls into a black hole is gone. An exotic compact object (ECO) has a mass and a size like those of a black hole, but no horizon. It has to do something with what falls on it: send it back, store it or turn it into heat. This project asks which traces of that difference appear in gravitational waves, what produces them, and which of them identify the object. Report 2 gave three exploratory findings. This report answers the comments on them (@sec-answers; @tab-points goes through all 17 points) and describes six further studies that grew out of the answers.</p>
+
+<p><b>Scope.</b> Small disturbances in linear theory, mostly of quadrupole shape, on objects that do not rotate. Rotation enters only in @sec-rotating. All statements are about calculated waves. None of them says that a detector could see the effect.</p>
+
+<p class="lead"><b>Main results</b></p>
+<ol class="main">
+<li><b>The identity proposed in Report 2 is correct, and it has a second half.</b> Subtract the wave of the black hole from the wave of the object. The time integral of this difference gives the response of the object to a static tide. Its first moment gives the absorption that the missing horizon would have supplied, and this is the same number for every object that absorbs nothing. {{proved}} {{numerical}}</li>
+<li><b>Equal ringing is not an equal signal, but the source can hide the difference.</b> With the same pulse, the matched gravastar and the hole differ strongly before the ringdown. A hole struck by a longer pulse with 1.8 times the energy returns the gravastar’s signal to 0.15 %. The designed pulse of Report 2 also works when it is evolved directly, but it has to be tuned to one particular object and it removes about 90 % of the late signal. {{numerical}}</li>
+<li><b>In a close encounter, a stiff object that absorbs nothing acts like a mirror, and its static tide alone says where the mirror is.</b> Of 67 predictions made in advance, 65 hold. {{in advance}}</li>
+<li><b>The waves of one multipole reveal a few numbers, not the object.</b> For a neutron star in a slow encounter three numbers are enough, and a gravastar that is 15 to 33 % smaller can share them. Two multipoles together can rule out every fluid star at once. {{proved}} {{numerical}}</li>
+<li><b>Static tides do not know how matter reacts.</b> Stars with equal static tides in three multipoles can ring with one strong line or with two. Slow tides hardly show the speed of the reaction either. {{proved}} {{numerical}}</li>
+<li><b>A surface close to the place of the horizon behaves like a hole that gives back, after a delay, what it has swallowed.</b> On average it takes as much energy from an orbiting body as a hole does, even if it is a perfect mirror, but it takes it in jumps. Its static tide is the sum of its echoes, and friction in the surface erases it. {{proved}}</li>
+</ol>
+
+<p><b>For the objects in the project’s library.</b> Seven of the eight gravastars and wormholes behave as is usually expected: they take no energy from an orbiting body, and they have a static tide. The most compact wormhole makes the orbit jump once. The best disguise is a quantum horizon of natural size, which heats up like a black hole (@tab-library).</p>
+
+<p><b>What failed.</b> Predictions were stored in the repository before the calculations that tested them. Several failed in part. In one study the waves of four out of five stars were further off than allowed, because a faint kind of vibration had been overlooked. In another, a method for locating a hidden resonance missed in nine cases out of nine. @tab-score lists every outcome.</p>
+
+<p><b>What needs a second pair of eyes.</b> Some results disagree with published formulas (@tab-published). Each of these disagreements should be checked independently before it is used. Nothing described here has been published or peer reviewed. @sec-next proposes the next steps and lists three questions for discussion.</p>
+
+<nav id="toc"></nav>
+
+<table id="tab-glance" class="glance">
+<caption>The seven studies at a glance. The folder names are those in the repository; Appendix A gives branches and commits.</caption>
+<thead><tr><th>Study</th><th>Question</th><th>Answer</th><th>Rests on</th></tr></thead>
+<tbody>
+<tr><td>@sec-answers<br><code>boundary-tests</code></td><td>Do the findings of Report 2 hold?</td><td>The identity does and gains a second part. Matched ringing and the designed pulse are real, but conditional.</td><td>proof; direct evolution for 16 objects and 2 stars</td></tr>
+<tr><td>@sec-far<br><code>radiative-response</code></td><td>What of the identity reaches a distant observer?</td><td>Both numbers arrive, in the second and third moment, and very small.</td><td>proof; 266 numbers predicted in advance</td></tr>
+<tr><td>@sec-mirror<br><code>close-encounter</code></td><td>What changes when a small body flies past?</td><td>A stiff object acts like a mirror whose place follows from its static tide.</td><td>partly derived; 67 predictions</td></tr>
+<tr><td>@sec-inside<br><code>interior-response</code></td><td>What does an encounter reveal about the inside?</td><td>Three numbers. Different bodies can share them; two multipoles can exclude all fluids.</td><td>proofs; two sets of predictions, both failed in part</td></tr>
+<tr><td>@sec-hidden<br><code>hidden-structure</code></td><td>Can equal static tides hide different insides?</td><td>Yes. A static tide does not know how matter reacts.</td><td>proof; three pairs of stars</td></tr>
+<tr><td>@sec-speed<br><code>conversion-rate</code></td><td>Does gravity show how fast matter reacts?</td><td>Hardly in slow tides; in the damping of one line.</td><td>proofs; six stars predicted in advance</td></tr>
+<tr><td>@sec-horizon<br><code>horizon-tests</code></td><td>What does an orbiting body notice when the horizon is missing?</td><td>The heat of a hole in jumps, a static tide made of echoes, orbits that can stop.</td><td>proofs; 21 runs predicted in advance</td></tr>
+</tbody></table>
+
+<h2 id="sec-setting">What is compared</h2>
+
+<p>The same disturbance is sent to two bodies: a Schwarzschild black hole (“the hole”) and an object without a horizon. Both have the same mass, except in @sec-matched, where the masses differ on purpose. Outside the surface of the object the space-time is then the same. A potential barrier near $r=3M$ turns back most of a slow wave. What gets through is lost in the hole, while an object can send it back (@fig-setting). The difference between the two outgoing waves,</p>
+<eq>\Delta\Psi=\Psi_{\text{object}}-\Psi_{\text{hole}}\,,</eq>
+<p class="cont">therefore holds everything that the outside can learn about the object.</p>
+
+<figure id="fig-setting" data-src="setting"><figcaption>The comparison. The shaded curve is the potential barrier that a quadrupole wave meets. What passes it is lost in the hole (top). An object sends it back later, changed by its surface (bottom). Distances are light travel times; on this scale the horizon lies infinitely far to the left.</figcaption></figure>
+
+<p><b>Objects.</b> The library of the project contains <i>gravastars</i> (vacuum energy inside a thin shell), <i>thin-shell wormholes</i> (a throat that leads to a second exterior), <i>boson stars</i> (a diffuse ball of a scalar field) and <i>quantum horizons</i> (a horizon replaced by a surface that reflects a part of each wave). Walls that reflect or absorb a given share are the simplest test objects. Neutron stars appear in Sections 5 to 7, because their matter is understood best. A shaded box at the end of each of these sections says what carries over to the exotic objects.</p>
+
+<table id="tab-terms" class="terms">
+<caption>Terms used in this report.</caption>
+<tbody>
+<tr><td>Static response $B$</td><td>How strongly an object answers a tide that does not change. Outside the object the static field is $U+B\,D$, where $U$ grows and $D$ decays with distance. The hole has $B=0$. Objects with $B&lt;0$ are called <i>stiff</i> here. Those with $B&gt;0$ <i>yield</i>, as fluid stars do in polar waves. For axial quadrupole waves $B/12$ is the tidal Love number in units of $M^5$.</td></tr>
+<tr><td>Absorption $A$</td><td>What an object takes from slow waves: 64 for the hole, 0 for an object that keeps nothing.</td></tr>
+<tr><td>Moments</td><td>Integrals of a signal over time. The zeroth moment is the area under the signal, the first moment weights it with $t$, the second with $t^2$.</td></tr>
+<tr><td>Line, mode</td><td>A frequency at which an object rings by itself. The faster the ringing is damped, the broader the line.</td></tr>
+<tr><td>Echo</td><td>A wave sent back by the surface. It is late by twice the depth of the surface behind the barrier, measured as light travel time.</td></tr>
+<tr><td>Tidal heating</td><td>The energy that a hole takes from a body in orbit around it.</td></tr>
+<tr><td>Multipole $l$</td><td>The shape of a disturbance: $l=2$ quadrupole, $l=3$ octupole.</td></tr>
+<tr><td>Axial, polar</td><td>The two kinds of waves on a spherical background. Axial waves only drag matter around the centre; polar waves also displace and compress it. A body in orbit sends out mostly polar waves.</td></tr>
+<tr><td>$M/R$ and $\varepsilon$</td><td>Compactness, mass over radius: 0.5 for the hole, about 0.1 to 0.3 for neutron stars. A surface next to the horizon lies at $r=2M(1+\varepsilon)$.</td></tr>
+<tr><td>Units</td><td>$G=c=1$, and the mass of the object is $M=1$ unless stated. For 30 solar masses, $1M$ is 44 km or 0.15 ms; for a million solar masses it is 4.9 s.</td></tr>
+</tbody></table>
+
+<p><b>Kinds of evidence.</b> The labels keep different levels of certainty apart. {{proved}}: derived under conditions that are stated. {{numerical}}: calculated with controlled errors, no proof. {{in advance}}: predicted and stored in the repository before the test was calculated. {{estimate}}: an order of magnitude from simplified physics. {{linear theory}}: argument and calculation agree, but the model itself is the weak point, because strong effects would change the object. {{conjecture}}: plausible and not tested.</p>
+
+<h2 id="sec-answers">Answers to the comments on Report 2</h2>
+
+<p>The corrected junction condition of the thin-shell wormhole, the issue raised with Report 1, is used throughout, and all wormhole results were calculated again. @tab-points at the end of this section goes through the 17 points one by one.</p>
+
+<h3 id="sec-identity">The time-integrated difference (points 12 to 17)</h3>
+
+<p>Report 2 proposed that the time integral of the difference measures a static property. It tested this on finite records and left the proof open. The proof exists, and it gives a second statement as well:</p>
+
+<eq id="eq-zeroth">\int_0^\infty\!\Delta\Psi\,dt=B\,N\,,\qquad N=\frac{D(x_o)\,J}{5}\,,\qquad J=\int D\,\dot\Psi_0\,dx\,,</eq>
+<eq id="eq-first">-\int_0^\infty\!\Big(t+\frac{J_1}{J}\Big)\,\Delta\Psi\,dt=\frac{64-A}{5}\,N\,,\qquad J_1=\int D\,\Psi_0\,dx\,.</eq>
+
+<p>$\Psi_0$ and $\dot\Psi_0$ are the initial field and its rate of change, and $x_o$ is the place of the observer. $N$, $J$ and $J_1$ depend on the source and the observer only, $B$ and $A$ on the object only. In words: the area under the difference gives the static response, and how late this area arrives gives the absorption that is missing. For every object that absorbs nothing the right side of @eq-first is $64/5=12.8$ times $N$, whatever the object is made of. {{proved}} The number itself is not new. It is the known absorption of a slowly changing tide by a Schwarzschild hole [[chakraborty2025]].</p>
+
+<p>The derivation follows the order suggested in the comments.</p>
+<ol class="steps">
+<li><b>Transform (point 12).</b> Multiply the wave equation $\ddot\Psi-\Psi''+V\Psi=0$ by $e^{-st}$ and integrate over time. Let $h$ be the solution that decays outwards. Let $\lambda=u'/u$ be the slope, at a point $x_m$ between object and source, of the solution $u$ that the inside allows. Subtracting the Green functions of object and hole gives the transform of the difference,
+<eq id="eq-kappa">\int_0^\infty\!e^{-st}\,\Delta\Psi\,dt=\kappa(s)\,h(x_o)\!\int\! h\,(\dot\Psi_0+s\Psi_0)\,dx\,,\qquad \kappa\,h(x_m)^2=\frac{\lambda_{\text{hole}}-\lambda_{\text{obj}}}{(\lambda_{\text{obj}}-\lambda_{\text{out}})(\lambda_{\text{hole}}-\lambda_{\text{out}})}\,.</eq>
+One function $\kappa(s)$ holds everything about the inside. Its poles are the modes.</li>
+<li><b>Zero frequency (points 13 and 14).</b> At $s=0$ the hole selects the static solution $U$, which is regular at the horizon, and the object selects $U+B\,D$. With $U'D-UD'=5$ this gives $\kappa(0)=B/5$, and with it @eq-zeroth.</li>
+<li><b>Source factor (point 15).</b> At $s=0$ the function $h$ becomes $D$, so $N=D(x_o)J/5$. The dimensions agree: $\int\!\Delta\Psi\,dt\sim M$, $B\sim M^5$, $N\sim M^{-4}$.</li>
+<li><b>First moment.</b> The wave equation gives $\frac{d}{dx}\big(u^2\,\partial\lambda/\partial s\big)=2s\,u^2$. As $s\to0$ the quantity $u^2\,\partial\lambda/\partial s$ is therefore the same at every place. It is 0 for a regular centre or a reflecting wall, $U(2M)^2=64$ for a horizon, and $A$ for a surface that absorbs. A wormhole loses waves into its second exterior, but at low frequency this loss vanishes faster than $s$, so it counts as absorbing nothing. This gives @eq-first.</li>
+<li><b>Conditions (point 16).</b> Needed are (a) a source inside the common exterior that is confined or falls off fast enough, (b) no growing, undamped or static mode, and (c) $l\ge1$. Then the modes decay exponentially and the branch cut leaves a tail $t^{-7}$ or faster. The integrals converge absolutely, and by Abel’s theorem they equal the limit $s\to0$.</li>
+<li><b>Example by hand (point 17).</b> Take a sphere of radius $a$ in flat space, with $V=6/x^2$ and the regular solution $x^3$ in place of the hole. If the sphere reflects ($\Psi=0$), then $B=-a^5$ and the first moment is zero, because nothing is absorbed on either side. If it absorbs ($\Psi'=\dot\Psi/\zeta$), then $B=\tfrac32a^5$ and the first moment is $-\tfrac54a^6/\zeta$ in units of $N$. For $l=0$ the first moment would depend on the observer, so condition (c) is necessary.</li>
+</ol>
+
+<figure id="fig-moments" data-src="moments"><figcaption>Test of the two statements for the standard pulse. $B$ comes from the static equation and the moments come from evolved waves, so the two axes are independent. Left: the integral. Right: the first moment, after the calculated effect of the late-time tail has been removed. It is 12.8 for everything that absorbs nothing. The bars show the predictions for four walls that absorb.</figcaption></figure>
+
+<p><b>Test.</b> For 16 gravastars, wormholes and walls, each with two different pulses, the integral agrees with $B\,N$ to $7.2\cdot10^{-5}\,N$ and the first moment with @eq-first to $0.02\,N$ (@fig-moments). {{numerical}} The comments pointed out that the end of the records had been chosen after looking at them. It is now smoothed by a rule that uses only the frequencies of the modes and is fixed before the integral is evaluated. For five of the objects the values were predicted in advance, in ten cases. All ten first moments agree. Of the ten integrals three agree and seven stayed undecided, because the error formula fixed beforehand had left out amplified rounding errors. With the formula corrected afterwards all 32 cases agree. {{in advance}}</p>
+
+<p><b>Long-lived modes</b> are the main obstacle in practice, as the comments expected. For the wormhole with $r_0=2.0005M$ a hand-chosen end of the record gave $-2.579$ instead of $-0.512$. The slowest mode was still ringing there, and its calculated effect reproduces the wrong value ($-2.5792$). Averaging over two end points half a period apart gives $-0.51175$ from the same record.</p>
+
+<p><b>Is $B$ a Love number?</b> The caution in the comments was right. For a vacuum exterior $B/12$ is the axial Love number, but for the state of matter that the time integral selects. This matters for the wormhole. Its shell fluid keeps its angular momentum in a slowly growing tide, and then the Love number is $16/[5(25+12\,\ln\,\xi)]$ with $\xi=r_0/2M-1$. The published value has 31 in place of 25 [[cardoso2017]]. Leaving out the contribution of the shell reproduces it.</p>
+
+<p><b>Boson stars.</b> Their exterior is only nearly empty, as the comments noted. For two diffuse stars with an exactly empty exterior the integral agrees to 2 parts in a million. Their first moments came out as 13.626 and 13.102; with the tail that the record cuts off, calculated afterwards, 13.621 and 13.101 are expected. For the library’s own records the first moment does not come out near 12.8. Small errors of the background are the likely reason, but this was not tested.</p>
+
+<p><b>Use.</b> $N$ falls as $1/r_o^2$, so neither moment reaches a distant detector. Both are exact checks for simulations: a code that evolves an object without absorption has to return $B\,N$ and $12.8\,N$.</p>
+
+<h3 id="sec-matched">The gravastar tuned to the hole’s frequency (points 1 to 5)</h3>
+
+<p>The pair of Report 2 is confirmed: compactness 0.403730968 and mass ratio 1.205185351 give the least damped frequency of the hole to $6\cdot10^{-16}$. Nothing else matches; the second modes differ by 28.6 %. Two conditions (frequency and damping) fix the two free numbers, so matches are isolated points and not a curve. Between compactness 0.372 and 0.485 there are three, and only this one joins the two least damped modes. No freedom is left for an overtone.</p>
+
+<p><b>With the same pulse the early signals differ.</b> Gain and delay were fitted in the ringdown and then kept. If the gravastar is used to describe the hole’s signal, the squared error is 0.087 % in the ringdown and 43.5 % before it. In the other direction it is 0.080 % and 336 %. Two solvers, three observers and a free mass do not remove the difference. The reason lies in the residues: the same pulse makes the gravastar ring 2.6 times louder, so a gain that is right for the ringdown is wrong before it. {{numerical}}</p>
+
+<p><b>This is not yet a signature of the inside.</b> In 43 of 60 comparisons a wrong pulse did at least as much damage to the early signal as the wrong object. If the pulse is free, the difference disappears altogether (@fig-imitation). An exact formula explains this: object 2 returns the signal of object 1 if the spectrum of the pulse is multiplied by $T_1/T_2$, the ratio of the two transmission functions. {{proved}} The imitation has a price. A gravastar that imitates a hole needs time. A hole that imitates a gravastar needs energy: 49 times as much for a perfect copy, but only twice as much for an error of 0.5 % with a pulse of $24M$.</p>
+
+<figure id="fig-imitation" data-src="imitation"><figcaption>One gravastar and one hole with the same ringdown frequency. Left: both are struck by the same pulse, and the hole’s signal is fitted in the grey window. Right: the hole is struck by a pulse built from 25 delayed copies. The returned signal comes from one direct evolution of the hole.</figcaption></figure>
+
+<p>What would separate the two is an independent limit on the incident pulse, or one source that has to explain several multipoles at once. {{conjecture}}</p>
+
+<h3 id="sec-designed">The designed pulse (points 6 to 11)</h3>
+
+<p>The corrected junction condition changes the damping of the wormhole’s modes. The matching gravastar moves from compactness 0.4694 to 0.4772, and the pulse was designed again: three copies over $25.8M$. Its effect was now evolved directly. The mode amplitudes agree with the values calculated from residues to 0.5 % of the uncancelled amplitude. The late misfit between wormhole and gravastar falls from 72 % for a single pulse to 0.010 %. {{numerical}}</p>
+
+<p class="lead">The comments called this engineered rather than generic. The tests support that view:</p>
+<ul>
+<li>Random errors of 0.1, 0.3 and 1 % in delays and weights raise the misfit to 0.013, 0.04 and 0.29 % (medians). The worst of 40 trials at 1 % gives 7 %. The same pulse on a wormhole with $r_0=2.006M$ instead of $2.005M$ leaves 3.9 %.</li>
+<li>Only 11 % of the late power is left, and over the whole record the misfit rises from 4.4 to 12.5 %.</li>
+<li>Among thirteen source histories, ordinary smooth envelopes weaken the faster mode first and leave the slow ones. The only simple history that comes close is a steady source that lasts one period of the second slow mode ($20.3M$). It leaves 0.72 %, and its duration has to be right to about 2 % for an error below 5 %.</li>
+</ul>
+<p>Nothing is claimed about the shortest possible source.</p>
+
+<table id="tab-points" class="long">
+<caption>The 17 recommended follow-ups and what became of them.</caption>
+<thead><tr><th>No.</th><th>Asked for</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Map the matches in compactness and mass ratio</td><td>Isolated points: (0.40373, 1.2052), (0.41241, 1.5408), (0.48450, 1.4124). Only the first joins the two least damped modes.</td></tr>
+<tr><td>2</td><td>Can overtones match as well?</td><td>No. One complex frequency uses up both free numbers.</td></tr>
+<tr><td>3</td><td>Residues and transfer functions</td><td>Predicted gain 0.365 and delay $-3.88M$; fitted 0.381 and $-3.99M$.</td></tr>
+<tr><td>4</td><td>Fixed, independent windows</td><td>Fixed in a protocol before the calculation. Parameters fitted once and kept, and also fitted again in later windows.</td></tr>
+<tr><td>5</td><td>Vary pulse and observer</td><td>Six pulses. Observers at 75, 95 and $140M$: early error 42 to 44 %.</td></tr>
+<tr><td>6</td><td>Evolve the composite pulse directly</td><td>Done. Agrees with the residues to 0.5 % of the uncancelled amplitude.</td></tr>
+<tr><td>7</td><td>Perturb delays and weights</td><td>Misfit 0.013, 0.04 and 0.29 % for errors of 0.1, 0.3 and 1 %.</td></tr>
+<tr><td>8, 9</td><td>Other numbers of copies, durations, smooth and motivated sources</td><td>Thirteen histories, two of them steady. Designed smooth sources of 26 to $60M$ also work; ordinary envelopes do not.</td></tr>
+<tr><td>10</td><td>Report norm, relative error and noise-weighted difference separately</td><td>Late power 11 %; relative error 0.010 %; difference in white noise over the whole record falls from 0.255 to $0.150M$. Not weighted with the noise curve of a detector.</td></tr>
+<tr><td>11</td><td>Repeat with the corrected wormhole</td><td>Done throughout.</td></tr>
+<tr><td>12&#8209;16</td><td>Derivation, limit, basis, source factor, conditions</td><td>Steps 1 to 5 of @sec-identity.</td></tr>
+<tr><td>17</td><td>Examples that can be solved by hand</td><td>Step 6 of @sec-identity.</td></tr>
+</tbody></table>
+
+<h2 id="sec-far">What reaches a distant observer</h2>
+
+<div class="qa"><p><b>Question.</b> Equation @eq-zeroth holds near the object. What is left of it far away, where detectors are?</p><p><b>Answer.</b> The same two numbers arrive, but only in the second and third moment of the signal, and they are very small.</p></div>
+
+<p>Far away the area under the difference and its first moment vanish. The static response appears in the second moment. With the retarded time $u$, the clock of the distant observer,</p>
+<eq id="eq-second">\int\!\Delta\Psi\,du=\int\! u\,\Delta\Psi\,du=0\,,\qquad \int\! u^2\,\Delta\Psi\,du=\frac{2}{15}\,B\,J\,.</eq>
+<p>The reason is that the far zone passes on a quadrupole only as its second time derivative. The absorption sits in the third moment. That moment grows with the logarithm of the length of the record, but the logarithm is the same for every object and known in advance, so it can be removed. {{proved}} For a gravastar that had not been used before, the evolved waves confirm the second moment to $5\cdot10^{-5}$ and the third to $10^{-3}$. For a new wormhole, which rings longer, it is $2\cdot10^{-4}$ and $7\cdot10^{-3}$, and there a better way of reading the records had to be added later. {{in advance}} @tab-recover lists what an observer can conclude from this.</p>
+
+<table id="tab-recover">
+<caption>What the waves of a pulse can give away.</caption>
+<thead><tr><th>Known</th><th>Follows</th><th>Stays hidden</th></tr></thead>
+<tbody>
+<tr><td>object and hole struck by the same, known pulse</td><td>static response and absorption</td><td>neither of the two</td></tr>
+<tr><td>two objects and a hole struck by the same, unknown pulse</td><td>the ratio $B_1/B_2$ of the static responses</td><td>each response by itself</td></tr>
+<tr><td>one waveform, pulse unknown</td><td>the mass</td><td>everything about the object</td></tr>
+</tbody></table>
+
+<p><b>Size.</b> The effect falls off as steeply as a static tide. For a gravastar of radius $2.34M$ the second moment changes by 26 % if the pulse starts at $2.5M$, by 1.3 % at $4M$ and by 0.0091 % at $10M$. The frequencies below $\omega M=0.05$, which carry the static response, hold between $1.3\cdot10^{-14}$ and $1.2\cdot10^{-6}$ of the power of $\Delta\Psi$. {{numerical}} For pulses from outside, this route is of theoretical interest only. That is why the next study brings a body close to the object.</p>
+
+<p class="eco"><b>For the exotic objects.</b> Agreement of both numbers with those of a hole does not prove a horizon: a reflecting boundary with $B=0$ and $A=64$ can be written down. A surface very close to the place of the horizon has almost no static response, but its missing absorption stays. At low frequency a surface that returns the share $\varrho$ of the amplitude absorbs $(1-\varrho)/(1+\varrho)$ of what a hole absorbs, and not $1-\varrho^2$, the factor in common use. {{proved}} for axial waves.</p>
+
+<h2 id="sec-mirror">Close encounters: the static tide places a mirror</h2>
+
+<div class="qa"><p><b>Question.</b> Pulses are artificial. What changes when a small body flies past the object?</p><p><b>Answer.</b> For a stiff object that absorbs nothing, the wave changes as if there were a perfect mirror, and the static response alone says where the mirror is.</p></div>
+
+<p>Continue the static field of the outside inwards as if there were no object. For $B&lt;0$ it vanishes at exactly one radius $r_B$:</p>
+<eq id="eq-mirror">U(r_B)+B\,D(r_B)=0\,.</eq>
+<p>A reflecting sphere at $r_B$ changes the wave of the encounter nearly as the object does, and nothing is fitted (@fig-sphere). On parabolic orbits down to a closest approach of $4.2M$ (a body that comes within $4M$ is captured), object and mirror differ by about 1 % of the change. The largest difference is 3.3 % for the gravastars and 4.3 % for the uniform stars to which the law applies. {{numerical}} Whether it applies is decided beforehand: an estimate from static integrals must not exceed 5 %, and the mirror must lie at least $0.05M$ outside the place of the horizon. In the simplest case the reason can be proved: the next terms in frequency nearly cancel between object and mirror.</p>
+
+<p><b>Test.</b> For 13 new objects 67 such differences were predicted in advance, and 65 predictions hold. The two that fail belong to the fastest orbit (half the speed of light at a great distance). There object and mirror differ by 3.0 and 3.7 % instead of at most 2.3 and 3.4 %. {{in advance}}</p>
+
+<table id="tab-size" class="num">
+<caption>Size of the change on parabolic orbits: $\Delta\Psi/\Psi$ in per cent, the root of the ratio of the energies, for $l=2$. {{numerical}}</caption>
+<thead><tr><th>Closest approach</th><th>$4.2M$</th><th>$5M$</th><th>$6M$</th><th>$8M$</th><th>$12M$</th></tr></thead>
+<tbody>
+<tr><td>gravastar, $M/R=0.30$</td><td>2.1</td><td>1.4</td><td>0.61</td><td>0.11</td><td>0.0092</td></tr>
+<tr><td>gravastar, $M/R=0.4273$, shell set vibrating</td><td>61</td><td>35</td><td>19</td><td>4.4</td><td>0.12</td></tr>
+<tr><td>reflecting sphere at $2.5M$</td><td>4.3</td><td>2.5</td><td>1.1</td><td>0.22</td><td>0.018</td></tr>
+<tr><td>surface at the horizon that returns half the amplitude</td><td>1.4</td><td>0.97</td><td>0.40</td><td>0.053</td><td>0.0013</td></tr>
+<tr><td>perfect mirror at the horizon, first echo only</td><td>2.7</td><td>1.8</td><td>0.75</td><td>0.093</td><td>0.0024</td></tr>
+<tr><td>perfect mirror at the horizon, all echoes together</td><td>21</td><td>13</td><td>7.5</td><td>3.1</td><td>1.0</td></tr>
+</tbody></table>
+
+<p>In the closest encounters a stiff object changes the wave by a few per cent, and by far more if its shell is set vibrating (@tab-size). Another mass, clock or orbit does not hide the change. Where it exceeds 1 % of the wave, 30 to 100 % of it remain after the best adjustment. The mirror picture fails for objects that yield ($B&gt;0$), for objects with a vibration inside the band of the encounter, for some mirrors within $0.05M$ of the horizon, where echoes dominate, and for surfaces that absorb.</p>
+
+<figure id="fig-sphere" data-src="sphere"><figcaption>Left: three gravastars of different radius whose shells were chosen such that $B=-60$ for all of them, and their common mirror (parabolic orbit, closest approach $4.2M$). Right: difference between object and mirror against the difference expected from static integrals, for all cases calculated. On the dashed diagonal both are equal.</figcaption></figure>
+
+<p><b>By-product: stability of gravastars.</b> In polar waves the thin shell of a gravastar is a single oscillator. This gives a closed formula for the sound speeds $v$ of the shell at which it is stable. {{proved}} If $v$ must not exceed the speed of light, a gravastar of this kind is stable only below $M/R=0.4528$. The one with 0.455, used in earlier stages of the project, has a growing polar mode for $v^2&lt;1.049$. The earlier results use axial waves only and are not affected.</p>
+
+<p class="eco"><b>For the exotic objects.</b> The three gravastars on the left of @fig-sphere cannot be told apart by such an encounter, up to a few per cent of a change that is itself a few per cent of the wave. The wave says where the mirror is, not what it is made of.</p>
+
+<h2 id="sec-inside">What an encounter tells about the inside</h2>
+
+<div class="qa"><p><b>Question.</b> Fluid stars yield to a tide, so the mirror does not describe them. How much of the inside does the wave of an encounter then contain?</p><p><b>Answer.</b> Three numbers, if the encounter is slow. Different bodies can share them, but two multipoles together can exclude a whole class of bodies.</p></div>
+
+<ul>
+<li><b>A neutron star answers like one strong oscillator in its own empty space-time.</b> The oscillator is the main vibration of the star, the f mode. Take it away, and what is left is nearly the response of the same geometry to axial waves, in which no matter moves. {{numerical}}</li>
+<li><b>The damping of this vibration is not independent information.</b> For nuclear matter, compactness, static response and frequency fix it to 0.5 % up to $M/R=0.25$ and to 1 % at 0.30. All ten predictions of damping rates made in advance hold. {{in advance}}</li>
+<li><b>These three numbers give the wave of a slow encounter.</b> On parabolic orbits the error is below 0.5 % of the change for 15 of 16 stars of nuclear matter. Fast encounters also excite pressure modes, which the three numbers do not contain. There the error is 0.2 to 3 %. {{numerical}}</li>
+<li><b>They do not identify the body.</b> For each star there is a gravastar with the same static response and the same frequency that is 15 to 33 % smaller. For nuclear matter the two differ by 0.8 to 4.3 % of the change (@fig-twins, left). {{numerical}}</li>
+</ul>
+
+<figure id="fig-twins" data-src="twins"><figcaption>A neutron star and a gravastar with the same mass, the same static quadrupole response and the same main frequency. Left: the change of the quadrupole wave in an encounter. Right: the size of each body as seen by the static tide of multipole $l$, in units of its true radius.</figcaption></figure>
+
+<p><b>What separates them is a second multipole.</b> Let $R_l$ be the radius of the uniform star that has the same mass and the same static response to a tide of multipole $l$. This is the size of the body as that multipole sees it. Then</p>
+<eq id="eq-order">\tfrac94M&lt;R_2\le R_3\le R_4\le\dots\le R</eq>
+<p>for every star of perfect fluid whose density does not increase outwards, whatever its equation of state. This holds in general relativity. {{proved}} The reason is that the static fields of all multipoles obey one equation, and the higher the multipole, the closer to the surface lies the matter that it weighs. The gravastar has the opposite order (@fig-twins, right). Gravastars that keep the order have a main frequency at least 27 % above that of the uniform star with the same $B$. Mass, two static responses and one frequency therefore separated all fluid stars from all stable gravastars of this kind that were tried. {{numerical}}</p>
+
+<p>All static multipoles together determine a fluid star completely, by a theorem of Krein on vibrating strings. No finite number of them does. {{proved}}</p>
+
+<p><b>Two sets of predictions failed in part.</b> The first assumed that real matter lies between two simple reference stars, which is wrong above $M/R=0.2$. In the second all ten damping rates were right, but the waves of only one star in five stayed within the allowed error. The search for the reason showed that the frequency grid had missed the narrow pressure modes. All calculations with stars were then repeated.</p>
+
+<p class="eco"><b>For the exotic objects.</b> The description by a few lines and a smooth rest holds for every linear body that absorbs nothing, gravastars included. The order @eq-order can exclude “a fluid star” without knowing the matter. It also means that a fluid star cannot imitate the vanishing static tide of a hole: its $B$ exceeds 1.18. It cannot prove a gravastar. For any finite set of static numbers and line frequencies there are other stable bodies that share them all. {{proved}}</p>
+
+<h2 id="sec-hidden">Equal static tides, different ringing</h2>
+
+<div class="qa"><p><b>Question.</b> Can two bodies answer static tides alike and still differ inside?</p><p><b>Answer.</b> Yes. A static tide shows how matter is arranged, mostly in the outer half of the body. It does not show how matter reacts.</p></div>
+
+<p>Three pairs of stars of 1.4 solar masses were constructed (@tab-pairs). The two stars of a pair have equal mass and equal tidal deformabilities $\Lambda_2$, $\Lambda_3$, $\Lambda_4$, to 3 parts in $10^8$ or better. One of them has a density jump between two phases of matter. In the other the density rises smoothly instead. The smooth star has one strong line, the star with the jump has two (@fig-hidden, left). {{numerical}}</p>
+
+<table id="tab-pairs" class="num">
+<caption>Pairs of stars with equal static tides. Lines in Hz.</caption>
+<thead><tr><th>Pair</th><th>$\Lambda_2$</th><th>$\Lambda_3$</th><th>$\Lambda_4$</th><th>smooth star</th><th>star with a jump</th></tr></thead>
+<tbody>
+<tr><td>1: simple model matter</td><td>7806.7</td><td>51020</td><td>329476</td><td>898.6</td><td>811.8 and 938.0</td></tr>
+<tr><td>2: nuclear crust and envelope</td><td>119.31</td><td>196.37</td><td>303.88</td><td>2285.6</td><td>2129.8 and 2452.1</td></tr>
+<tr><td>3: the same; the matter carries two solar masses</td><td>491.98</td><td>1164.05</td><td>2588.15</td><td>1729.5</td><td>1644.6 and 1790.5</td></tr>
+</tbody></table>
+
+<p><b>The cause is how matter reacts, not where it is.</b> When the tide pushes matter across the density jump, the matter can keep its phase or change it. If it changed at once, the star with the jump would also have a single strong line, within 0.16 % of that of its partner. A static tide cannot see the difference. It moves every surface of equal pressure to a new place, but compresses no piece of matter, so nothing has to react. This holds in general relativity and for all multipoles. {{proved}}</p>
+
+<figure id="fig-hidden" data-src="hidden"><figcaption>Left: response of the third pair to a tide of any frequency, from the strengths of the lines. Slow tides cannot tell the stars apart. Right: the most that any new arrangement of the matter inside a given radius can change the static tides, the mass inside kept, for five stars (lines: one of them; bands: all).</figcaption></figure>
+
+<p><b>Static tides do not reach the centre either.</b> Rearranging the matter inside 0.3 of the radius changes $\Lambda_2$ by at most 0.8 to 1.4 %, depending on the star, and $\Lambda_3$ by at most 0.04 to 0.09 % (@fig-hidden, right). The formula behind this is exact. {{proved}}</p>
+
+<p><b>Encounters.</b> While a body passes, the two stars of a pair differ by less than $10^{-3}$ of the wave. Later their lines get out of step, and after $3000M$ the difference reaches up to 0.84 of the wave. {{numerical}}</p>
+
+<p><b>A method that failed.</b> The damping of all lines together is fixed by static data. If one line is seen, its damping therefore shows how much is left for others. For ten new stars this gave the strength of the hidden line within 0.0054 of the static response in nine. For the tenth it said “none” although there is a weak one (0.020). The predicted frequency of the hidden line was wrong by 4 to 29 % in all nine, where 1 % had been allowed. Damping can show that a line is hidden, but not where. {{in advance}}</p>
+
+<p><b>A test for “not a fluid at rest”.</b> The order @eq-order can be written as a limit for measurable numbers, in weak gravity $\Lambda_3\ge0.1320\,\Lambda_2^{7/5}$. Of 403 gravastars 201 pass this test. A third multipole leaves 50, and 43 of these share seven static responses with some fluid. A single frequency excludes all 201. {{numerical}}</p>
+
+<p class="eco"><b>For the exotic objects.</b> The blindness of static tides is proved for perfect fluids. The thin shells of gravastars and wormholes differ: their static tide does depend on the state of the matter (@sec-tide). The lesson carries over all the same. Equal static tides, even in several multipoles, do not mean equal objects, but one line can separate them. The pairs are counterexamples, not models of real neutron stars; none of them satisfies every observed constraint.</p>
+
+<h2 id="sec-speed">Can gravity show how fast matter reacts?</h2>
+
+<div class="qa"><p><b>Question.</b> If static tides do not show the reaction of matter, do slow tides show its speed?</p><p><b>Answer.</b> Hardly. The speed shows only in the damping of the line that belongs to the boundary between the two phases.</p></div>
+
+<ul>
+<li><b>Slow tides are blind.</b> The static response and the next term, of order $\omega^2$, are the same for every finite speed. {{proved}} The first term that knows the speed is friction, and the density profile alone sets its upper limit. For stars of 1.4 solar masses made of eight kinds of matter, bulk viscosity cannot raise the dissipative tidal number $\Xi$ above 4 at 100 Hz. The published limit from GW170817, $\Xi$ below about 1200 [[ripley]], therefore excludes no bulk viscosity.</li>
+<li><b>Most boundaries are slow.</b> If strangeness or lepton number has to move across the boundary, or if one neutron has to become three quarks, the conversion takes between 70 and $2\cdot10^{12}$ times $1/\omega$. Only a transition that changes neither keeps pace with the oscillation, and only in cold matter. {{estimate}}</li>
+<li><b>A published law for a moving boundary</b> [[alford2014]] produces more heat than there is free energy. {{proved}} With the corrected condition the friction that it was meant to supply is at most $3\cdot10^{-4}$ of what gravitational waves supply in the example star.</li>
+</ul>
+
+<div class="beside">
+<figure id="fig-lines" data-src="lines"><figcaption>The two lines of the star with a jump in pair 2 while the conversion of matter gets faster. Small numbers: conversion time multiplied by the frequency.</figcaption></figure>
+<div>
+<p><b>One function of the star contains its lines at every speed.</b> {{proved}} @fig-lines shows an example. With slow conversion there are two narrow lines, with fast conversion there is one. In between both are broad, because friction at the boundary damps them.</p>
+<p>For six new stars the result of fast conversion was predicted from three numbers of the slowly converting star. All six predictions hold, the frequency to 0.005 % and the largest damping to 0.51 %. {{in advance}}</p>
+<p>Read the other way round, the figure shows what a measurement could give. The frequencies tell slow from fast. Only the width of the lines tells how slow.</p>
+</div>
+</div>
+
+<p class="eco"><b>For the exotic objects.</b> This study needs matter with two phases. The counterpart in a gravastar or a wormhole is friction in the surface. There the static tide does notice it, as the next section shows.</p>
+
+<h2 id="sec-horizon">What an orbiting body notices when the horizon is missing</h2>
+
+<div class="qa"><p><b>Question.</b> A hole takes energy from a body in orbit, a reflecting surface does not. A hole has no static tide, a surface near the horizon has a small one. Are these the signatures to look for?</p><p><b>Answer.</b> Both statements describe one and the same process, and both mislead for a real inspiral.</p></div>
+
+<h3 id="sec-heat">The same heat, but in jumps</h3>
+
+<p>Close to the place of the horizon a surface can do only one thing: return the amplitude $K(\omega)$ of a wave that falls on it, $\psi=e^{-i\omega x}+K(\omega)\,e^{i\omega x}$. The hole has $K=0$, a perfect mirror $|K|=1$. From $K$ follows exactly what a body on a circular orbit loses per unit of time:</p>
+<eq id="eq-loss">P_{\text{object}}-P_{\text{hole}}=2F_H\,\mathrm{Re}\,\frac{\zeta K}{1-\rho K}\,.</eq>
+<p>$F_H$ is the power that the hole would swallow, $\rho$ the amplitude that the barrier turns back towards the surface, and $\zeta$ a phase factor of the orbit. {{proved}} Averaged over a band that contains many lines, the right side vanishes. On average the object takes from the orbit what the hole takes, however well it reflects. {{proved}}</p>
+
+<p>What differs is the timing. Waves trapped between surface and barrier build up only at certain frequencies, the lines. Between two lines a mirror takes nothing. At a line it takes at once what the hole would swallow over the whole distance $\Delta\omega$ to the next line. For the orbit this is a sudden step of the frequency,</p>
+<eq id="eq-jump">\delta\omega=\frac{F_H}{F_\infty}\,\Delta\omega\,,</eq>
+<p>where $F_\infty$ is the power radiated to infinity and $\Delta\omega$ is about $\pi$ divided by the depth of the surface. {{proved}} for a line that the orbit crosses at a given rate; solutions in time confirm it (@fig-heat, left). {{numerical}}</p>
+
+<figure id="fig-heat" data-src="heat"><figcaption>Left: energy that an object at the centre takes while a small body spirals inwards ($q$ is the mass ratio). The hole takes it steadily, the reflecting surfaces take it in steps around the same curve. Right: strength of the heating that a fit with waveforms of a hole finds for 144 perfectly reflecting surfaces at random depths. Zero means no heating, one the heating of a hole.</figcaption></figure>
+
+<p><b>A real inspiral passes few lines.</b> Published arguments say that a surface which stores energy ends up inside its own horizon unless it lies far enough outside [[carballo,addazi,chen2019]]. With the energy of the steps this leaves 0 to 2 lines in the band of an inspiral. {{estimate}} One to three jumps cannot be described as a “strength of heating”. For the 94 surfaces with one to three lines the fit gives anything between $-22$ and $+17$ times the heating of a hole, never a value within 0.27 of 1, and leaves up to 27 rad of phase (@fig-heat, right). {{numerical}} The usual formula, the heating of a hole times $1-|K|^2$ [[datta]], fails at both ends. In two examples with $|K|=0.001$ it is about 130 and 330 times too small, and close to $|K|=1$ it is off by more than 100 rad.</p>
+
+<h3 id="sec-rotating">Orbits that stop</h3>
+
+<div class="beside">
+<figure id="fig-caught" data-src="caught"><figcaption>Three inspirals around a reflecting object with spin 0.7 and its surface at $\varepsilon=10^{-10}$. Percentages: amplitude lost at each reflection.</figcaption></figure>
+<div>
+<p>A rotating object gives energy to slow waves. The step @eq-jump then goes backwards and can hold the body at the line (@fig-caught). Three conditions have to be met together: the surface absorbs little, the object is stable by itself, and the body is light.</p>
+<p>For spin 0.7 the amplitude lost at each reflection has to lie between 0.14 and 1.5 %, and at $\varepsilon=10^{-10}$ the mass ratio has to be below a few times $10^{-5}$. {{linear theory}} The threshold is the one published for clouds of light particles around a hole [[tomaselli]].</p>
+<p>If such objects existed in this window, small bodies would pile up at fixed orbits instead of falling in. An inspiral that is seen to pass a line excludes the window for its object.</p>
+</div>
+</div>
+
+<h3 id="sec-tide">The static tide is a train of echoes</h3>
+
+<p>Switch on a tide around a reflecting surface. The answer comes in pulses, one for each echo, and the average of the pulses is the static Love number $k_0=B/12$ (@fig-tide, left):</p>
+<eq id="eq-tide">k_0=-\frac{32}{15}\,\frac{M}{\tau}\,,\qquad\qquad k(\omega)=\frac{16}{15}\,\frac{i\omega}{16\pi\eta-i\omega L}\quad(\omega L\ll1)\,,</eq>
+<p>where $\tau=2L$ is the time between two echoes and $\eta$ the viscosity of the surface ($16\pi\eta=1$ and $L=0$ for a hole). {{proved}} to leading order. This explains why the published Love numbers of such objects contain the logarithm of the distance to the horizon [[cardoso2017]]: the logarithm is the delay of the echo. Two things follow.</p>
+<ul>
+<li><b>It is a constant only for tides much slower than an echo.</b> Within the band of an inspiral it changes sign (@fig-tide, right). Forecasts use a constant [[maselli]].</li>
+<li><b>It needs a surface without friction.</b> Below $\omega=16\pi\eta/L$ the static tide disappears, and the surface takes $1/(16\pi\eta)$ times the heat of a hole instead. “A hole has no static tide, everything else has one” is therefore not a safe test. The elastic and the heating part of the slow tide together are safe.</li>
+</ul>
+
+<p>The state of the matter counts here. If the fluid in the throat of a wormhole keeps its angular momentum, the static tide is half that of a wall in the same place. If the fluid is at rest, almost nothing is left. The second case was published recently [[chen2026]] and comes out here as well. {{proved}} for axial tides.</p>
+
+<figure id="fig-tide" data-src="tide"><figcaption>Left: a distant body is put in place around a mirror, and the answer comes in pulses. Their average is the static tide. Right: the response against frequency for a mirror, a gravastar and a wormhole near the horizon. The curve is the formula for a perfect reflector, the points are exact solutions.</figcaption></figure>
+
+<h3 id="sec-library">The objects of the library</h3>
+
+<table id="tab-library">
+<caption>What a circular inspiral shows of the library’s objects. The band of its main wave ends at $\omega M=0.136$. {{numerical}}</caption>
+<thead><tr><th>Object</th><th>Static tide $k_0$</th><th>First line, $\omega M$</th><th>Seen in an inspiral</th></tr></thead>
+<tbody>
+<tr><td>gravastars, $M/R=0.40$, 0.44, 0.47, 0.49</td><td>$-0.96$, $-0.51$, $-0.29$, $-0.16$</td><td>none below 0.6; 0.52; 0.42; 0.34</td><td>no heating, a static tide</td></tr>
+<tr><td>wormhole, $r_0=2.0005M$</td><td>$-0.043$</td><td>0.122</td><td>one jump of 0.2 % in frequency, at $r=6.3$ to $6.5M$</td></tr>
+<tr><td>wormholes, $r_0=2.005$, 2.02, $2.05M$</td><td>$-0.065$, $-0.091$, $-0.118$</td><td>0.18; 0.23; 0.28</td><td>no heating, a static tide</td></tr>
+<tr><td>quantum horizons of the library’s energy scales</td><td>0</td><td>one to three broad lines in the band</td><td>fitted heating $-2.9$ to 4.5; easy to tell from a hole</td></tr>
+<tr><td>quantum horizon of natural scale, a million suns</td><td>0</td><td>six to ten broad lines in the band</td><td>fitted heating 1.01 to 1.08; looks like a hole</td></tr>
+</tbody></table>
+
+<p><b>Which surfaces show jumps?</b> The first line enters the band when $\varepsilon$ falls below $1.2\cdot10^{-6}$ for a wall, $6.8\cdot10^{-5}$ for a gravastar and $4.0\cdot10^{-4}$ for a wormhole. At the line of the most compact wormhole a body with the mass ratio $10^{-5}$ gets 1800 to $2600M$ ahead of its schedule; for a million suns this is 2.5 to 3.6 hours. {{numerical}}</p>
+
+<p><b>What this rests on.</b> The surface is assumed to return polar waves like axial ones. For gravastars next to the horizon this was checked against eight published frequencies [[pani2010]]. They agree to $6\cdot10^{-5}$ in $\omega M$, about the rounding of the published numbers. For the wormhole it is an assumption. One exception is known: the shell of a gravastar can also vibrate by itself. That line lies in the band only if $v^2$ of the shell exceeds the edge of stability by less than 12 to 19 %, depending on the compactness. The quantum horizon of natural scale that looks like a hole in an inspiral still betrays itself by echoes after a short signal. Boson stars are not covered, because they trap no waves near a horizon.</p>
+
+<p><b>Test.</b> For three new objects the passage of an orbit was predicted from nothing but the static tide. Of 21 runs in time, 18 let the orbit react, and in all 18 the body was caught or passed as predicted. Of the 21 runs 19 stay inside every tolerance; two miss the final frequency. {{in advance}} The first attempt at this test broke down because of a feedback loop in the numerical method, which has nothing to do with the objects. It is kept in the record. Neither the prediction nor the tolerances were changed.</p>
+
+<h2 id="sec-together">What it means together</h2>
+
+<p class="lead">The project set out to find which late features of the response differ from those of a black hole, what produces them, which of them are shared and which belong to one kind of object. The seven studies give this answer.</p>
+<ul>
+<li><b>Shared by every object that absorbs nothing:</b> the first moment in @eq-first, and with it the missing absorption at low frequency.</li>
+<li><b>Set by the place of the surface:</b> the delay of the echoes, the lines and their spacing, the jumps of an orbit and, near the horizon, the static tide. One length, the depth of the surface, stands behind all of them.</li>
+<li><b>Set by the matter in the surface:</b> friction, which erases the static tide; the state of a wormhole’s shell, which halves or removes it; the vibration of a gravastar’s shell.</li>
+<li><b>Characteristic of one family near the horizon:</b> very little. The depths found with quadrupole and octupole tides at $\varepsilon=10^{-10}$ are equal for a wall. They differ by 1.0 % for a gravastar and by 2.8 % for a wormhole.</li>
+<li><b>Able to hide the difference from a hole:</b> an unknown source (@sec-matched), and a surface with many lines in the band (@sec-heat).</li>
+</ul>
+
+<p>@tab-means says what would follow from a measurement, and what would not.</p>
+
+<table id="tab-means">
+<caption>What a measurement would tell.</caption>
+<thead><tr><th>Measured</th><th>Tells</th><th>Does not tell</th><th>What would add it</th></tr></thead>
+<tbody>
+<tr><td>one ringdown frequency</td><td>one relation between mass and compactness</td><td>the object: others share the frequency at isolated points, and an unknown source hides the rest</td><td>a limit on the source, or several multipoles with one source</td></tr>
+<tr><td>static quadrupole tide</td><td>one length: the place of the mirror, or the depth of a surface near the horizon</td><td>the family, the reflectivity, how matter reacts</td><td>echoes; the octupole tide; one line</td></tr>
+<tr><td>static tide is zero</td><td>nothing certain: a hole, a soft surface, or any surface with friction</td><td>whether there is a horizon</td><td>the heat of the same slow tide</td></tr>
+<tr><td>several static multipoles</td><td>can exclude whole classes, such as all fluids</td><td>what the body is; its centre; how its matter reacts</td><td>one frequency</td></tr>
+<tr><td>strength of the heating from a fit</td><td>that something differs from a hole</td><td>the reflectivity: the value can be anything</td><td>a search for jumps</td></tr>
+<tr><td>one jump of the orbit</td><td>reflection at this frequency; its size gives the depth</td><td>how perfect the reflection is, if the line is narrow</td><td>a second jump at the distance $\Delta\omega$; echoes</td></tr>
+<tr><td>a short signal</td><td>the outside only</td><td>the surface, until the first echo returns</td><td>waiting for the echo</td></tr>
+</tbody></table>
+
+<h2 id="sec-record">The record</h2>
+
+<h3 id="sec-score">Predictions made in advance</h3>
+
+<p>Each of these was stored in a commit before the calculation that tested it, and none was changed afterwards.</p>
+
+<table id="tab-score" class="long">
+<caption>Every set of predictions and its outcome.</caption>
+<thead><tr><th>Section</th><th>Stored in</th><th>Predicted</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>2</td><td><code>39f429f</code></td><td>both moments for 5 objects, 10 cases</td><td>First moments: 10 of 10 agree. Integrals: 3 agree, 7 undecided by the rule fixed beforehand, none fails. All agree with the error formula corrected afterwards.</td></tr>
+<tr><td>3</td><td><code>b362752</code>, <code>7976c5a</code>, <code>9e34f4f</code></td><td>266 moments of pulses</td><td>166 agree by the procedure fixed beforehand, 33 more with shorter time steps, 31 only with a second way of reading the records that was added later. 36 never became precise enough. None disagrees by the fixed procedure, one by the second.</td></tr>
+<tr><td>4</td><td><code>1ad5471</code></td><td>360 moments of encounters</td><td>312 agree, 46 undecided, <b>2 disagree</b>. The two were traced to the rule that reads a finite record.</td></tr>
+<tr><td>4</td><td><code>a684ea3</code></td><td>67 differences between object and mirror</td><td>65 hold, <b>2 fail</b>, both on the fastest orbit.</td></tr>
+<tr><td>5</td><td><code>763eacd</code></td><td>5 stars, between two reference stars</td><td>Damping inside for 3 stars, <b>outside for 2</b>.</td></tr>
+<tr><td>5</td><td><code>f756a9a</code></td><td>5 further stars, with allowed errors</td><td>Damping rates 10 of 10. Waves <b>1 of 5</b>. Frequency from the static response alone <b>3 of 5</b>.</td></tr>
+<tr><td>6</td><td><code>8ac93ff</code></td><td>hidden lines of 10 stars</td><td>Frequency at rapid conversion 10 of 10. Hidden line: strength close in 9, one line of strength 0.020 <b>missed</b>; frequency <b>0 of 9</b>, damping <b>0 of 9</b>.</td></tr>
+<tr><td>7</td><td><code>9087b72</code></td><td>lines of 6 stars at any conversion speed</td><td>6 of 6.</td></tr>
+<tr><td>8</td><td><code>e0a358f</code></td><td>orbits around 3 objects, 21 runs</td><td>Caught or passed: 18 of 18. Inside every tolerance: 19 of 21. A first check had broken down numerically in 6 runs.</td></tr>
+</tbody></table>
+
+<h3 id="sec-checks">How the calculations were checked</h3>
+<ul>
+<li><b>Two methods.</b> The evolved signals of @sec-answers agree with solutions in the frequency domain to between $6\cdot10^{-9}$ and $8\cdot10^{-6}$. The spectra of the star pairs were confirmed by a second method.</li>
+<li><b>Published numbers.</b> The energy of a bound orbit agrees with published 12-digit values to $1.3\cdot10^{-11}$ at infinity. Static response, frequency and damping of 18 published stars agree to $5\cdot10^{-5}$ or better [[mcloughlin]]. The loss of circular orbits around rotating holes agrees with published tables to $6\cdot10^{-4}$.</li>
+<li><b>Recalculation.</b> Every study was recalculated from a fresh copy of the repository and gave the stored numbers again (Appendix A).</li>
+</ul>
+
+<h3 id="sec-known">What was known before</h3>
+
+<p>@tab-known lists the closest published results. Of these papers the abstracts and the passages concerned were read, not always the whole text. “Not found” refers to them and to the searches made. It is not a claim of priority.</p>
+
+<table id="tab-known" class="long">
+<caption>Closest published results.</caption>
+<thead><tr><th>Section</th><th>Known before</th><th>Not found in the literature searched</th></tr></thead>
+<tbody>
+<tr><td>2.1, 3</td><td>The static response is the zero-frequency limit of the time-dependent one. The absorption of the hole [[chakraborty2025]]. Object minus hole is one function times a wave of the hole [[mark]].</td><td>The two statements in time, with one first moment for all objects that absorb nothing. The second and third moment at a great distance.</td></tr>
+<tr><td>2.2</td><td>Objects without a horizon can ring down like a hole although their own frequencies differ [[cardoso2016]].</td><td>What the imitation costs in time and in energy.</td></tr>
+<tr><td>4</td><td>Limits for the static response of bodies that do not absorb, among them that of a reflecting sphere [[mcloughlin]].</td><td>That the static response alone fixes the wave of a close encounter.</td></tr>
+<tr><td>5</td><td>Approximate relations between the multipoles of stars [[yagi]] and between static response and frequency [[chan]].</td><td>An inequality between multipoles that holds for every fluid, with proof.</td></tr>
+<tr><td>6</td><td>Different modes in stars with the same $\Lambda_2$ [[zhao]].</td><td>Three equal multipoles with one strong line or two, and the proof for stars with density jumps.</td></tr>
+<tr><td>7</td><td>Slow conversion where particles have to diffuse [[zhang]].</td><td>The limit of the friction set by the density profile; one function for every speed.</td></tr>
+<tr><td>8.1</td><td>For constant reflectivity the change of the loss averages to zero over one cycle [[sago]]. Energy transfer when an orbit crosses a resonance [[fransen]].</td><td>The average for any reflectivity and any motion; that a line delivers the heat of the whole spacing.</td></tr>
+<tr><td>8.2</td><td>The same threshold for clouds of light particles [[tomaselli]].</td><td>Orbits caught at a reflecting surface.</td></tr>
+<tr><td>8.3</td><td>The logarithm in the static tide [[cardoso2017]]. A surface that absorbs has no static tide [[chakraborty2024,silvestrini]].</td><td>The static tide as sum of the echoes; one formula for friction and depth.</td></tr>
+</tbody></table>
+
+<h3 id="sec-published">Disagreements with published results</h3>
+
+<p>Most published numbers used for comparison were reproduced. Those in @tab-published were not. Each entry should be confirmed independently, or by the authors, before it is relied on.</p>
+
+<table id="tab-published" class="long">
+<caption>Differences from published results.</caption>
+<thead><tr><th>Published</th><th>Found here</th><th>Basis</th></tr></thead>
+<tbody>
+<tr><td>Axial Love number of a thin-shell wormhole, $16/[5(31+12\,\ln\,\xi)]$ [[cardoso2017]]</td><td>25 instead of 31 if the shell fluid keeps its angular momentum; no logarithm if it is at rest, as in [[chen2026]]</td><td>proof; evolved waves</td></tr>
+<tr><td>Heating of a partly reflecting surface is $1-|K|^2$ times that of a hole [[datta,chakraborty2026]]</td><td>valid neither at low frequency nor for an inspiral that passes a few lines</td><td>proof; solutions in time</td></tr>
+<tr><td>Resonances of a gravastar leave the band of a space detector when its surface approaches the horizon [[pani2010]]</td><td>the frequency falls with a logarithm and not with a power of the distance, so they stay in the band</td><td>proof to leading order; their eight frequencies reproduced</td></tr>
+<tr><td>A line in the parameter plane of gravastars read as the onset of an instability [[pani2009]]</td><td>on this line the shell vibrates without radiating; the instability begins elsewhere</td><td>closed formula; numerical</td></tr>
+<tr><td>GW170817 limits the bulk viscosity of neutron stars [[ripley]]</td><td>the linear law is used beyond its range; no bulk viscosity is excluded. The limit on shear viscosity is not affected</td><td>proved limit; numerical</td></tr>
+<tr><td>Speed of a front between nuclear and quark matter [[alford2014]]</td><td>the condition is necessary but not sufficient; the front would make more heat than it has free energy</td><td>proof</td></tr>
+<tr><td>Overlap integral of the tide with the mode of a density jump [[miao,pereira]]</td><td>one power of the lapse too many. Phase shifts in [[pereira]] are 12 to 170 times (1.8 solar masses) and 120 to 2000 times (2.0) those found here</td><td>proof for a fixed field; their integral repeated</td></tr>
+<tr><td>Sign of the term with the coefficient 28288 in the tidal energy loss [[mougiakakos]], Table I</td><td>plus instead of minus</td><td>expansion in the same paper; numerical at three speeds</td></tr>
+<tr><td>Energies of hyperbolic orbits [[faggioli]]</td><td>0.6 to 10.9 % below those found here</td><td>not explained</td></tr>
+<tr><td>Energies of parabolic orbits [[warburton,martel]]</td><td>[[warburton]]: agreement within 0.2 %, except 0.43 and 0.28 % at the semi-latus recta 40 and $50M$. [[martel]]: 2.9 to 5.9 % above those found here, more than the error stated there</td><td>not explained for [[warburton]]</td></tr>
+<tr><td>Energy of axial waves scattered by a uniform star [[tominaga]]</td><td>ratios agree to 0.06 %, the energies differ by a factor 1.57, which looks like $\pi/2$ in the normalisation</td><td>numerical</td></tr>
+</tbody></table>
+
+<h3 id="sec-corrections">Corrections made on the way</h3>
+<ul>
+<li><b>Lost lines (@sec-inside).</b> The first frequency grids missed the narrow pressure modes, and a transform to late times was wrong after about $300M$. Both came to light through a failed prediction and an independent evolution in time. All star calculations were repeated.</li>
+<li><b>Error formula (@sec-identity).</b> It had left out amplified rounding errors. The verdicts by the old rule are kept next to the corrected ones.</li>
+<li><b>The main mode of a star (@sec-hidden).</b> The rule that picks it was wrong for stars whose response is divided between two modes. No stored frequency changed.</li>
+<li><b>Seven points in the study of conversion (@sec-speed)</b> were corrected after the derivations had been checked independently. They are listed in that folder.</li>
+<li><b>A numerical feedback loop (@sec-library)</b> stopped six runs of the first check of the orbits.</li>
+</ul>
+
+<h3 id="sec-limits">Limits</h3>
+<ul>
+<li>Linear theory, a test body without size, no rotation except in @sec-rotating, mostly $l=2$. No strain, no detector noise, no real event.</li>
+<li>Gravastars are model objects. Their shell has pressure but no surface density. Shells with a positive surface density have been found unstable to short waves [[yang2022]].</li>
+<li>Polar waves inside wormholes were not calculated.</li>
+<li>In @sec-horizon the surface keeps its place and its reflectivity whatever energy it holds. This is the weakest assumption of that section.</li>
+</ul>
+
+<h2 id="sec-next">Next steps and points for discussion</h2>
+
+<p class="lead"><b>Proposed order of work</b></p>
+<ol>
+<li>Independent confirmation of the results in @tab-published that matter most here: the constant 25 of the wormhole and the heating of a reflecting surface.</li>
+<li>A waveform template for an inspiral with one or two jumps. It needs two parameters, the depth and the position of the first line. The coupling for rotating objects has to be calculated exactly first.</li>
+<li>What a surface does when it receives energy. Without an answer the number of lines in a real inspiral remains an estimate.</li>
+<li>One source for several multipoles. This tests whether the imitation of @sec-matched breaks down when the pulse is not free in each multipole separately.</li>
+<li>Only then the step from calculated waves to detector strain and noise.</li>
+</ol>
+
+<p class="lead"><b>Questions for the discussion</b></p>
+<ul>
+<li>Which result should be written up first? Two candidates stand on their own. The pair of identities @eq-zeroth and @eq-first is short, proved and useful as a check for simulation codes. The average heating with its jumps (@sec-heat) is closest to observation, but depends more on the model.</li>
+<li>Which limit on the incident pulse is physically reasonable? This decides whether the matched pair of @sec-matched can be told apart.</li>
+<li>Who could check the disagreements in @tab-published, and should the authors be asked first?</li>
+</ul>
+
+<h2 class="app" id="app-a">Appendix A. Where everything is</h2>
+
+<p>All work is in the local repository. Each branch contains the ones before it. Nothing was pushed or merged, and <code>main</code> (commit <code>757c752</code>) is unchanged. Every folder has a <code>RESULTS.md</code> with the full results and their evidence, the derivations, the stored numbers in <code>results/</code> and the figures. From the second study on a <code>LITERATURE.md</code> compares claim by claim with published work.</p>
+
+<table id="tab-where">
+<caption>Folders, branches and running times of a complete recalculation on a computer with four cores.</caption>
+<thead><tr><th>Section</th><th>Folder</th><th>Branch</th><th>Last commit</th><th>Date</th><th>Recalculation</th></tr></thead>
+<tbody>
+<tr><td>2</td><td><code>boundary-tests</code></td><td><code>boundary-tests</code></td><td><code>cc878e1</code></td><td>23 Dec</td><td>about 20 minutes</td></tr>
+<tr><td>3</td><td><code>radiative-response</code></td><td><code>research/radiative-response</code></td><td><code>6da43e5</code></td><td>23 Dec</td><td>about 25 minutes</td></tr>
+<tr><td>4</td><td><code>close-encounter</code></td><td><code>research/close-encounter</code></td><td><code>2b728c6</code></td><td>24 Dec</td><td>up to two hours</td></tr>
+<tr><td>5</td><td><code>interior-response</code></td><td><code>research/interior-response</code></td><td><code>d41bc94</code></td><td>24 Dec</td><td>just under an hour</td></tr>
+<tr><td>6</td><td><code>hidden-structure</code></td><td><code>research/hidden-structure</code></td><td><code>952004f</code></td><td>25 Dec</td><td>about two hours</td></tr>
+<tr><td>7</td><td><code>conversion-rate</code></td><td><code>research/conversion-rate</code></td><td><code>b57759b</code></td><td>25 Dec</td><td>15 to 40 minutes</td></tr>
+<tr><td>8</td><td><code>horizon-tests</code></td><td><code>research/horizon-tests</code></td><td><code>991e7ea</code></td><td>25 Dec</td><td>7 to 9 minutes</td></tr>
+</tbody></table>
+
+<p>To recalculate a study, run <code>sh reproduce.sh</code> inside its folder in a copy of the repository, because the script writes over the stored results. In <code>hidden-structure</code> the parts that changed after the complete run were recalculated separately. The figures of this report are drawn from the stored results by <code>report-3/source/figures.py</code>, and <code>check_numbers.py</code> next to it compares the numbers in the text with them.</p>
+
+<h2 class="app" id="app-refs">References</h2>
+<ol id="refs">
+<li data-key="chakraborty2025" data-arxiv="2507.22994">S. Chakraborty, V. De Luca, L. Gualtieri, P. Pani, <i>Dynamical Love numbers of black holes: theory and gravitational waveforms</i></li>
+<li data-key="cardoso2017" data-arxiv="1701.01116">V. Cardoso, E. Franzin, A. Maselli, P. Pani, G. Raposo, <i>Testing strong-field gravity with tidal Love numbers</i></li>
+<li data-key="ripley" data-arxiv="2312.11659">J. L. Ripley, A. Hegade K. R., R. S. Chandramouli, N. Yunes, <i>First constraint on the dissipative tidal deformability of neutron stars</i></li>
+<li data-key="alford2014" data-arxiv="1404.5279">M. G. Alford, S. Han, K. Schwenzer, <i>Phase conversion dissipation in multicomponent compact stars</i></li>
+<li data-key="carballo" data-arxiv="1804.00663">R. Carballo-Rubio, P. Kumar, W. Lu, <i>Observational evidence for the formation of trapping horizons in astrophysical black holes</i></li>
+<li data-key="addazi" data-arxiv="1905.08734">A. Addazi, A. Marcianò, N. Yunes, <i>Gravitational instability of exotic compact objects</i></li>
+<li data-key="chen2019" data-arxiv="1902.08180">B. Chen, Y. Chen, Y. Ma, K.-L. R. Lo, L. Sun, <i>Instability of exotic compact objects and its implications for gravitational-wave echoes</i></li>
+<li data-key="datta" data-arxiv="1910.07841">S. Datta, R. Brito, S. Bose, P. Pani, S. A. Hughes, <i>Tidal heating as a discriminator for horizons in extreme mass ratio inspirals</i></li>
+<li data-key="tomaselli" data-arxiv="2403.03147">G. M. Tomaselli, T. F. M. Spieksma, G. Bertone, <i>Resonant history of gravitational atoms in black hole binaries</i></li>
+<li data-key="maselli" data-arxiv="1703.10612">A. Maselli et al., <i>Probing Planckian corrections at the horizon scale with LISA binaries</i></li>
+<li data-key="chen2026" data-arxiv="2611.07341">G. Chen, Y. Tian, H. Zhang, <i>Tidal Love numbers of thin-shell wormholes, de Sitter gravastars, and anti-de Sitter gravastars via full perturbed junction conditions</i></li>
+<li data-key="pani2010" data-arxiv="1001.3031">P. Pani, E. Berti, V. Cardoso, Y. Chen, R. Norte, <i>Gravitational-wave signatures of the absence of an event horizon. II. Extreme mass ratio inspirals in the spacetime of a thin-shell gravastar</i></li>
+<li data-key="mcloughlin" data-arxiv="2611.33285">D. McLoughlin, M. P. Solon, <i>Bounds on Love numbers and quasinormal modes from the surface impedance</i></li>
+<li data-key="mark" data-arxiv="1706.06155">Z. Mark, A. Zimmerman, S. M. Du, Y. Chen, <i>A recipe for echoes from exotic compact objects</i></li>
+<li data-key="cardoso2016" data-arxiv="1602.07309">V. Cardoso, E. Franzin, P. Pani, <i>Is the gravitational-wave ringdown a probe of the event horizon?</i></li>
+<li data-key="yagi" data-arxiv="1311.0872">K. Yagi, <i>Multipole Love relations</i></li>
+<li data-key="chan" data-arxiv="1408.3789">T. K. Chan, Y.-H. Sham, P. T. Leung, L.-M. Lin, <i>Multipolar universal relations between f-mode frequency and tidal deformability of compact stars</i></li>
+<li data-key="zhao" data-arxiv="2204.03037">T. Zhao, J. M. Lattimer, <i>Universal relations for neutron star f-mode and g-mode oscillations</i></li>
+<li data-key="zhang" data-arxiv="2612.25286">C. Zhang, <i>Is hadron-quark conversion slow enough to stabilize hybrid stars?</i></li>
+<li data-key="sago" data-arxiv="2106.07123">N. Sago, T. Tanaka, <i>Oscillations in the EMRI gravitational wave phase correction as a probe of reflective boundary of the central black hole</i></li>
+<li data-key="fransen" data-arxiv="2005.12286">K. Fransen, G. Koekoek, R. Tielemans, B. Vercnocke, <i>Modeling and detecting resonant tides of exotic compact objects</i></li>
+<li data-key="chakraborty2024" data-arxiv="2310.06023">S. Chakraborty, E. Maggio, M. Silvestrini, P. Pani, <i>Dynamical tidal Love numbers of Kerr-like compact objects</i></li>
+<li data-key="silvestrini" data-arxiv="2506.16516">M. Silvestrini, E. Maggio, S. Chakraborty, P. Pani, <i>One membrane to Love them all: tidal deformations of compact objects from the membrane paradigm</i></li>
+<li data-key="chakraborty2026" data-arxiv="2604.08679">S. Chakraborty, P. Pani, <i>Tidal response of compact objects</i></li>
+<li data-key="pani2009" data-arxiv="0909.0287">P. Pani, E. Berti, V. Cardoso, Y. Chen, R. Norte, <i>Gravitational wave signatures of the absence of an event horizon. I. Nonradial oscillations of a thin-shell gravastar</i></li>
+<li data-key="miao" data-arxiv="2305.08401">Z. Miao, E. Zhou, A. Li, <i>Resolving phase transition properties of dense matter through tidal-excited g-mode from inspiralling neutron stars</i></li>
+<li data-key="pereira" data-arxiv="2504.16911">J. P. Pereira, L. Tonetto, M. Bejger, J. L. Zdunik, P. Haensel, <i>Dynamical tides in neutron stars with first-order phase transitions: the role of the discontinuity mode</i></li>
+<li data-key="mougiakakos" data-arxiv="2204.06556">S. Mougiakakos, M. M. Riva, F. Vernizzi, <i>Gravitational bremsstrahlung with tidal effects in the post-Minkowskian expansion</i></li>
+<li data-key="faggioli" data-arxiv="2405.19006">G. Faggioli et al., <i>Testing eccentric corrections to the radiation-reaction force in the test-mass limit of effective-one-body models</i></li>
+<li data-key="warburton" data-arxiv="2512.02274">N. Warburton, <i>Gravitational radiation from hyperbolic orbits: comparison between self-force, post-Minkowskian, post-Newtonian, and numerical relativity results</i></li>
+<li data-key="martel" data-arxiv="gr-qc/0311017">K. Martel, <i>Gravitational waveforms from a point particle orbiting a Schwarzschild black hole</i></li>
+<li data-key="tominaga" data-arxiv="gr-qc/9901040">K. Tominaga, M. Saijo, K. Maeda, <i>Gravitational waves from a test particle scattered by a neutron star: axial mode case</i></li>
+<li data-key="yang2022" data-arxiv="2207.13754">H. Yang, B. Bonga, Z. Pan, <i>Dynamical instability of self-gravitating membranes</i></li>
+</ol>
