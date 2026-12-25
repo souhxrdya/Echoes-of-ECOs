@@ -5,6 +5,7 @@ The condition at the jump is linear in c(s), the part of the ideal conversion th
     python ringing.py weights    F(z) against direct searches; shift dz = c W of every line for slow conversion, and how much conversion doubles its damping
     python ringing.py paths      both resonances from slow to rapid conversion, and the part of their energy that is radiated
     python ringing.py real       the lines for the rates of kinetics.py
+    python ringing.py sweep      what an inspiral loses to the line of the boundary while its frequency rises through it
 """
 import sys
 import time
@@ -19,6 +20,7 @@ from bodies import SECOND
 from fluid import V, Fluid, outside, poles, static, tail
 from reacting import Reacting, answer, diffusing, relaxing
 from store import WORKERS, save
+from tide import PHASE
 
 NAMES = ("polytrope", "crust", "heavy", "2 n0, 0.8, SLy, 1.4", "2 n0, 0.8, H4, 1.4")
 N, CASES = 14, {}                                                            # nodes in every layer
@@ -58,10 +60,9 @@ def silent(p, z):
 
 
 def radiated(p, z):
-    """Part of the energy of the resonance z that leaves as gravitational waves: its quadrupole moment, from the residue of the response without radiation, against its whole damping.  Second value: that resonance."""
-    q = silent(p, z)
-    b = sum((q*q - y*y)*answer(p, y) for y in (q*(1 + 1e-4), q*(1 - 1e-4)))/2
-    return float(b.real*z.real**4/90*tail(z.real)/-z.imag), q
+    """Part of the energy of the resonance z that leaves as gravitational waves.  If waves come in instead of going out, the damping by waves changes its sign and the one by friction does not: half the distance of the two resonances is the first."""
+    back = secant(lambda y: p.at(y) - np.conj(outside(2, np.conj(y), p.R)), 2*silent(p, z) - z)
+    return float((back - z).imag/-2/z.imag)
 
 
 def strongest(star, tau, n=14):
@@ -193,13 +194,17 @@ def one_weight(name):
             test.append(dict(law=label, shift=y - x0, first_order=law(-1j*x0)*w, impedance=impedance(limit, y), kinetics=law(-1j*y)/(1 - law(-1j*y))))
         rows.append(dict(hertz=float(x0.real*SECOND/b["mass"]/2/np.pi), z=x0, share=float(part), W=w, doubling=float(-x0.imag/abs(w)), tests=test))
     level = Levels(z, W, wg2)
-    return dict(name=name, lines=rows, wg=float(np.sqrt(wg2)/limit.R**-1.5), part_of_two_lines=float(-np.sum(level.a/level.w**2)*wg2), rapid_from_three_numbers=level.rapid()*SECOND/b["mass"]/2/np.pi, rapid=float(strongest(star, 0)[0][np.argmax(strongest(star, 0)[1])].real*SECOND/b["mass"]/2/np.pi))
+    fast, part = strongest(star, 0)
+    zr = fast[np.argmax(part)]                                               # nearly rapid conversion: dz = (1 - c) Wr, 1 - c = -i w tau for a constant tau
+    Wr = (newton(Reacting(star, 2, N, law=lambda s: 1 - 1e-4), zr) - newton(Reacting(star, 2, N, law=lambda s: 1 + 1e-4), zr))/2e-4
+    arrive = float(zr.real*rate*kinetics.natural(b))                          # w tau if every particle that arrives converts; at least half of 1 - (n1/n2)^(2/3) of it
+    return dict(name=name, lines=rows, Wr=Wr, rapid_doubling=float(-zr.imag/abs(Wr)), rapid_natural=[arrive*(1 - b["ratio"]**(2/3))/2, arrive], wg=float(np.sqrt(wg2)/limit.R**-1.5), w0=limit.R**-1.5, part_of_two_lines=float(-np.sum(level.a/level.w**2)*wg2), rapid_from_three_numbers=level.rapid()*SECOND/b["mass"]/2/np.pi, rapid=float(fast[np.argmax(part)].real*SECOND/b["mass"]/2/np.pi))
 
 
 def weights(pool):
     out = list(pool.map(one_weight, NAMES))
     for r in out:
-        print(f"{r['name']:20s} w_g {r['wg']:.4f} w0, of 1/w_g^2 the two lines give {r['part_of_two_lines']:.3f}; rapid line from three numbers {r['rapid_from_three_numbers']:.1f} Hz, true {r['rapid']:.1f} Hz")
+        print(f"{r['name']:20s} w_g {r['wg']:.4f} w0, of 1/w_g^2 the two lines give {r['part_of_two_lines']:.3f}; rapid line from three numbers {r['rapid_from_three_numbers']:.1f} Hz, true {r['rapid']:.1f} Hz; there friction equals the waves at w tau = {r['rapid_doubling']:.2g}, and a boundary that lets every particle through has {r['rapid_natural'][0]:.2g} to {r['rapid_natural'][1]:.2g}")
         for x in r["lines"]:
             print(f"{r['name']:20s} {x['hertz']:.0f} Hz, share {x['share']:.4f}, damping/frequency by waves {-x['z'].imag/x['z'].real:.3g}; W/w {x['W']/x['z'].real:.4f}; as much damping by conversion as by waves at Im c = {x['doubling']:.3g}")
             for q in x["tests"]:
@@ -239,7 +244,7 @@ def one_path(name):
             p.law = relaxing(np.exp(xs[k]))
             y = newton(p, z[k])
             direct = max(direct, abs(y/z[k] - 1))
-            marks.append(dict(wt=float(np.exp(xs[k])*y.real), z=y, radiated=radiated(p, y)[0]))
+            marks.append(dict(wt=float(np.exp(xs[k])*y.real), z=y, radiated=radiated(p, y)))
         out.append(dict(name=name, which=which, wt=(np.exp(xs)*z.real)[kept].tolist(), frequency=z.real[kept].tolist(), damping=(-z.imag)[kept].tolist(), marks=marks, difference_to_direct=float(direct), fit=F.error,
                         hertz=SECOND/b["mass"]/2/np.pi, share=float(share[which]), start=start, rapid=fast, rapid_shares=part))
     return out
@@ -275,7 +280,7 @@ def one_real(name):
                 c = p.law(-1j*x)
                 y = newton(p, x + c*W if abs(c) < .03 else x)
                 there = abs(y - x) < .3*abs(x)                               # otherwise the line is gone: too much friction for an oscillation at this place
-                rows.append(dict(T=T, law=label, start=x, share=float(a), z=y if there else None, radiated=radiated(p, y)[0] if there else None, c=c))
+                rows.append(dict(T=T, law=label, start=x, share=float(a), z=y if there else None, radiated=radiated(p, y) if there else None, c=c))
     return dict(name=name, hertz=SECOND/b["mass"]/2/np.pi, rows=rows, rapid=fast, rapid_shares=part)
 
 
@@ -291,9 +296,50 @@ def real(pool):
     return out
 
 
+# an inspiral
+
+def one_sweep(args):
+    """Phase in radians that two equal stars lose up to the frequency w, PHASE int Im B dw/w.  B has no singularity above the real axis, so the path of integration may avoid the lines by an arc.
+    Three laws give B for all: (B - B_rapid)/(B_slow - B_rapid) = 1/(1 + q c/(1 - c)) with a function q of the star."""
+    name, part = args
+    star, b, rate = case(name)
+    slow, share = strongest(star, np.inf)
+    w1 = slow[0].real
+    p = [Reacting(star, 2, N, law=lambda s, c=c: c) for c in (0., 1., .5)]
+    x, g = np.polynomial.legendre.leggauss(24)
+    t, g, low, out, off = np.pi*(x + 1)/2, np.pi*g/2, .1*w1, [], 0.
+    for w in SWEPT[part]*w1:
+        h = (w - low)/2
+        z, dz = low + h*(1 - np.cos(t)) + .5j*h*np.sin(t), h*np.sin(t) + .5j*h*np.cos(t)
+        B = np.array([[answer(q, y) for q in p] for y in z])
+        q = (B[:, 0] - B[:, 1])/(B[:, 2] - B[:, 1]) - 1
+        laws = [B[:, 1] + (B[:, 0] - B[:, 1])/(1 + q/(-1j*z*wt/w1)) if wt else B[:, 1] for wt in SPEEDS]              # c/(1 - c) = 1/(s tau)
+        out.append([PHASE*float(np.sum(v/z*dz*g).imag) for v in laws])
+        off = max(off, abs(laws[3][5]/answer(Reacting(star, 2, N, law=relaxing(SPEEDS[3]/w1)), z[5]) - 1))
+    m, r = poles(Fluid(star, 2, N), 1.3*w1)                                  # B = sum of r/(m^2 - w^2), so a line takes PHASE pi/2 r/m^2
+    j = int(np.argmin(np.abs(m/w1 - 1)))
+    return dict(name=name, hertz=float(w1*SECOND/b["mass"]/2/np.pi), share=float(share[0]), one_line=float(PHASE*np.pi/2*r[j]/m[j]**2), x=SWEPT[part], phase=out, difference_to_direct=float(off))
+
+
+SPEEDS = (1e6, 100., 10., 3., 1., .3, .1, 0.)                                # w tau at the line; the first stands for no conversion
+SWEPT = (np.linspace(.4, .94, 10), np.array([.97, .985, 1.015, 1.03, 1.06, 1.1, 1.15, 1.2, 1.25, 1.3]))
+
+
+def sweep(pool):
+    half = list(pool.map(one_sweep, [(name, i) for name in NAMES[3:] for i in (0, 1)]))
+    out = []
+    for a, b in zip(half[::2], half[1::2]):
+        r = dict(a, x=np.append(a["x"], b["x"]), wt=SPEEDS, phase=np.vstack([a["phase"], b["phase"]]).T, difference_to_direct=max(a["difference_to_direct"], b["difference_to_direct"]))
+        out.append(r)
+        print(f"{r['name']:20s} line at {r['hertz']:.0f} Hz with {r['share']:.4f} of B, alone {r['one_line']:.4g} rad; formula against direct calculation {r['difference_to_direct']:.0e}")
+        for wt, v in zip(SPEEDS, r["phase"]):
+            print(f"    w tau {wt:g}: phase up to 0.7, 0.94, 1.06, 1.3 of its frequency", " ".join(f"{np.interp(y, r['x'], v):.4g}" for y in (.7, .94, 1.06, 1.3)))
+    return out
+
+
 if __name__ == "__main__":
     t0 = time.time()
     with ProcessPoolExecutor(WORKERS) as pool:
         for what in sys.argv[1:]:
-            save("ringing_" + what, {"weights": weights, "paths": paths, "real": real}[what](pool))
+            save("ringing_" + what, {"weights": weights, "paths": paths, "real": real, "sweep": sweep}[what](pool))
             print(f"{time.time() - t0:.0f} s", flush=True)
