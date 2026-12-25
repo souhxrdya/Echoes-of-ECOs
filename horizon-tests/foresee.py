@@ -1,8 +1,12 @@
-"""A prediction made before the calculation.  Usage: python foresee.py predict (once, committed before the check) | verify
+"""A prediction made before the calculation.  Usage: python foresee.py predict (once, committed before the check) | trial | loop | verify
 
 Three objects that were not used before.  The prediction knows one number of each, its static tidal response, and nothing about its kind; the rest are properties of the black hole.  From these follow
 the frequencies of the trapped waves, the energy the object takes while an orbit sweeps past them, and what happens to an orbit that reacts to this energy: with the sign of an object at rest it jumps
-ahead at every line, with the opposite sign (as in a rotating object) it is delayed, and held for good beyond a threshold.  The check solves the wave equation around the real objects in time."""
+ahead at every line, with the opposite sign (as in a rotating object) it is delayed, and held for good beyond a threshold.  The check solves the wave equation around the real objects in time.
+
+The first check (results/foresee_outcome_first.json) let the frequency react to the power of every single step.  Six of its twelve runs broke down within 3500 M, far from any line: jitter of the
+radius radiates short waves, a perfect reflector returns them, and the reaction amplifies them (``loop``).  The strength of this loop depends on the width of the numerical source, so it is not a
+property of the objects.  The second check removes it in two independent ways, tried on a mirror that is not part of the prediction (``trial``); prediction and tolerances were not touched."""
 import store
 import sys
 from copy import copy
@@ -53,25 +57,65 @@ def predict():
                "frequency at which it is held": .5*np.sqrt(rate), "energy, orbit without reaction": .05}, "rows": rows})
 
 
+REMEDIES = {"radius follows with a delay": {"inertia": 20.}, "power averaged briefly": {"memory": 5.}}
+
+
 def _check(job):
-    kind, mu, gain, longest = job
+    kind, mu, gain, longest, options, h = job
     real = ("hard", place(kind[1])) if kind[0] == "hard" else kind
-    out = sweep(real, 2, 1, OUTER, INNER, TIME, gain=gain, h=.125, longest=longest)
+    out = sweep(real, 2, 1, OUTER, INNER, TIME, gain=gain, h=h, longest=longest, **options)
     return out[-1], (out[:, 0], out[:, 1], out[:, 3])
+
+
+def loop():
+    """How long runs with a reaction to the power of every step survive around a mirror at x = -150, for two widths of the source, and around objects that return fewer short waves."""
+    wall = ("hard", np.exp(-76.))
+    jobs = [(wall, 0, -g, 2e4, {"width": w}, .25) for w in (.75, 3.) for g in (.01, .04, .08, .16)] + [(("absorbing", -150., -.5), 0, -.16, 2e4, {}, .25), (("WH", 1e-17), 0, -.16, 2e4, {}, .25)]
+    with Pool(store.WORKERS) as pool:
+        found = pool.map(_check, jobs, chunksize=1)
+    rows = [{"object": j[0][0], "gain": j[2], "width of the source": j[4].get("width", .75), "ran to": last[0], "of": 2e4} for j, (last, _) in zip(jobs, found)]
+    for r in rows:
+        print(r)
+    store.save("foresee_loop", rows)
+
+
+def trial():
+    """The two remedies, short and long, on a mirror at x = -150 that is not part of the prediction, against the sum over lines."""
+    o = Orbits(OUTER, INNER, [(2, 1)])
+    rate, lines = (o.om[-1] - o.om[0])/TIME, Lines(o, 0, mirror(-150.))
+    n = np.flatnonzero(lines.inside)[-1]
+    whole, rows, jobs = np.trapz(o.hole[0], o.om)/rate, [], []
+    options = [{"inertia": 20.}, {"inertia": 60.}, {"memory": 5.}, {"memory": 10.}, {"memory": 50.}, {"memory": 100.}, {"memory": 200.}]
+    for mu in STRENGTH[1:]:
+        gain = mu*rate**1.5/(np.interp(lines.w[n], o.om, o.hole[0])*lines.spacing[n])
+        out = follow(reacting(o, rate, gain), {0: lines}, q=1., longest=WAIT*TIME, step=5.)
+        rows.append({"mu": mu, "from": "lines", "time at the end": out[-1, 0], "frequency at the end": out[-1, 1], "energy": out[-1, 3]/whole})
+        jobs += [(("hard", np.exp(-76.)), mu, gain, WAIT*TIME, v, .25) for v in options]
+    with Pool(store.WORKERS) as pool:
+        found = pool.map(_check, jobs, chunksize=1)
+    rows += [{"mu": j[1], "from": str(j[4]), "time at the end": last[0], "frequency at the end": last[1], "energy": last[3]/whole} for j, (last, _) in zip(jobs, found)]
+    for r in rows:
+        print(r)
+    store.save("foresee_trial", rows)
 
 
 def verify():
     p = store.load("foresee_prediction")
     o = Orbits(OUTER, INNER, [(2, 1)])
     whole = np.trapz(o.hole[0], o.om)/((o.om[-1] - o.om[0])/TIME)
-    jobs = [(kind, r["mu"], r["gain"], WAIT*TIME if r["mu"] else TIME) for kind, r in zip([k for k in objects() for _ in STRENGTH], p["rows"])]
+    jobs, names, said = [], [], []
+    for kind, r in zip([k for k in objects() for _ in STRENGTH], p["rows"]):
+        for name, options in (REMEDIES if r["mu"] else {"no reaction": {}}).items():
+            jobs.append((kind, r["mu"], r["gain"], WAIT*TIME if r["mu"] else TIME, options, .125))
+            names.append(name)
+            said.append(r)
     with Pool(store.WORKERS) as pool:
         found = pool.map(_check, jobs, chunksize=1)
     rows, good = [], True
-    for (kind, mu, gain, longest), r, (last, path) in zip(jobs, p["rows"], found):
+    for (kind, mu, gain, longest, _, _), name, r, (last, path) in zip(jobs, names, said, found):
         held = bool(mu and last[0] > longest - 200. and last[1] < o.om[-1]*(1 - 1e-6))
-        row = {"object": {"GS": "gravastar", "WH": "wormhole", "hard": "mirror"}[kind[0]], "eps": kind[1], "mu": mu, "held": held, "time at the end": last[0], "frequency at the end": last[1],
-               "energy taken over that of the hole on the same steady sweep": last[3]/whole, "predicted": [r["held"], r["time at the end"], r["frequency at the end"],
+        row = {"object": {"GS": "gravastar", "WH": "wormhole", "hard": "mirror"}[kind[0]], "eps": kind[1], "mu": mu, "check": name, "held": held, "time at the end": last[0],
+               "frequency at the end": last[1], "energy taken over that of the hole on the same steady sweep": last[3]/whole, "predicted": [r["held"], r["time at the end"], r["frequency at the end"],
                r["energy taken over that of the hole on the same steady sweep"]]}
         ok = held == r["held"]
         if held:
@@ -84,10 +128,10 @@ def verify():
         row["within the tolerance"] = bool(ok)
         good &= ok
         rows.append(row)
-        print(row)
+        print(row, flush=True)
     print("all within the tolerance:", bool(good))
     store.save("foresee_outcome", rows)
 
 
 if __name__ == "__main__":
-    {"predict": predict, "verify": verify}[sys.argv[1]]()
+    {"predict": predict, "trial": trial, "loop": loop, "verify": verify}[sys.argv[1]]()

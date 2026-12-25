@@ -98,16 +98,22 @@ def _push(f, a, d, c, x0, h, X, A, B, drive, width):
 
 
 @nb.njit(cache=True)
-def _march(c0, c1, x0, x1, h, left, ratio, steps, every, w, last, rate, gain, table, first, dw, ramp, width, top, scale):
+def _march(c0, c1, x0, x1, h, left, ratio, steps, every, w, last, rate, gain, table, first, dw, ramp, width, top, scale, memory, inertia):
     f0, f1 = np.zeros((2, 3, len(c0))), np.zeros((2, 3, len(c1)))
     a, b, d = 0, 1, 2
     out = np.zeros((steps//every + 1, 7))
-    phase = given = hole = lost = away = 0.
+    phase = given = hole = lost = away = felt = once = 0.
+    near = seat = w
     n = len(c1)
     k = 0
     for i in range(steps):
         t = i*h
-        q = (w - first)/dw
+        if inertia:
+            near += (w - near)*h/inertia
+            seat += (near - seat)*h/inertia
+        else:
+            seat = w
+        q = (seat - first)/dw
         m = int(q)
         if w > last or m < 0:
             break
@@ -129,7 +135,12 @@ def _march(c0, c1, x0, x1, h, left, ratio, steps, every, w, last, rate, gain, ta
         taken = s0 + p1 - p0                                                # what the object takes: the hole's share and the extra work
         given += taken*h
         phase += w*h
-        w += (rate + (gain*taken if t > ramp else 0.))*h
+        if memory:
+            once += (taken - once)*h/memory
+            felt += (once - felt)*h/memory
+        else:
+            felt = taken
+        w += (rate + (gain*felt if t > ramp else 0.))*h
         if i % every == every - 1:
             kept = 0.
             for p in range(2):
@@ -142,7 +153,7 @@ def _march(c0, c1, x0, x1, h, left, ratio, steps, every, w, last, rate, gain, ta
     return out[:k]
 
 
-def sweep(kind, l, m, start, stop, time, gain=0., h=0.25, far=150., width=0.75, points=4000, ramp=400., longest=None):
+def sweep(kind, l, m, start, stop, time, gain=0., h=0.25, far=150., width=0.75, points=4000, ramp=400., longest=None, memory=0., inertia=0.):
     """The frequency m Omega grows from m start^-1.5 to m stop^-1.5 at the constant rate that takes ``time``, plus gain times the power taken by the object.  Columns: time, frequency, energy taken by
     the hole, energy taken by the object, energy between its left end and x = 2 (r about 2.7), all energy lost by the body, energy to infinity."""
     parity = "axial" if (l + m) % 2 else "polar"
@@ -156,4 +167,4 @@ def sweep(kind, l, m, start, stop, time, gain=0., h=0.25, far=150., width=0.75, 
     table = np.stack([tortoise(r), *(CubicSpline(w[::40], some[:, i])(w) for i in (0, 1))], 1)
     steps = int((longest or time)/h)
     return _march(c0, c1, x0, x1, h, left, kind[2] if kind[0] == "absorbing" else 0., steps, max(1, steps//points), w0, w1*(1 - 1e-12), rate, gain, table, w[0], w[1] - w[0],
-                  ramp, width, int((2 - x1)/h), 2*flux(l))
+                  ramp, width, int((2 - x1)/h), 2*flux(l), memory, inertia)
