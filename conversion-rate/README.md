@@ -46,7 +46,7 @@ The work starts from commit `952004f` (`hidden-structure/`) and uses its stars a
 ## Running it
 
 Used here: Python 3.11.9, numpy 1.26.4, scipy 1.15.3, matplotlib 3.10.3 (figures only), Windows 11 with four cores. Run everything from this folder; `boundary-tests/`, `radiative-response/`, `close-encounter/`, `interior-response/` and `hidden-structure/` have to be next to it.
-The two test modules take about 20 seconds each, `reproduce.sh` about a quarter of an hour with three processes (the variable WORKERS sets another number). It writes over `results/` and `figures/`, so run it in a copy of the repository. `foresee_prediction.json` is a record of the commit `9087b72`; no script writes over it.
+The two test modules take about 20 seconds each, `reproduce.sh` 15 to 40 minutes with three processes, depending on what else the computer does (the variable WORKERS sets another number). It writes over `results/` and `figures/`, so run it in a copy of the repository. `foresee_prediction.json` is a record of the commit `9087b72`; no script writes over it.
 
 ```
 python -m unittest tests.test_tide

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Computes every result and figure of this folder again with three processes, in about a quarter of an hour. Run from this folder, in a copy of the repository: it overwrites results/ and figures/, except
+# Computes every result and figure of this folder again with three processes, in 15 to 40 minutes. Run from this folder, in a copy of the repository: it overwrites results/ and figures/, except
 # results/foresee_prediction.json, which is a record of the commit 9087b72 and is only compared. Stops at the first command that fails.
 set -e
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONIOENCODING=utf-8
