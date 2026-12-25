@@ -13,6 +13,7 @@ from scipy.linalg import eigh                                                # n
 
 import ritz                                                                  # noqa: E402
 from bodies import matched                                                   # noqa: E402
+from flows import Flows, Layers, change_of_time                              # noqa: E402
 from fluid import MATTER, Fluid, Star                                        # noqa: E402
 from reacting import Reacting, answer, diffusing                            # noqa: E402
 from tide import PHASE, at_rest, kappa, random_law, verdict                  # noqa: E402
@@ -104,6 +105,28 @@ class Relativistic(unittest.TestCase):
             z = (answer(p, w) - e)/w**2/k
             y = 0. if Y is None else Y(p.r/p.R)*float(np.max(p.lapse[0]/p.lapse))
             self.assertLess(verdict(z, y)[0], 1.005)
+
+    def test_inertia_of_circulating_matter(self):
+        """The kinetic form (9a), with the frames that are dragged along, gives the kappa that the solver finds from two fields."""
+        star = Star(MATTER["n=1"], .2, 1e-12)
+        B, k, w0, _ = kappa(star)
+        q = Layers(star)
+        f = Flows(q)
+        self.assertLess(abs(f.kappa()/(k*w0**2) - 1), 2e-6)
+        self.assertGreater(abs(Flows(q, drag=False).kappa()/(k*w0**2) - 1), .02)
+        self.assertGreater(f.least(), 0)
+        star = matched("polytrope")[1]
+        k, w = Flows(Layers(star)).jump()
+        stored = {r["star"]: r for r in store.load("tide_jump")}["polytrope"]
+        self.assertLess(abs(k/stored["kappa_jump"]/stored["B"] - 1), 1e-4)
+        self.assertLess(abs(w/stored["wg"] - 1), 1e-3)
+
+    def test_change_of_time(self):
+        """Another time coordinate moves the shift, but has no kinetic energy: the step on which the positivity of (9a) rests."""
+        for name, h in (("n=1", .5), ("uniform", .4)):
+            matter, gravity = change_of_time(Layers(Star(MATTER[name], h, 1e-12)), 5)
+            self.assertGreater(matter, 0)
+            self.assertLess(abs(gravity/matter + 1), 1e-10)
 
     def test_diffusion_at_a_boundary(self):
         """Y = 1: Im z at most 1.207 in a slow tide."""

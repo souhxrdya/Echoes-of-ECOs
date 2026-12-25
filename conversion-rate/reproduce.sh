@@ -11,6 +11,7 @@ run() {
 for part in newton modes disc whole jump stars viscosity; do
     run tide.py $part
 done
+run flows.py
 for part in boundaries rates strong; do
     run kinetics.py $part
 done
