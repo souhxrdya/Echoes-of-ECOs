@@ -11,6 +11,7 @@ import sys
 
 from latex2mathml.converter import convert
 from pypdf import PdfReader, PdfWriter
+from pypdf.generic import NameObject, TextStringObject
 
 HERE = pathlib.Path(__file__).resolve().parent
 BROWSERS = (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Google\Chrome\Application\chrome.exe")
@@ -150,6 +151,22 @@ def printed(work, text):
     return PdfReader(out)
 
 
+def bookmarks(out, text):
+    """The browser repeats number and title of a heading that follows a page break and leaves no space between them: the names are written again."""
+    names = [(n, html.unescape(t)) for n, t in re.findall(r'<h[123][^>]*>(?:<span class="n">([\d.]+)</span>)?(.*?)</h[123]>', text, re.S)]
+
+    def walk(item):
+        while item:
+            entry, (n, t) = item.get_object(), names.pop(0)
+            assert re.sub(r"\s", "", entry["/Title"]) in {re.sub(r"\s", "", n * k + t * k) for k in (1, 2)}, (entry["/Title"], n, t)
+            entry[NameObject("/Title")] = TextStringObject(f"{n}  {t}".strip())
+            walk(entry.get("/First"))
+            item = entry.get("/Next")
+
+    walk(out._root_object["/Outlines"].get_object()["/First"])
+    assert not names, names
+
+
 def main():
     work = pathlib.Path(sys.argv[1]).resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -170,6 +187,7 @@ def main():
         if text == old:
             break
     out = PdfWriter(clone_from=pdf)
+    bookmarks(out, text)
     out.add_metadata({"/Title": TITLE, "/Author": "Souhardya Talukdar", "/Subject": "Report 3: work since the comments on Report 2", "/Creator": "", "/Producer": ""})
     out.write(HERE.parent/"report3.pdf")
     print(len(pdf.pages), "pages", {k: v for k, v in where.items()})
