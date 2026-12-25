@@ -34,7 +34,7 @@ def setting():
     """What is compared: a wave meets the barrier; behind it a horizon or a surface."""
     r = 2 + np.geomspace(1e-10, 40, 500)
     x, V = r + 2*np.log(r/2 - 1), (1 - 2/r)*(6/r**2 - 6/r**3)
-    fig, axes = plt.subplots(2, 1, figsize=(WIDE, 2.95), sharex=True, layout="constrained")
+    fig, axes = plt.subplots(2, 1, figsize=(WIDE, 2.8), sharex=True, layout="constrained")
     for ax, name in zip(axes, ("Black hole", "Object with a surface just outside the place of the horizon")):
         ax.fill_between(x, 0, V/V.max(), color="#e9eef5", linewidth=0)
         ax.plot(x, V/V.max(), color="#8fa3ba", linewidth=1.1)
@@ -62,7 +62,7 @@ def setting():
     note(b, "reflected, absorbed in part, or stored as vibration", (-22.4, .87), ha="center", color=INK)
     note(b, "comes back: echo", (-22.4, .5), ha="center", color=INK)
     b.annotate("", (-40, .16), (1.6, .16), arrowprops=dict(arrowstyle="<->,head_width=.14,head_length=.3", color=SOFT, linewidth=.9, shrinkA=0, shrinkB=0))
-    note(b, "depth: the echo is late by twice this distance", (-22.4, .19), ha="center")
+    note(b, "depth: the echo is late by twice this distance", (-22.4, .21), ha="center")
     b.set_xlabel("distance in light travel time, x / M          (a distant observer is far to the right)")
     return fig
 
@@ -72,7 +72,7 @@ def moments():
     rows = [(k.split("|")[0], v["B"], v["M0"], v["M1"] - (v["predicted_M1"] - v["slope"]), v["slope"]) for k, v in d.items() if k.endswith("|E0")]
     rows += [(f"STAR-{k}", v["B"], v["M0"], v["M1"] - (v["predicted_M1"] - v["slope"]), v["slope"]) for k, v in load("boundary-tests", "c_stars").items()]
     shape = {"GS": ("o", "gravastar"), "WH": ("s", "wormhole"), "STAR": ("D", "diffuse star"), "WALL": ("^", "reflecting wall")}
-    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.75), layout="constrained")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.65), layout="constrained")
     line = np.array([5e-3, 1e4])
     a.loglog(line, line, **DASH)
     note(a, "equal", (700, 230))
@@ -99,7 +99,7 @@ def moments():
 def imitation():
     d = load("boundary-tests", "a_demo")
     t, star = np.array(d["t"]) - d["peak"], np.array(d["star"])
-    fig, ax = plt.subplots(3, 2, figsize=(WIDE, 4.1), sharex="row", sharey="row", height_ratios=(1, 2, 1.25), layout="constrained")
+    fig, ax = plt.subplots(3, 2, figsize=(WIDE, 3.9), sharex="row", sharey="row", height_ratios=(1, 2, 1.25), layout="constrained")
     for k, (title, hole, pulse, early) in enumerate((("Same pulse for both, hole fitted to the ringdown", d["hole_locked"], d["pulse_original"], d["locked"]["E_early"]),
                                                      ("Longer pulse with 1.8 times the energy for the hole", d["hole_new_pulse"], d["pulse_new"], d["direct_evolution_error"]["early"]))):
         a, b, c = ax[:, k]
@@ -126,7 +126,7 @@ def imitation():
 def sphere():
     d = load("close-encounter", "sphere_same")
     u, top, q = np.array(d["u"]), max(np.abs(d["hole"])), d["B=-60"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 3.0), layout="constrained")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.85), layout="constrained")
     a.plot(u, 100*np.array(q["sphere"])/top, color="#cdcdcd", linewidth=5, label=f"mirror at r = {q['r_B']:.2f}M")
     for obj, color, dash in zip(q["objects"], (BLUE, ORANGE, AQUA), ((None, None), (5, 2.5), (1.5, 1.8))):
         a.plot(u, 100*np.array(obj["wave"])/top, color=color, linewidth=1.2, dashes=dash, label=f"gravastar, radius {obj['edge']:.2f}M")
@@ -158,7 +158,7 @@ def sphere():
 def twins():
     w, top = load("interior-response", "in_time")["waves"], None
     u, top = np.array(w["u"]), w["peak"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.75), layout="constrained", width_ratios=(1.25, 1))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.65), layout="constrained", width_ratios=(1.25, 1))
     a.plot(u, 100*np.array(w["star"])/top, color=BLUE, linewidth=2, label="neutron star, radius 5.66M")
     a.plot(u, 100*np.array(w["gravastar"])/top, color=ORANGE, linewidth=1.1, dashes=(4, 2), label="gravastar, radius 4.08M")
     a.set(xlim=(-60, 400), ylim=(-13, 19), xlabel="retarded time u / M", ylabel="change of the wave, % of the hole's peak", title="Quadrupole waves: nearly the same")
@@ -177,7 +177,7 @@ def twins():
 def hidden():
     d = [r for r in load("hidden-structure", "scale") if r["pair"] == "heavy"]
     f = np.linspace(0, 2700, 6401)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.95), layout="constrained")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.8), layout="constrained")
     for r, color, what in zip(d, (BLUE, ORANGE), ("smooth: {:.0f} Hz", "jump: {:.0f}, {:.0f} Hz")):
         share, hertz = np.array(r["share"]), [x for x, s in zip(r["hertz"], r["share"]) if s > .02]
         share = share[share > .02]/share[share > .02].sum()
@@ -227,9 +227,9 @@ def lines():
 
 
 def heat():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.95), layout="constrained", width_ratios=(1.12, 1))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.8), layout="constrained", width_ratios=(1.12, 1))
     w, hole, hard, soft, _ = np.array(load("horizon-tests", "heating_stairs")["rows"]).T
-    for y, color, name in ((hard, BLUE, "surface that reflects like a wall"), (soft, ORANGE, "soft surface (opposite sign)"), (hole, INK, "black hole")):
+    for y, color, name in ((hard, BLUE, "mirror that reflects like a wall"), (soft, ORANGE, "mirror with the opposite sign"), (hole, INK, "black hole")):
         a.plot(w, y, color=color, linewidth=1.2 if y is hole else 1.3, label=name)
     a.legend(loc="upper left", labelspacing=.25)
     a.set(xlabel="frequency of the wave, ωM", ylabel="energy taken so far, in units of M q²", xlim=(w[0], w[-1]), ylim=(0, None), title="Energy taken from an inspiral")
@@ -246,7 +246,7 @@ def heat():
 
 
 def tide():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.7), layout="constrained")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.6), layout="constrained")
     s = load("horizon-tests", "tides_switch")
     t, k = np.array(s["rows"]).T
     a.plot(t, k*1e3, color=BLUE, linewidth=1.3)

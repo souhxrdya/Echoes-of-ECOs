@@ -51,7 +51,7 @@ figcaption, caption { font: 8.4pt/1.38 "Segoe UI", sans-serif; color: #333; hyph
 figcaption { margin-top: 3.5pt }
 .beside { display: flex; gap: 14pt; align-items: flex-start; break-inside: avoid; margin: 6pt 0 8pt }
 .beside > * { flex: 1; margin: 0 }
-caption { text-align: left; padding-bottom: 3pt }
+caption { text-align: left; padding: 2pt 0 3pt }
 .label { font-weight: 600 }
 table { width: 100%; border-collapse: collapse; font: 8.4pt/1.36 "Segoe UI", sans-serif; margin: 9pt 0 10pt; hyphens: none; break-inside: avoid }
 table.long { break-inside: auto }
@@ -63,12 +63,15 @@ table math { font-size: 9pt }
 table.num td:not(:first-child), table.num th:not(:first-child) { white-space: nowrap }
 table.glance td:first-child, table.terms td:first-child { white-space: nowrap }
 table.terms td:first-child { font-weight: 600; padding-right: 10pt }
+#tab-score th:nth-child(3) { width: 27% }
 code { font: .9em Consolas, monospace; white-space: nowrap }
 .one { white-space: nowrap }
 a { color: inherit; text-decoration: none }
 a.x { color: #1d5fae }
-#refs { font-size: 9pt; line-height: 1.36; padding-left: 20pt; hyphens: none }
-#refs li { margin-bottom: 2pt }
+#app-refs { break-before: page; margin-top: 0 }
+#refs { font-size: 8.6pt; line-height: 1.3; padding-left: 20pt; hyphens: none }
+#refs li { margin-bottom: 1.2pt }
+#refs a { white-space: nowrap }
 #toc { font: 8.8pt/1.55 "Segoe UI", sans-serif; columns: 2; column-gap: 20pt; margin: 12pt 0 0; break-inside: avoid }
 #toc a { display: flex; break-inside: avoid }
 #toc .t { flex: 1; border-bottom: .5pt dotted #b9c0c8; margin-right: 5pt; padding-right: 4pt }

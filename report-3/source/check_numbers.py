@@ -69,6 +69,9 @@ says("to 0.02N", bound(.02, max(abs(r["M1_difference"]) for r in rows)))
 says("four walls that absorb", len({r["slope"] for r in rows}) == 5)
 says("12.8 for everything that absorbs nothing", sum(abs(r["slope"] - 12.8) < 1e-9 for r in rows) == 24)
 first = collections.Counter(r["M0_verdict_first_rule"] for r in held)
+second = load(B, "audit")
+near = [min((r[m] for m in ("moments", "transform at small s")), key=lambda x: x["B uncertainty"]) for r in second.values()]
+says("confirms both statements for three objects within 0.005N and 0.2N", len(near) == 3 and all(x[f"{q} uncertainty"] <= s and abs(x[q] - r[q]) <= x[f"{q} uncertainty"] for x, r in zip(near, second.values()) for q, s in (("B", .005), ("alpha", .2))))
 says("All ten first moments agree", len(held) == 10 and all(r["M1_verdict_first_rule"] == "agreement" for r in held))
 says("three agree and seven stayed undecided", (first["agreement"], sum(first.values())) == (3, 10))
 says("all 32 cases agree", len(rows) == 32 and all(r[f"{m}_verdict"] == "agreement" for r in rows for m in ("M0", "M1")))
@@ -76,9 +79,14 @@ q = load(A, "c_stored")
 says(f"gave {q[0]['observed_M0']:.3f} instead of {q[0]['B']:.3f}", q[0]["average"] == "pilot taper" and q[0]["r0"] == 2.0005)
 says(f"({q[0]['predicted_M0']:.4f})")
 says(f"gives {q[1]['observed_M0']:.5f} from the same record", q[1]["average"] == "two endpoints")
+long = load(A, "c_long")["2.0005"]
+says("settles at B to 5·10^-5N from an end at 640M on", all(abs(y - long["B"]) <= 5e-5 for x, y in zip(long["end"], long["observed_dx0.05"][0]) if x >= 640) and abs(long["needed_end"] - 640) < 10)
 s = load(A, "c_stars").values()
 says("to 2 parts in a million", bound(2e-6, max(abs(r["M0"]/r["B"] - 1) for r in s)))
 says("came out as {:.3f} and {:.3f}; with the tail that the record cuts off, calculated afterwards, {:.3f} and {:.3f} are expected".format(*[r["M1"] for r in s], *[r["predicted_M1"] for r in s]))
+
+k = next(r["static k"] for r in load(G, "inspiral_library")["surfaces"] if r["object"] == "wormhole, r0 = 2.05")
+says(f"(At 2.05M this formula already gives -{abs(16/5/(25 + 12*math.log(.025))):.3f} instead of -{abs(k):.3f}.)")
 
 # ---- 2.2 the gravastar tuned to the hole
 p, demo, sg = load(A, "a_pair"), load(A, "a_demo"), load(A, "a_signals")
@@ -90,17 +98,21 @@ points = sorted((a["coincidence"]["C"], a["coincidence"]["eta"]) for v in load(A
 says("Isolated points: " + ", ".join(f"({c:.5f}, {m:.4f})" for c, m in points), len(points) == 3)
 m = load(A, "a_matrix")["pairs"]
 hole, star = m["BH:E0|GS:E0"], m["GS:E0|BH:E0"]
-says(f"the squared error is {100*hole['E_ring']:.3f} % in the ringdown and {100*hole['E_early']:.1f} % before it. In the other direction it is {100*star['E_ring']:.3f} % and {100*star['E_early']:.0f} %")
+says(f"the squared error relative to the signal is {100*hole['E_ring']:.3f} % in the ringdown and {100*hole['E_early']:.1f} % before it. In the other direction it is {100*star['E_ring']:.3f} % and {100*star['E_early']:.0f} %")
+says(f"without any fit: {100*hole['E_no_fit']:.0f} and {100*star['E_no_fit']:.0f} %")
 says(f"ring {float(np.ravel(demo['locked']['k'])[0]):.1f} times louder")
 pulses = ("E0", "bump", "closer", "narrow", "packet", "wide")
 pairs = [m[f"{a}:{x}|{a}:{y}"]["E_early"] >= m[f"{a}:{x}|{b}:{x}"]["E_early"] for a, b in (("BH", "GS"), ("GS", "BH")) for x in pulses for y in pulses if x != y]
 says(f"In {sum(pairs)} of {len(pairs)} comparisons")
-says("returns the gravastar’s signal to 0.15 %", bound(.0015, demo["direct_evolution_error"]["all"]))
+off = demo["direct_evolution_error"]["all"]
+says(f"returns the gravastar’s signal with a squared error of 0.15 %, about {100*math.sqrt(off):.0f} % in amplitude", bound(.0015, off))
 says(f"a longer pulse with {demo['energy']:.1f} times the energy")
 says(f"built from {len(demo['delays'])} delayed copies")
 says(f"{load(A, 'a_exact')['GS by BH']['energy']:.0f} times as much for a perfect copy")
 im = load(A, "a_imitation")["0.403730968"]
 says(f"only twice as much for an error of {100*im['results']['GS by BH']['symmetric']['24'][im['budgets'].index(2)]:.1f} % with a pulse of 24M")
+sums = load(A, "a_overtones")
+says(f"from its peak on to {100*sums['GS from peak+0']['BH n=0,1,2']:.2f} %, almost as well as the hole’s own ({100*sums['BH from peak+0']['BH n=0,1,2']:.2f} %)")
 r, f = sg["residue prediction b"][0], demo["locked"]
 fit = sg["pilot windows b"][0]
 says(f"Predicted gain {r['k']:.3f} and delay {r['d']:.2f}M; fitted {fit['k']:.3f} and {fit['d']:.2f}M")
@@ -111,21 +123,27 @@ says("early error 42 to 44 %", all(.42 <= x <= .44 for x in (ob["75.0"]["E_early
 b, j, h = load(A, "b_filters")["2.005"], load(A, "b_jitter"), load(A, "b_histories")
 says(f"three copies over {b['shortest_span_on_grid']:.1f}M", len(b["delays"]) == 3)
 evolved = load(A, "b_evolution")
-says("to 0.5 % of the uncancelled amplitude", bound(.005, max(max(evolved[k]["difference_over_unfiltered"][:2]) for k in ("E0 designed", "E0 equal", "E0 single", "near designed", "near equal", "near single"))))
-says(f"falls from {100*j['single']['E_late']:.0f} % for a single pulse to {100*j['designed']['E_late']:.3f} %")
+modes = [evolved[k]["difference_over_unfiltered"] for k in ("E0 designed", "E0 equal", "E0 single", "near designed", "near equal", "near single")]
+says("Its three slowest modes agree with the residues to 0.5 % of the uncancelled amplitude", bound(.005, max(max(m[:3]) for m in modes)))
+says("the fourth, strongly damped, only to 26 %", bound(.26, max(m[3] for m in modes)))
+says(f"falls from {100*evolved['E0 single']['single_mode_error_late']:.1f} % for a single pulse to {100*evolved['E0 designed']['single_mode_error_late']:.4f} %")
+says(f"falls from {100*j['single']['E_late']:.0f} to {100*j['designed']['E_late']:.3f} %")
 says("raise the misfit to {:.3f}, {:.2f} and {:.2f} % (medians). The worst of 40 trials at 1 % gives {:.0f} %".format(*(100*j[f"jitter {x}%"]["median"] for x in ("0.1", "0.3", "1")), 100*j["jitter 1%"]["largest"]))
-says(f"leaves {100*load(A, 'b_withheld')['E0 transferred']['one_mode_error_measured']:.1f} %")
+moved = load(A, "b_withheld")
+says(f"leave {100*moved['E0 transferred']['one_mode_error_measured']:.1f} % of the late signal in unwanted modes, and {100*moved['near transferred']['one_mode_error_measured']:.0f} % if the base pulse is more compact")
 left = j["designed"]["late_norm2"]/j["single"]["late_norm2"]
 says(f"Only {100*left:.0f} % of the late power is left")
-says("removes about 90 % of the late signal", abs(1 - left - .9) < .02)
+says("removes about 90 % of the late power", abs(1 - left - .9) < .02)
 w = load(A, "b_whole")
 says(f"rises from {100*w['single']['whole']['E']:.1f} to {100*w['designed']['whole']['E']:.1f} %")
+one, all3 = w["single"]["late"], w["designed"]["late"]
+says(f"norm \\int\\Psi^2dt {one['signal_norm2']:.4f} and {all3['signal_norm2']:.4f}M, difference {one['difference_norm2']:.4f} and {ten(all3['difference_norm2'])}M", abs(all3["signal_norm2"]/one["signal_norm2"] - left) < .002)
 says(f"falls from {w['single']['whole']['difference_norm2']:.3f} to {w['designed']['whole']['difference_norm2']:.3f}M")
 says("Among thirteen source histories", len(h) == 14)
-says(f"the second slow mode ({2*math.pi/b['slow_poles'][1][0]:.1f}M). It leaves {100*h['constant for one period of slow mode 2 (20.3 M)']['one_mode_error']:.2f} %")
+says(f"the second slow mode ({2*math.pi/b['slow_poles'][1][0]:.1f}M). It leaves {100*h['constant for one period of slow mode 2 (20.3 M)']['one_mode_error']:.2f} % in unwanted modes")
 t, e = (np.array(h["steady source"][k]) for k in ("duration", "one_mode_error"))
 near = t[(e < .05) & (abs(t - 20.33) < 1)]
-says("right to about 2 % for an error below 5 %", .015 < (near.max() - near.min())/2/20.33 < .025)
+says("right to about 2 % to stay below 5 %", .015 < (near.max() - near.min())/2/20.33 < .025)
 
 # ---- 3 the distant observer
 found = {}
@@ -148,6 +166,8 @@ moments = [v for k, v in load(B, "withheld")["object minus hole, l=2"].items() i
 says("confirm the second moment to 5·10^-5 and the third to 10^-3", bound(5e-5, max(abs(r["q0"]["measured"]/r["q0"]["predicted"] - 1) for r in moments)) and bound(1e-3, max(abs(r["q1"]["measured"]/r["q1"]["predicted"] - 1) for r in moments)))
 second = [v for k, v in load(B, "withheld_second")["object minus hole, l=2, transform at small s"].items() if k in ("WH 2.337 | in", "WH 2.337 | out", "WH 2.337 | kick")]
 says("it is 2·10^-4 and 7·10^-3", max(abs(r["q0"]["measured"]/r["q0"]["predicted"] - 1) for r in second) < 2e-4 and bound(7e-3, max(abs(r["q1"]["measured"]/r["q1"]["predicted"] - 1) for r in second)))
+near = [100*(r["ratio"] - 1) for v in load(B, "extraction").values() for r in v if r["r"] == 100]
+says(f"At a distance of 100M the second moment is still {min(near):.0f} to {max(near):.0f} % too large", len(near) == 4)
 g = {r["r"]: abs(r["share"]) for r in load(B, "checks")["source_distance"]["GS 0.4273"]}
 says(f"changes by {100*g['2.5']:.0f} % if the pulse starts at 2.5M, by {100*g['4']:.1f} % at 4M and by {100*g['10']:.4f} % at 10M")
 share = [r["share below omega"]["0.05"] for r in load(B, "budget").values()]
@@ -155,15 +175,37 @@ says("hold between 1.3·10^-14 and 1.2·10^-6 of the power", 1.3e-14 <= min(shar
 
 # ---- 4 close encounters
 scan, held, same = load(C, "sphere_scan"), load(C, "sphere_withheld"), load(C, "sphere_same")["B=-60"]
-law = {"GS": [o["difference"] for o in same["objects"]], "STAR": []}
+law, two = {"GS": [o["difference"] for o in same["objects"]], "STAR": []}, [o["difference with two numbers"] for o in same["objects"]]
 for k, r in {**scan, **{f"{k} new": r for k, r in held["cases"].items()}}.items():
     slow = [c for o, c in r["orbits"].items() if o.endswith("|0")]
     if r["delta"] is not None and r["B"] < 0 and r["r_B"] >= 2.05 and max(c["estimated difference"] for c in slow) <= .05:
         law[k.split()[2]] += [c["difference"] for c in slow]
+        two += [c["difference with two numbers"] for c in slow]
 says(f"The largest difference is {100*max(law['GS']):.1f} % for the gravastars and {100*max(law['STAR']):.1f} % for the uniform stars")
+says("brings the difference down to at most 0.8 %", bound(.008, max(two)))
 says("differ by about 1 % of the change", .004 < np.median(law["GS"]) < .015)
-says(f"Of {held['tally']['within'] + held['tally']['outside']} predictions made in advance, {held['tally']['within']} hold", held["tally"]["outside"] == 2)
+told = [(c["periastron"], c["verdict"]) for r in held["cases"].values() for c in r["orbits"].values()]
+close, far = ([v for x, v in told if v != "no prediction" and (x < 10) == near] for near in (True, False))
+ends = [f"{f(x for x, v in told if v != 'no prediction' and (x < 10) == near):g}" for near in (False, True) for f in (min, max)]
+says(f"Of {len(close + far)} predictions {held['tally']['within']} hold, among them {close.count('within')} of the {len(close)} for close encounters", held["tally"]["outside"] == 2)
+says(f"All {len(far)} predictions for distant encounters hold (closest approach {ends[0]} to {ends[1]}M), and {close.count('within')} of the {len(close)} for close ones ({ends[2]} to {ends[3]}M)", set(far) == {"within"})
+says(f"Another {len(told) - len(close + far)} cases had been declared outside")
+says(f"Close encounters {close.count('within')} of {len(close)}, distant ones {far.count('within')} of {len(far)}")
+polar = [(float(k.split()[4]), r, [c for c in r["orbits"].values() if c["periastron"] < 10]) for src in (scan, held["cases"]) for k, r in src.items() if "polar GS" in k]
+soft = [(v, r, c) for v, r, c in polar if v < 1]
+says("none of the eight gravastars with slower sound follows the law in a close encounter", len(soft) == 8 and all((r["B"] > 0 or x["estimated difference"] > .05) and x["difference"] > .12 for v, r, c in soft for x in c))
+says("None of the eight with v^2<1 follows the law", all(v >= 1 for v, r, c in polar if r["B"] < 0 and r["r_B"] >= 2.05 and max(x["estimated difference"] for x in c) <= .05))
+says("have v^2=" + ", ".join(f"{o['v^2']:.2f}" for o in same["objects"][:2]) + f" and {same['objects'][2]['v^2']:.2f}", len(same["objects"]) == 3)
+fast = [v for v, r, c in polar if any("verdict" in x and x["verdict"] != "no prediction" for x in c)]
+says(f"those of the predictions for close encounters {min(fast):g} to {max(fast):g}")
+x = [c["difference"] for v, r, cs in polar if v == .9 for c in cs]
+says(f"At M/R=0.30 and v^2=0.9 object and mirror differ by {100*min(x):.0f} to {100*max(x):.0f} %", len(x) == 4)
+bad, good = ([(x["estimated difference"], x["difference"]) for x in scan[f"l=2 polar GS 0.4 {v}"]["orbits"].values() if x["periastron"] < 10] for v in ("1.2", "2"))
+says("at M/R=0.40 the law fails for v^2=1.2 and holds for 2", min(e for e, _ in bad) > .05 and min(d for _, d in bad) > .2 and max(max(z) for z in good) < .05)
 says(f"For {len({tuple(k.split()[1:]) for k, r in held['cases'].items()})} new objects")
+far = [c["difference"] for r in {**scan, **held["cases"]}.values() if r["B"] > 0 for o, c in r["orbits"].items() if float(o.split("|")[0]) >= 20 and o.endswith("|0")]
+near = [c["difference"] for r in {**scan, **held["cases"]}.values() if r["B"] > 0 for o, c in r["orbits"].items() if float(o.split("|")[0]) < 10]
+says("fails for objects that yield (B>0) unless the body stays further out than about 20M", len(far) == 9 and max(far) < .07 and min(near) > .12)
 miss = sorted((c["difference"], c["predicted difference"][1], o) for r in held["cases"].values() for o, c in r["orbits"].items() if c["verdict"] == "outside")
 says(f"differ by {100*miss[0][0]:.1f} and {100*miss[1][0]:.1f} % instead of at most {100*miss[0][1]:.1f} and {100*miss[1][1]:.1f} %", all(m[2] == "5|0.5" for m in miss))
 enc = load(C, "encounters")["encounters"]
@@ -182,6 +224,7 @@ for r in load(D, "reference"):
     if r["matter"] in nuclear:
         damp[r["c"]] = max(damp[r["c"]], abs(r["damping"] - 1))
 says("fix it to 0.5 % up to M/R=0.25 and to 1 % at 0.30", bound(.005, max(x for c, x in damp.items() if c <= .25)) and bound(.01, damp[.3]))
+says("two of five damping rates fell outside", [r["ratio"][0] >= 1 >= r["ratio"][1] for r in load(D, "withheld_check")].count(False) == 2)
 ok = [r["within"] for r in load(D, "withheld_check_2")]
 says("Damping rates 10 of 10. Waves 1 of 5. Frequency from the static response alone 3 of 5.", (sum(r["damping"] + r["damping, l = 3"] for r in ok), sum(r["waves"] for r in ok), sum(r["frequency from B alone"] for r in ok), len(ok)) == (10, 1, 3, 5))
 tw = load(D, "twins")
@@ -214,6 +257,10 @@ for r in load(E, "passage"):
 says("within 0.16 % of that of its partner", bound(.0016, max(fast)))
 says("differ by less than 10^-3 of the wave", max(during) < 1e-3)
 says(f"reaches up to {max(later):.2f} of the wave")
+layer = {r["soft"]: r for r in load(E, "laws_layer") if r["frozen"] and isinstance(r["soft"], str)}
+says("the smooth stars of pairs 2 and 3 ring with two lines if the matter in their steep layer keeps its composition", all(min(layer[k]["share"]) > .1 and len(layer[k]["share"]) == 2 and abs(layer[k]["c"] - stars[k][0]["c"]) < 1e-9 for k in ("crust", "heavy")))
+pairs = load(E, "inspiral")["pairs"]
+says("followed to a distance of 2.5 radii, replacing both by their partners changes the phase due to the tides by less than 1 %", len(pairs) == 3 and all(p["phase_up_to"][1] == 2.5 and abs(p["phase_off_slow"][1]/p["phase"][1]) < .01 for p in pairs))
 core = [[max(abs(x - 1) for x in b) for b in next(c for c in r["cores"] if abs(c["r_over_R"] - .3) < 1e-9)["B_over_star"]] for r in load(E, "bounds_reach")]
 says("by at most 0.8 to 1.4 %, depending on the star, and Λ_3 by at most 0.04 to 0.09 %", len(core) == 5 and .008 <= min(c[0] for c in core) and bound(.014, max(c[0] for c in core)) and .0004 <= min(c[1] for c in core) and bound(.0009, max(c[1] for c in core)))
 told, seen = load(E, "foresee_prediction")["stars"], load(E, "foresee_check")
@@ -250,13 +297,19 @@ says(f"For the {len(few)} surfaces with one to three lines the fit gives anythin
      -22 <= min(fits) < -21 and 16 < max(fits) <= 17 and .27 <= min(abs(x - 1) for x in fits) and bound(27, max(r["left with fitted heating"] for r in few)))
 key = "(1 - |K|^2) F_H, at the end"
 e = load(G, "inspiral_reflectivity")
-ratio = sorted(abs(r["at the end"]/r[key]) for r in e if r["|K|"] == .001)
-says("about 130 and 330 times too small", abs(ratio[0] - 130) < 5 and abs(ratio[1] - 330) < 6)
+small = sorted(abs(r["at the end"]) for r in e if r["|K|"] == .001)
+says(f"the phase shift against a hole is {small[0]:.3f} and {small[1]:.3f} rad, not 0.00015", all(f"{abs(r[key]):.5f}" == "0.00015" for r in e if r["|K|"] == .001))
 says("off by more than 100 rad", min(abs(r["at the end"] - r[key]) for r in e if r["|K|"] == .9999) > 100)
 says("this leaves 0 to 2 lines", {v for r in load(G, "inspiral_limit") for k, v in r.items() if " lines, " in k} == {0, 1, 2})
 r = [r for r in load(G, "inspiral_rotating") if r["a"] == .7]
-says("between 0.14 and 1.5 %", bound(.0014, min(x["returned amplitude: least 1 - |K| that is stable"] for x in r)) and .0145 < max(x["largest 1 - |K| that can hold the orbit"] or 0 for x in r) < .0155)
-says("below a few times 10^-5", 2e-5 < max(x["largest q that is held, eps 1e-10"] for x in r) < 5e-5)
+says("to lose at least 0.14 % of the amplitude", bound(.0014, min(x["returned amplitude: least 1 - |K| that is stable"] for x in r)))
+down = lambda x, n: math.floor(x*10**n)/10**n                                                                       # noqa: E731
+at = [min(r, key=lambda y: abs(y["r"] - x)) for x in (3.4, 5.6, 10)]
+loss = [100*x["largest 1 - |K| that can hold the orbit"] for x in at]
+says(f"at most {down(loss[0], 1):.1f} % if the line lies at r=3.4M, {down(loss[1], 2):.2f} % at 5.6M and {down(loss[2], 2):.2f} % at 10M", [round(x["r"], 1) for x in at] == [3.4, 5.6, 10])
+q = [x["largest q that is held, eps 1e-10"] for x in at]
+says(f"below {ten(down(q[0], 8))}, {ten(down(q[1], 6))} and {ten(down(q[2], 6))} at these places")
+says(f"This loss of {100*(1 - math.sqrt(.9)):.1f} %", all((x["largest 1 - |K| that can hold the orbit"] or 0) < .051 for x in load(G, "inspiral_rotating") if x["a"] < .9 or x["r"] > 2.4))
 lib = load(G, "inspiral_library")
 s = {r["object"]: r for r in lib["surfaces"]}
 line = lambda k: s[k]["lines below 0.6, axial"][0]                                                                 # noqa: E731
@@ -266,14 +319,21 @@ says(f"gravastars, M/R=0.40, 0.44, 0.47, 0.49 | {tides(gs, 2)} | none below 0.6;
 says(f"wormhole, r_0=2.0005M | {tides(['wormhole, r0 = 2.0005'], 3)} | {line('wormhole, r0 = 2.0005'):.3f}")
 says(f"wormholes, r_0=2.005, 2.02, 2.05M | {tides(wh, 3)} | {'; '.join(f'{line(k):.2f}' for k in wh)}")
 jump = [v for k, v in s["wormhole, r0 = 2.0005"].items() if k.startswith("l = m = 2")]
-says("one jump of 0.2 % in frequency, at r=6.3 to 6.5M", all(round(100*x["step over frequency"], 1) == .2 for x in jump) and [round(x["r"], 1) for x in jump] == [6.5, 6.3])
-ahead = sorted(x["time gained, q 1e-5"] for x in jump)
-says("gets 1800 to 2600M ahead of its schedule; for a million suns this is 2.5 to 3.6 hours", [round(x, -2) for x in ahead] == [1800, 2600] and [f"{x*4.9255/3600:.1f}" for x in (1800, 2600)] == ["2.5", "3.6"])
+passed = load(G, "heating_passage")
+part = [float(np.interp(math.log(x["mu, q 1e-5"]), np.log(passed["mu"]), passed["share"]["0.0"])) for x in jump]                   # what the orbit's reaction leaves of the step
+says("which leaves 0.8 of the step", len(part) == 2 and all(abs(x - .8) < .01 for x in part))
+says("one jump of about 0.15 % in frequency, at r=6.3 to 6.5M", all(.00135 < s*x["step over frequency"] < .0016 for s, x in zip(part, jump)) and [round(x["r"], 1) for x in jump] == [6.5, 6.3])
+ahead = sorted(s*x["time gained, q 1e-5"] for s, x in zip(part, jump))
+says("gets about 1500 to 2000M ahead of its schedule; for a million suns this is 2.0 to 2.8 hours", [round(x, -2) for x in ahead] == [1500, 2000] and [f"{x*4.9255/3600:.1f}" for x in ahead] == ["2.0", "2.8"])
+stable = [r[k][0] for r in lib["surfaces"] for k in r if k.startswith("v^2 of the shell") and r["object"] in ("gravastar, M/R = 0.47", "gravastar, M/R = 0.49")]
+says(f"At M/R=0.47 and 0.49 this edge lies at v^2={stable[0]:.2f} and {stable[1]:.2f}")
 shell = [r[k][1]/r[k][0] - 1 for r in lib["surfaces"] for k in r if k.startswith("v^2 of the shell")]
 says("exceeds the edge of stability by less than 12 to 19 %", len(shell) == 4 and .115 < min(shell) < .125 and .18 < max(shell) <= .19)
 edge = lib["eps below which a line of l = m = 2 is in the band"]
 says(f"falls below {ten(edge['wall'])} for a wall, {ten(edge['gravastar'])} for a gravastar and {ten(edge['wormhole'])} for a wormhole")
 q = lib["quantum horizons"]
+says("quantum horizons of the library, 10^6 to 10^12 Planck masses", {r["E M"] for r in q} == {1e6, 1e8, 1e10, 1e12, 1e44})
+says("quantum horizon of a million suns, 10^44 Planck masses", abs(math.log10(1e6*1.98841e30/2.176434e-8) - 44) < .1)
 small, natural = [r["fitted heating"] for r in q if r["E M"] < 1e20], [r["fitted heating"] for r in q if r["E M"] > 1e20]
 says("fitted heating -2.9 to 4.5", -2.9 <= min(small) < -2.8 and 4.4 < max(small) <= 4.5)
 says("fitted heating 1.01 to 1.08", 1.01 <= min(natural) < 1.02 and 1.07 < max(natural) <= 1.08)
@@ -281,8 +341,15 @@ pub = lib["gravastars, published modes"]
 says("They agree to 6·10^-5 in ωM", len(pub) == 8 and bound(6e-5, max(abs(r["here"] - r["published"]) for r in pub)))
 o = load(G, "foresee_outcome")
 react = [r for r in o if r["mu"]]
-says(f"Of {len(o)} runs in time, {len(react)} let the orbit react, and in all {sum(r['held'] == r['predicted'][0] for r in react)} the body was caught or passed as predicted. Of the {len(o)} runs {sum(r['within the tolerance'] for r in o)} stay inside every tolerance; two miss")
+orbits = {(r["object"], r["mu"]): r["held"] for r in react}
+says("in six of the twelve orbits the reaction was given the opposite sign", len({(r["object"], r["mu"]) for r in o}) == 12 and sum(mu < 0 for _, mu in orbits) == 6)
+says("In all nine orbits that react the body was caught (three) or passed (six) as predicted", len(orbits) == 9 and sum(orbits.values()) == 3 and len(react) == 18 and all(r["held"] == r["predicted"][0] for r in react))
+says(f"which makes {len(o)} runs in all. Of these {sum(r['within the tolerance'] for r in o)} stay inside every tolerance; two miss")
+says(f"12 orbits around 3 objects | Caught or passed: 9 of 9 orbits that react. Inside every tolerance: {sum(r['within the tolerance'] for r in o)} of {len(o)} runs.")
 says("had broken down numerically in 6 runs", sum(not r["within the tolerance"] for r in load(G, "foresee_outcome_first")) == 6)
+least = {r["k static"]: r["returned amplitude at least"] for r in load(G, "tides_budget")["least echo of an object with a given static tide"] if r["band"] == [.02, .14]}
+says("For k_0=-0.05 the surface returns at least 17 % of the amplitude at some frequency between ωM=0.02 and 0.14, for k_0=-0.01 only 0.03 %", .17 <= least[-.05] < .18 and 3e-4 <= least[-.01] < 4e-4)
+says("within 11M of the least possible delay", bound(11, max(8*math.log(r["w_c/(E M)"]*math.exp(.5)) for r in load(G, "tides_thermal"))))
 z = {(r["object"], r["l"]): r["delay/2"] for r in load(G, "tides_depth")["rows"] if r["eps"] == 1e-10}
 apart = {k: 1 - z[k, 3]/z[k, 2] for k in ("mirror", "gravastar", "wormhole")}
 says(f"are equal for a wall. They differ by {100*apart['gravastar']:.1f} % for a gravastar and by {100*apart['wormhole']:.1f} % for a wormhole", abs(apart["mirror"]) < 1e-9)
