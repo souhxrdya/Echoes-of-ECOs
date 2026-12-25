@@ -1,0 +1,6 @@
+{
+ "cases": 480,
+ "largest difference over the change of the loss": 1.2377056112922093e-08,
+ "largest error of T^2 F_inf/F_H = |1 - rho* zeta|^2": 2.5014745830276297e-10,
+ "arg(zeta/rho) for l = m = 2, r > 6": 0.08374178581554702
+}

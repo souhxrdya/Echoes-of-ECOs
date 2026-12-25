@@ -1,4 +1,4 @@
-"""Static and slow tides of objects whose surface lies near the horizon.  Usage: python tides.py depth | range | switch | budget | thermal"""
+"""Static and slow tides of objects whose surface lies near the horizon.  Usage: python tides.py depth | friction | range | switch | budget | thermal"""
 import store
 import sys
 
@@ -20,6 +20,23 @@ def turning(l):
     return d*u/(2*l + 1) + place(eps)
 
 
+def shelled(name, l, eps, rest, ignored=False):
+    """Static response of a gravastar ("GS") or a wormhole ("WH") whose shell is a perfect fluid: every element keeps its angular momentum (rest = 0) or is at rest (rest = 1).
+
+    From the junction conditions for h0 = f d(r psi)/dr, the metric function h_(t phi):  [dh0/dr] = 4 h0/r at a throat and 0 at the shell of a gravastar, or  [dh0/dr] = [f'] h0/f.
+    ignored: dh0/dr continuous at the throat, as if the tide did not act on the shell.  Opposite tides on the two sides of a throat have h0 = 0 there in all cases."""
+    u, du, d, dd = tide(l, eps)
+    r, f = 2*(1 + eps), eps/(1 + eps)
+    (a, da), (b, db) = [(f*q + r*s, (l*(l + 1)/r - 4/r**2)*q + 2*s) for q, s in ((u, du), (d, dd))]
+    if name == "WH":
+        k = 0. if ignored else 2/(r*r*f) if rest else 2/r
+        return -(a/b + (da - k*a)/(db - k*b))/2
+    q = static_response(("GS", eps), l)
+    q = (du + q*dd)/(u + q*d)                                               # psi_x/psi of de Sitter space at the shell, where f' = -4/r^2 inside and 2/r^2 outside
+    k = (2*q + l*(l + 1)/r - 4/r**2)/(f + r*q) + rest*6/(r*r*f)
+    return -(da - k*a)/(db - k*b)
+
+
 def depth():
     """Static response of a mirror, a gravastar and a wormhole against  k = -(16/15)/L,  L = l + x*: l is half the delay with which slow waves return, K = -exp(2 i w l)."""
     rows = []
@@ -35,7 +52,16 @@ def depth():
     published = {"mirror": 32/(5*(25 + 12*logs)), "gravastar": 32/(5*(43 - 12*np.log(2) + 18*logs)), "wormhole, static matching": 16/(5*(31 + 12*logs)), "wormhole, slow-motion limit": 16/(5*(25 + 12*logs))}
     ours = {n: [r["B"]/12 for r in rows if r["l"] == 2 and r["object"] == n.split(",")[0]] for n in published}
     out = {"x*": {str(l): turning(l) for l in (2, 3, 4)}, "l = 2, published k over the exact one - 1": {n: published[n]/np.array(ours[n]) - 1 for n in published}, "rows": rows}
+    out["shells"] = shells = []
+    for l, wall, hole in ((2, 25/12, 31/12), (3, 197/60, 209/60)):
+        for eps in (1e-3, 1e-6, 1e-10, 1e-20):
+            b, g, w = (static_response((n, eps), l) for n in ("hard", "GS", "WH"))
+            shells.append({"l": l, "eps": eps, "wormhole over wall": w/b, "shell keeps its angular momentum": shelled("WH", l, eps, 0)/b, "shell at rest": shelled("WH", l, eps, 1)/b,
+                           "shell ignored": shelled("WH", l, eps, 0, True)/b, "published": (wall + np.log(eps))/(hole + np.log(eps))/2,
+                           "gravastar over its usual value: shell keeps its angular momentum": shelled("GS", l, eps, 0)/g, "gravastar, shell at rest": shelled("GS", l, eps, 1)/g})
     store.save("tides_depth", out)
+    for r in shells:
+        print(r)
     print(out["x*"], [-13/6])
     for n, v in out["l = 2, published k over the exact one - 1"].items():
         print(n, v)
@@ -43,10 +69,80 @@ def depth():
         print(r)
 
 
+def _ingoing(l, w, eps):
+    """inn and its x derivative at r = 2 (1 + eps), whole potential."""
+    lam, s, c, y = l*(l + 1), -1j*w, [1. + 0j], 2*eps
+    for n in range(1, 30):
+        a = ((n - 1)*(n - 2)*4 + (n - 1)*(2 + 24*s) - 2*lam + 6)*c[n-1]
+        if n > 1:
+            a += ((n - 2)*(n - 3) + 12*s*(n - 2) - lam)*c[n-2]
+        if n > 2:
+            a += 2*s*(n - 3)*c[n-3]
+        c.append(-a/(4*n*(n - 1) + n*(4 + 16*s)))
+    f, turn = eps/(1 + eps), np.exp(-1j*w*place(eps))
+    value = sum(k*y**n for n, k in enumerate(c))
+    return turn*value, turn*(-1j*w*value + f*sum(n*k*y**(n - 1) for n, k in enumerate(c) if n))
+
+
+def _desitter(l, w, eps):
+    """The regular axial wave of de Sitter space, exact, at the shell r = 2 (1 + eps) with f continuous: psi_l = (l/a coth(y/a) - d/dy) psi_(l-1), psi_0 = sin(w y)/w."""
+    a, q = np.sqrt(4*(1 + eps)**3), 1/np.sqrt(1 + eps)
+    y = a/2*np.log((1 + q)**2*(1 + eps)/eps)
+    u, du = np.sin(w*y)/w, np.cos(w*y)
+    for j in range(1, l + 1):
+        u, du = j/q/a*u - du, -j*eps/a**2*u + j/q/a*du - ((j - 1)*j*eps/a**2 - w*w)*u
+    return u, du
+
+
+def rubbed(name, eps, loss, w, l=2):
+    """K and the Love number at the frequency w of a gravastar or a wormhole whose shell is a fluid with the viscosity eta = loss/(16 pi).
+
+    H = r psi_x + f psi (that is h0) is continuous at the shell,  r [psi] = Z H,  Z = C/(1 - i w C/loss),  C = 16 pi (sigma + p) r^2/((l - 1)(l + 2) sqrt(f)); without viscosity Z = 0."""
+    r, f = 2*(1 + eps), eps/(1 + eps)
+    c = (6 if name == "GS" else 4*(3 - r))/f/((l - 1)*(l + 2))
+    z = c/(1 - 1j*w*c/loss) if loss else 0.
+    i, di = _ingoing(l, w, eps)
+    back = lambda q: -(di - q*i)/(np.conj(di) - q*np.conj(i))               # noqa: E731    K from psi_x/psi just outside
+    rho = Pair(l, w).barrier()[0]
+    if name == "GS":
+        u, du = _desitter(l, w, eps)
+        h = r*du + f*u
+        o = u + z*h/r
+        k = back((h - f*o)/r/o)
+    else:                                                                   # equal and opposite tides on the two sides, combined so that nothing comes from the other world
+        even, odd = back((2*r/z - f)/r) if loss else -i/np.conj(i), back(-f/r)
+        s, d = (even + odd)/2, (even - odd)/2
+        k = s + rho*d*d/(1 - rho*s)
+    return k, HEAT*1j*w*(1 + rho*k)/(1 - rho*k)
+
+
+def friction():
+    """The slow tide with friction in the shell against  k = (16/15) i w/(R - i w L),  R = 16 pi eta."""
+    rows, x = [], turning(2)
+    for name, eps in (("GS", 1e-8), ("WH", 1e-8), ("GS", 1e-4), ("WH", 1e-4)):
+        depth_ = (-centre(eps) - 3*np.sqrt((1 + eps)**3) if name == "GS" else -2*place(eps) + x) + x
+        for loss in (0., .001, .01, .1, 1.):
+            for y in np.geomspace(1e-4, .3, 12):
+                w = y/depth_
+                k, love = rubbed(name, eps, loss, w)
+                rows.append({"object": {"GS": "gravastar", "WH": "wormhole"}[name], "eps": eps, "R": loss, "L": depth_, "w L": y, "w": w, "|K|": abs(k), "k": love, "law": HEAT*1j*w/(loss - 1j*w*depth_),
+                             "k over static k without friction": -love*depth_/HEAT, "heating over that of the hole": love.imag/(HEAT*w)})
+    rest = [{"object": n, "eps": e, "k at w = 1e-6 eps": rubbed(n, e, 1., 1e-6*e)[1].real, "static k, shell at rest": shelled(n, 2, e, 1)/12, "static k, no friction": static_response((n, e))/12}
+            for n in ("GS", "WH") for e in (1e-3, 1e-4)]
+    store.save("tides_friction", {"rows": rows, "strictly static": rest})
+    for name in ("gravastar", "wormhole"):
+        for loss in (0., .001, .01, .1, 1.):
+            r = [q for q in rows if q["object"] == name and q["R"] == loss and q["eps"] == 1e-8]
+            print(name, loss, "|K|", round(r[0]["|K|"], 5), "expected", round((1 - loss)/(1 + loss), 5), "| off the law by at most, w L < .03, < .15:",
+                  [f"{max(abs(q['k']/q['law'] - 1) for q in r if q['w L'] < top):.1e}" for top in (.03, .15)], "| heating at the smallest frequency:", round(r[0]["heating over that of the hole"], 3))
+    for r in rest:
+        print(r)
+
+
 def slow():
     """The Love number as a function of frequency."""
     rows = []
-    for name, eps, k in (("mirror", 1e-9, mirror(place(1e-9))), ("gravastar", 1e-7, gravastar(1e-7)), ("wormhole", 1e-5, wormhole(1e-5))):
+    for name, eps, k in (("mirror", 1e-9, mirror(place(1e-9))), ("gravastar", 1e-4, gravastar(1e-4)), ("wormhole", 1e-5, wormhole(1e-5))):
         b = static_response(({"mirror": "hard", "gravastar": "GS", "wormhole": "WH"}[name], eps))
         long = 64/5/-b
         for y in (.02, .1, .3, .5, .8, 1.2, 1.5, 1.8, 2.5, 3.5):
@@ -89,7 +185,7 @@ def switch():
     for kind in (("BH",), ("hard", x_w)):
         x0, c, left = grid(kind, 2, h, far)
         js, jo = int(round((tortoise(30.) - x0)/h)), int(round((tortoise(6.) - x0)/h))
-        fields.append(_switch(c, left, h, int(9000/h), 8, js, np.array([jo]), 400., rise))
+        fields.append(_switch(c, left, h, int(9400/h), 8, js, np.array([jo]), 800., rise))
         spot = float(radius(np.array([x0 + jo*h]))[0][0])
     t, gap, hole = fields[0][:, 0], fields[1][:, 1] - fields[0][:, 1], fields[0][:, 1]
     u, _, d, _ = tide(2, spot/2 - 1)
@@ -134,13 +230,14 @@ def budget():
     mostly = [int((rows[:, i] > .5*rows[:, 0]).sum()) for i in (1, 2, 3)]
     limits = [{"share of the energy returned": q*q, "band": band, "depth at least": np.log(1/q)/np.pi*(1/band[0] - 1/band[1]), "|k| at most": HEAT/(np.log(1/q)/np.pi*(1/band[0] - 1/band[1]) - 13/6)}
               for q in (.1, .01, .001) for band in ((.02, .14), (.01, .14), (.05, .14))]
-    store.save("tides_budget", {"chains": len(rows), "largest error of the sum": gap.max(), "median error": np.median(gap), "mostly delay, stored, lost": mostly, "limits": limits})
+    least = [{"k static": -k, "band": band, "returned amplitude at least": np.exp(-np.pi*(HEAT/k + 13/6)/(1/band[0] - 1/band[1]))} for k in (.05, .03, .02, .01) for band in ((.02, .14), (.05, .14), (.1, .4))]
+    store.save("tides_budget", {"least echo of an object with a given static tide": least, "chains": len(rows), "largest error of the sum": gap.max(), "median error": np.median(gap), "mostly delay, stored, lost": mostly, "limits": limits})
     print(gap.max(), np.median(gap), mostly)
-    for v in limits:
+    for v in limits + least:
         print(v)
 
 
-def quantum():
+def thermally():
     """The phase of the thermal law against the smallest one that causality allows for |K| = exp(-4 pi w) up to a frequency w_c:  8 w ln(w_c/w)."""
     rows = []
     for size in (1e10, 1e20, 1e38):
@@ -149,8 +246,8 @@ def quantum():
             phase = np.unwrap(np.angle(thermal(size)(fine)))[-1]
             rows.append({"E M": size, "w": w, "phase": phase, "w_c/(E M)": w*np.exp(phase/(8*w))/size, "delay": 8*(np.log(size*np.exp(-.5)/w) - 1)})
             print(rows[-1])
-    store.save("tides_quantum", rows)
+    store.save("tides_thermal", rows)
 
 
 if __name__ == "__main__":
-    {"range": slow, "thermal": quantum}.get(sys.argv[1], globals().get(sys.argv[1]))()
+    {"range": slow, "thermal": thermally}.get(sys.argv[1], globals().get(sys.argv[1]))()

@@ -36,6 +36,8 @@ def reacting(o, rate, gain):
 
 
 def predict():
+    if (store.HERE/"results"/"foresee_prediction.json").exists():
+        raise SystemExit("results/foresee_prediction.json is a record of the commit e0a358f and is not made again")
     o = Orbits(OUTER, INNER, [(2, 1)])
     rate = (o.om[-1] - o.om[0])/TIME
     rows = []

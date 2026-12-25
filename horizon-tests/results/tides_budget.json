@@ -1,0 +1,31 @@
+{
+ "least echo of an object with a given static tide": [
+  {"k static": -0.05, "band": [0.02, 0.14], "returned amplitude at least": 0.17859404179287744},
+  {"k static": -0.05, "band": [0.05, 0.14], "returned amplitude at least": 0.003207917715587518},
+  {"k static": -0.05, "band": [0.1, 0.4], "returned amplitude at least": 5.3082832809338294e-05},
+  {"k static": -0.03, "band": [0.02, 0.14], "returned amplitude at least": 0.06296455615800378},
+  {"k static": -0.03, "band": [0.05, 0.14], "returned amplitude at least": 9.930866744695298e-05},
+  {"k static": -0.03, "band": [0.1, 0.4], "returned amplitude at least": 1.3730686921538243e-07},
+  {"k static": -0.02, "band": [0.02, 0.14], "returned amplitude at least": 0.01710537587203026},
+  {"k static": -0.02, "band": [0.05, 0.14], "returned amplitude at least": 1.2895615410881599e-06},
+  {"k static": -0.02, "band": [0.1, 0.4], "returned amplitude at least": 8.009676605099582e-11},
+  {"k static": -0.01, "band": [0.02, 0.14], "returned amplitude at least": 0.0003429588767421536},
+  {"k static": -0.01, "band": [0.05, 0.14], "returned amplitude at least": 2.8236237555242116e-12},
+  {"k static": -0.01, "band": [0.1, 0.4], "returned amplitude at least": 1.5899487735006854e-20}
+ ],
+ "chains": 300,
+ "largest error of the sum": 2.9479035454756054e-05,
+ "median error": 1.5441553894679738e-07,
+ "mostly delay, stored, lost": [111, 98, 50],
+ "limits": [
+  {"share of the energy returned": 0.010000000000000002, "band": [0.02, 0.14], "depth at least": 31.411525666261195, "|k| at most": 0.036473647100895776},
+  {"share of the energy returned": 0.010000000000000002, "band": [0.01, 0.14], "depth at least": 68.0583056102326, "|k| at most": 0.0161881944927828},
+  {"share of the energy returned": 0.010000000000000002, "band": [0.05, 0.14], "depth at least": 9.423457699878359, "|k| at most": 0.14698875326365626},
+  {"share of the energy returned": 0.0001, "band": [0.02, 0.14], "depth at least": 62.82305133252239, "|k| at most": 0.01758539801774746},
+  {"share of the energy returned": 0.0001, "band": [0.01, 0.14], "depth at least": 136.1166112204652, "|k| at most": 0.007963173633403481},
+  {"share of the energy returned": 0.0001, "band": [0.05, 0.14], "depth at least": 18.846915399756718, "|k| at most": 0.06394788733279666},
+  {"share of the energy returned": 1e-06, "band": [0.02, 0.14], "depth at least": 94.23457699878357, "|k| at most": 0.01158565088334118},
+  {"share of the energy returned": 1e-06, "band": [0.01, 0.14], "depth at least": 204.17491683069773, "|k| at most": 0.0052803123921945335},
+  {"share of the energy returned": 1e-06, "band": [0.05, 0.14], "depth at least": 28.27037309963507, "|k| at most": 0.04086265180026275}
+ ]
+}

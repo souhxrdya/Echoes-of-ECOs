@@ -1,0 +1,262 @@
+"""Long inspirals into objects with a surface near the horizon, and what a fit that knows only black-hole templates makes of them.  Usage: python inspiral.py depth | reflectivity | limit | rotating | caught
+
+The body has mass q (object: 1).  Phases are those of the l = m = 2 wave, twice the orbital phase, against the same inspiral into a hole.  A fit is allowed to absorb what other unknown numbers of the
+binary can imitate: a start time, a start phase, a shift of the frequency and one of its rate, i.e. {1, Om, t Om, phase}.  All statements are about the model: test body, linear waves, equatorial
+circular orbits.  They are not detection forecasts."""
+import store
+import sys
+from multiprocessing import Pool
+
+import numpy as np
+from circular import place
+from kerr import Mode
+from lines import Lines, Orbits, energy_slope, follow
+from scipy.integrate import cumulative_simpson, cumulative_trapezoid
+from scipy.interpolate import CubicSpline
+from scipy.optimize import minimize_scalar
+from surfaces import gravastar, mirror, partial
+
+HARMONICS = [(l, m) for l in range(2, 7) for m in range(1, l + 1)]
+RINGING = [(2, 2), (2, 1), (3, 3), (3, 2)]                                  # more than 0.2 % of the heating somewhere
+LENGTH = 6e6
+
+
+def outer(q):
+    """Radius from which the inspiral to r = 6.1 takes LENGTH."""
+    w = Orbits(12., 6.1, HARMONICS, nodes=24)
+    t = cumulative_trapezoid(energy_slope(w.om)/(w.far.sum(0) + w.hole.sum(0))/q, w.om, initial=0)
+    return float(np.interp(t[-1] - LENGTH, t, w.om))**(-2/3) if t[-1] > LENGTH else 12.
+
+
+def smooth(o, q, heat):
+    """Time and orbital phase against frequency for the heating  heat x F_H  without lines."""
+    s = energy_slope(o.om)/(o.far.sum(0) + heat*o.hole.sum(0))/q
+    return cumulative_simpson(s, x=o.om, initial=0), cumulative_simpson(s*o.om, x=o.om, initial=0)
+
+
+def against(o, q, path):
+    """Phase of the wave against the hole for (time, phase), what remains after the fit, and the strength of heating that a template with  heat x F_H  finds."""
+    th, ph = smooth(o, q, 1.)
+    tn, pn = smooth(o, q, 0.)
+    t = np.linspace(0, min(path[0][-1], th[-1], tn[-1])*(1 - 1e-6), 3000)
+    hole, om = CubicSpline(th, ph)(t), CubicSpline(th, o.om)(t)
+    a = np.stack([np.ones_like(t), om, t*om, hole], 1)
+    a = a/np.abs(a).max(0)
+    none, mine = 2*(CubicSpline(tn, pn)(t) - hole), 2*(CubicSpline(*path)(t) - hole)
+    rest = lambda y, b: y - b @ np.linalg.lstsq(b, y, rcond=None)[0]        # noqa: E731
+    b = np.c_[a, none/np.abs(none).max()]
+    c = np.linalg.lstsq(b, mine, rcond=None)[0]
+    return {"at the end": mine[-1], "after the fit": np.abs(rest(mine, a)).max(), "no heating, at the end": none[-1], "no heating, after the fit": np.abs(rest(none, a)).max(),
+            "fitted heating": 1 - c[-1]/np.abs(none).max(), "left with fitted heating": np.abs(mine - b @ c).max()}
+
+
+def _run(job):
+    q, eps, size = job
+    o = _run.table[q]
+    lines = {HARMONICS.index(h): Lines(o, HARMONICS.index(h), partial(place(eps), -size) if size < 1 else mirror(place(eps))) for h in RINGING}
+    d = follow(o, lines, q=q, step=100.)
+    two = lines[HARMONICS.index((2, 2))]
+    row = {"q": q, "eps": eps, "|K|": size, "l = m = 2 lines passed": int(two.inside.sum()), "time": d[-1, 0], "energy taken over M": q*q*d[-1, 3]}
+    row |= against(o, q, (np.r_[0, d[:, 0]], np.r_[0, d[:, 2]]))
+    if size < 1:                                                            # what a template with the heating (1 - |K|^2) F_H predicts
+        row["(1 - |K|^2) F_H, at the end"] = against(o, q, smooth(o, q, 1 - size**2))["at the end"]
+    return row
+
+
+def _table(q):
+    return q, Orbits(outer(q), 6.1, HARMONICS, nodes=24)
+
+
+def _start(table):
+    _run.table = table
+
+
+def _all(jobs, qs):
+    with Pool(store.WORKERS) as pool:
+        table = dict(pool.map(_table, qs))
+    with Pool(store.WORKERS, _start, (table,)) as pool:
+        return pool.map(_run, jobs, chunksize=4)
+
+
+def depth():
+    """Perfect mirrors at random depths: how the phase differs from that of a hole, against the number of lines passed."""
+    rng = np.random.default_rng(3)
+    qs = (3e-5, 1e-5, 3e-6)
+    rows = _all([(q, 10**-float(v), 1.) for q in qs for v in 8*(90/8)**rng.uniform(0, 1, 48)], qs)      # as many objects with 1 or 2 lines as with 5 or 10
+    store.save("inspiral_depth", rows)
+    for q in qs:
+        few = np.array([[r["l = m = 2 lines passed"], r["at the end"], r["after the fit"], r["fitted heating"], r["left with fitted heating"]] for r in rows if r["q"] == q])
+        some = next(r for r in rows if r["q"] == q)
+        print("q", q, "without heating", round(some["no heating, at the end"], 2), round(some["no heating, after the fit"], 3))
+        for a, b in ((0, 1), (2, 3), (4, 6), (7, 99)):
+            s = few[(few[:, 0] >= a) & (few[:, 0] <= b)]
+            if len(s):
+                print(f"  lines {a}-{b}: {len(s)} objects, |phase| {np.abs(s[:, 1]).min():.2f} ... {np.abs(s[:, 1]).max():.2f}, after the fit {s[:, 2].min():.3f} ... {s[:, 2].max():.3f}, median {np.median(s[:, 2]):.3f}, "
+                      f"fitted heating {np.min(s[:, 3]):.2f} ... {np.max(s[:, 3]):.2f}, median {np.median(s[:, 3]):.2f}")
+
+
+def reflectivity():
+    """One depth, amplitude reflectivity from 1e-3 to 1."""
+    sizes = (1e-3, 1e-2, .03, .1, .3, .5, .7, .9, .97, .99, .999, .9999, 1.)
+    rows = _all([(q, eps, k) for q in (1e-5,) for eps in (1e-20, 1e-44) for k in sizes], (1e-5,))
+    store.save("inspiral_reflectivity", rows)
+    for r in rows:
+        print(f"eps {r['eps']:.0e} |K| {r['|K|']:<7} phase {r['at the end']:+9.4f} after fit {r['after the fit']:.4f} fitted heating {r['fitted heating']:+.3f}"
+              f" | template (1-|K|^2) {r.get('(1 - |K|^2) F_H, at the end', r['no heating, at the end']):+.4f}")
+
+
+def limit():
+    """How many lines can count at all.  If the published hoop argument holds, a surface at 2 M (1 + eps) that keeps the energy E of trapped waves ends inside its own horizon unless eps > E/M.  E is about
+    what the hole would have swallowed; this gives a smallest eps and a largest number of lines for every mass ratio."""
+    qs = (1e-4, 3e-5, 1e-5, 3e-6, 1e-6)
+    with Pool(store.WORKERS) as pool:
+        tables = dict(pool.map(_table, qs))
+    two, rows = HARMONICS.index((2, 2)), []
+    for q in qs:
+        o = tables[q]
+        energy = q*np.trapz(o.hole.sum(0)*o.slope/(o.far.sum(0) + o.hole.sum(0)), o.om)
+        row = {"q": q, "from r": float(o.om[0]**(-2/3)), "swallowed by the hole over M": energy}
+        for name, k in (("mirror", mirror(place(energy))), ("gravastar", gravastar(energy)), ("wormhole, twice the delay of the mirror", mirror(2*place(energy)))):
+            row[f"l = m = 2 lines, {name}"] = int(Lines(o, two, k).inside.sum())
+        lines = Lines(o, two, mirror(place(energy)))
+        row["steps, mirror"] = []
+        for w, d in zip(lines.w[lines.inside], lines.spacing[lines.inside]):
+            far, hole, slope = (np.interp(w/2, o.om, y) for y in (o.far.sum(0), o.hole[two], o.slope))
+            rate = 2*q*far/slope
+            row["steps, mirror"].append({"frequency": w, "step": hole/far*d, "time gained": hole/far*d/rate, "duration": rate**-.5, "mu": hole/far*d/np.sqrt(rate)})
+        rows.append(row)
+    with Pool(store.WORKERS, _start, (tables,)) as pool:
+        for row, r in zip(rows, pool.map(_run, [(r["q"], r["swallowed by the hole over M"], 1.) for r in rows], chunksize=1)):
+            row["phase, mirror"] = r
+            print(row)
+    store.save("inspiral_limit", rows)
+
+
+# ------------------------------------------------------------------------------------------------------------------- rotating objects
+MAIN = [(2, 2), (2, 1), (3, 3), (3, 2), (4, 4), (4, 3), (5, 5), (5, 4), (6, 6), (6, 5)]
+
+
+def _mode(job):
+    m = Mode(*job)
+    return m.far, m.hole, m.through
+
+
+class Rotating:
+    """Equatorial circular orbits around a hole of spin a, in the form that lines.follow understands; ``table`` holds loss to infinity, loss into the hole and T^2 for all modes and nodes."""
+
+    def __init__(self, a, om, table, points=4001):
+        self.a, self.modes, self.om = a, MAIN, np.linspace(om[0], om[-1], points)
+        fine = lambda y: CubicSpline(om, y)(self.om)                         # noqa: E731
+        self.far = np.array([np.exp(fine(np.log(t[:, 0]))) for t in table])
+        self.hole, self.through = (np.array([fine(t[:, i]) for t in table]) for i in (1, 2))
+        self.turn = np.zeros_like(self.far)
+        x = (1/self.om - a)**(2/3)
+        v = x**-.5
+        e = (1 - 2*v**2 + a*v**3)/np.sqrt(1 - 3*v**2 + 2*a*v**3)
+        self.r, self.slope = x, -np.gradient(e, self.om, edge_order=2)
+
+
+def spins(pool, which, outer=12., above=.05, nodes=16):
+    """Orbits between r = outer and just outside the innermost stable one for several spins."""
+    grids = {a: np.linspace(1/(outer**1.5 + a), 1/((isco(a) + above)**1.5 + a), nodes) for a in which}
+    jobs = [(a, float((1/w - a)**(2/3)), l, m) for a in which for l, m in MAIN for w in grids[a]]
+    found = np.array(pool.map(_mode, jobs, chunksize=4)).reshape(len(which), len(MAIN), nodes, 3)
+    return {a: Rotating(a, grids[a], found[i]) for i, a in enumerate(which)}
+
+
+class Comb:
+    """Evenly spaced lines for a rotating object whose surface returns the share k of the amplitude; r* = -depth/2 of the surface; the phase of the barrier is unknown here: ``offset`` in cycles."""
+
+    def __init__(self, orbits, i, depth, k, offset=0., beyond=6):
+        l, m = orbits.modes[i]
+        w = m*orbits.om
+        d = 2*np.pi/depth
+        first, last = int(np.floor(w[0]/d)) - beyond, int(np.ceil(w[-1]/d)) + beyond
+        self.w = (np.arange(first, last + 1) + offset)*d
+        self.spacing = np.full(len(self.w), d)
+        size = np.log(k) + np.log1p(-np.interp(self.w, w, orbits.through[i]))/2
+        self.width = -size*d/(2*np.pi)
+        g = np.exp(np.log(k) + np.log1p(-orbits.through[i])/2 + 2j*np.pi*(w/d - offset))
+        steady = (1j*d/np.pi/(w[:, None] - self.w + 1j*self.width)).sum(1)
+        self.steady = (1 + g)/(1 - g)
+        self.rest, self.sign = self.steady - steady, np.sign(orbits.hole[i])
+        self.push = np.sqrt(abs(orbits.hole[i])[:, None]*self.spacing/(2*np.pi))
+        self.inside = (self.w > w[0]) & (self.w < w[-1])
+
+
+def far_away(a, eps):
+    """-r* of a surface at (1 + eps) times the horizon radius, leading order: half the delay of a round trip."""
+    p = 1 + np.sqrt(1 - a*a)
+    return 2*p/(2*np.sqrt(1 - a*a))*np.log(1/eps)
+
+
+def isco(a):
+    z = 1 + (1 - a*a)**(1/3)*((1 + a)**(1/3) + (1 - a)**(1/3))
+    y = np.sqrt(3*a*a + z*z)
+    return 3 + y - np.sign(a)*np.sqrt((3 - z)*(3 + z + 2*y))
+
+
+def loudest(a):
+    """Largest share of energy that the rotating hole adds to a wave with l = m = 2, over all frequencies below 2 Om_H: a surface that returns more than 1 - gain is unstable by itself."""
+    if a <= 0:
+        return 0.
+    top = 2*a/(2*(1 + np.sqrt(1 - a*a)))
+    gain = lambda w: Mode(a, (2/w - a)**(2/3), 2, 2).through                 # noqa: E731
+    return -minimize_scalar(gain, bounds=(.7*top, .985*top), method="bounded", options={"xatol": 1e-4*top}).fun
+
+
+def rotating():
+    """Where a line gives energy to the orbit instead of taking it, how strong this is, and which mass ratios and reflectivities lead to capture."""
+    data = store.load("heating_passage")
+    widths, edges = np.array(data["half-width"]), np.array(data["|mu| above which the orbit is caught"])
+    with Pool(store.WORKERS) as pool:
+        tables = spins(pool, (.3, .5, .7, .9, -.7))
+        gain = dict(zip(tables, pool.map(loudest, tables)))
+    rows = []
+    for a, o in tables.items():
+        for r in (np.linspace(isco(a) + .05, 10., 7)):
+            i = np.argmin(abs(o.r - r))
+            h, far = o.hole[0, i]/o.far[:, i].sum(), o.far[:, i].sum()
+            row = {"a": a, "r": float(o.r[i]), "F_H/F_inf, l = m = 2 over all": h, "F_H/F_inf, all": o.hole[:, i].sum()/far, "T^2": o.through[0, i], "returned amplitude: least 1 - |K| that is stable":
+                   1 - np.sqrt(1 - gain[a]), "largest 1 - |K| that can hold the orbit": -2*h if h < 0 else None}
+            for eps in (1e-10, 1e-44):
+                d = np.pi/far_away(a, eps)
+                row[f"largest q that is held, eps {eps:.0e}"] = (abs(h)*d/edges[0])**2*o.slope[i]/(2*far) if h < 0 else None       # half-width zero: |mu| = edge at w-dot = 2 q F_inf/slope
+            rows.append(row)
+            print(" ".join(f"{v:.4g}" if v is not None else "-" for v in row.values()))
+    store.save("inspiral_rotating", rows)
+
+
+def _caught(job):
+    o, eps, q, k, offset = job
+    a = o.a
+    lines = {j: Comb(o, j, 2*far_away(a, eps), k, offset) for j in (0, 1, 2)}
+    t = cumulative_simpson(o.slope/(o.far.sum(0) + o.hole.sum(0))/q, x=o.om, initial=0)
+    whole = t[-1]
+    d = follow(o, lines, q=q, step=max(5., whole/4e5), longest=1.6*whole, tides=False, points=4000)
+    end = bool(d[-1, 1] < o.om[-1]*(1 - 1e-9))
+    j, n = np.linspace(0, len(d) - 1, 400).astype(int), np.argmin(abs(2*d[-1, 1] - lines[0].w))
+    h, d2 = np.interp(d[-1, 1], o.om, o.hole[0]/o.far.sum(0)), lines[0].spacing[0]
+    rate = 2*q*np.interp(d[-1, 1], o.om, o.far.sum(0)/o.slope)
+    return {"a": a, "eps": eps, "q": q, "|K|": k, "caught": end, "time of the inspiral into the hole": whole, "2 Omega at the end": 2*d[-1, 1], "r at the end": float((1/d[-1, 1] - a)**(2/3)),
+            "distance to the nearest l = m = 2 line over its half-width": float((2*d[-1, 1] - lines[0].w[n])/lines[0].width[n]), "there: |mu|": float(abs(h)*d2/np.sqrt(rate)),
+            "half-width": float(lines[0].width[n]/np.sqrt(rate)), "energy in the trapped waves over M": float(q*q*d[-1, 4]), "2 |F_H/F_inf|": float(2*abs(h)), "path": [[float(f"{t/whole:.5g}"), float(f"{2*w:.6g}")] for t, w in d[j, :2]],
+            "path, hole": [[float(f"{x/whole:.5g}"), float(f"{2*w:.6g}")] for x, w in zip(t[::20], o.om[::20])]}
+
+
+def caught():
+    """Inspirals into rotating objects with the lines of l = m = 2, (2, 1) and (3, 3); all objects are stable by themselves (``loudest``)."""
+    cases = ((.7, 1e-10, 1e-6, .997), (.7, 1e-10, 1e-5, .997), (.7, 1e-10, 1e-4, .997), (.7, 1e-10, 1e-6, .98), (.9, 1e-10, 1e-6, .965), (.9, 1e-10, 1e-4, .965), (.9, 1e-10, 1e-6, .94),
+             (.7, 1e-44, 1e-7, .997), (.7, 1e-44, 1e-6, .997), (.9, 1e-44, 1e-7, .965))
+    with Pool(store.WORKERS) as pool:
+        t = spins(pool, (.9, .7), outer=8., above=.1)
+        least = dict(zip(t, pool.map(loudest, t)))
+        assert all(k*k < 1 - least[a] for a, _, _, k in cases)
+        rows = pool.map(_caught, [(t[a], eps, q, k, .3) for a, eps, q, k in cases], chunksize=1)
+    for r in rows:
+        print({k: v for k, v in r.items() if not k.startswith("path")})
+    store.save("inspiral_caught", rows)
+
+
+if __name__ == "__main__":
+    globals()[sys.argv[1]]()

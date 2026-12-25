@@ -1,0 +1,12 @@
+[
+ {"object": "hard", "gain": -0.01, "width of the source": 0.75, "ran to": 19999.75, "of": 20000.0},
+ {"object": "hard", "gain": -0.04, "width of the source": 0.75, "ran to": 19999.75, "of": 20000.0},
+ {"object": "hard", "gain": -0.08, "width of the source": 0.75, "ran to": 4384.75, "of": 20000.0},
+ {"object": "hard", "gain": -0.16, "width of the source": 0.75, "ran to": 3004.75, "of": 20000.0},
+ {"object": "hard", "gain": -0.01, "width of the source": 3.0, "ran to": 19999.75, "of": 20000.0},
+ {"object": "hard", "gain": -0.04, "width of the source": 3.0, "ran to": 19999.75, "of": 20000.0},
+ {"object": "hard", "gain": -0.08, "width of the source": 3.0, "ran to": 19999.75, "of": 20000.0},
+ {"object": "hard", "gain": -0.16, "width of the source": 3.0, "ran to": 19999.75, "of": 20000.0},
+ {"object": "absorbing", "gain": -0.16, "width of the source": 0.75, "ran to": 4379.75, "of": 20000.0},
+ {"object": "WH", "gain": -0.16, "width of the source": 0.75, "ran to": 19999.75, "of": 20000.0}
+]

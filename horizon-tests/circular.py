@@ -25,7 +25,7 @@ class Pair(Waves):
         u, du = self.real(np.array([reach]))
         i, di = self.regular(np.array([reach]))
         a, b = u[0], du[0]
-        n = a*np.conj(b) - b*np.conj(a)
+        n = -2j*w                                                           # = a conj(b) - b conj(a); the difference loses all digits where |out| is large (l > 6, small w)
         self.a_in, self.a_out = (a*di[0] - b*i[0])/n, (i[0]*np.conj(b) - di[0]*np.conj(a))/n
 
     def out(self, r, parity="axial", ray=0):
