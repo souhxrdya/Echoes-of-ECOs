@@ -188,7 +188,7 @@ def main():
             break
     out = PdfWriter(clone_from=pdf)
     bookmarks(out, text)
-    out.add_metadata({"/Title": TITLE, "/Author": "Souhardya Talukdar", "/Subject": "Report 3: work since the comments on Report 2", "/Creator": "", "/Producer": ""})
+    out.add_metadata({"/Title": TITLE, "/Subject": "Report 3: work since the comments on Report 2", "/Creator": "", "/Producer": ""})
     out.write(HERE.parent/"report3.pdf")
     print(len(pdf.pages), "pages", {k: v for k, v in where.items()})
 
